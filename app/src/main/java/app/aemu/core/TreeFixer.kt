@@ -305,6 +305,7 @@ class TreeFixer(
 
     fun fixup(owners: Boolean = true) {
         if (owners) seedOwners()
+        runCatching { sweepCgroupAccounting() }.onFailure { log("cgroup sweep: ${it.message}") }
         restoreHypervGraphics()
         restoreGpuPerformanceHal()
         installEngineFiles()
@@ -8580,6 +8581,40 @@ class TreeFixer(
      * Владельцы файлов приложений в /data/data: ядро телефона не даёт менять uid, поэтому qemu
      * подставляет их по таблице dhd.owners (dev, ino → uid, gid). Берём uid из packages.xml.
      */
+    // Added for this fork (storage layout phase 1): the guest's cgroup accounting directories
+    // (uid_<uid>/pid_<pid>, holding nothing but a cgroup.procs pid string) are pure runtime state. On a
+    // device /acct is a fresh cgroupfs on every boot and a dead process's entry vanishes with it; here the
+    // backing is a plain directory tree, so pid_ entries of dead processes and uid_ directories of
+    // uninstalled apps would accumulate forever (one field export counted 296 stale pid_ dirs across three
+    // boots). Sweep before boot: every pid_ directory goes; a uid_ directory that is empty afterwards and
+    // belongs to no installed package (packages.xml, the same parse seedOwners does) goes too. System uids
+    // (< 10000) are kept — they have no package. The sweep only ever touches uid_/pid_ directories at the
+    // root and under /acct; file contents and the /data/data tree are never involved, and it is idempotent,
+    // so an interrupted sweep simply leaves less for the next boot.
+    private fun sweepCgroupAccounting() {
+        val known = HashSet<Int>()
+        val pkgXml = File(root, "data/system/packages.xml")
+        if (pkgXml.isFile) runCatching {
+            val text = pkgXml.readText()
+            for (m in Regex("<shared-user name=\"[^\"]+\"[^>]*?\\suserId=\"(\\d+)\"").findAll(text)) known.add(m.groupValues[1].toInt())
+            for (m in Regex("\\spackage name=\"[^\"]+\"[^>]*?\\suserId=\"(\\d+)\"").findAll(text)) known.add(m.groupValues[1].toInt())
+        }
+        var pids = 0
+        var orphans = 0
+        for (base in listOf(root, File(root, "acct"))) {
+            for (ud in base.listFiles().orEmpty().filter { it.isDirectory && it.name.matches(Regex("uid_\\d+")) }) {
+                for (pd in ud.listFiles().orEmpty().filter { it.isDirectory && it.name.matches(Regex("pid_\\d+")) }) {
+                    if (pd.deleteRecursively()) pids++
+                }
+                val uid = ud.name.substring(4).toIntOrNull() ?: continue
+                if (uid >= 10000 && uid !in known && ud.listFiles().orEmpty().isEmpty()) {
+                    if (ud.delete()) orphans++
+                }
+            }
+        }
+        if (pids > 0 || orphans > 0) log("cgroup accounting swept: $pids stale pid dirs, $orphans orphan uid dirs")
+    }
+
     fun seedOwners() {
         val stamp = File(root, "dhd.owners.seeded")
         val done = if (stamp.isFile) stamp.readLines().filter { it.isNotBlank() }.toMutableSet() else mutableSetOf()
