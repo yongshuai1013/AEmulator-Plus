@@ -2036,6 +2036,7 @@ class TreeFixer(
         dropHalsWithoutService()
         declareOemAudioHal()
         dropOppoHalsWithoutService()
+        gatekeeperFiles()
         disableHardwareVibratorHalOfPure32()
         useSoftwareGrallocOnPure32()
         useSoftwareGrallocOnX86()
@@ -5031,6 +5032,15 @@ class TreeFixer(
         if (usbParked) deadAll = deadAll + setOf("android.hardware.usb", "android.hardware.usb.gadget")
         if (gadgetParked) deadAll = deadAll + "android.hardware.usb.gadget"
         deadAll = deadAll + moduleParked
+        // Added for the fork: on API 27 gatekeeperFiles() below plants the software GateKeeper module, so the
+        // declaration has to stay. Without it hwservicemanager refuses the transport ("Cannot find entry
+        // android.hardware.gatekeeper@1.0::IGatekeeper/default"), gatekeeperd aborts ("Unable to open GateKeeper
+        // HAL") and LockSettingsService of 8.1 dereferences the missing service on the device-provisioned callback,
+        // which takes system_server down with it (the OPM7 first boot died exactly there).
+        if (engine == Engine.N64 && img.api == 27 && "android.hardware.gatekeeper" in deadAll) {
+            deadAll = deadAll - "android.hardware.gatekeeper"
+            log("gatekeeper: declaration kept (the software module answers)")
+        }
         if (deadAll.isEmpty()) return
         val hal = Regex("[ \\t]*<hal\\b[^>]*>.*?</hal>[ \\t]*\\r?\\n?", RegexOption.DOT_MATCHES_ALL)
         val name = Regex("<name>\\s*([^<\\s]+)\\s*</name>")
@@ -5061,6 +5071,64 @@ class TreeFixer(
                 }
             }.onFailure { log("${f.name}: HAL entries not checked: ${it.message}") }
         }
+    }
+
+    /**
+     * Added for the fork (the GateKeeper repair batch of AEmulator, field-proven on this very OPM7 image): the
+     * firmware's legacy GateKeeper module (gatekeeper.<board>.so) talks to the secure world, which is not there,
+     * so the passthrough impl finds nothing it can open ("Unable to open GateKeeper HAL") and gatekeeperd aborts;
+     * on 8.1 that is fatal at the first boot (LockSettingsService dereferences the missing service). The engine
+     * therefore plants its own software module (native/gatekeeperhal, assets engines/n64-27/aemu-gatekeeper*.so)
+     * at every legacy module's place. The Treble parking above has already set the board's modules aside by the
+     * time this runs: a parked module gets the software one written back at its own place (the parked copy stays
+     * the pristine original), a module still in place is overwritten, and a tree with no legacy module at all
+     * gets gatekeeper.default.so. API 27 only: that is where this service shape needs it.
+     */
+    private fun gatekeeperFiles() {
+        if (engine != Engine.N64 || img.api != 27) return
+        runCatching {
+            val bytes64 = EngineAssets.open(ctx, "engines/n64-27/aemu-gatekeeper.so").use { it.readBytes() }
+            val bytes32 = runCatching {
+                EngineAssets.open(ctx, "engines/n64-27/aemu-gatekeeper32.so").use { it.readBytes() }
+            }.getOrNull()
+            val parkedDir = File(root, "system/.aemu-parked")
+            var found = false
+            fun plant(dst: File, bytes: ByteArray, what: String) {
+                if (dst.isFile && dst.readBytes().contentEquals(bytes)) return
+                dst.parentFile?.mkdirs()
+                dst.writeBytes(bytes)
+                dst.setReadable(true, false)
+                log("gatekeeper: software module planted at $what")
+            }
+            for ((dirs, bytes) in listOf(
+                listOf("vendor/lib64/hw", "system/vendor/lib64/hw", "system/lib64/hw") to bytes64,
+                listOf("vendor/lib/hw", "system/vendor/lib/hw", "system/lib/hw") to bytes32
+            )) {
+                if (bytes == null) continue
+                for (dir in dirs) {
+                    File(root, dir).listFiles()?.forEach { f ->
+                        if (f.isFile && f.name.startsWith("gatekeeper.") && f.name.endsWith(".so") && "@" !in f.name && !isLink(f)) {
+                            found = true
+                            plant(f, bytes, "$dir/${f.name}")
+                        }
+                    }
+                    val prefix = dir.replace('/', '#') + "#gatekeeper."
+                    parkedDir.listFiles()?.forEach { pf ->
+                        if (pf.isFile && pf.name.startsWith(prefix) && pf.name.endsWith(".so") &&
+                            !pf.name.endsWith("#gatekeeper.default.so") && "@" !in pf.name
+                        ) {
+                            found = true
+                            val name = pf.name.substring(prefix.length)
+                            plant(File(root, "$dir/$name"), bytes, "$dir/$name (the board's module was set aside)")
+                        }
+                    }
+                }
+            }
+            if (!found) {
+                plant(File(root, "vendor/lib64/hw/gatekeeper.default.so"), bytes64,
+                    "vendor/lib64/hw/gatekeeper.default.so (no legacy module in the firmware)")
+            }
+        }.onFailure { log("gatekeeper: ${it.message}") }
     }
 
     /**
