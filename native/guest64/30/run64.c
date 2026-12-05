@@ -1168,6 +1168,10 @@ static long send_retry(long nr, const long *a0) {
     }
 }
 
+// Partition seat (ported for the fork): vmount also seats the partition roots and counts
+// Magisk's own mounts; the seed list is <root>/dev/.aemu-partitions, planted by the host only
+// for a seat boot, so a boot without it preprocesses vmount.h exactly as before.
+#define VM_PARTROOTS 1
 #include "../vmount.h"
 #include "../tunemu.h"          // Added for AEmulator Plus (2026-11-28): emulated /dev/net/tun
 
