@@ -202,6 +202,18 @@ static const char *xl_x(const char *p, char *buf, int *err, int rw) {
     if (p[0] != '/') return p;
     char *n = buf + g_rootlen;              // normalised straight into its place after the root
     if ((*err = norm(p, n, PATH_MAX - g_rootlen))) return 0;
+    // Added for this fork (storage layout phase 1, this generation only): this guest's framework resolves its
+    // cgroup accounting to the guest root (/uid_<uid>/pid_<pid>/cgroup.procs), where a real device — and the
+    // API 27 guests here — keep it under /acct. Relocate the first segment so the backing tree takes the
+    // device shape. Pure segment rule: "/uid_" + digits as the whole first segment, nothing else is touched.
+    if (pre(n, "/uid_")) {
+        u64 i = 5;
+        while (n[i] >= '0' && n[i] <= '9') i++;
+        if (i > 5 && (n[i] == '/' || !n[i])) {
+            u64 l = slen(n);
+            if (l + 5 < PATH_MAX - g_rootlen) { memmove(n + 5, n, l + 1); memcpy(n, "/acct", 5); }
+        }
+    }
     if (rw && g_vm) vm_rewrite(n, PATH_MAX - g_rootlen);       // what is mounted at this path (vmount.h)
     if ((pre(n, "/proc") && (n[5] == '/' || !n[5])) || (pre(n, "/sys") && (n[4] == '/' || !n[4]))) {
         // the image's own files win (fake sysfs, /proc/mounts); the rest is the phone's. No SELinux for the guest,
