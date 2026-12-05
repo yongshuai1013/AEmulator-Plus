@@ -3761,6 +3761,7 @@ class Importer(
             if (rd != null) {
                 ramdisk = rd
                 File(paths.dir, "boot.img").writeBytes(data)
+                persistBootrd(rd)
                 log("boot: ramdisk, ${rd.size} files")
                 return
             }
@@ -3863,7 +3864,41 @@ class Importer(
         }
         ramdisk = rd
         File(paths.dir, "boot.img").writeBytes(data)
+        persistBootrd(rd)
         log("boot: ramdisk, ${rd.size} files")
+    }
+
+    /**
+     * Partition seat, layer 1 (ported from the AEmulator seat line): the boot ramdisk
+     * unpacked untouched into bootrd/, next to the boot.img this importer keeps — the
+     * seat boot (core/PartitionSeat.overlayBootrd) re-reads the current boot.img at every
+     * boot, and PartitionSeat.available() takes this directory's /init as the proof the
+     * image kept its boot image at import. Written wherever a boot image is kept as the
+     * VM's boot ramdisk (takeBoot and the deferred A/B fallback in useDeferredBoot).
+     */
+    private fun persistBootrd(rd: List<BootImage.CpioEntry>) {
+        runCatching {
+            val out = File(paths.dir, "bootrd")
+            ImageStore.wipe(out)
+            out.mkdirs()
+            val base = out.canonicalPath
+            for (e in rd) {
+                val n = e.name.trimStart('/')
+                if (n.isEmpty() || n == ".") continue
+                val f = File(out, n)
+                if (!f.canonicalPath.startsWith(base)) continue
+                when (e.mode and 0xF000) {
+                    0x4000 -> f.mkdirs()
+                    0xA000 -> { f.parentFile?.mkdirs(); runCatching { Os.symlink(String(e.data), f.path) } }
+                    0x8000 -> {
+                        f.parentFile?.mkdirs(); f.writeBytes(e.data)
+                        if (e.mode and 0x49 != 0) f.setExecutable(true, false)
+                        f.setReadable(true, false)
+                    }
+                }
+            }
+            log("boot: ramdisk unpacked to bootrd/ (${rd.size} files)")
+        }.onFailure { log("boot: unpacking bootrd/ failed (${it.message}), skipped") }
     }
 
     /**

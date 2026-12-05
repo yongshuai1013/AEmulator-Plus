@@ -113,6 +113,7 @@ object RecoveryImage {
     /** Runtime pieces the ramdisk lacks: device nodes qemu emulates, mount points, the shared framebuffer. */
     fun prepare(paths: VmPaths, sdcard: File?, log: (String) -> Unit = {}, api: Int = 0, settings: VmSettings? = null): Prepared {
         val r = dir(paths)
+        repairAbsoluteSymlinks(r, log)
         for (d in listOf("dev/graphics", "dev/input", "tmp", "cache", "data", "system", "sdcard", "proc", "sys", "etc")) File(r, d).mkdirs()
         runCatching { RandomAccessFile(framebufferPage(paths), "rw").use { it.writeInt(-1) } }
         // no tty0: minui gives up on graphics when it opens one but KDSETMODE fails; without it, it skips the step
@@ -177,9 +178,17 @@ sysfs /sys sysfs rw,relatime 0 0
                 ImageStore.wipe(link); runCatching { Os.symlink(target.absolutePath, link.path) }
             }
         }
+        plantSystemBuildProp(r, paths, log)
         if (sdcard != null) {
             val link = File(r, "sdcard")
             if (link.isDirectory && link.list().isNullOrEmpty()) { link.delete(); runCatching { Os.symlink(sdcard.absolutePath, link.path) } }
+        }
+        // partition seat (layer 1): the by-name devices and the mount table for this root too —
+        // a recovery script unmounting /system died with ENOENT because the by-name node it
+        // stats never existed. Only with the image's bootSeat setting on and a kept boot image.
+        if (settings?.bootSeat == true && PartitionSeat.bootImage(paths).isFile) {
+            PartitionSeat.plantByName(r, paths)
+            PartitionSeat.arm(r)
         }
         return prepareStatic(r, log, api)
     }
@@ -808,6 +817,115 @@ sysfs /sys sysfs rw,relatime 0 0
                 text.append("${v.device} ${v.mount} ${if (v.fs == "ramdisk") "tmpfs" else v.fs} rw 0 0\n")
         }
         if (text.isNotEmpty()) runCatching { f.parentFile?.mkdirs(); f.writeText(text.toString()); f.setReadable(true, false) }
+    }
+
+    /** Tree-relative path with "." and ".." resolved; null when it escapes the tree root. */
+    private fun normalizeTreePath(p: String): String? {
+        val parts = ArrayDeque<String>()
+        for (seg in p.split('/')) {
+            when (seg) {
+                "", "." -> {}
+                ".." -> { if (parts.isEmpty()) return null; parts.removeLast() }
+                else -> parts.addLast(seg)
+            }
+        }
+        return parts.joinToString("/")
+    }
+
+    /**
+     * A symlink target spelled absolute ("/sbin/busybox") is resolved by the host kernel
+     * against the phone's real root whenever the guest execs through it — outside this tree
+     * it does not exist and the exec dies with ENOENT (the TWRP updater's #!/sbin/sh did).
+     * When the target lives inside this tree, respell it relative to the link's own
+     * directory so every resolver stays inside the tree; anything else is kept verbatim.
+     */
+    private fun symlinkTarget(linkName: String, target: String, treePaths: Set<String>): String {
+        if (!target.startsWith("/")) return target
+        val abs = normalizeTreePath(target) ?: return target
+        if (abs !in treePaths) return target
+        val dir = linkName.substringBeforeLast('/', "")
+        val from = if (dir.isEmpty()) emptyList() else dir.split('/')
+        val to = if (abs.isEmpty()) emptyList() else abs.split('/')
+        var common = 0
+        while (common < from.size && common < to.size && from[common] == to[common]) common++
+        val rel = (List(from.size - common) { ".." } + to.subList(common, to.size)).joinToString("/")
+        return rel.ifEmpty { "." }
+    }
+
+    /**
+     * Self-healing for trees assembled before install() learned the respelling above:
+     * install() runs only at import or on a manual reinstall, so an older tree keeps its
+     * absolute "/sbin/sh" and the updater dies on it at every recovery boot. Walk the
+     * assembled tree once — never following links, since system/, data/ and sdcard/ in it
+     * point at the firmware's own partitions — and respell every absolute target that
+     * lives inside this tree exactly as install() would; outside targets (the by-name
+     * devices, the partition links) stay verbatim. Idempotent: a respelled target is
+     * relative and never matches again. Fully guarded: a failure here must not block
+     * the recovery boot.
+     */
+    private fun repairAbsoluteSymlinks(root: File, log: (String) -> Unit) {
+        runCatching {
+            if (!root.isDirectory) return
+            val treePaths = HashSet<String>()
+            val links = mutableListOf<Pair<File, String>>()
+            val stack = ArrayDeque<Pair<File, String>>()
+            stack.addLast(root to "")
+            while (stack.isNotEmpty()) {
+                val (d, rel) = stack.removeLast()
+                for (k in d.listFiles().orEmpty()) {
+                    val kr = if (rel.isEmpty()) k.name else "$rel/${k.name}"
+                    treePaths.add(kr)
+                    when {
+                        java.nio.file.Files.isSymbolicLink(k.toPath()) -> links.add(k to kr)
+                        k.isDirectory -> stack.addLast(k to kr)
+                    }
+                }
+            }
+            var n = 0
+            for ((f, kr) in links) {
+                runCatching {
+                    val target = Os.readlink(f.path)
+                    val fixed = symlinkTarget(kr, target, treePaths)
+                    if (fixed != target) {
+                        f.delete()
+                        Os.symlink(fixed, f.path)
+                        n++
+                    }
+                }
+            }
+            if (n > 0) log("recovery: respelled $n absolute symlink(s) in the existing tree")
+        }
+    }
+
+    /**
+     * Scripts running in a recovery read the SYSTEM's build.prop at /system/build.prop
+     * before anything else — Magisk's installer asks that file for the system's sdk and
+     * abi and only falls back to getprop when the cat fails. On hardware the recovery has
+     * the real system mounted there; here /system is the ramdisk's own mount-point
+     * directory (it holds the ramdisk's tzdata, so the link loop above leaves it a real
+     * directory) and the file simply never exists. The fallback then answers with the
+     * recovery's own generation — api 23 from its default.prop, the value the seeded
+     * property area carries — and the installer judges the system by it: Magisk v31.1
+     * refuses anything below api 24 while this guest's system is 27. Plant just that one
+     * file out of the guest's system tree, refreshed every session so a re-imported
+     * firmware is picked up; nothing else under /system is touched, and when /system is
+     * the partition link the path already resolves to the tree's own copy, so there is
+     * nothing to plant. Fully guarded: a failure here must not block the recovery boot.
+     */
+    private fun plantSystemBuildProp(r: File, paths: VmPaths, log: (String) -> Unit) {
+        runCatching {
+            val sysDir = File(r, "system")
+            if (java.nio.file.Files.isSymbolicLink(sysDir.toPath())) return
+            val src = File(paths.root, "system/build.prop")
+            if (!src.isFile) { log("recovery: no system build.prop to plant"); return }
+            val dst = File(sysDir, "build.prop")
+            if (java.nio.file.Files.isSymbolicLink(dst.toPath())) dst.delete()
+            src.copyTo(dst, overwrite = true)
+            dst.setReadable(true, false)
+            val sdk = Regex("""(?m)^ro\.build\.version\.sdk=(.+)$""").find(dst.readText())
+                ?.groupValues?.get(1)?.trim().orEmpty().ifEmpty { "?" }
+            log("recovery: planted system build.prop (sdk $sdk)")
+        }
     }
 
     /** a ramdisk mount point may hold empty folders (TWRP: system/bin); it still gets linked to the partition */
