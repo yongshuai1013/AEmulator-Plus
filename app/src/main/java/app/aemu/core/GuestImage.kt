@@ -240,6 +240,14 @@ data class VmSettings(
     val screenDiagonal10: Int = 0,
     /** HDR types the display claims ([HdrSupport.id]); blank = none. */
     val hdr: String = "",
+    /**
+     * Partition seat (ported from the AEmulator seat line): the partitions presented as
+     * devices (by-name nodes, the supervisor's mount table) in every boot mode, and a boot
+     * that runs the boot image ramdisk's own /init as the first guest process instead of
+     * the host's service plan (core/PartitionSeat). Needs the native arm64 engine and an
+     * image whose boot image was kept at import. Applies at the next full VM boot.
+     */
+    val bootSeat: Boolean = false,
 ) {
     fun toJson(): JSONObject = JSONObject()
         .put("width", width).put("height", height).put("density", density)
@@ -278,6 +286,7 @@ data class VmSettings(
         .put("skipPermissionWait", skipPermissionWait)
         .put("useArtBootImage", useArtBootImage)
         .put("disableDex2oat", disableDex2oat)
+        .put("bootSeat", bootSeat)
 
     companion object {
         const val NAV_DEFAULT = "back,home,recents,menu"
@@ -517,6 +526,7 @@ data class VmSettings(
                 skipPermissionWait = o.optBoolean("skipPermissionWait", d.skipPermissionWait),
                 useArtBootImage = o.optBoolean("useArtBootImage", d.useArtBootImage),
                 disableDex2oat = o.optBoolean("disableDex2oat", d.disableDex2oat),
+                bootSeat = o.optBoolean("bootSeat", false),
             )
         }
     }

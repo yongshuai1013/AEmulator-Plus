@@ -657,4 +657,6 @@
     <string name="vs_sec_os_image">OS image</string>
     <string name="vs_sec_input">Input</string>
     <string name="vs_sec_debug">Debug</string>
+    <string name="vm_boot_seat_title">Boot seat: partitions + the ramdisk\'s own init</string>
+    <string name="vm_boot_seat_sub">The partitions are presented as devices (by-name nodes, a real mount table) in every boot mode, and a boot runs the boot image ramdisk\'s own /init as the first guest process — it sets everything up and hands over itself, as on a device — instead of the host\'s service plan. Only for images imported by this build (their boot image was kept). Experimental; applies at the next full boot.</string>
 </resources>

@@ -433,6 +433,7 @@ fun SettingsSheet(img: GuestImage, onDismiss: () -> Unit, onSave: (VmSettings, S
             VmHostFileImportSection(img, resetting)
             CscImportSection(img, resetting) { resetting = it }
             MagiskSection(img, s.magisk, resetting, { resetting = it }) { s = s.copy(magisk = it) }
+            BootSeatSection(img, s.bootSeat) { s = s.copy(bootSeat = it) }
             SettingAction(
                 title = stringResource(R.string.vm_reset_data),
                 description = stringResource(R.string.vm_reset_sub),
