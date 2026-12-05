@@ -16,10 +16,12 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      # The runner image already carries an Android SDK; android-actions/setup-android
+      # is not used (its default package set fails on current SDK repositories).
       - name: Install SDK packages
-        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platforms;android-36" "build-tools;36.0.0"
       - name: Build release APK
         run: bash gradlew assembleRelease --no-daemon
       - name: Upload APK
