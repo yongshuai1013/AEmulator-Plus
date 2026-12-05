@@ -1,8 +1,11 @@
 name: build
 
 # Added for the fork (the upstream project ships no CI): a manual build of the
-# release APK. Without keystore.properties at the repo root the release comes
-# out unsigned, exactly as a local build without the keystore does.
+# release APK. Signing: the Materialize step below writes keystore.properties
+# and the keystore at the repo root from the PLUS_KEYSTORE_B64 /
+# PLUS_KEYSTORE_PASSWORD repository secrets (both are gitignored and never
+# committed); without the secrets the release comes out unsigned, exactly as
+# a local build without the keystore does.
 on:
   workflow_dispatch:
 
@@ -27,6 +30,18 @@ jobs:
           [ -x "$SDKMANAGER" ] || SDKMANAGER=$(ls "$ANDROID_SDK_ROOT"/cmdline-tools/*/bin/sdkmanager | sort -V | tail -1)
           yes | "$SDKMANAGER" --licenses > /dev/null || true
           "$SDKMANAGER" "platforms;android-36" "build-tools;36.0.0"
+      - name: Materialize signing keystore
+        env:
+          PLUS_KEYSTORE_B64: ${{ secrets.PLUS_KEYSTORE_B64 }}
+          PLUS_KEYSTORE_PASSWORD: ${{ secrets.PLUS_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -n "$PLUS_KEYSTORE_B64" ]; then
+            echo "$PLUS_KEYSTORE_B64" | base64 -d > release.keystore
+            printf 'storeFile=release.keystore\nstorePassword=%s\nkeyAlias=aemu-plus\nkeyPassword=%s\n' "$PLUS_KEYSTORE_PASSWORD" "$PLUS_KEYSTORE_PASSWORD" > keystore.properties
+            echo "signing keystore materialized"
+          else
+            echo "signing secrets not set: the release will be unsigned"
+          fi
       - name: Build release APK
         run: bash gradlew assembleRelease --no-daemon
       - name: Upload APK
