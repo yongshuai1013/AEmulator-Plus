@@ -85,7 +85,8 @@ android {
     }
 
     // skinAssets/skins: the device skin themes bundled with the app (see VmThemes.skins)
-    sourceSets["main"].assets.setSrcDirs(listOf(engineOut, legalAssetsDir, file("src/main/skinAssets")))
+    // recoveryAssets: the bundled TWRP recovery image (assets/recovery/twrp.img), seat-line addition
+    sourceSets["main"].assets.setSrcDirs(listOf(engineOut, legalAssetsDir, file("src/main/skinAssets"), file("src/main/recoveryAssets")))
 
     packaging {
         // исполняемые файлы движка лежат как lib*.so и должны распаковываться на диск
