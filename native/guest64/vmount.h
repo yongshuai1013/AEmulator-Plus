@@ -556,6 +556,52 @@ static int vm_tmp_sourced(const char *src, const char *tmp, u64 tmplen) {
     return seq(src, tmp) || (pre(src, tmp) && src[tmplen] == '/');
 }
 
+// Resolve a host path through the image's own symlinks, into out: the file an open of it would
+// actually land on. The image holds links of its own (the host seeds /system/bin/magisk as a link
+// to ../../debug_ramdisk/magisk), and the host kernel follows them without a word, so the spelled
+// path is not always the file it names. Each pass splices the longest symlink prefix it finds —
+// an absolute target replaces the prefix, a relative one hangs off the link's own directory —
+// normalises and starts over; a path with no link in it is its own answer. -1 on overflow or a
+// link loop: the caller then treats the paths as different, which the dev/ino check still covers.
+static int vm_host_canon(const char *host, char *out, u64 cap) {
+    char cur[1700], nxt[1700], tgt[1104];
+    u64 l = slen(host);
+    if (l + 1 > sizeof cur) return -1;
+    memcpy(cur, host, l + 1);
+    for (int hop = 0; hop < 24; hop++) {
+        u64 cl = slen(cur);
+        int spliced = 0;
+        for (u64 cut = cl; cut > 1 && !spliced; cut--) {
+            if (cut < cl && cur[cut] != '/') continue;          // prefixes end at a component edge
+            char save = cur[cut]; cur[cut] = 0;
+            long r = S4(NR_readlinkat, AT_FDCWD, cur, tgt, sizeof tgt - 1);
+            cur[cut] = save;
+            if (r <= 0 || r >= (long)(sizeof tgt - 1)) continue;   // not a link (or not there): a shorter cut may be
+            tgt[r] = 0;
+            const char *rest = cur + cut;                          // "" or "/..."
+            u64 rl2 = slen(rest);
+            if (tgt[0] == '/') {
+                if ((u64)r + rl2 + 1 > sizeof nxt) return -1;
+                memcpy(nxt, tgt, (u64)r); memcpy(nxt + r, rest, rl2 + 1);
+            } else {
+                u64 par = 1;                                       // the link's directory, trailing '/' kept
+                for (u64 i = 0; i < cut; i++) if (cur[i] == '/') par = i + 1;
+                if (par + (u64)r + rl2 + 1 > sizeof nxt) return -1;
+                memcpy(nxt, cur, par); memcpy(nxt + par, tgt, (u64)r); memcpy(nxt + par + r, rest, rl2 + 1);
+            }
+            if (norm(nxt, cur, sizeof cur) < 0) return -1;
+            spliced = 1;
+        }
+        if (!spliced) {
+            u64 cl2 = slen(cur);
+            if (cl2 + 1 > cap) return -1;
+            memcpy(out, cur, cl2 + 1);
+            return 0;
+        }
+    }
+    return -1;                                                     // links all the way down
+}
+
 // (the write lock is held) put the daemon-tmp file src at the real path nk in the image, byte for
 // byte, and answer 0. The record that asked for it is then dropped, so the image file itself answers
 // lookups of nk: with the daemon's content, but under nk's own name. A record left pointing into the
@@ -579,9 +625,32 @@ static int vm_stage_copy(const char *src, const char *nk) {
     if (fs < 0) return -1;
     struct kstat st;
     if (S2(NR_fstat, fs, &st) < 0 || (st.st_mode & 0170000) != 0100000) { S1(NR_close, fs); return -1; }
+    // The target may BE the source: the image's own link at nk can point straight at the tmp file
+    // (/system/bin/magisk -> ../../debug_ramdisk/magisk), the host kernel follows it, and opening nk
+    // for writing then truncates the daemon's own binary before a byte is read — post-fs-data still
+    // ran, and every later stage died on "cannot load .../debug_ramdisk/magisk". So the target is
+    // identified before anything is opened for writing: first by resolving both host paths through
+    // the image's links, then, in case the paths still differ (a hard link, a host bind mount), by
+    // the device/inode behind a read-only open. The same file needs no copy at all: the link
+    // already answers lookups of nk with the daemon's content under nk's own name — the shape this
+    // class had before the staging window existed.
+    {
+        char cs[1700], cn[1700];
+        int same = 0;
+        if (vm_host_canon(hs, cs, sizeof cs) == 0 && vm_host_canon(hn, cn, sizeof cn) == 0 && seq(cs, cn)) same = 1;
+        if (!same) {
+            long ft = S4(NR_openat, AT_FDCWD, hn, 0 /*O_RDONLY*/, 0);
+            if (ft >= 0) {
+                struct kstat tt;
+                if (S2(NR_fstat, ft, &tt) == 0 && tt.st_dev == st.st_dev && tt.st_ino == st.st_ino) same = 1;
+                S1(NR_close, ft);
+            }
+        }
+        if (same) { S1(NR_close, fs); return 0; }
+    }
     long fd = S4(NR_openat, AT_FDCWD, hn, 01101 /*O_WRONLY|O_CREAT|O_TRUNC*/, 0600);
     if (fd < 0) { S1(NR_close, fs); return -1; }
-    char buf[8192]; int bad = 0;
+    char buf[8192]; int bad = 0; u64 tot = 0;
     for (;;) {
         long n = S3(NR_read, fs, buf, sizeof buf);
         if (n < 0) { bad = 1; break; }
@@ -589,8 +658,16 @@ static int vm_stage_copy(const char *src, const char *nk) {
         long o = 0;
         while (o < n) { long m = S3(NR_write, fd, buf + o, (u64)(n - o)); if (m <= 0) { bad = 1; break; } o += m; }
         if (bad) break;
+        tot += (u64)n;
     }
     S1(NR_close, fs); S1(NR_close, fd);
+    if (!bad && tot != (u64)st.st_size) {
+        // a copy that is not the source's size is not the source: say so in the log, do not pass it off
+        char d1[24], d2[24];
+        say("aemu64: stage copy of "); say(nk); say(" came out short: ");
+        say(utoa(tot, d1 + sizeof d1)); say(" of "); say(utoa((u64)st.st_size, d2 + sizeof d2)); say(" bytes\n");
+        bad = 1;
+    }
     if (!bad) { u32 mode = (u32)(st.st_mode & 0777); S4(NR_fchmodat, AT_FDCWD, hn, mode ? mode : 0755, 0); }
     if (bad) { S3(NR_unlinkat, AT_FDCWD, hn, 0); return -1; }
     return 0;
