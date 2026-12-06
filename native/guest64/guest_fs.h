@@ -116,6 +116,14 @@ static int guestfs_write_allowed_raw(long dirfd, const char *path, int follow, c
 
     if (!path) return 0;
     if (!*path) return guestfs_owned_fd(dirfd, scratch);
+    // The roots themselves (guest "/" and the card root): their parent on the host is outside the
+    // guest's world by construction, so the parent-ownership check below can never pass for them —
+    // yet the root is the one directory a mutation may legitimately aim at (mkdir -p walks include
+    // it, and mkdir on a real device just answers EEXIST). Judge the root by itself.
+    // Field proof (2026-12-06, aemu-mkdir.log): busybox mkdir -p and the manager's three install
+    // mkdirs all died on exactly this, path == root, vis=1 vispar=0.
+    if (guestfs_inside(path, g_root, g_rootlen) == 2 || guestfs_inside(path, g_sd, g_sdlen) == 2)
+        return 1;
     if (follow) {
         result = guestfs_target_owned(dirfd, path, 1, scratch);
         if (result != -GUESTFS_ENOENT) return result > 0;
