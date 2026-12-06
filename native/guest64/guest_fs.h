@@ -107,7 +107,11 @@ static int guestfs_target_owned(long dirfd, const char *path, int follow, char *
     return owned ? 1 : 0;
 }
 
-static int guestfs_write_allowed_raw(long dirfd, const char *path, int follow, char *scratch)
+// optnone is load-bearing: this gate's verdicts must be computed from the actual runtime strings.
+// With the function inlined into its callers, clang -O2 proved (wrongly, for the paths the mount
+// translator hands it) that the exact-root check below could never fire and deleted it — three
+// formulations in a row compiled to a byte-identical binary without the check (2026-12-06).
+static int __attribute__((optnone)) guestfs_write_allowed_raw(long dirfd, const char *path, int follow, char *scratch)
 {
     const char *slash;
     const char *p;
