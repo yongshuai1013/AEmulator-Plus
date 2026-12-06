@@ -4808,6 +4808,10 @@ class GuestVm(val ctx: Context, val img: GuestImage, val lowPowerBoot: Boolean =
             MagiskCore.unlockTmp(paths.root)    // its magic mount leaves directories at mode 000
             val version = guestShell("/${MagiskCore.TMP}/magisk -v; /${MagiskCore.TMP}/magisk -V", 15_000).trim().replace('\n', ' ')
             log("magisk: daemon answers \"$version\"")
+            // Added for AEmulator Plus (2026-12-06): the supervisor staged the daemon's mounts while the
+            // stage ran and publishes them when the stage command exits; if it died without exiting
+            // cleanly, this marker tells the next process that initialises to publish in its place.
+            runCatching { File(paths.root, "dev/.aemu-stage-done").writeText(""); log("magisk: stage-done marker planted") }
             // Zygisk (docs/magisk.md): with it on in magisk.db the daemon's post-fs-data sets the native-bridge property to libzygisk.so;
             // its magic mount is ignored by the shim, so Overlay.apply copies the magisk binary into /system/lib64 under that name
             val zygiskLib = MagiskCore.zygiskLibName(guestShell("getprop ${MagiskCore.NATIVE_BRIDGE_PROP}", 15_000))

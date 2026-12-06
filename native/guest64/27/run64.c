@@ -1699,7 +1699,7 @@ static const u8 trapped[] = {
     NR_getcwd, NR_inotify_add_watch, NR_ioctl, NR_mknodat, NR_mkdirat, NR_unlinkat, NR_symlinkat, NR_linkat,
     NR_renameat, NR_umount2, NR_mount, NR_statfs, NR_truncate, NR_faccessat, NR_chdir, GUESTFS_FCHDIR, NR_chroot, NR_fchmodat,
     NR_fchownat, NR_fchown, NR_openat, NR_readlinkat, NR_newfstatat, NR_fstat, NR_utimensat, NR_capget, NR_capset,
-    NR_rt_sigaction, NR_reboot, NR_setregid, NR_setgid, NR_setreuid, NR_setuid, NR_setresuid, NR_getresuid,
+    NR_rt_sigaction, NR_reboot, NR_exit_group, NR_setregid, NR_setgid, NR_setreuid, NR_setuid, NR_setresuid, NR_getresuid,
     NR_setresgid, NR_getresgid, NR_setfsuid, NR_setfsgid, NR_getgroups, NR_setgroups, NR_getuid, NR_geteuid,
     NR_getgid, NR_getegid, NR_bind, NR_connect, NR_execve, NR_setsockopt, NR_unshare, 268 /* setns */, NR_timerfd_create,
     NR_close, NR_getsockopt, NR_sendto, NR_sendmsg, NR_getsockname, NR_getpeername, NR_socket, NR_dup3, NR_writev,
@@ -1826,6 +1826,11 @@ void aemu_main(u64 *sp) {
     if (!r || !r[0] || slen(r) >= sizeof g_root) die("AEMU64_ROOT is not set", "");
     memcpy(g_root, r, slen(r) + 1); g_rootlen = slen(g_root);
     vm_init();                                                   // (vmount.h)
+    // (vmount.h) a "magisk --post-fs-data" command opens the mount staging window: what it mounts until
+    // this process exits is staged, then published. argv[2] is the program's host path - its name is
+    // what counts - and the stage is one of the arguments after it.
+    { const char *b = argv[2]; for (const char *q = argv[2]; *q; q++) if (*q == '/') b = q + 1;
+      if (pre(b, "magisk")) for (long i = 3; i < argc; i++) if (seq(argv[i], "--post-fs-data")) { vm_stage_begin(); break; } }
     if ((r = env_get(envp, "AEMU64_PROPS")) && slen(r) < sizeof g_props) memcpy(g_props, r, slen(r) + 1);
     g_crash = env_get(envp, "AEMU64_CRASH") != 0;
     if ((r = env_get(envp, "AEMU64_INPUT")) && slen(r) < sizeof g_input) memcpy(g_input, r, slen(r) + 1);

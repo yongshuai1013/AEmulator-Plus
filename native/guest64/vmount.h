@@ -87,12 +87,12 @@ static long vm_mode_fix(long nr, long dirfd, const char *host, long mode) {
 
 struct vm_rec {
     u32 used, ord, id, dev;
-    u8 kind, alias; u16 keylen; u32 pad;
+    u8 kind, alias; u16 keylen; u32 view;   // 0: shared, visible to every lookup — 1: staged (the staging window below)
     char key[VM_PATH];      // where it is mounted: a path in the image, symlinks resolved, mounts below it already crossed
     char src[VM_PATH];      // what is shown there: likewise
     char disp[VM_PATH];     // the target as the caller spelled it (what /proc/mounts shows)
 };
-struct vm_tab { u32 magic, lock, seq, live, nextord, nextid, pad[10]; struct vm_rec r[VM_MAXREC]; };
+struct vm_tab { u32 magic, lock, seq, live, nextord, nextid, staging, stage_owner, pad[8]; struct vm_rec r[VM_MAXREC]; };
 _Static_assert(sizeof(struct vm_tab) <= VM_FILE, "mount table does not fit its file");
 
 static struct vm_tab *g_vmt;
@@ -127,21 +127,26 @@ static u64 vm_makedev(u32 maj, u32 min) {
     return ((u64)(maj & 0xfffu) << 8) | (u64)(min & 0xffu) | ((u64)(min & ~0xffu) << 12) | ((u64)(maj & ~0xfffu) << 32);
 }
 
-static int vm_add(u32 kind, const char *key, const char *src, const char *disp, u32 id, int alias, u32 dev) {
-    if (slen(key) >= VM_PATH || slen(src) >= VM_PATH || slen(disp) >= VM_PATH) return -VMF_ENAMETOOLONG;
-    int slot = -1;
-    vm_wlock();
-    for (int i = 0; i < VM_MAXREC; i++) if (!g_vmt->r[i].used) { slot = i; break; }
-    if (slot >= 0) {
-        struct vm_rec *r = &g_vmt->r[slot];
-        r->ord = g_vmt->nextord++; r->id = id; r->dev = dev; r->kind = (u8)kind; r->alias = (u8)alias;
+// (the write lock is held) the first free slot filled with a record of the given view; 0 or -VMF_ENOSPC
+static int vm_slot_locked(u32 kind, const char *key, const char *src, const char *disp, u32 id, int alias, u32 dev, u32 view) {
+    for (int i = 0; i < VM_MAXREC; i++) if (!g_vmt->r[i].used) {
+        struct vm_rec *r = &g_vmt->r[i];
+        r->ord = g_vmt->nextord++; r->id = id; r->dev = dev; r->kind = (u8)kind; r->alias = (u8)alias; r->view = view;
         r->keylen = (u16)slen(key);
         memcpy(r->key, key, slen(key) + 1); memcpy(r->src, src, slen(src) + 1); memcpy(r->disp, disp, slen(disp) + 1);
         __atomic_store_n(&r->used, 1, __ATOMIC_RELEASE);
         __atomic_add_fetch(&g_vmt->live, 1, __ATOMIC_RELAXED);
+        return 0;
     }
+    return -VMF_ENOSPC;
+}
+
+static int vm_add(u32 kind, const char *key, const char *src, const char *disp, u32 id, int alias, u32 dev) {
+    if (slen(key) >= VM_PATH || slen(src) >= VM_PATH || slen(disp) >= VM_PATH) return -VMF_ENAMETOOLONG;
+    vm_wlock();
+    int rc = vm_slot_locked(kind, key, src, disp, id, alias, dev, g_vmt->staging ? 1 : 0);
     vm_wunlock();
-    return slot >= 0 ? 0 : -VMF_ENOSPC;
+    return rc;
 }
 
 static void vm_remove_id(u32 id) {
@@ -157,6 +162,7 @@ static void vm_remove_id(u32 id) {
 // last one crossed was. The path never climbs: it is already normalised.
 static int vm_walk1(const char *path, char *out, u64 cap, struct vm_wr *w) {
     u64 o = 0;
+    u32 staging = g_vmt->staging;   // while the window is open, staged records are candidates too (below)
     out[0] = 0; w->crossed = 0; w->fin = -1; w->kind = 0; w->dev = 0;
     const char *p = path;
     while (*p) {
@@ -172,7 +178,7 @@ static int vm_walk1(const char *path, char *out, u64 cap, struct vm_wr *w) {
             int best = -1; u32 bord = 0xffffffffu;
             for (int i = 0; i < VM_MAXREC; i++) {
                 struct vm_rec *r = &g_vmt->r[i];
-                if (!r->used || r->ord <= last || r->keylen != o || r->ord >= bord) continue;
+                if (!r->used || (r->view && !staging) || r->ord <= last || r->keylen != o || r->ord >= bord) continue;
                 if (vm_memeq(r->key, out, o)) { best = i; bord = r->ord; }
             }
             if (best < 0) break;
@@ -430,7 +436,7 @@ static long vm_part_seat(const char *tc) {
     if (slot < 0) r = -VMF_ENOSPC;
     else {
         struct vm_rec *rec = &g_vmt->r[slot];
-        rec->ord = g_vmt->nextord++; rec->id = g_vmt->nextid++; rec->dev = 0; rec->kind = VM_BIND; rec->alias = 0;
+        rec->ord = g_vmt->nextord++; rec->id = g_vmt->nextid++; rec->dev = 0; rec->kind = VM_BIND; rec->alias = 0; rec->view = 0;
         rec->keylen = (u16)slen(tc);
         memcpy(rec->key, tc, slen(tc) + 1); memcpy(rec->src, tc, slen(tc) + 1); memcpy(rec->disp, tc, slen(tc) + 1);
         __atomic_store_n(&rec->used, 1, __ATOMIC_RELEASE);
@@ -479,10 +485,117 @@ static long vm_sys_umount(long *a) {
     struct vm_wr w;
     if (vm_abs(tgt, t, sizeof t) < 0 || vm_canon(t, tc, sizeof tc) < 0) return 0;
     if (!vm_allowed(tc)) return 0;
+    if (g_vmt->staging) {
+        // inside the window the caller's own staged record on this target goes first (the newest one):
+        // what it unmounts is the mount it just made, not an older shared record of the same name
+        u32 bid = 0, bord = 0;
+        vm_wlock();
+        for (int i = 0; i < VM_MAXREC; i++) {
+            struct vm_rec *r = &g_vmt->r[i];
+            if (r->used && r->view == 1 && !r->alias && seq(r->key, tc) && (!bid || r->ord > bord)) { bid = r->id; bord = r->ord; }
+        }
+        vm_wunlock();
+        if (bid) { vm_remove_id(bid); return 0; }
+    }
     if (vm_walk(tc, tid, sizeof tid, &w) < 0) return 0;
     if (w.fin < 0) return -VMF_EINVAL;                       // not a mount point
     vm_remove_id(g_vmt->r[w.fin].id);
     return 0;
+}
+
+// ------------------------------------------------------------------------------------------------ the staging window
+//
+// Added for AEmulator Plus (2026-12-06). The daemon's magic mount was designed to stay out of this table
+// (vm_is_magisk), but the partition seat compiled that exemption away, and once the table is big enough
+// for them, its records land here whole — the worker mirror (a record per stock file, keyed by worker
+// path) and, on top of it, the whole-directory move binds of /system/bin, /system/lib and /system/lib64
+// onto the worker tree. Those three are the poison: every later lookup of those directories detours into
+// the worker, whose symlink entries (app_process, linker64, libc.so) resolve on the host file system to
+// the mode-000 dummy files or to paths that do not exist, and every exec after the stage dies on them.
+// So the mounts of the "magisk --post-fs-data" stage are staged instead: while the window is open every
+// new record is marked view 1 and lookups see it (the daemon must see its own half-built tree), and when
+// the stage command exits, vm_stage_publish judges the staged records one by one — the final module
+// mounts stay, the mirror and the move binds are dropped — in one lock hold, so a lookup sees the table
+// before the publish or after it, never half of it. The window is a transaction, not an identity: it is
+// opened by the stage command's own supervisor (see aemu_main in run64.c), and the daemon that does the
+// work is that command's fork, so every mount of the stage is covered whoever makes it. Records the
+// supervisor seeds itself (the partition seat) are shared whatever the window says.
+
+// a path in the daemon's worker tree ("<magisktmp>/.magisk/worker[/...]"): the part past the worker root
+// ("" for the root itself), or 0 when the path is not in the worker tree
+static const char *vm_worker_tail(const char *p) {
+    for (const char *q = p; *q; q++)
+        if (*q == '/' && pre(q, "/.magisk/worker") && (q[15] == '/' || !q[15])) return q[15] ? q + 16 : q + 15;
+    return 0;
+}
+static int vm_worker_keyed(const char *p) { return vm_worker_tail(p) != 0; }
+
+static void vm_stage_begin(void) {
+    if (!g_vmt) return;
+    // a marker left over from an earlier stage must not publish this one early (see vm_init)
+    if (g_rootlen <= 440) {
+        char p[512];
+        memcpy(p, g_root, g_rootlen); memcpy(p + g_rootlen, "/dev/.aemu-stage-done", 22);
+        S3(NR_unlinkat, AT_FDCWD, p, 0);
+    }
+    vm_wlock();
+    if (!g_vmt->staging) { g_vmt->staging = 1; g_vmt->stage_owner = (u32)S0(NR_getpid); }
+    vm_wunlock();
+}
+
+// (the write lock is held) one staged record fewer; dropping never touches a file, only future lookups
+static void vm_drop_locked(struct vm_rec *r) {
+    r->used = 0;
+    __atomic_sub_fetch(&g_vmt->live, 1, __ATOMIC_RELAXED);
+}
+
+static void vm_stage_publish(void) {
+    if (!g_vmt) return;
+    vm_wlock();
+    if (!g_vmt->staging) { vm_wunlock(); return; }
+    // the move binds first: (real directory, worker subtree) pairs, read off the staged records
+    struct { char d[VM_PATH], w[VM_PATH]; } pairs[16];
+    int np = 0;
+    for (int i = 0; i < VM_MAXREC; i++) {
+        struct vm_rec *r = &g_vmt->r[i];
+        if (!r->used || r->view != 1 || r->alias) continue;
+        if (vm_worker_keyed(r->key) || !vm_worker_keyed(r->src)) continue;
+        int dup = 0;
+        for (int j = 0; j < np; j++) if (seq(pairs[j].w, r->src)) { dup = 1; break; }
+        if (dup || np >= 16) continue;
+        memcpy(pairs[np].d, r->key, slen(r->key) + 1);
+        memcpy(pairs[np].w, r->src, slen(r->src) + 1);
+        np++;
+    }
+    // materialise: a staged record below a moved worker subtree whose source is not the stock file it
+    // shadows is a real change (a module file, an injected binary); as a shared record on the real path
+    // it says exactly that, without the move that made the whole directory detour into the worker
+    for (int j = 0; j < np; j++) {
+        u64 wl = slen(pairs[j].w), dl = slen(pairs[j].d);
+        for (int i = 0; i < VM_MAXREC; i++) {
+            struct vm_rec *r = &g_vmt->r[i];
+            if (!r->used || r->view != 1 || r->alias) continue;
+            if (!pre(r->key, pairs[j].w) || r->key[wl] != '/') continue;
+            const char *rel = r->key + wl;                       // "/rest/of/the/path"
+            if (dl + slen(rel) >= VM_PATH) continue;
+            char nk[VM_PATH];
+            memcpy(nk, pairs[j].d, dl); memcpy(nk + dl, rel, slen(rel) + 1);
+            if (seq(r->src, nk)) continue;                       // a pure mirror of the stock file: the tree answers it itself
+            vm_slot_locked(r->kind, nk, r->src, nk, g_vmt->nextid++, 0, r->dev, 0);
+        }
+    }
+    // the rest of the staged records, one by one
+    for (int i = 0; i < VM_MAXREC; i++) {
+        struct vm_rec *r = &g_vmt->r[i];
+        if (!r->used || r->view != 1) continue;
+        if (vm_worker_keyed(r->key)) { vm_drop_locked(r); continue; }   // the mirror: materialisation input only, never published
+        if (vm_worker_keyed(r->src)) { vm_drop_locked(r); continue; }   // a move bind (or one like it): the poison itself
+        if (seq(r->src, r->key)) { vm_drop_locked(r); continue; }       // an identity copy: the tree answers it itself
+        r->view = 0;                                                    // already in its final shape: shared as it stands
+    }
+    g_vmt->staging = 0;
+    g_vmt->stage_owner = 0;
+    vm_wunlock();
 }
 
 // ------------------------------------------------------------------------------------------------ device nodes
@@ -634,7 +747,7 @@ static long vm_mounts_open(int info) {
     if (g_vmt) {
         for (int i = 0; i < VM_MAXREC; i++) {
             struct vm_rec *r = &g_vmt->r[i];
-            if (!r->used || r->alias) continue;
+            if (!r->used || r->alias || (r->view && !g_vmt->staging)) continue;
             char key[VM_PATH], src[VM_PATH], disp[VM_PATH];
             memcpy(key, r->key, VM_PATH); memcpy(src, r->src, VM_PATH); memcpy(disp, r->disp, VM_PATH);
             key[VM_PATH - 1] = src[VM_PATH - 1] = disp[VM_PATH - 1] = 0;
@@ -773,6 +886,16 @@ static long vm_trap2(long nr, long *a, void *uc, char **pbp) {
 }
 
 static long trap2(long nr, long *a, void *uc, char **pbp) {
+    if (nr == NR_exit_group) {
+        // the staging window ends with its command: publish before the process goes (NR_reboot runs the
+        // same call from its own case in trap2_base). A stage command killed by a signal never comes
+        // here; the marker in vm_init is the backup for that case.
+        if (g_vmt && __atomic_load_n(&g_vmt->staging, __ATOMIC_RELAXED) &&
+            __atomic_load_n(&g_vmt->stage_owner, __ATOMIC_RELAXED) == (u32)S0(NR_getpid))
+            vm_stage_publish();
+        S1(NR_exit_group, a[0]);
+        return 0;
+    }
     if (!g_vm) return trap2_base(nr, a, uc, pbp);
     return vm_trap2(nr, a, uc, pbp);
 }
@@ -881,6 +1004,13 @@ static void vm_init(void) {
     long m = S6(NR_mmap, 0, VM_FILE, 3 /* PROT_READ|PROT_WRITE */, 1 /* MAP_SHARED */, fd, 0);
     S1(NR_close, fd);
     if ((u64)m < (u64)-4096) g_vmt = (struct vm_tab *)m;
+    if (g_vmt && __atomic_load_n(&g_vmt->staging, __ATOMIC_RELAXED)) {
+        // the backup publish trigger: the host plants <root>/dev/.aemu-stage-done once the stage is over
+        // (see GuestVm.magiskPostFsData); if the stage command died without its exit hook running, the
+        // first process to initialise with the marker present publishes in its place
+        memcpy(p, g_root, g_rootlen); memcpy(p + g_rootlen, "/dev/.aemu-stage-done", 22);
+        if (S4(NR_faccessat, AT_FDCWD, p, 0, 0) == 0) { vm_stage_publish(); S3(NR_unlinkat, AT_FDCWD, p, 0); }
+    }
 #ifdef VM_PARTROOTS
     if (g_vmt) vm_part_seed();
 #endif
