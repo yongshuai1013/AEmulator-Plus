@@ -107,7 +107,7 @@ static int guestfs_target_owned(long dirfd, const char *path, int follow, char *
     return owned ? 1 : 0;
 }
 
-static int guestfs_write_allowed(long dirfd, const char *path, int follow, char *scratch)
+static int guestfs_write_allowed_raw(long dirfd, const char *path, int follow, char *scratch)
 {
     const char *slash;
     const char *p;
@@ -134,6 +134,44 @@ static int guestfs_write_allowed(long dirfd, const char *path, int follow, char 
     if (result >= 0) return result;
     if (result != -GUESTFS_ENOENT) return 0;
     return path[0] == '/' ? guestfs_visible(path) : guestfs_owned_fd(dirfd, scratch);
+}
+
+// Measurement build (this fork, 2026-12-06): every refusal of the write gate is appended as one line to
+// <root>/dev/aemu-mkdir.log (at most 2000 per supervisor process), carrying the state that decides it —
+// the traced program, its guest uid, the translated host path, whether the path and its parent fall
+// inside this instance's roots, and the roots themselves. Field question: why a freshly exec'd copy of
+// Magisk's busybox is refused the mkdirs that the same binary run as a shell, toybox and coreutils pass.
+static void dbg_mkdir_refused(const char *path, int follow)
+{
+    static int cnt;
+    if (!g_rootlen || cnt >= 2000) return;
+    cnt++;
+    char f[600], l[1500], par[512], d[24], *s;
+    u64 o = 0, n;
+    memcpy(f, g_root, g_rootlen); memcpy(f + g_rootlen, "/dev/aemu-mkdir.log", 20);
+    long fd = S4(NR_openat, AT_FDCWD, f, 02101 /*O_WRONLY|O_CREAT|O_APPEND*/, 0666);
+    if (fd < 0) return;
+    n = path ? slen(path) : 0; if (n >= sizeof par) n = sizeof par - 1;
+    memcpy(par, path ? path : "", n); par[n] = 0;
+    { char *sl = 0, *p; for (p = par; *p; p++) if (*p == '/' && p[1]) sl = p; if (sl) *sl = 0; else par[0] = 0; }
+    memcpy(l, "mkdir-gate uid=", 15); o = 15;
+    s = utoa((u64)(u32)g_uid, d + sizeof d); memcpy(l + o, s, slen(s)); o += slen(s);
+    memcpy(l + o, " fol=", 5); o += 5; l[o++] = follow ? '1' : '0';
+    memcpy(l + o, " vis=", 5); o += 5; l[o++] = (path && guestfs_visible(path)) ? '1' : '0';
+    memcpy(l + o, " vispar=", 8); o += 8; l[o++] = (par[0] && guestfs_visible(par)) ? '1' : '0';
+    memcpy(l + o, " exe=", 5); o += 5; { u64 m = slen(g_exe); if (m > 200) m = 200; memcpy(l + o, g_exe, m); o += m; }
+    memcpy(l + o, " path=", 6); o += 6; { u64 m = path ? slen(path) : 0; if (m > 400) m = 400; memcpy(l + o, path ? path : "", m); o += m; }
+    memcpy(l + o, " root=", 6); o += 6; { u64 m = g_rootlen; if (m > 300) m = 300; memcpy(l + o, g_root, m); o += m; }
+    memcpy(l + o, " sd=", 4); o += 4; { u64 m = g_sdlen; if (m > 300) m = 300; memcpy(l + o, g_sd, m); o += m; }
+    l[o++] = '\n';
+    S3(NR_write, fd, l, o); S1(NR_close, fd);
+}
+
+static int guestfs_write_allowed(long dirfd, const char *path, int follow, char *scratch)
+{
+    int r = guestfs_write_allowed_raw(dirfd, path, follow, scratch);
+    if (!r) dbg_mkdir_refused(path, follow);
+    return r;
 }
 
 static long guestfs_open(long dirfd, const char *path, long flags, long mode, char *scratch)
