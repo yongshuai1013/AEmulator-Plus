@@ -57,8 +57,8 @@ static long vm_mode_fix(long nr, long dirfd, const char *host, long mode) {
     }
     return mode;
 }
-#define VM_MAXREC 1000
-#define VM_FILE 2097152
+#define VM_MAXREC 8192
+#define VM_FILE 16777216
 #define VM_MAGIC 0x564d5431u
 #define VM_BIND 1
 #define VM_TMPFS 2
