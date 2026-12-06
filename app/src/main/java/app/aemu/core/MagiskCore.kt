@@ -278,6 +278,14 @@ internal object MagiskCore {
         for (n in listOf("su", "resetprop", "magiskpolicy", "supolicy"))
             Files.createSymbolicLink(File(tmp, n).toPath(), java.nio.file.Paths.get("magisk"))   // applets, picked by argv[0]
         File(bin, "busybox").takeIf { it.isFile }?.let { copyExec(it, File(tmp, ".magisk/busybox/busybox")) }
+        // The daemon takes its trusted manager certificate from stub.apk in the tmp (preserve_stub_apk reads it at
+        // startup); without it the certificate stays empty, the installed manager's real one never matches, and the
+        // daemon uninstalls the app as "APK signature mismatch" right after every install.
+        File(bin, "stub.apk").takeIf { it.isFile }?.let { src ->
+            val dst = File(tmp, "stub.apk")
+            Files.copy(src.toPath(), dst.toPath(), StandardCopyOption.REPLACE_EXISTING)
+            dst.setReadable(true, false)
+        }
         // The Magisk app (HomeViewModel.ensureEnv -> app_functions.sh env_check) asks for a block device at .magisk/device/preinit
         // (magiskinit makes it from the partition that holds the preinit files) and, without one, shows "Your device needs reflash
         // Magisk" (exit code 2) however well everything else works. There is no partition here; a block-device marker of the shim
