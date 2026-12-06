@@ -57,8 +57,8 @@ static long vm_mode_fix(long nr, long dirfd, const char *host, long mode) {
     }
     return mode;
 }
-#define VM_MAXREC 100
-#define VM_FILE 131072
+#define VM_MAXREC 1000
+#define VM_FILE 2097152
 #define VM_MAGIC 0x564d5431u
 #define VM_BIND 1
 #define VM_TMPFS 2
@@ -339,8 +339,8 @@ static long vm_do_bind(const char *src, const char *t, const char *tc, int rec, 
     if ((e = vm_alias(t, tc, tid, VM_BIND, sid, id, 0)) < 0) { vm_remove_id(id); return e; }
     if (rec && g_vmt) {                                      // --rbind: what is mounted below the source shows below the target
         u64 sl = slen(sid);
-        struct vm_rec cp[VM_MAXREC / 4]; int nc = 0;
-        for (int i = 0; i < VM_MAXREC && nc < VM_MAXREC / 4; i++) {
+        struct vm_rec cp[64]; int nc = 0;
+        for (int i = 0; i < VM_MAXREC && nc < 64; i++) {
             struct vm_rec *r = &g_vmt->r[i];
             if (r->used && !r->alias && r->id != id && pre(r->key, sid) && r->key[sl] == '/') cp[nc++] = *r;
         }
