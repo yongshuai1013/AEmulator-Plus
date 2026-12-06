@@ -549,6 +549,53 @@ static void vm_drop_locked(struct vm_rec *r) {
     __atomic_sub_fetch(&g_vmt->live, 1, __ATOMIC_RELAXED);
 }
 
+// a source inside the daemon's own tmp root ("/debug_ramdisk" on this firmware: the parent of the
+// ".magisk" the worker tail hangs off), but not inside the worker tree itself
+static int vm_tmp_sourced(const char *src, const char *tmp, u64 tmplen) {
+    if (!tmplen || vm_worker_keyed(src)) return 0;
+    return seq(src, tmp) || (pre(src, tmp) && src[tmplen] == '/');
+}
+
+// (the write lock is held) put the daemon-tmp file src at the real path nk in the image, byte for
+// byte, and answer 0. The record that asked for it is then dropped, so the image file itself answers
+// lookups of nk: with the daemon's content, but under nk's own name. A record left pointing into the
+// tmp would present the tmp path for the opened file instead, and a presented /debug_ramdisk path is
+// outside every linker namespace — the zygote refused the daemon's own libzygisk.so for exactly that,
+// which is why this class is copied rather than materialised.
+static int vm_stage_copy(const char *src, const char *nk) {
+    char rs[1104], rn[1104]; struct vm_wr w;
+    if (vm_walk1(src, rs, sizeof rs, &w) < 0) return -1;
+    u32 staging = g_vmt->staging;
+    g_vmt->staging = 0;                                   // the target as it will be once this publish lands
+    int rc = vm_walk1(nk, rn, sizeof rn, &w);
+    g_vmt->staging = staging;
+    if (rc < 0) return -1;
+    char hs[1700], hn[1700];
+    u64 rl = g_rootlen, a = slen(rs), b = slen(rn);
+    if (rl + a + 1 > sizeof hs || rl + b + 1 > sizeof hn) return -1;
+    memcpy(hs, g_root, rl); memcpy(hs + rl, rs, a + 1);
+    memcpy(hn, g_root, rl); memcpy(hn + rl, rn, b + 1);
+    long fs = S4(NR_openat, AT_FDCWD, hs, 0 /*O_RDONLY*/, 0);
+    if (fs < 0) return -1;
+    struct kstat st;
+    if (S2(NR_fstat, fs, &st) < 0 || (st.st_mode & 0170000) != 0100000) { S1(NR_close, fs); return -1; }
+    long fd = S4(NR_openat, AT_FDCWD, hn, 01101 /*O_WRONLY|O_CREAT|O_TRUNC*/, 0600);
+    if (fd < 0) { S1(NR_close, fs); return -1; }
+    char buf[8192]; int bad = 0;
+    for (;;) {
+        long n = S3(NR_read, fs, buf, sizeof buf);
+        if (n < 0) { bad = 1; break; }
+        if (!n) break;
+        long o = 0;
+        while (o < n) { long m = S3(NR_write, fd, buf + o, (u64)(n - o)); if (m <= 0) { bad = 1; break; } o += m; }
+        if (bad) break;
+    }
+    S1(NR_close, fs); S1(NR_close, fd);
+    if (!bad) { u32 mode = (u32)(st.st_mode & 0777); S4(NR_fchmodat, AT_FDCWD, hn, mode ? mode : 0755, 0); }
+    if (bad) { S3(NR_unlinkat, AT_FDCWD, hn, 0); return -1; }
+    return 0;
+}
+
 static void vm_stage_publish(void) {
     if (!g_vmt) return;
     vm_wlock();
@@ -567,6 +614,19 @@ static void vm_stage_publish(void) {
         memcpy(pairs[np].w, r->src, slen(r->src) + 1);
         np++;
     }
+    // the daemon's tmp root, read off the worker paths themselves (the parent of ".magisk/worker")
+    char tmp[VM_PATH]; u64 tmplen = 0;
+    for (int i = 0; i < VM_MAXREC && !tmplen; i++) {
+        struct vm_rec *r = &g_vmt->r[i];
+        if (!r->used || r->view != 1) continue;
+        const char *cand = vm_worker_keyed(r->key) ? r->key : (vm_worker_keyed(r->src) ? r->src : 0);
+        if (!cand) continue;
+        for (const char *q = cand; *q; q++)
+            if (*q == '/' && pre(q, "/.magisk/worker") && (q[15] == '/' || !q[15])) {
+                if (q > cand) { tmplen = (u64)(q - cand); memcpy(tmp, cand, tmplen); tmp[tmplen] = 0; }
+                break;
+            }
+    }
     // materialise: a staged record below a moved worker subtree whose source is not the stock file it
     // shadows is a real change (a module file, an injected binary); as a shared record on the real path
     // it says exactly that, without the move that made the whole directory detour into the worker
@@ -581,6 +641,7 @@ static void vm_stage_publish(void) {
             char nk[VM_PATH];
             memcpy(nk, pairs[j].d, dl); memcpy(nk + dl, rel, slen(rel) + 1);
             if (seq(r->src, nk)) continue;                       // a pure mirror of the stock file: the tree answers it itself
+            if (vm_tmp_sourced(r->src, tmp, tmplen)) { vm_stage_copy(r->src, nk); continue; }   // a daemon-tmp file (libzygisk, the daemon's own bins): copied onto the target, no record
             vm_slot_locked(r->kind, nk, r->src, nk, g_vmt->nextid++, 0, r->dev, 0);
         }
     }
@@ -591,6 +652,7 @@ static void vm_stage_publish(void) {
         if (vm_worker_keyed(r->key)) { vm_drop_locked(r); continue; }   // the mirror: materialisation input only, never published
         if (vm_worker_keyed(r->src)) { vm_drop_locked(r); continue; }   // a move bind (or one like it): the poison itself
         if (seq(r->src, r->key)) { vm_drop_locked(r); continue; }       // an identity copy: the tree answers it itself
+        if (vm_tmp_sourced(r->src, tmp, tmplen)) { vm_stage_copy(r->src, r->key); vm_drop_locked(r); continue; }   // bound straight out of the daemon's tmp: copied onto the target, never a record into the tmp
         r->view = 0;                                                    // already in its final shape: shared as it stands
     }
     g_vmt->staging = 0;
