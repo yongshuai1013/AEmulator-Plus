@@ -107,10 +107,22 @@ static int guestfs_target_owned(long dirfd, const char *path, int follow, char *
     return owned ? 1 : 0;
 }
 
-// optnone is load-bearing: this gate's verdicts must be computed from the actual runtime strings.
-// With the function inlined into its callers, clang -O2 proved (wrongly, for the paths the mount
-// translator hands it) that the exact-root check below could never fire and deleted it — three
-// formulations in a row compiled to a byte-identical binary without the check (2026-12-06).
+// Exact-root test: path is precisely one of the two roots, nothing below it.
+// (guestfs_inside() is boolean — it answers "inside or equal" — so exactness
+// needs the explicit end-of-string check at the root's length.)
+static int guestfs_is_exact_root(const char *path)
+{
+    return (g_rootlen && pre(path, g_root) && !path[g_rootlen]) ||
+           (g_sdlen && pre(path, g_sd) && !path[g_sdlen]);
+}
+
+// optnone keeps this gate a standalone function whose verdicts are computed
+// from the actual runtime strings, out of reach of inlining-based proofs.
+// History (2026-12-06): the first exact-root attempt compared
+// guestfs_inside(...) == 2, but guestfs_inside() only ever returns 0/1, so
+// the comparison was provably false and the compiler deleted the check from
+// every build; a local harness that mocked inside() with the wrong contract
+// "verified" the dead check. Verify gate changes in the disassembly.
 static int __attribute__((optnone)) guestfs_write_allowed_raw(long dirfd, const char *path, int follow, char *scratch)
 {
     const char *slash;
@@ -126,7 +138,7 @@ static int __attribute__((optnone)) guestfs_write_allowed_raw(long dirfd, const 
     // it, and mkdir on a real device just answers EEXIST). Judge the root by itself.
     // Field proof (2026-12-06, aemu-mkdir.log): busybox mkdir -p and the manager's three install
     // mkdirs all died on exactly this, path == root, vis=1 vispar=0.
-    if (guestfs_inside(path, g_root, g_rootlen) == 2 || guestfs_inside(path, g_sd, g_sdlen) == 2)
+    if (guestfs_is_exact_root(path))
         return 1;
     if (follow) {
         result = guestfs_target_owned(dirfd, path, 1, scratch);
