@@ -4847,6 +4847,17 @@ class GuestVm(val ctx: Context, val img: GuestImage, val lowPowerBoot: Boolean =
                 }.onFailure { log("magisk: owner repair failed: ${it.message}") }
                 log("magisk: boot-complete -> ${magiskExec("--boot-complete", 60_000)}")
                 if (MagiskCore.fixDbMode(paths.root)) log("magisk: magisk.db was mode 000, gave the owner access")
+                // Added for AEmulator Plus (2026-12-07): the daemon decides who the manager is the first time it is
+                // asked and after that only re-checks when /data/system/packages.xml changes (it tracks the file's
+                // ctime). Its first check runs long before the guest's /data/app is fully presented, so on some boots
+                // it caches "no manager" for the whole session and the app shows Zygisk as off while zygisk itself
+                // works. Bump the file's timestamps (the content is not touched; setting mtime also moves ctime on
+                // the host file, which is the ctime the guest sees) so the next check re-reads the tree as it stands.
+                runCatching {
+                    val pkgXml = File(paths.root, "data/system/packages.xml")
+                    if (pkgXml.isFile && pkgXml.setLastModified(System.currentTimeMillis()))
+                        log("magisk: packages.xml nudged for manager recheck")
+                }.onFailure { log("magisk: packages.xml nudge failed: ${it.message}") }
                 // and whatever the daemon still dropped for an installed app is written back from the snapshot
                 runCatching {
                     MagiskCore.fixDbMode(paths.root)
