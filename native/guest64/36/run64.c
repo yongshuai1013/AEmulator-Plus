@@ -283,6 +283,9 @@ static void fake_owner(struct kstat *st) {
 #define F_GET_SEALS 1034
 #define F_SEAL_WRITE 0x0008
 #define F_SEAL_FUTURE_WRITE 0x0010
+// Added for AEmulator Plus (2026-12-07): what the phone kernel can really do, found by trying (kfeat.h)
+#define KF_FLOOR "5.10.100-master"       // the release a phone with an older kernel is shown (kfeat.h)
+#include "../kfeat.h"
 // (16: libcutils opens only /dev/ashmem<boot id>, so the device is known by the start of its name)
 // an ashmem region is a memfd of ours; it may have come from another process, so it is recognised by its name
 // A guest program may put a filter of its own over ours (the sandbox of Chromium's renderer processes), and the
@@ -298,7 +301,7 @@ static void ash_note(int bit, const char *what, long r) {
     say("aemu64: ashmem: "); say(what); say(" refused, "); hex((u64)r); say("\n");
 }
 static long ashmem_open(u64 flags) {
-    long fd = S2(NR_memfd_create, "aemu-ashmem", ((flags & 02000000) ? 1 : 0) | 2 /*MFD_ALLOW_SEALING*/);
+    long fd = kf_ashmem_create(flags);
     if (fd < 0) { ash_note(1, "memfd_create", fd); return fd; }
     if (fd < (long)sizeof g_ashfd) g_ashfd[fd] = 1;
     return fd;
@@ -333,6 +336,7 @@ static long ashmem_ioctl(int fd, u32 cmd, u64 arg) {
     // (owner write bit, best effort), and the mask is then merely advisory if that is refused too. The engine's own
     // fstat sees the real mode, not the S_IFCHR|0666 that the guest-facing fstat handler fakes.
     case 5: { if ((u32)arg & 2 /*PROT_WRITE*/) return 0;                    // write stays allowed: nothing to take away
+              if (kf_missing(KF_SEAL_FUTURE)) return kf_ashmem_set_ro(fd);      // no seal on this kernel: the mask is kept here (kfeat.h)
               long r = S3(NR_fcntl, fd, F_ADD_SEALS, F_SEAL_FUTURE_WRITE);
               if (r == 0 || r == -9 /*EBADF*/) return r;
               ash_note(8, "F_SEAL_FUTURE_WRITE", r);
@@ -342,7 +346,8 @@ static long ashmem_ioctl(int fd, u32 cmd, u64 arg) {
                   if (r2 < 0) ash_note(16, "fchmod", r2);
               }
               return 0; }                                                    // SET_PROT_MASK
-    case 6: { long s = S2(NR_fcntl, fd, F_GET_SEALS);
+    case 6: { if (kf_missing(KF_SEAL_FUTURE)) return kf_ashmem_ro(fd) ? 5 : 7;
+              long s = S2(NR_fcntl, fd, F_GET_SEALS);
               if (s == -9 /*EBADF*/) return s;
               if (s > 0 && (s & (F_SEAL_WRITE | F_SEAL_FUTURE_WRITE))) return 5;       // PROT_READ|PROT_EXEC
               struct kstat st;
@@ -437,6 +442,46 @@ static long fake_memfile(const char *name, const char *content, u64 len) {
     S3(NR_write, fd, content, len);
     S3(NR_lseek, fd, 0, 0 /*SEEK_SET*/);
     return fd;
+}
+
+// Added for AEmulator Plus (2026-12-06): /proc/self/maps is the phone's own file, so its mapped files read
+// "<image root>/data/app/~~x/<pkg>-y/base.apk" instead of "/data/app/~~x/<pkg>-y/base.apk". Apps that look for their own APK in it by the
+// guest path (the MGC Google Camera's patcher: it splits the path and wants "data" and "app" as its first two parts, finds nothing, never
+// unpacks its native libraries and then dies on UnsatisfiedLinkError: dnfPol / nAwb / RamPatcher) never matched. The file is served with the
+// image root cut out of every line. Anything that goes wrong falls back to the phone's own file.
+static int maps_root_at(const char *q) {
+    if (q[0] != g_root[0]) return 0;
+    for (u64 i = 1; i < g_rootlen; i++) if (q[i] != g_root[i]) return 0;
+    return q[g_rootlen] == '/' || q[g_rootlen] == ' ' || q[g_rootlen] == '\n' || !q[g_rootlen];
+}
+static long maps_open(const char *want) {
+    static char in[65536], out[65536];
+    if (!g_rootlen) return -1;
+    long src = S4(NR_openat, AT_FDCWD, want, 02000000, 0);
+    if (src < 0) return -1;
+    long dst = S2(NR_memfd_create, "aemu-maps", 1 /*MFD_CLOEXEC*/);
+    if (dst < 0) { S1(NR_close, src); return -1; }
+    u64 have = 0, o = 0; int eof = 0, ok = 1;
+    while (!eof && ok) {
+        long n = S3(NR_read, src, in + have, sizeof in - 1 - have);
+        if (n < 0) { ok = 0; break; }
+        if (n == 0) eof = 1; else have += (u64)n;
+        u64 end = have;
+        if (!eof) { while (end > 0 && in[end - 1] != '\n') end--; if (!end && have >= sizeof in - 1) end = have; }  // a line without a newline: as it is
+        for (u64 i = 0; i < end; ) {
+            if (o + 2 > sizeof out) { if (S3(NR_write, dst, out, o) != (long)o) { ok = 0; break; } o = 0; }
+            if (i + g_rootlen < end + 1 && maps_root_at(in + i)) { i += g_rootlen; continue; }
+            out[o++] = in[i++];
+        }
+        if (!ok) break;
+        if (end < have) memmove(in, in + end, have - end);
+        have -= end;
+    }
+    if (ok && o && S3(NR_write, dst, out, o) != (long)o) ok = 0;
+    S1(NR_close, src);
+    if (!ok) { S1(NR_close, dst); return -1; }
+    S3(NR_lseek, dst, 0, 0 /*SEEK_SET*/);
+    return dst;
 }
 
 // ---------------------------------------------------------------------------------------------------- memory budget
@@ -1224,6 +1269,56 @@ static u64 storage_bytes(void) {
 static int storage_path(const char *s) {
     return s && (pre(s, "/data") || pre(s, "/storage") || pre(s, "/sdcard") || pre(s, "/mnt/"));
 }
+// Added for AEmulator Plus (2026-12-07): the SD card has a size of its own, apart from the data disk's.
+// <root>/dev/.aemu-sdcard: line 1 = the card's size in bytes, then one guest path per line (the paths that are the card).
+// <root>/dev/.aemu-sdfree (optional): free bytes inside a card image, re-read at every statfs; absent = the phone's own free space
+// of the card's folder. Either way the free space is never more than the phone really has and never more than the card.
+static u64 g_sdsize;
+static int g_sd_read;
+static char g_sdp[1024];
+static u64 sd_bytes(void) {
+    if (g_sd_read) return g_sdsize;
+    g_sd_read = 1;
+    char p[512];
+    if (g_rootlen > 400) return 0;
+    memcpy(p, g_root, g_rootlen); memcpy(p + g_rootlen, "/dev/.aemu-sdcard", 18);
+    long fd = S4(NR_openat, AT_FDCWD, p, 02000000, 0);
+    if (fd < 0) return 0;
+    long n = S3(NR_read, fd, g_sdp, sizeof g_sdp - 1); S1(NR_close, fd);
+    if (n <= 0) return 0;
+    g_sdp[n] = 0;
+    g_sdsize = atou(g_sdp);
+    long i = 0;
+    while (g_sdp[i] && g_sdp[i] != 10) i++;
+    long from = g_sdp[i] ? i + 1 : i;
+    memmove(g_sdp, g_sdp + from, (u64)(n - from) + 1);   // keep the path lines only (and the NUL)
+    return g_sdsize;
+}
+static int sd_path(const char *s) {
+    if (!s) return 0;
+    for (const char *l = g_sdp; *l; ) {
+        long n = 0;
+        while (l[n] && l[n] != 10) n++;
+        if (n > 1) {
+            long k = 0;
+            while (k < n && s[k] == l[k]) k++;
+            if (k == n && (s[n] == 0 || s[n] == '/')) return 1;
+        }
+        l += n + (l[n] ? 1 : 0);
+    }
+    return 0;
+}
+static u64 sd_free(void) {
+    char p[512], d[24];
+    if (g_rootlen > 400) return ~0ULL;
+    memcpy(p, g_root, g_rootlen); memcpy(p + g_rootlen, "/dev/.aemu-sdfree", 18);
+    long fd = S4(NR_openat, AT_FDCWD, p, 02000000, 0);
+    if (fd < 0) return ~0ULL;
+    long n = S3(NR_read, fd, d, sizeof d - 1); S1(NR_close, fd);
+    if (n <= 0) return ~0ULL;
+    d[n] = 0;
+    return atou(d);
+}
 #include "../guest_fs.h"
 
 #define X(i) guestfs_at((i) > 0 ? a[(i) - 1] : AT_FDCWD, P(i), b##i, PB(2), &err)
@@ -1423,12 +1518,18 @@ static long send_retry(long nr, const long *a0) {
 // for a seat boot, so a boot without it preprocesses vmount.h exactly as before.
 #define VM_PARTROOTS 1
 #include "../vmount.h"
+#include "../guest_owner.h"
 #include "../tunemu.h"          // Added for AEmulator Plus (2026-11-28): emulated /dev/net/tun
 
+// Added for AEmulator Plus (2026-12-07): kf_close_range() closes through the runner's own close handler (kfeat.h)
+static long trap2_base(long nr, long *a, void *uc, char **pbp);
+struct kf_cx { void *uc; char **pbp; };
+static long kf_close_cb(int fd, void *p) { struct kf_cx *c = (struct kf_cx *)p; long aa[6] = { fd, 0, 0, 0, 0, 0 }; return trap2_base(NR_close, aa, c->uc, c->pbp); }
 static long trap2_base(long nr, long *a, void *uc, char **pbp) {
     int err = 0;
     switch (nr) {
     case 233 /* madvise */: {
+        if (kf_madvise_standin((u64)a[2])) return kf_madvise_wipe((u64)a[0], (u64)a[1], (u64)a[2]);   // MADV_WIPEONFORK on a kernel without it (kfeat.h)
         // ART gives back the unused part of a thread's stack, everything below its stack pointer - which is where
         // the signal frame we return through is, for a thread that has no alternate signal stack (the handler itself runs
         // on a private stack, see on_sigsys). Those last pages are left alone.
@@ -1440,6 +1541,10 @@ static long trap2_base(long nr, long *a, void *uc, char **pbp) {
         }
         return g_tramp(nr, a[0], a[1], a[2]);
     }
+    // Added for AEmulator Plus (2026-12-07), kfeat.h: a fork-style clone / clone3 / close_range on a kernel that lacks what the guest's libc expects
+    case 220 /* clone */: return kf_fork(a[0], a[1], a[2], a[3], a[4]);
+    case 435 /* clone3 */: return kf_clone3((const void *)a[0], (u64)a[1]);
+    case 436 /* close_range */: { struct kf_cx cx = { uc, pbp }; return kf_close_range((u64)a[0], (u64)a[1], (u64)a[2], kf_close_cb, &cx); }
     case NR_openat: {
         char *b1 = PB(0);
         if (P(1)) {
@@ -1483,6 +1588,7 @@ static long trap2_base(long nr, long *a, void *uc, char **pbp) {
             if (P(1)[1] == 's' && (seq(P(1), "/sys/kernel/tracing/trace_marker") || seq(P(1), "/sys/kernel/debug/tracing/trace_marker")))
                 return S4(nr, AT_FDCWD, "/dev/null", a[2], 0);
             if (seq(P(1), "/proc/meminfo")) { long r = meminfo_open(); if (r >= 0) return r; }
+            if (seq(P(1), "/proc/self/maps")) { long r = maps_open(P(1)); if (r >= 0) return r; }
             if (g_is32 && pre(P(1), "/proc/")) {         // (by any of its names: self, thread-self, the process id,
                 const char *m = P(1) + 6;               // and the main thread's own entry, which is what ART 15 reads)
                 u64 me = (u64)S0(NR_getpid);
@@ -1560,10 +1666,12 @@ static long trap2_base(long nr, long *a, void *uc, char **pbp) {
         long r = S4(nr, a[0], h1, a[2], a[3]);
         if (r == 0) {
             struct kstat *st = (struct kstat *)a[2];
-            fake_owner(st);
-            // an app's own data belongs to the app (the class loader refuses an oat directory of another owner)
             u32 own[2];
-            if (a[1] && pre(P(1), "/data/") && S4((a[3] & 0x100) ? NR_lgetxattr : NR_getxattr, h1, OWN_ATTR, own, sizeof own) == sizeof own) {
+
+            fake_owner(st);
+            if ((P(1) && pre(P(1), "/data/") &&
+                 S4((a[3] & 0x100) ? NR_lgetxattr : NR_getxattr, h1, OWN_ATTR, own, sizeof own) == sizeof own) ||
+                relative_directory_owner(a[0], h1, a[3], st, own)) {
                 st->st_uid = own[0]; st->st_gid = own[1];
             } else if (g_uid >= 10000 && st->st_uid == 0 && a[1] && (pre(P(1), "/data/data/") || pre(P(1), "/data/user/"))) {
                 st->st_uid = (u32)g_uid; st->st_gid = (u32)g_gid;
@@ -1635,6 +1743,14 @@ static long trap2_base(long nr, long *a, void *uc, char **pbp) {
     case NR_statx: {
         char *b1 = PB(0);
         NEEDX(1);
+        // Fix for module installs (LSPosed): `mkdir -p /data/adb/modules_update/<id>` (busybox) makes "/" first and accepts only EEXIST.
+        // An existing path is EEXIST for the kernel whatever the caller may write, but the ownership check below answered EACCES for
+        // "/" (it has no parent, so it fell back to the working directory, which for the Magisk app's installer is the phone's own),
+        // the mkdir -p stopped there and the module directory was never made ("mkdir: can't create directory '/'").
+        if (nr == NR_mkdirat) {
+            long ex = S4(NR_openat, a[0], h1, GUESTFS_O_PATH | GUESTFS_O_CLOEXEC | GUESTFS_O_NOFOLLOW, 0);
+            if (ex >= 0) { S1(NR_close, ex); return -17; /* EEXIST */ }
+        }
         if (nr != NR_statx && !guestfs_write_allowed(a[0], h1,
                 nr == NR_fchmodat || (nr == NR_utimensat && !(a[3] & 0x100)), PB(2))) {
             return -GUESTFS_EACCES;
@@ -1769,7 +1885,15 @@ static long trap2_base(long nr, long *a, void *uc, char **pbp) {
             // a nearly full phone reads as a nearly full guest disk (no dropbox, low-storage modes): the guest's disk
             // is what is still free plus as much again
             u64 *s = (u64 *)a[1];               /* type, bsize, blocks, bfree, bavail */
+            u64 sdw = sd_bytes();
             u64 want = storage_bytes();
+            if (sdw && s[1] && sd_path(P(0))) {
+                // the SD card: its own size; free = the phone's free space (or the card image's), never more than the card
+                u64 fr = s[4] * s[1], ov = sd_free();
+                if (ov != ~0ULL && ov < fr) fr = ov;
+                if (fr > sdw) fr = sdw;
+                s[2] = sdw / s[1]; s[3] = s[4] = fr / s[1];
+            } else
             if (want && s[1] && storage_path(P(0))) {
                 // a disk of the chosen size whose free space is the phone's own free space (never more than the disk):
                 // used = size - free, so the guest cannot be told it may store more than the phone holds
@@ -1921,6 +2045,7 @@ static long trap2_base(long nr, long *a, void *uc, char **pbp) {
         return S2(nr, a[0], a[1]);
     }
     case NR_mmap:
+        { long kr = kf_mmap_check((u64)a[2], (u64)a[3], a[4]); if (kr) return kr; }   // a region that went read-only (kfeat.h)
         if (a[2] == 1 && is_binder_fd((int)a[4])) return binder_mmap((u64)a[0], (u64)a[1], a[3]);
         if (g_is32 && a[2] == 1 && g_props[0] && (int)a[4] >= 0 && !gles2_for_32()) {
             // 32-bit programs only have the GLES 1 renderer: in their (private) view of the property area the
@@ -2091,6 +2216,11 @@ static long trap2_base(long nr, long *a, void *uc, char **pbp) {
             u64 set = *(u64 *)a[1];
             if (a[0] == 0) *mask = old | set; else if (a[0] == 1) *mask = old & ~set; else if (a[0] == 2) *mask = set; else return -EINVAL;
             *mask &= ~(SYSBIT | (1UL << 8) | (1UL << 18));     // and never SIGKILL, SIGSTOP
+            // Added for AEmulator Plus (2026-12-04): and never SIGILL either (a 64-bit guest). bionic blocks every signal while it
+            // starts a thread or forks, and runs ordinary code - with the ARMv8.2 atomics inline - before it puts the mask back. A
+            // SIGILL that is blocked is not delivered to fatal_relay: the kernel kills the process with it (exit 132, no report), so
+            // the instructions this CPU lacks could not be emulated there (isaemu.h).
+            if (!g_is32) *mask &= ~(1UL << 3);
             if (g_crash) *mask &= ~((1UL << 10) | (1UL << 6) | (1UL << 3) | (1UL << 5) | (1UL << 7));
         }
         if (a[2]) *(u64 *)a[2] = old;
@@ -2200,6 +2330,13 @@ static long trap2_base(long nr, long *a, void *uc, char **pbp) {
         if (g_tunflag[0]) { long hr = tun_sendmsg(a); if (hr != NH_PASS) return hr; }   // emulated VPN capture (tunemu.h)
         return send_retry(nr, a);
     }
+    // Added for AEmulator Plus (2026-12-07): the release the guest sees (kfeat.h): the settings spoofer's, else the floor of this
+    // Android release when the phone's kernel is older, else the phone's own
+    case 160 /* uname */: {
+        long r = sc(nr, a[0], 0, 0, 0, 0, 0);
+        if (r == 0 && a[0] && !g_is32) kf_release_floor((char *)a[0] + 130);
+        return r;
+    }
     case NR_rt_sigaction: {
         struct ksa { void *h; u64 flags; void *restorer; u64 mask; } t;
         if (a[0] == SIGSYS) { if (a[2]) memset((void *)a[2], 0, sizeof t); return 0; }
@@ -2208,6 +2345,11 @@ static long trap2_base(long nr, long *a, void *uc, char **pbp) {
             long r;
             if (a[1]) {
                 t = *(struct ksa *)a[1]; t.mask &= ~SYSBIT;
+                // Added for AEmulator Plus (2026-12-04): a guest handler runs guest code, and with SIGILL in its sa_mask (bionic's debuggerd
+                // handler blocks every signal) the instructions this CPU lacks cannot be emulated in it: the kernel kills the process with
+                // SIGILL (exit 132) in the middle of what is an ordinary abort (134) on a phone that has them. SIGILL's own handler is
+                // SA_NODEFER for the same reason (64-bit guests).
+                if (!g_is32) { t.mask &= ~(1UL << 3); if (a[0] == 4) t.flags |= 0x40000000; }
                 void *want = t.h;
                 if ((u64)want != 1) { t.h = (void *)fatal_relay; t.flags |= 4; if (!want) t.flags &= ~0x80000000UL; }   // not SA_RESETHAND for our own
                 r = S4(nr, a[0], &t, &old, a[3]);
@@ -2218,6 +2360,7 @@ static long trap2_base(long nr, long *a, void *uc, char **pbp) {
         }
         if (!a[1]) return S4(nr, a[0], 0, a[2], a[3]);
         t = *(struct ksa *)a[1]; t.mask &= ~SYSBIT;
+        if (!g_is32) t.mask &= ~(1UL << 3);                     // (SIGILL stays deliverable inside the guest's handlers, see above)
         if (g_is32 && (u64)t.h > 1 && a[0] > 0 && a[0] < 65) {     // qemu's handlers leave through relay32
             void *want = t.h, *prev = (void *)g_h32[a[0]];
             t.h = (void *)relay32; t.flags |= 4;
@@ -2342,7 +2485,61 @@ static void on_crash(int sig, void *info, void *uc) {
 // Fatal signals: the kernel always calls fatal_relay; the guest's own handler (ART's fault handler, the linker's
 // debuggerd hook) runs from it with the flags and mask it asked for. Only when the guest has nothing left
 // (SIG_DFL) the crash is reported here, on the program's stderr, with the mappings of pc and the callers.
+#include "../isaemu.h"          // Added for AEmulator Plus (2026-12-04): ldapr / cas / swp / ldadd ... on a CPU without LRCPC / LSE
+
+// The first instruction of each kind that this process had to emulate goes to <root>/dev/aemu-isa.log (one line per process
+// and kind: the program, pc, the word), so a log from a phone that is slow or fails later still shows what the CPU lacks.
+static int g_isa_noted[4];
+static void isa_note(int kind, u32 w, u64 pc) {
+    if (g_isa_noted[kind]++) return;
+    char lp[600];                                  // (on the stack: any thread may be here)
+    memcpy(lp, g_root, g_rootlen); memcpy(lp + g_rootlen, "/dev/aemu-isa.log", 18);
+    long fd = S4(NR_openat, AT_FDCWD, lp, 02101 /*O_WRONLY|O_CREAT|O_APPEND*/, 0666);
+    if (fd < 0) return;
+    fput(fd, kind == ISA_LRCPC ? "lrcpc " : kind == ISA_LSE ? "lse " : "dotprod "); fput(fd, "pid="); fnum(fd, (u64)S0(NR_getpid));
+    fput(fd, " word="); { char b[11] = "0x"; for (int i = 0; i < 8; i++) b[2 + i] = "0123456789abcdef"[(w >> (28 - 4 * i)) & 15]; b[10] = 0; fput(fd, b); }
+    fput(fd, " pc="); { char b[19] = "0x"; for (int i = 0; i < 16; i++) b[2 + i] = "0123456789abcdef"[(pc >> (60 - 4 * i)) & 15]; b[18] = 0; fput(fd, b); }
+    fput(fd, " "); fput(fd, g_exe); fput(fd, "\n");
+    S1(NR_close, fd);
+}
+
+// SIGILL on an instruction the phone's CPU does not have but the firmware was built for (see isaemu.h): do it in software and
+// go on at the next instruction. Only the 64-bit guest itself: a translator process (g_is32: qemu-arm / qemu-x86_64) runs the
+// host's own code.
+// An illegal instruction that is not one of those: the word, the eight around it and where it is go to stderr (the service's
+// log in run/) and <root>/dev/aemu-isa.log, once per process, even when the guest's own handler (debuggerd) takes over after.
+static int g_isa_unhandled;
+static void isa_unhandled(u64 pc) {
+    if (g_isa_unhandled++) return;
+    char lp[600];
+    memcpy(lp, g_root, g_rootlen); memcpy(lp + g_rootlen, "/dev/aemu-isa.log", 18);
+    int keep = g_sayfd;
+    g_sayfd = (int)S4(NR_openat, AT_FDCWD, lp, 02101 /*O_WRONLY|O_CREAT|O_APPEND*/, 0666);
+    say("aemu64: UNHANDLED illegal instruction in "); say(g_exe); say("\n  pc "); hex(pc); say("  words");
+    for (int i = -4; i < 4; i++) {
+        if (((pc + 4 * i) ^ pc) >> 12) continue;                    // (only words on the page that is known to be mapped)
+        char b[11] = "0x"; u32 v = *(volatile u32 *)(pc + 4 * i);
+        for (int k = 0; k < 8; k++) b[2 + k] = "0123456789abcdef"[(v >> (28 - 4 * k)) & 15];
+        b[10] = 0; say(" "); say(b);
+    }
+    say("  (the faulting word is the one at pc)\n"); where(pc);
+    if (g_sayfd >= 0) S1(NR_close, g_sayfd);
+    g_sayfd = keep;
+}
+
+static int isa_try(void *uc) {
+    struct { u64 fault; struct isa_regs r; u64 pstate; } *c = (void *)((char *)uc + 176);
+    u32 w = *(volatile u32 *)c->r.pc;
+    int kind = isa_emulate(&c->r, w);
+    if (!kind) { u8 *v = isa_vregs(uc); if (v) kind = isa_dotprod(v, w); }     // (the vector registers are in the signal frame)
+    if (!kind) { isa_unhandled(c->r.pc); return 0; }
+    c->r.pc += 4;
+    isa_note(kind, w, c->r.pc - 4);
+    return 1;
+}
+
 static void fatal_relay(int sig, void *info, void *uc) {
+    if (sig == 4 && !g_is32 && isa_try(uc)) return;
     if (g_crash) {
         on_crash(sig, info, uc);
         return;
@@ -2462,6 +2659,7 @@ static void on_sigsys(int sig, void *info, void *uc) {
 struct bpf { u16 code; u8 jt, jf; u32 k; };
 #define LD(off) (struct bpf){ 0x20, 0, 0, off }
 #define JEQ(k, t, f) (struct bpf){ 0x15, t, f, k }
+#define JSET(k, t, f) (struct bpf){ 0x45, t, f, k }
 #define JGE(k, t, f) (struct bpf){ 0x35, t, f, k }
 #define RET(k) (struct bpf){ 0x06, 0, 0, k }
 #define ALLOW 0x7fff0000u
@@ -2478,10 +2676,10 @@ static const u8 trapped[] = {
     NR_close, NR_getsockopt, NR_sendto, NR_sendmsg, NR_getsockname, NR_getpeername, NR_socket, NR_dup3, NR_writev, 92 /* personality */, 107 /* timer_create */, 119 /* sched_setscheduler */,
 };
 
-enum { L_TRAP = 240, L_ALLOW, L_SIG, L_MMAP, L_NR, L_PRCTL, L_ALL, L_MADV, L_N };
+enum { L_TRAP = 240, L_ALLOW, L_SIG, L_MMAP, L_NR, L_PRCTL, L_ALL, L_MADV, L_CLONE, L_MMAPW, L_N };
 
 static void install_filter(void) {
-    static struct bpf f[160];
+    static struct bpf f[224];
     int n = 0, pos[L_N - 240];
 #define AT(l) pos[(l) - 240] = n
     f[n++] = LD(4);  f[n++] = JEQ(0xC00000B7u, 0, L_ALLOW);
@@ -2497,6 +2695,7 @@ static void install_filter(void) {
     if (g_vm) f[n++] = JEQ(61 /* getdents64 */, L_TRAP, 0);
     // Added for AEmulator Plus (2026-11-14): memfd_create, to refuse ART's dual-view JIT code cache to an x86 guest (see trap2)
     f[n++] = JEQ(NR_memfd_create, L_TRAP, 0);
+    f[n++] = JEQ(160 /* uname */, L_TRAP, 0);                   // (2026-12-07, the release the guest sees: kfeat.h)
     // glibc 2.33+ (the static qemu-arm's) answers faccessat() with faccessat2 first and falls back to faccessat only on ENOSYS;
     // a phone kernel has it (5.8+), so without this entry every access() of a 32-bit guest went to the kernel with the
     // GUEST path, i.e. to the phone's own /system, /vendor... (EACCES for an app), never into the image.
@@ -2518,6 +2717,9 @@ static void install_filter(void) {
     f[n++] = JEQ(NR_prctl, L_PRCTL, 0);
     f[n++] = JEQ(NR_seccomp, L_TRAP, 0);
     f[n++] = JEQ(233 /* madvise */, L_MADV, 0);
+    if (kf_missing(KF_WIPEONFORK)) f[n++] = JEQ(220 /* clone */, L_CLONE, 0);            // fork-style clone: the ranges of MADV_WIPEONFORK (kfeat.h)
+    if (kf_missing(KF_CLONE3)) f[n++] = JEQ(435 /* clone3 */, L_TRAP, 0);
+    if (kf_missing(KF_CLOSE_RANGE)) f[n++] = JEQ(436 /* close_range */, L_TRAP, 0);
     f[n++] = JEQ(NR_mmap, L_MMAP, g_trace == 2 ? L_ALL : L_ALLOW);
     // (trace-all: everything else traps too, but for the calls that cannot be made again from the handler - a new
     // thread or process starts on its own stack, a thread that leaves has already unmapped its stack)
@@ -2536,14 +2738,23 @@ static void install_filter(void) {
     AT(L_MADV);                                                 // MADV_DONTNEED (4), MADV_FREE (8), MADV_DONTNEED_LOCKED (24)
     f[n++] = LD(32); f[n++] = JEQ(4, L_TRAP, 0);
     f[n++] = JEQ(8, L_TRAP, 0);
+    if (kf_missing(KF_WIPEONFORK)) { f[n++] = JEQ(18, L_TRAP, 0); f[n++] = JEQ(19, L_TRAP, 0); }   // MADV_WIPEONFORK / KEEPONFORK (kfeat.h)
     f[n++] = JEQ(24, L_TRAP, L_ALLOW);
+    if (kf_missing(KF_WIPEONFORK)) { AT(L_CLONE); f[n++] = LD(16); f[n++] = JSET(0x100 /*CLONE_VM*/, L_ALLOW, L_TRAP); }
     AT(L_SIG);                                                  // only when a set is given and it is not SIG_UNBLOCK
     f[n++] = LD(16); f[n++] = JEQ(1, L_ALLOW, 0);
     f[n++] = LD(24); f[n++] = JEQ(0, 0, L_TRAP);
     f[n++] = LD(28); f[n++] = JEQ(0, L_ALLOW, L_TRAP);
     AT(L_MMAP);                                                 // read-only file mappings: the binder buffer is one
-    f[n++] = LD(32); f[n++] = JEQ(1, 0, L_ALLOW);
+    f[n++] = LD(32);
+    if (kf_trap_mmap_w()) f[n++] = JSET(2 /*PROT_WRITE*/, L_MMAPW, 0);
+    f[n++] = JEQ(1, 0, L_ALLOW);
     f[n++] = LD(48); f[n++] = JEQ(0xffffffffu, L_ALLOW, L_TRAP);
+    if (kf_trap_mmap_w()) {                                     // writable shared mapping of a file: maybe a region that went read-only
+        AT(L_MMAPW);
+        f[n++] = LD(40); f[n++] = JSET(1 /*MAP_SHARED*/, 0, L_ALLOW);
+        f[n++] = LD(48); f[n++] = JEQ(0xffffffffu, L_ALLOW, L_TRAP);
+    }
     AT(L_TRAP); f[n++] = RET(TRAP);
     AT(L_ALLOW); f[n++] = RET(ALLOW);
 #undef AT
@@ -2824,6 +3035,8 @@ void aemu_main(u64 *sp) {
         entry = ld.entry; base = ld.bias;
     }
 
+    kf_set_custom(env_get(envp, "QEMU_UNAME"));        // the release of the settings spoofer always wins
+    kf_init(env_get(envp, "AEMU64_KF_MISSING"));       // the capabilities of the kernel, before the filter that depends on them
     // signal handler first, then the filter (once per process tree: it survives exec)
     struct { void *h; u64 flags; void *restorer; u64 mask; } sa = { (void *)on_sigsys, 4 /*SA_SIGINFO*/ | 0x40000000 /*SA_NODEFER*/ | 0x08000000 /*SA_ONSTACK*/, 0, 0 };
     if (S4(NR_rt_sigaction, SIGSYS, &sa, 0, 8) < 0) die("sigaction", "");

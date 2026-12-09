@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_install_app">Усталяваць праграму з тэлефона…</string>
+    <string name="m_install_app_title">Выберыце праграму з гэтага тэлефона</string>
+    <string name="m_install_app_sub">Скапіруйце APK праграмы, ужо ўсталяванай на гэтым тэлефоне, у сістэму і ўсталюйце яе.</string>
+    <string name="m_install_app_search">Пошук праграм</string>
+    <string name="m_install_app_empty">Праграм не знойдзена</string>
+    <string name="m_install_app_start">Усталяванне %1$s…</string>
+    <string name="m_install_app_done">%1$s усталявана</string>
+    <string name="m_install_app_no_apk">APK гэтай праграмы не чытаецца</string>
+    <string name="m_install_obb">Капіраванне даных гульні…</string>
+    <string name="m_install_bundle_empty">У гэтым файле няма APK для ўсталявання</string>
+    <string name="m_install_bundle_needs_api21">Гэты файл падзелены на некалькі APK і патрабуе Android 5.0 або навей</string>
+    <string name="m_install_abi_hint">Убудаваныя бібліятэкі праграмы (%1$s) не адпавядаюць гэтай сістэме, таму яна можа не запусціцца.</string>
+</resources>

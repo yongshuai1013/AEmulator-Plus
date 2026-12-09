@@ -30,4 +30,11 @@
     <string name="fb_search">検索</string>
     <string name="fb_search_hint">このフォルダー内を検索</string>
     <string name="fb_no_matches">一致するファイルやフォルダーはありません</string>
+    <string name="fb_search_truncated">最初の %1$d 件を表示しています。名前をもっと入力すると検索を絞り込めます。</string>
+    <string name="fb_title_save">フォルダーに保存</string>
+    <string name="fb_file_name">ファイル名</string>
+    <string name="fb_replace_title">ファイルを置き換えますか？</string>
+    <string name="fb_replace_text">%1$s はこのフォルダーに既にあります。置き換えますか？</string>
+    <string name="fb_replace">置き換え</string>
+    <string name="fb_not_writable">このフォルダーには書き込めません。別のフォルダーを選んでください。</string>
 </resources>

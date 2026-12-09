@@ -10,4 +10,12 @@
     <string name="rom_dl_hide">非表示</string>
     <string name="rom_dl_page">ダウンロードリンク</string>
     <string name="rom_dl_page_text">このリンクは Web ページです。タップするとブラウザーで開きます。</string>
+    <string name="catalog_search">ROM を検索</string>
+    <string name="catalog_search_hint">名前、バージョン、作者、説明</string>
+    <string name="catalog_search_close">検索を閉じる</string>
+    <string name="catalog_search_clear">検索をクリア</string>
+    <string name="catalog_search_empty">検索に一致する ROM はありません。</string>
+    <plurals name="catalog_search_results">
+        <item quantity="other">%d 件の結果</item>
+    </plurals>
 </resources>

@@ -143,7 +143,7 @@
     <string name="vs_strace">Jäljitä palvelujen järjestelmäkutsut</string>
     <string name="vs_strace_sub">Palvelujen nimet pilkuilla erotettuina, esim. mediaserver,zygote. Hidastaa näitä palveluja ja kirjoittaa jäljen niiden lokeihin. Tulee voimaan seuraavalla käynnistyksellä.</string>
     <string name="vs_wifi">Wi-Fi-verkko</string>
-    <string name="vs_wifi_sub">Näyttää isännän internetyhteyden järjestelmälle yhdistettynä Wi-Fi-verkkona Ethernetin sijaan. Android 2.3, 4.0–17 (8–17: kokeellinen). Tulee voimaan seuraavalla käynnistyksellä.</string>
+    <string name="vs_wifi_sub">Näyttää isännän internetyhteyden järjestelmälle yhdistettynä Wi-Fi-verkkona Ethernetin sijaan. Android 1.0–17 (8–17: kokeellinen). Tulee voimaan seuraavalla käynnistyksellä.</string>
     <string name="vs_wifi_ssid">Verkon nimi (SSID)</string>
     <string name="vs_wifi_ssid_sub">Enintään 32 tavua</string>
     <string name="vs_wifi_ssid_error">Verkon nimi ei voi olla tyhjä</string>
@@ -329,7 +329,7 @@
     <string name="as_cutout_barrier_sub">Pidä järjestelmän näyttö erossa lovesta tai kameran aukosta. Pois: koko näyttö sen taakse sallitaan. Tulee voimaan, kun järjestelmä avataan uudelleen.</string>
     <string name="as_navbar_style">Navigointipalkin tyyli</string>
     <string name="as_navbar_original">Alkuperäinen</string>
-    <string name="as_navbar_sunset">Sunset</string>
+    <string name="as_navbar_sunset">Auringonlasku</string>
     <string name="as_navbar_holo">Holo</string>
     <string name="m_rotate_failed">Vieraan Android ei voinut kiertää näyttöä. Tarkista järjestelmän lokit.</string>
     <string name="vs_disable_google">Poista Google-sovellukset käytöstä</string>
@@ -563,7 +563,7 @@
     <string name="vs_soc">Vieraalle ilmoitettu piiri (SoC)</string>
     <string name="vs_soc_sub">Kirjoitetaan tiedostoon /proc/cpuinfo ja /sys/devices/soc0 sekä ominaisuuksiin ro.board.platform (kaikki Android-versiot) ja ro.soc.model / ro.soc.manufacturer (Android 12+). Ydinten määrä ja CPU-taajuudet seuraavat sitä. Astuu voimaan virtuaalikoneen täyden uudelleenkäynnistyksen jälkeen.</string>
     <string name="vs_soc_default">Oletus (%1$s)</string>
-    <string name="vs_soc_host">Tämä laite (tämä puhelin)</string>
+    <string name="vs_soc_host">Oletus</string>
     <string name="vs_soc_custom">Oma</string>
     <string name="vs_soc_preset">Valmis sarja</string>
     <string name="vs_soc_preset_title">Valitse piiri</string>
@@ -661,49 +661,49 @@
 
     <string name="setting_btn_reset">Nollaa…</string>
 
-    <string name="vm_export_sub">Tallenna tämä VM ‎.aessvm‎-tiedostona, jonka voit varmuuskopioida tai siirtää toiselle laitteelle. Valitset, sisällytetäänkö järjestelmä, VM-asetukset ja käyttäjätiedot.</string>
+    <string name="vm_export_sub">Tallenna tämä virtuaalikone .aessvm-tiedostona, jonka voit varmuuskopioida tai siirtää toiseen laitteeseen. Sinä valitset, sisällytetäänkö järjestelmä, virtuaalikoneen asetukset ja käyttäjätiedot.</string>
 
-    <string name="vm_import_settings_sub">Lataa VM-asetukset ‎.aessvm‎-tiedostosta tähän VM:ään. Tämän VM:n laiteohjelmisto ja tiedot eivät muutu.</string>
+    <string name="vm_import_settings_sub">Lataa virtuaalikoneen asetukset .aessvm-tiedostosta tähän virtuaalikoneeseen. Tämän virtuaalikoneen laiteohjelmistoa ja tietoja ei muuteta.</string>
 
-    <string name="vmf_browse_sub">Selaa tämän VM:n tiedostoja. Kopioi ne laitteellesi, lisää tiedostoja laitteesta sekä luo, nimeä uudelleen tai poista tiedostoja ja kansioita.</string>
+    <string name="vmf_browse_sub">Selaa tämän virtuaalikoneen sisällä olevia tiedostoja. Kopioi niitä laitteellesi, lisää tiedostoja laitteelta sekä luo, nimeä uudelleen tai poista tiedostoja ja kansioita.</string>
 
-    <string name="vm_reset_sub">Poistaa pysyvästi vierasohjelmat, tilit, asetukset ja sisäiset tiedot (‎/data‎ ja ‎/cache‎). Laiteohjelmisto, VM-asetukset ja jaettu SD-korttikansio säilyvät. Sammuta VM ensin.</string>
+    <string name="vm_reset_sub">Poistaa pysyvästi vieraan sovellukset, tilit, asetukset ja sisäiset tiedot (/data ja /cache). Laiteohjelmisto, virtuaalikoneen asetukset ja jaettu SD-kortin kansio säilyvät. Sammuta virtuaalikone ensin.</string>
 
-    <string name="vmf_import_host">Tuo tiedostoja laitteesta</string>
+    <string name="vmf_import_host">Tuo tiedostoja laitteelta</string>
 
     <string name="vmf_importing">Tuodaan tiedostoja…</string>
 
-    <string name="vmf_import_destination">Tiedostot kopioidaan VM:ään polkuun ‎/data/local/tmp‎. Pysäytä ensin kaikki käynnissä olevat VM:t.</string>
+    <string name="vmf_import_destination">Tiedostot kopioidaan virtuaalikoneeseen kohteeseen /data/local/tmp. Pysäytä ensin kaikki käynnissä olevat virtuaalikoneet.</string>
 
-    <string name="vmf_import_done">Tuotu %1$d tiedostoa.</string>
+    <string name="vmf_import_done">Tuotu tiedostoja: %1$d.</string>
 
     <string name="vs_skin">Näytön ulkoasu</string>
 
     <string name="vs_skin_default">Oletusulkoasu: %1$s</string>
 
-    <string name="vs_skin_size">Fourasnäytön oletuskoko: %1$d×%2$d</string>
+    <string name="vs_skin_size">Vieraan oletusnäyttö: %1$d×%2$d</string>
 
     <string name="vs_resolution_skin_size">Ulkoasun tarkkuus (%1$d×%2$d)</string>
 
-    <string name="vs_resolution_skin_none">Ulkoasun tarkkuus (tämä ulkoasu ei määritä sitä)</string>
+    <string name="vs_resolution_skin_none">Ulkoasun tarkkuus (tämä ulkoasu ei ilmoita sellaista)</string>
 
-    <string name="th_vm_title">Tämän VM:n ulkoasu</string>
+    <string name="th_vm_title">Tämän koneen ulkoasu</string>
 
-    <string name="th_vm_sub">Valitse laiteulkoasu vain tälle VM:lle tai pidä oletusulkoasu. Ulkoasu asettaa vierasnäytön sen esittämän puhelimen tai tabletin tarkkuudelle.</string>
+    <string name="th_vm_sub">Valitse laiteulkoasu vain tälle koneelle tai anna sen käyttää oletusulkoasua. Ulkoasu asettaa vieraan näytön sen puhelimen tai tabletin tarkkuuteen, jota se esittää.</string>
 
     <string name="th_vm_default">Oletusulkoasu</string>
 
     <string name="th_vm_default_sub">Nyt: %1$s (valittu sovelluksen asetuksissa)</string>
 
-    <string name="th_default_hint">Tämä on jokaisen VM:n oletusulkoasu; VM voi käyttää omia asetuksissaan valittua ulkoasua. Kukin ulkoasu ilmoittaa esittämänsä oikean laitteen vierasnäytön koon.</string>
+    <string name="th_default_hint">Tämä on jokaisen koneen oletusulkoasu; kone voi käyttää omaa ulkoasuaan asetuksissaan. Jokainen ulkoasu ilmoittaa esittämänsä oikean laitteen vieraan näytön koon.</string>
 
     <string name="vi_mouse">Hiiri</string>
 
-    <string name="vi_mouse_sub">Emuloitu kosketuslevy korvaa kosketusnäytön: näytöstä tulee hiirimatto. Astuu voimaan seuraavalla täydellä käynnistyksellä.</string>
+    <string name="vi_mouse_sub">Emuloitu kosketuslevy korvaa kosketusnäytön: näytöstä tulee hiirialusta. Tulee voimaan seuraavalla täydellä käynnistyksellä.</string>
 
-    <string name="vi_keyboard_sub">Emuloitu laitteistokäyttöliittymä eli näppäimistö ja näppäimistöpainike (tai näppäimet, jotka ulkoasu piirtää). Kosketus ja hiiri pysyvät ennallaan. Astuu voimaan seuraavalla täydellä käynnistyksellä.</string>
+    <string name="vi_keyboard_sub">Emuloitu laitteistonäppäimistö ja näppäimistöpainike (tai ulkoasun piirtämät näppäimet). Kosketus ja hiiri pysyvät ennallaan. Tulee voimaan seuraavalla täydellä käynnistyksellä.</string>
 
-    <string name="sk_key_mode">Vaihda näyttötila</string>
+    <string name="sk_key_mode">Vaihda näyttötilaa</string>
 
     <string name="sk_key_mode_short">Tila</string>
 
@@ -711,13 +711,13 @@
 
     <string name="sk_key_spen_short">S-Pen</string>
 
-    <string name="sk_key_spen_button">S-Pen-sivupainike</string>
+    <string name="sk_key_spen_button">S-Penin sivupainike</string>
 
     <string name="sk_key_spen_button_short">Kynäpainike</string>
 
     <string name="sk_keys_keyboard">Näppäimistön näppäimet</string>
 
-    <string name="sk_keys_keypad">Numeronäppäimet</string>
+    <string name="sk_keys_keypad">Numeronäppäimistön näppäimet</string>
 
     <string name="sk_keys_gamepad">Peliohjaimen näppäimet (Xperia Play)</string>
 
@@ -729,7 +729,7 @@
 
     <string name="sk_mode_remove">Poista toinen näyttötila</string>
 
-    <string name="sk_pad_sub">Valitse näppäin ja vedä keltainen laatikko sen päälle kuvassa. Toimii, kun kyseinen syöttötapa on päällä koneen asetuksissa; sen kelluva ikkuna ei avaudu.</string>
+    <string name="sk_pad_sub">Valitse näppäin ja vedä sitten keltainen ruutu sen päälle kuvassa. Toimii, kun kyseinen syöttötapa on päällä koneen asetuksissa; sen ikkuna ei aukea.</string>
 
     <string name="sk_help">Ohje</string>
 
@@ -753,11 +753,11 @@
 
     <string name="sk_help_6_t">6. Toinen näyttötila (valinnainen)</string>
 
-    <string name="sk_help_1">Napauta "Lisää uusi PNG" (oikeassa alakulmassa) ja valitse kuva puhelimesta. Läpinäkyväruutuinen PNG toimii parhaiten. Sovellus yrittää löytää näytön itse.</string>
+    <string name="sk_help_1">Napauta ”Lisää uusi PNG” (oikealla alhaalla) ja valitse puhelimen kuva. Paras on PNG, jonka näyttö on läpinäkyvä. Sovellus yrittää löytää näytön itse.</string>
 
-    <string name="sk_help_2">Sininen alue on paikka, jossa vierasnäyttö näkyy. Vedä sitä siirtääksesi, vedä kulman valkoista pistettä muuttaaksesi kokoa. ⋮-valikon "Etsi näyttö automaattisesti" yrittää uudelleen.</string>
+    <string name="sk_help_2">Sininen alue on kohta, jossa vieraan näyttö näkyy. Siirrä sitä vetämällä, muuta kokoa vetämällä valkoista kulmapistettä. ⋮-valikon ”Etsi näyttö automaattisesti” yrittää uudelleen.</string>
 
-    <string name="sk_help_3">Napauta "Valitse tarkkuus" (vasemmassa alakulmassa) ja aseta kuvan puhelimen näytön koko ja dpi. Sininen alue säilyttää muodon koon muutoksessa. Jätä dpi tyhjäksi automaattista arvoa varten.</string>
+    <string name="sk_help_3">Napauta ”Valitse tarkkuus” (vasemmalla alhaalla) asettaaksesi kuvan puhelimen näytön koon ja dpi:n. Sininen alue säilyttää tämän muodon kokoa muutettaessa. Jätä dpi tyhjäksi automaattista arvoa varten.</string>
 
     <string name="fb_title_save">Tallenna kansioon</string>
 
@@ -765,17 +765,17 @@
 
     <string name="fb_replace_title">Korvataanko tiedosto?</string>
 
-    <string name="fb_replace_text">%1$s on jo tässä kansiossa. Korvataanko?</string>
+    <string name="fb_replace_text">%1$s on jo tässä kansiossa. Korvataanko se?</string>
 
     <string name="fb_replace">Korvaa</string>
 
     <string name="fb_not_writable">Tähän kansioon ei voi kirjoittaa. Valitse toinen.</string>
 
-    <string name="fb_search_truncated">Näytetään ensimmäiset %1$d osumaa. Kirjoita lisää nimeä rajataksesi hakua.</string>
+    <string name="fb_search_truncated">Näytetään ensimmäiset %1$d osumaa. Kirjoita enemmän nimestä rajataksesi hakua.</string>
 
     <string name="m_install_app">Asenna sovellus puhelimesta…</string>
 
-    <string name="m_install_app_sub">Kopioi tähän puhelimeen jo asennettu APK järjestelmään ja asenna se.</string>
+    <string name="m_install_app_sub">Kopioi tähän puhelimeen jo asennetun sovelluksen APK järjestelmään ja asenna se.</string>
 
     <string name="m_install_app_title">Valitse sovellus tästä puhelimesta</string>
 
@@ -789,15 +789,15 @@
 
     <string name="m_install_app_no_apk">Tämän sovelluksen APK:ta ei voi lukea</string>
 
-    <string name="m_install_obb">Kopioidaan pelin tietoja…</string>
+    <string name="m_install_obb">Kopioidaan pelidataa…</string>
 
     <string name="m_install_bundle_empty">Tästä tiedostosta ei löytynyt asennettavaa APK:ta</string>
 
-    <string name="m_install_bundle_needs_api21">Tämä tiedosto on jaettu useisiin APK:ihin ja vaatii Android 5.0:n tai uudemman</string>
+    <string name="m_install_bundle_needs_api21">Tämä tiedosto on jaettu useisiin APK:ihin, jotka vaativat Android 5.0:n tai uudemman</string>
 
-    <string name="m_install_abi_hint">Sovelluksen natiivikirjastot (%1$s) eivät vastaa tätä järjestelmää, joten se ei ehkä toimi.</string>
+    <string name="m_install_abi_hint">Sovelluksen natiivikirjastot (%1$s) eivät vastaa tätä järjestelmää, joten se ei välttämättä toimi.</string>
 
-    <string name="catalog_search">Hae ROMeja</string>
+    <string name="catalog_search">Hae ROM-eja</string>
 
     <string name="catalog_search_hint">Nimi, versio, tekijä, kuvaus</string>
 
@@ -807,40 +807,40 @@
 
     <string name="catalog_search_empty">Mikään ROM ei vastaa hakuasi.</string>
 
-    <string name="vmf_add_from_device">Lisää tiedosto laitteesta</string>
+    <string name="vmf_add_from_device">Lisää tiedosto laitteelta</string>
 
-    <string name="vmf_replace_from_device">Korvaa laitteesta</string>
+    <string name="vmf_replace_from_device">Korvaa laitteelta</string>
 
     <string name="vmf_replace_confirm_title">Korvataanko tiedosto?</string>
 
-    <string name="vmf_replace_confirm">Korvataanko VM:ssä «%1$s» laitteen «%2$s»:lla? Vanha sisältö menetetään.</string>
+    <string name="vmf_replace_confirm">Korvataanko virtuaalikoneessa ”%1$s” laitteen tiedostolla ”%2$s”? Vanha sisältö menetetään.</string>
 
     <string name="vmf_result_added">Lisätty: %1$d. Varattu nimi sai numeron.</string>
 
-    <string name="vmf_result_replaced">Korvattiin «%1$s».</string>
+    <string name="vmf_result_replaced">Korvattu: ”%1$s”.</string>
 
     <string name="vmf_working_add">Lisätään…</string>
 
     <string name="vmf_working_replace">Korvataan…</string>
 
-    <string name="sk_help_6">⋮-valikon "Lisää toinen näyttötila" antaa ulkoasulle toisen ilmeen, esimerkiksi ulosvedetyn näppäimistön tai avatun taittuvan laitteen. Vaihda Tilojen 1 ja 2 välillä siruilla muokataksesi kumpaakin ja lisää kumpaankin "Vaihda näyttötila" -näppäin, jotta VM voi vaihtaa niitä. Napauta lopuksi Tallenna. Tämä ohje on aina ylhäällä ? takana.</string>
+    <string name="sk_help_6">⋮-valikko › ”Lisää toinen näyttötila” antaa ulkoasulle toisen ilmeen, esimerkiksi auki työnnetyn näppäimistön tai avatun taitettavan puhelimen. Vaihda tilan 1 ja tilan 2 välillä kiplien avulla muokataksesi kumpaakin ja lisää kumpaankin ”Vaihda näyttötilaa” -näppäin, jotta virtuaalikone voi vaihtaa niiden välillä. Napauta Tallenna, kun olet valmis. Tämä ohje on aina yläreunan ?-merkin takana.</string>
 
     <string name="vmf_replace_not_file">Vain tavallinen tiedosto voidaan korvata.</string>
 
-    <string name="vi_xperia_play_sub">Rekisteröi Xperia Playn liukukytkimen vieraaseen ja lisää navigointipalkkiin painikkeen, joka työntää numeronäppäimistön ulos ja sisään. Ulkona ollessaan kelluva peliohjain lähettää näppäimensä vieraalle ja laiteohjelmisto näkee liukusäätimen avoimena (lukitus ohitetaan). Analogisia touchpadeja ei emuloida. Vain R800:lle; vaatii VM:n täyden uudelleenkäynnistyksen.</string>
+    <string name="vi_xperia_play_sub">Rekisteröi Xperia Playn liukukytkimen vieraaseen ja lisää navigointipalkkiin painikkeen, joka työntää numeronäppäimistön ulos ja sisään. Kun se on ulkona, kelluva peliohjain (D-pad, Risti, Ympyrä, Neliö, Kolmio, L, R, Start, Select, Menu, Play) lähettää näppäimensä vieraalle, ja laiteohjelmisto näkee liukukannen auki (näytönlukitus ohitetaan). Analogisia kosketuslevyjä ei emuloida. Vain R800-koneelle (R800i, R800a, R800at, R800x); vaatii virtuaalikoneen täyden uudelleenkäynnistyksen.</string>
 
     <plurals name="catalog_search_results">
         <item quantity="one">%d tulos</item>
         <item quantity="other">%d tulosta</item>
     </plurals>
 
-    <string name="sk_help_4">Valitse ⋮-valikosta "Lisää laitepainike": Back, Home, näppäimistö, numeronäppäimistö, peliohjain tai S-Pen-kytkin. Näytön alle ilmestyy keltainen laatikko: vedä se kuvassa olevalle painikkeelle ja säädä kokoa. Sen kohdan koskettaminen VM:ssä painaa näppäintä, eikä sen kelluvaa ikkunaa näytetä. Napauta laatikkoa valitaksesi, sitten "Poista valittu näppäin".</string>
+    <string name="sk_help_4">⋮-valikko › ”Lisää laitteistonäppäin”: valitse Takaisin, Koti, näppäimistön, numeronäppäimistön tai peliohjaimen näppäin tai S-Pen-kytkin. Näytön alle ilmestyy keltainen ruutu: vedä se kuvan painikkeen päälle ja muuta sen kokoa. Kyseisen kohdan koskettaminen virtuaalikoneessa painaa näppäintä, eikä sen kelluvaa ikkunaa enää näytetä. Valitse ruutu napauttamalla sitä ja poista se sitten ”Poista valittu näppäin” -toiminnolla.</string>
 
-    <string name="sk_help_5">Vedä punainen LED-piste sinne, missä puhelimen ilmoitusvalo on. Liukusäätimien kuvake (oikeassa alakulmassa) avaa värit, näytön kulmat, kameran loven ja peittokuvan.</string>
+    <string name="sk_help_5">Vedä punainen LED-piste kohtaan, jossa puhelimen ilmoitusvalo on. Liukusäädinkuvake (oikealla alhaalla) avaa värit, näytön kulmat, kameran loven ja peitekuvan.</string>
 
-    <string name="vi_xperia_play">Xperia Play -liukusäädin ja peliohjain</string>
+    <string name="vi_xperia_play">Xperia Playn liukukansi ja peliohjain</string>
 
-    <string name="vi_xperia_play_toggle">Työnnä Xperia Play -peliohjain ulos</string>
+    <string name="vi_xperia_play_toggle">Työnnä Xperia Playn peliohjain ulos</string>
 
     <string name="vi_xperia_play_title">Xperia Play</string>
     <string name="vs_vulkan">Vulkan-renderöijä</string>
@@ -848,4 +848,180 @@
     <string name="vs_wifi_emulated_ssid_sub">Enintään 32 UTF-16-yksikköä tai 96 UTF-8-tavua joillekin Unicode-nimille</string>
     <string name="m_sms_sender_hint">Anna puhelinnumero tai lähettäjän nimi. Modeemin rajat ylittävät nimet menevät suoraan vieraan saapuneisiin.</string>
     <string name="m_sms_inbox_saved">Tekstiviesti lisätty vieraan saapuneisiin</string>
+    <string name="vs_sd">SD-kortti</string>
+    <string name="vs_sd_off">Pois (vain jaettu kansio)</string>
+    <string name="vs_sd_dir">Isäntäkansio</string>
+    <string name="vs_sd_img">Levykuva (.img)</string>
+    <string name="vs_sd_sub">Valitsemasi kokoinen muistikortti, jota tukee puhelimessa oleva kansio (oletuksena AEmuPlus-SD puhelimen tallennustilassa). Vapaa tila ei ole koskaan suurempi kuin puhelimella todella on, ja käytetty = koko − vapaa: kun puhelimen 256 Gt:sta on täynnä 254 Gt, 16 Gt:n kortti näyttää 14 Gt 16:sta käytetyksi. Tulee voimaan virtuaalikoneen täyden uudelleenkäynnistyksen jälkeen.</string>
+    <string name="vs_sd_dir_label">Kansio puhelimessa</string>
+    <string name="vs_sd_size">Kortin koko</string>
+    <string name="vs_sd_custom">Mukautettu</string>
+    <string name="vs_sd_custom_hint">Mukautettu koko (Gt)</string>
+    <string name="vs_sd_brand">Kortin merkki</string>
+    <string name="vs_sd_brand_sub">Valmistaja, jonka kortti ilmoittaa (valmistajatunnus, OEM-tunnus ja tuotenimi kohteessa /sys).</string>
+    <string name="vs_sd_kind">Kortin tyyppi</string>
+    <string name="vs_sd_kind_auto">Koon mukaan</string>
+    <string name="vs_sd_kind_sub">SD, SDHC tai SDXC. Koon mukaan: SD enintään 2 Gt, SDHC enintään 32 Gt, SDXC sitä suuremmille.</string>
+    <string name="vs_camera_custom">Mukautetut kameran tiedot</string>
+    <string name="vs_camera_custom_sub">Pois: kaikki, mitä puhelimen kamerat tarjoavat, välitetään. Päällä: aseta jokainen kamera alla. Puhelimen arvoa pienempi arvo ilmoitetaan ja antaa vähemmän; suurempi arvo ilmoitetaan asetettuna ja antaa enimmän, minkä puhelin pystyy. Tyhjä = puhelimen oma.</string>
+    <string name="vs_camera_none">Isäntäkameraa ei löytynyt (tai kameralupaa ei ole vielä myönnetty)</string>
+    <string name="vs_camera_rear">Takakamera</string>
+    <string name="vs_camera_front">Etukamera</string>
+    <string name="vs_camera_summary">Valokuvat enintään %1$s MP (%2$s), esikatselu %3$s, video %4$s, %5$d kuvaa/s, zoom enintään %6$.1f×</string>
+    <string name="vs_camera_photo">Valokuvan koko (enintään)</string>
+    <string name="vs_camera_preview">Esikatselun koko</string>
+    <string name="vs_camera_video">Videon koko</string>
+    <string name="vs_camera_fps">Kuvataajuus (enintään)</string>
+    <string name="vs_camera_zoom">Zoom (enintään)</string>
+    <string name="vs_camera_host_auto">Isäntä (automaattinen)</string>
+    <string name="vs_camera_same_preview">Kuten esikatselu</string>
+    <string name="vs_camera_host_value">Isäntä: %1$s</string>
+    <string name="vs_camera_modules">Kameramoduulit</string>
+    <string name="vs_camera_lens">Kamera %1$d · %2$s (isännän objektiivi %3$s)</string>
+    <string name="vs_camera_gives">(puhelin antaa %1$s)</string>
+    <string name="vs_camera_custom_value">Mukautettu</string>
+    <string name="vs_camera_host_details">Puhelimen kamera</string>
+    <string name="vs_camera_d_res">Tarkkuus %1$s MP · maks. tarkkuus %2$s MP</string>
+    <string name="vs_camera_d_aperture">Aukko f/%1$s</string>
+    <string name="vs_camera_d_focal">Polttoväli %1$s mm (35 mm:n vastine %2$s mm)</string>
+    <string name="vs_camera_d_sensor">Anturi %1$s × %2$s mm, halkaisija %3$s mm, pikseli ~%4$s µm</string>
+    <string name="vs_camera_d_view">Katselukulma %1$s° (D), %2$s° (H) · kropikerroin %3$s×</string>
+    <string name="vs_camera_d_focus">Tarkennustilat: %1$s</string>
+    <string name="vs_camera_d_zoom">Zoom enintään %1$s×</string>
+    <string name="vs_camera_d_iso">ISO %1$d–%2$d</string>
+    <string name="vs_camera_d_misc">Värisuodatin %1$s · suunta %2$d° · salama %3$s</string>
+    <string name="vs_camera_d_video">Video enintään %1$s</string>
+    <string name="vs_camera_d_level">Camera2-taso: %1$s</string>
+    <string name="vs_camera_d_formats">Välitetään vieraalle: %1$s</string>
+    <string name="vs_camera_d_formats_host">Vain puhelimessa (ei vielä välitetä): %1$s</string>
+    <string name="vs_camera_yes">kyllä</string>
+    <string name="vs_camera_no">ei</string>
+    <string name="vs_camera_aperture">Aukko (f-luku)</string>
+    <string name="vs_camera_focal">Polttoväli (mm)</string>
+    <string name="vs_camera_sensor_w">Anturin leveys (mm)</string>
+    <string name="vs_camera_iso_min">ISO, pienin</string>
+    <string name="vs_camera_iso_max">ISO, suurin</string>
+    <string name="vs_camera_cfa">Värisuodatin</string>
+    <string name="vs_camera_orientation">Anturin suunta</string>
+    <string name="vs_camera_flash">Salama</string>
+    <string name="vs_camera_level">Ilmoitettu Camera2-laitteistotaso</string>
+    <string name="vs_camera_level_auto">Mitä tämä kamera tukee (rajoitettu)</string>
+    <string name="vs_camera_focus_modes">Tarkennustilat</string>
+    <string name="vs_fingerprint">Sormenjälkitunnistin</string>
+    <string name="vs_fingerprint_sub">Emuloi sormenjälkitunnistinta vieraassa BiometricPrompt- ja FingerprintManager-sovelluksia varten.</string>
+    <string name="m_fingerprint">Sormenjälkitunnistin</string>
+    <string name="m_fingerprint_hint">Simuloi sormenjälkitunnistimen koskettamista biometristä todennusta varten vieraan sovelluksissa.</string>
+    <string name="m_fingerprint_id">Sormen tunnus</string>
+    <string name="m_fingerprint_match">Kosketus (täsmää)</string>
+    <string name="m_fingerprint_reject">Kosketus (hylkää)</string>
+    <string name="m_fingerprint_enroll">Rekisteröi sormi</string>
+    <string name="m_fingerprint_remove">Tyhjennä sormenjäljet</string>
+    <string name="m_fingerprint_match_sent">Täsmäävä kosketus lähetetty sormelle %1$d</string>
+    <string name="m_fingerprint_reject_sent">Tunnistamaton kosketustapahtuma lähetetty</string>
+    <string name="m_fingerprint_enrolled">Sormi %1$d rekisteröity</string>
+    <string name="m_fingerprint_removed">Sormi %1$d tyhjennetty</string>
+    <string name="vs_scale_1x">1× pikselien skaalaus</string>
+    <string name="vs_scale_1x_sub">Näyttää virtuaalikoneen määritetyssä pikselikoossaan (1:1 fyysiset pikselit) venyttämättä, pienentäen vain jos ikkuna on pienempi. Ohitetaan, kun laiteulkoasu on käytössä.</string>
+    <string name="m_fold_screen">Taittuva näyttö</string>
+    <string name="m_fold_title">Taittuvan näytön asento</string>
+    <string name="m_fold_unfolded">Avattu (tasainen)</string>
+    <string name="m_fold_half">Puoliksi auki (Flex)</string>
+    <string name="m_fold_closed">Taitettu (suljettu)</string>
+    <string name="m_fold_simulated">Taittuvan laitteen asento: %1$s</string>
+    <string name="sk_hide_led">Piilota LED</string>
+    <string name="sk_show_led">Näytä LED</string>
+    <string name="vs_sec_all">Kaikki</string>
+    <string name="vs_expand">Laajenna valikko</string>
+    <string name="vs_contract">Tiivistä valikko</string>
+    <string name="vs_resize">Muuta ikkunan kokoa vetämällä</string>
+    <string name="vs_columns">Sarakkeet</string>
+    <string name="vs_col_auto">Automaattinen</string>
+    <string name="vs_col_n">%1$d saraketta</string>
+    <string name="m_gps">GPS-hallinta</string>
+    <string name="vs_gps">Emuloitu GPS</string>
+    <string name="vs_gps_sub">Antaa vieraalle GPS-vastaanottimen ja lisää ⋮-valikkoon GPS-hallinnan: kirjoita koordinaatit, valitse piste kartalta tai anna sijainnin liikkua virtuaalikoneen ollessa käynnissä. Sovellukset saavat oikean GPS-paikan satelliiteilla ja NMEA:lla, eivät valesijaintia. Jos ne ilmoittavat, ettei GPS:ää ole, ota Sijainti käyttöön vieraassa. Android 1.0–17.</string>
+    <string name="gps_guest_linked">Vieraan GPS-vastaanotin on yhdistetty.</string>
+    <string name="gps_guest_waiting">Odotetaan vieraan GPS-vastaanotinta (se yhdistyy vieraan käynnistyttyä).</string>
+    <string name="gps_now">Vieras on sijainnissa %1$s</string>
+    <string name="gps_lat">Leveysaste</string>
+    <string name="gps_lon">Pituusaste</string>
+    <string name="gps_alt">Korkeus (m)</string>
+    <string name="gps_acc">Tarkkuus (m)</string>
+    <string name="gps_apply">Aseta sijainti</string>
+    <string name="gps_map">Valitse kartalta</string>
+    <string name="gps_paste">Liitä</string>
+    <string name="gps_paste_bad">Leikepöydällä ei ole koordinaatteja. Käytä muotoa ”leveys, pituus”, aste-minuutti-sekunti tai karttalinkkiä.</string>
+    <string name="gps_places">Paikat</string>
+    <string name="gps_signal">GPS-signaali</string>
+    <string name="gps_signal_sub">Pois: vieras ei saa paikkatietoja, kuten tunnelissa tai kellarissa.</string>
+    <string name="gps_move">Liiku</string>
+    <string name="gps_heading">Suunta (°, 0 = pohjoinen)</string>
+    <string name="gps_start">Aloita</string>
+    <string name="gps_stop">Pysäytä</string>
+    <string name="gps_moving">Liikkeessä: suunta %1$d°, %2$s km/h</string>
+    <string name="gps_pace_walk">Kävely</string>
+    <string name="gps_pace_run">Juoksu</string>
+    <string name="gps_pace_bike">Pyörä</string>
+    <string name="gps_pace_city">Kaupunki</string>
+    <string name="gps_pace_highway">Moottoritie</string>
+    <string name="gps_pace_train">Juna</string>
+    <string name="gps_err_range">Leveysasteen on oltava −90…90, pituusasteen −180…180, tarkkuuden 0…5000 m ja korkeuden luku tai tyhjä.</string>
+    <string name="gps_err_heading">Suunta on luku väliltä 0–360.</string>
+    <string name="gps_log">Toiminta</string>
+    <string name="gps_log_empty">Ei vielä mitään.</string>
+    <string name="gps_copy">Kopioi</string>
+    <string name="gps_clear">Tyhjennä</string>
+    <string name="gps_log_typed">sijainti kirjoitettu</string>
+    <string name="gps_log_map">valittu kartalta</string>
+    <string name="gps_map_title">Valitse sijainti</string>
+    <string name="gps_map_hint">Aseta nasta napauttamalla karttaa. Sininen: missä vieras on.</string>
+    <string name="gps_map_picked">Nasta kohdassa %1$s</string>
+    <string name="gps_map_use">Käytä tätä sijaintia</string>
+    <string name="gps_map_online">Katukartta</string>
+    <string name="gps_map_attr_online">© OpenStreetMapin avustajat. Ruudut tallennetaan puhelimen välimuistiin; ääriviivat toimivat offline-tilassa.</string>
+    <string name="gps_map_attr_offline">Offline-ääriviivat: Natural Earth (public domain). Ota katukartta käyttöön yksityiskohtia varten.</string>
+    <string name="m_nfc">NFC-hallinta</string>
+    <string name="vs_nfc">Emuloitu NFC</string>
+    <string name="vs_nfc_sub">Antaa vieraalle NFC-sovittimen ja lisää ⋮-valikkoon NFC-hallinnan: syötä sille virtuaalisia tunnisteita tai puhelimen oma lukija. Android 4.4–13. Tulee voimaan seuraavalla täydellä käynnistyksellä.</string>
+    <string name="nfc_mode_emulated">Emuloitu</string>
+    <string name="nfc_mode_host">Puhelimen NFC</string>
+    <string name="nfc_mode_emulated_hint">Luo virtuaalinen tunniste, pidä se vieraan edessä ja seuraa, mitä vieras sillä tekee.</string>
+    <string name="nfc_mode_host_hint">Pidä oikeaa tunnistetta puhelimen takaosaa vasten; vieras lukee tunnistetta, kirjoittaa siihen ja kommunikoi sen kanssa.</string>
+    <string name="nfc_guest_linked">Vieraan NFC-palvelu on yhdistetty.</string>
+    <string name="nfc_guest_waiting">Odotetaan vieraan NFC-palvelua (se käynnistyy järjestelmän mukana).</string>
+    <string name="nfc_guest_adapter">NFC päällä vieraassa</string>
+    <string name="nfc_host_none">Tässä puhelimessa ei ole NFC-lukijaa.</string>
+    <string name="nfc_host_off">NFC on pois päältä puhelimessa.</string>
+    <string name="nfc_host_on">Puhelimen NFC on päällä: tunnisteet luetaan, kun tämä ikkuna on auki.</string>
+    <string name="nfc_open_settings">Avaa NFC-asetukset</string>
+    <string name="nfc_allow_writes">Salli vieraan kirjoittaa puhelimen tunnisteisiin</string>
+    <string name="nfc_allow_writes_sub">Oletuksena pois: vieraan sovellus voisi ylikirjoittaa oikean kortin. Tunnisteen tekeminen vain luettavaksi ei ole koskaan sallittua.</string>
+    <string name="nfc_tag_type">Tunniste</string>
+    <string name="nfc_kind_ntag">NTAG215 (tyyppi 2)</string>
+    <string name="nfc_kind_type4">Tyyppi 4</string>
+    <string name="nfc_kind_isodep">ISO-DEP-kortti</string>
+    <string name="nfc_kind_blank">Tyhjä</string>
+    <string name="nfc_c_text">Teksti</string>
+    <string name="nfc_c_url">URL</string>
+    <string name="nfc_c_mime">MIME-tyyppi</string>
+    <string name="nfc_c_payload">Sisältö</string>
+    <string name="nfc_c_hex">Raaka NDEF (hex)</string>
+    <string name="nfc_aar">Android-sovellustietue (paketti)</string>
+    <string name="nfc_aar_hint">Valinnainen: Android avaa tämän sovelluksen, kun tunniste luetaan</string>
+    <string name="nfc_script">APDU-skripti</string>
+    <string name="nfc_script_hint">komennon etuliite = vastaus, hex, yksi riviä kohden; * vastaa kaikkeen muuhun</string>
+    <string name="nfc_uid">UID (hex)</string>
+    <string name="nfc_uid_hint">Jätä tyhjäksi satunnaista varten</string>
+    <string name="nfc_err_hex">Hex ei ole kelvollinen NDEF-viesti.</string>
+    <string name="nfc_err_uid">UID:n on oltava %1$d tavua hexiä.</string>
+    <string name="nfc_tap">Napauta</string>
+    <string name="nfc_hold">Pidä</string>
+    <string name="nfc_remove">Poista tunniste</string>
+    <string name="nfc_beam_out">Beam: pyydä vierasta lähettämään</string>
+    <string name="nfc_beam_in">Beam: lähetä vieraalle</string>
+    <string name="nfc_in_range">Kantoalueella: %1$s, UID %2$s</string>
+    <string name="nfc_log">Toiminta</string>
+    <string name="nfc_log_empty">Ei vielä mitään. Vieraan tuloste (mitä se kirjoittaa, lähettää tai kysyy tunnisteelta) näkyy tässä.</string>
+    <string name="nfc_copy">Kopioi</string>
+    <string name="nfc_clear">Tyhjennä</string>
 </resources>

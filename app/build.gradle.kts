@@ -58,8 +58,8 @@ android {
         // 28: гостевые бинарники запускаются из каталога данных приложения (W^X для targetSdk>=29)
         //noinspection ExpiredTargetSdkVersion
         targetSdk = 28
-        versionCode = 319
-        versionName = "0.0.0.3.19" // <AEmulator base>.<Plus release>
+        versionCode = 320
+        versionName = "0.0.0.3.20" // <AEmulator base>.<Plus release>
         ndk { abiFilters += listOf("arm64-v8a") }
     }
 
@@ -133,6 +133,8 @@ dependencies {
     implementation("org.anarres.lzo:lzo-commons:1.0.6")
     debugImplementation("androidx.compose.ui:ui-tooling")
     testImplementation("junit:junit:4.13.2")
+    testImplementation(kotlin("test"))
+    testImplementation("org.json:json:20240303")   // the emulated Bluetooth store tests read and write JSON on the JVM
 }
 
 tasks.named("preBuild") { dependsOn(copyLegalNotices) }

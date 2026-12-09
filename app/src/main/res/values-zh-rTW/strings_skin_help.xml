@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_help">說明</string>
+    <string name="sk_help_next">下一步</string>
+    <string name="sk_help_done">完成</string>
+    <string name="sk_help_skip">略過</string>
+    <string name="sk_help_page">第 %1$d 頁，共 %2$d 頁</string>
+    <string name="sk_help_1_t">1. 加入手機圖片</string>
+    <string name="sk_help_1">輕觸「加入新的 PNG」（右下角），然後選擇一張手機圖片。螢幕部分透明的 PNG 效果最好。應用程式會嘗試自行找出螢幕。</string>
+    <string name="sk_help_2_t">2. 調整螢幕</string>
+    <string name="sk_help_2">藍色區域是顯示客體螢幕的位置。拖曳即可移動，拖曳白色角點即可調整大小。⋮ 選單中的「自動尋找螢幕」可再試一次。</string>
+    <string name="sk_help_3_t">3. 解析度與密度</string>
+    <string name="sk_help_3">輕觸「選擇解析度」（左下角）設定圖片中手機的螢幕尺寸和 dpi。調整大小時，藍色區域會保持該比例。dpi 留空則使用自動值。</string>
+    <string name="sk_help_4_t">4. 圖片上的按鍵</string>
+    <string name="sk_help_4">⋮ 選單 ›「加入實體按鍵」：選擇返回、主畫面、鍵盤、小鍵盤或遊戲手把按鍵，或 S Pen 開關。螢幕下方會出現黃色方框：將它拖到圖片中的按鈕上並調整大小。在虛擬機器中觸碰該處即會按下該鍵，且其浮動視窗不再顯示。輕觸方框可選取，再使用「移除所選按鍵」將其刪除。</string>
+    <string name="sk_help_5_t">5. LED、開孔與樣式</string>
+    <string name="sk_help_5">將紅色 LED 點拖到手機通知燈的位置。滑桿圖示（右下角）可開啟顏色、螢幕圓角、相機開孔和疊加圖片設定。</string>
+    <string name="sk_help_6_t">6. 第二顯示模式（選用）</string>
+    <string name="sk_help_6">⋮ 選單 ›「加入第二顯示模式」可為外觀加入另一種樣子，例如滑蓋鍵盤打開或摺疊機展開。用晶片在模式 1 和模式 2 之間切換以分別編輯，並為每個模式加入「切換顯示模式」按鍵，讓虛擬機器可以切換。完成後輕觸儲存。此說明隨時可從頂端的 ? 開啟。</string>
+</resources>

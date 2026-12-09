@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">ডিফল্ট</string>
+    <string name="vs_battery_spoof">ব্যাটারি</string>
+    <string name="vs_battery_spoof_sub">গেস্টকে তার ব্যাটারি সেল সম্পর্কে যা জানানো হয়। চার্জের স্তর ও চার্জিং অবস্থা এখনও ফোনকেই অনুসরণ করে। খালি = ডিফল্ট। সম্পূর্ণ VM রিস্টার্টের পরে কার্যকর হয়।</string>
+    <string name="vs_battery_tech">প্রযুক্তি</string>
+    <string name="vs_battery_capacity">ধারণক্ষমতা</string>
+    <string name="vs_battery_voltage">ভোল্টেজ</string>
+    <string name="vs_battery_temp">তাপমাত্রা</string>
+    <string name="vs_battery_cycles">চার্জ সাইকেল</string>
+    <string name="vs_battery_spoof_note">ধারণক্ষমতা ব্যাটারির sysfs ফাইলে (charge_full_design ইত্যাদি) যায়। যেসব অ্যাপ এর বদলে ফ্রেমওয়ার্কের পাওয়ার প্রোফাইল পড়ে, সেগুলো এখনও ফার্মওয়্যারের নিজস্ব সংখ্যাই দেখায়।</string>
+    <string name="vs_screen_size">স্ক্রিনের আকার (কর্ণ)</string>
+    <string name="vs_screen_size_sub">রেজোলিউশন থেকে ডিসপ্লের জানানো প্রতি ইঞ্চিতে পিক্সেল সেট করে। রেজোলিউশন বা ডেনসিটি সেটিং বদলায় না। ইঞ্জিনের পুনর্নির্মিত ডিসপ্লে লাইব্রেরি দরকার। সম্পূর্ণ VM রিস্টার্টের পরে কার্যকর হয়।</string>
+    <string name="vs_hdr">HDR সাপোর্ট</string>
+    <string name="vs_hdr_none">কিছু নয়</string>
+    <string name="vs_hdr_sub">ডিসপ্লে যে HDR ধরনের দাবি করে। শুধু দাবি: কোনো টোন ম্যাপিং হয় না। ইঞ্জিনের পুনর্নির্মিত ডিসপ্লে লাইব্রেরি দরকার।</string>
+    <string name="vs_hdr_old">HDR Android 7.0 থেকে জানানো হয়।</string>
+    <string name="vs_spoof_treble">Project Treble নকল করুন</string>
+    <string name="vs_spoof_treble_sub">অ্যাপগুলো VNDK সংস্করণসহ একটি Treble ডিভাইস দেখে। বুটের পরে প্রয়োগ হয়; আসলে ভেন্ডর পার্টিশনে কিছু ভাগ করা হয় না।</string>
+    <string name="vs_spoof_sar">system-as-root নকল করুন</string>
+    <string name="vs_spoof_sar_sub">অ্যাপগুলো system-as-root লেআউট দেখে। কিছুই রিমাউন্ট করা হয় না।</string>
+</resources>

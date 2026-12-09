@@ -49,4 +49,10 @@
     <string name="vi_spen_button">S-Pen-Taste (Air Command)</string>
     <string name="vi_spen_sub">Registriert im Gast einen S-Pen-Digitiser (sec_e-pen) parallel zum Touchscreen und fügt der Navigationsleiste zwei Tasten hinzu. S-Pen-Modus: Solange er aktiv ist, erreicht jede Berührung des Bildschirms den Gast als S-Pen (Werkzeugtyp Stift, Druck, Hover unmittelbar vor und nach dem Kontakt; ein Kontakt zugleich, kein Multitouch), und ein Host-Stift schwebt ebenfalls und seine Seitentaste funktioniert. S-Pen-Taste: Ein Tippen drückt und löst die Seitentaste des Stifts im Hover-Zustand aus, was auf Samsung-Firmware mit dieser Funktion Air Command öffnet. Benötigt Android 4.0 oder neuer und einen vollständigen Neustart der VM.</string>
     <string name="vi_spen_toggle">S-Pen-Modus</string>
+    <string name="m_scale_1x_on">1×-Pixelgröße verwenden</string>
+    <string name="m_scale_1x_off">Bildschirm an Fenster anpassen</string>
+    <string name="vi_xperia_play">Xperia-Play-Schieber und Gamepad</string>
+    <string name="vi_xperia_play_sub">Registriert den Schieberschalter des Xperia Play im System und fügt der Navigationsleiste eine Schaltfläche hinzu, die das Tastenfeld aus- und einfährt. Solange es ausgefahren ist, sendet ein schwebendes Gamepad (D-Pad, Kreuz, Kreis, Quadrat, Dreieck, L, R, Start, Select, Menu, Play) seine Tasten an das System, und die Firmware sieht den Schieber offen (die Tastensperre wird umgangen). Die analogen Touchpads werden nicht emuliert. Nur für eine R800-Maschine (R800i, R800a, R800at, R800x); erfordert einen vollständigen VM-Neustart.</string>
+    <string name="vi_xperia_play_toggle">Xperia-Play-Gamepad ausfahren</string>
+    <string name="vi_xperia_play_title">Xperia Play</string>
 </resources>

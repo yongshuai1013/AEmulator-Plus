@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_camera_manager">Bainisteoir ceamara</string>
+    <string name="cm_title">Bainisteoir ceamara</string>
+    <string name="cm_tab_cameras">Ceamaraí</string>
+    <string name="cm_tab_media">Meáin</string>
+    <string name="cm_tab_log">Logchomhad</string>
+    <string name="cm_close">Dún</string>
+    <string name="cm_note">Roghnaigh cad a thaispeánann gach ceamara den aoi. Leanann an ceamara de na sonraíochtaí céanna go díreach a thuairisciú (méideanna grianghraif agus réamhamhairc, rátaí fráma, zúmáil, treoshuíomh); ní thagann ach an pictiúr ó áit eile, scálaithe go dtí an méid a iarrann an t-aoi. Cuirtear athruithe i bhfeidhm láithreach, fiú agus aip ceamara oscailte.</string>
+    <string name="cm_no_cameras">Níl aon cheamara le bainistiú ag an aoi seo go fóill. Tosaigh é agus socrú an cheamara ar siúl agus ceamara sa ghuthán.</string>
+    <string name="cm_camera_title">Ceamara %1$d · %2$s</string>
+    <string name="cm_rear">Cúil</string>
+    <string name="cm_front">Tosaigh</string>
+    <string name="cm_reports">Tuairiscíonn sé: %1$s grianghraif, %2$s réamhamharc, %3$d fps, braiteoir casta %4$d°</string>
+    <string name="cm_streaming">In úsáid ag an aoi anois</string>
+    <string name="cm_source">Pictiúr ó</string>
+    <string name="cm_source_own">A cheamara gutháin féin</string>
+    <string name="cm_source_lens">Ceamara gutháin %1$d · %2$s · %3$s MP</string>
+    <string name="cm_source_image">Íomhá: %1$s</string>
+    <string name="cm_source_video">Físeán: %1$s</string>
+    <string name="cm_source_pattern">Patrún tástála</string>
+    <string name="cm_source_missing">(ar iarraidh)</string>
+    <string name="cm_source_import">Cuir pictiúr nó físeán leis…</string>
+    <string name="cm_swap">Malartaigh tosaigh agus cúil</string>
+    <string name="cm_reset">Athshocraigh gach rud</string>
+    <string name="cm_fit">Socrúchán</string>
+    <string name="cm_fit_fill">Líon (bearr)</string>
+    <string name="cm_fit_fit">Oiriúnaigh (barraí dubha)</string>
+    <string name="cm_rotation">Cas an pictiúr</string>
+    <string name="cm_mirror">Scáthán ón taobh clé go dtí an taobh deas</string>
+    <string name="cm_perm_note">Teastaíonn cead ceamara ó cheamara gutháin.</string>
+    <string name="cm_grant">Tabhair</string>
+    <string name="cm_swapped_note">Tá grianghraif a tógtar ó cheamara gutháin eile nó ó cheamara scáthánaithe chomh mór le pictiúr an réamhamhairc.</string>
+    <string name="cm_add_media">Cuir pictiúr nó físeán leis</string>
+    <string name="cm_media_note">Cóipeáiltear pictiúir agus físeáin isteach san aip. Seinntear físeán ar lúb gan fuaim; fanann pictiúr socair.</string>
+    <string name="cm_empty_media">Níl aon phictiúr ná físeán ann go fóill. Cuir ceann leis, agus ansin roghnaigh é do cheamara sa chluaisín Ceamaraí.</string>
+    <string name="cm_import_busy">Á chur leis…</string>
+    <string name="cm_import_fail">Níorbh fhéidir an comhad a chur leis: %1$s</string>
+    <string name="cm_kind_image">Íomhá</string>
+    <string name="cm_kind_video">Físeán</string>
+    <string name="cm_used_by">In úsáid ag ceamara %1$s</string>
+    <string name="cm_delete">Scrios</string>
+    <string name="cm_clear">Glan</string>
+</resources>

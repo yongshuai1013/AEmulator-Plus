@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vm_root_method">Спосіб root</string>
+    <string name="vm_root_none">Немає</string>
+    <string name="vm_root_none_sub">Постачальника root не вибрано.</string>
+    <string name="vm_root_magisk">Magisk</string>
+    <string name="vm_root_supersu">SuperSU</string>
+    <string name="vm_root_chainsdd">ChainsDD Superuser</string>
+    <string name="vm_root_restart">Збережіть і повністю перезапустіть ВМ, щоб змінити її спосіб root.</string>
+    <string name="vm_root_magisk_sub">Використайте повний APK Magisk або сумісний форк.</string>
+    <string name="vm_root_supersu_sub">Використайте ZIP-інсталятор SuperSU з бінарними файлами для цього гостя та APK менеджера.</string>
+    <string name="vm_root_chainsdd_sub">Використайте ZIP-інсталятор ChainsDD Superuser з відповідним бінарним файлом su та APK менеджера.</string>
+    <string name="vm_root_magisk_unavailable">Magisk потребує гостя Android ARM64 на нативному рушії.</string>
+    <string name="vm_root_supersu_unavailable">SuperSU потребує Android 4.3–4.4 на універсальному рушії або Android 5.0–7.1 на нативному.</string>
+    <string name="vm_root_chainsdd_unavailable">ChainsDD Superuser доступний для Android 1.5–4.2 на універсальному рушії з увімкненою трансляцією.</string>
+    <string name="vm_root_legacy_runner">Цей постачальник потребує оновленого виконавця (%1$s).</string>
+    <string name="vm_root_legacy_imported_blocked">Пакет імпортовано. Активація та встановлення менеджера потребують оновленого виконавця (%1$s).</string>
+    <string name="vm_root_legacy_pending">Пакет імпортовано. Збережіть цей спосіб і повністю перезапустіть ВМ, щоб встановити його менеджер.</string>
+    <string name="vm_root_legacy_waiting">Очікування, поки Android встановить менеджер root.</string>
+    <string name="vm_root_legacy_manager_installed">Менеджер установлено у ВМ. Виконайте su -c id в оболонці ВМ, щоб перевірити root.</string>
+    <string name="vm_root_legacy_setup_failed">Не вдалося налаштувати root: %1$s</string>
+    <string name="vm_root_pick_apk">Вибрати APK root</string>
+    <string name="vm_root_replace_apk">Замінити APK root</string>
+    <string name="vm_root_pick_zip">Вибрати ZIP-інсталятор</string>
+    <string name="vm_root_replace_zip">Замінити ZIP-інсталятор</string>
+    <string name="vm_root_remove_package">Видалити пакет root</string>
+    <string name="vm_root_importing">Імпорт пакета root… Спершу зупиніть усі ВМ.</string>
+    <string name="vm_root_imported">Пакет root готовий. Збережіть цей спосіб, потім запустіть ВМ.</string>
+    <string name="vm_root_shell_hint">Введіть команду для виконання у ВМ.</string>
+</resources>

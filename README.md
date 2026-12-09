@@ -12,15 +12,17 @@
 
 ---
 
-AEmulator Plus boots a real Android 1.0–17 system image straight from a firmware file you already have. It translates the old ARM code with a patched QEMU, emulates the kernel’s binder, draws with your phone’s GPU and plays sound through Android’s audio stack — everything runs inside a normal app. This project was made almost entirely with Claude Sonnet 5.5 (and the original emulator with Opus 5.5).
+AEmulator Plus boots a real Android 1.0–17 system image straight from a firmware file you already have. It translates the old ARM code with a patched QEMU, emulates the kernel’s binder, draws with your phone’s GPU and plays sound through Android’s audio stack — everything runs inside a normal app. This project was made almost entirely with Claude Sonnet 5.5 (and the original emulator with Opus 5.5), with some parts made using Gemini 3.6 Flash, Gemini 4 Hydrogen and Gemini 4 Neon.
 
 ## Features
 
 - Import almost any firmware format: Android-x86 `.iso`, CWM/TWRP ZIP, Samsung Odin `.tar.md5`, Google factory `.tgz`, `system.img`, OTA `system.new.dat.br`, Motorola `.sbf`, sparse images, EDL images, Spreadtrum `.pac`, HTC `.nbh`, HTC `RUU.exe`, and many other formats
 - Vendor skins work as shipped if compatible: HTC Sense, Samsung TouchWiz, MIUI, AOSP
 - Hardware graphics through the GL bridge, sound, touch and multitouch, network with a modern TLS proxy
+- **Emulated GPS**: the guest gets a real GPS receiver (a HAL its own location service loads: satellites, NMEA, no mock flag) that you control while it runs — type coordinates, paste a map link, pick a point on a built-in map (offline outlines, optional street tiles) or let the position walk, ride or drive along a heading. See [docs/emulated-gps.md](docs/emulated-gps.md).
 - Shared memory-card folder for APKs, music and photos
 - **VM screen themes and theme editor**: the navigation bar and the frame around the guest screen follow a theme — Original, Sunset, Gingerbread 2.x, Honeycomb 3.x, Holo 4.x or Lollipop 5.x — or your own, made in an editor with a live preview (key shapes and size, bar/key/pressed/frame colours, glow and halo, floating or flat bar, frame picture, rounded screen corners). Themes can be shared as `.aetheme` files. App settings › Appearance › VM screen theme.
+- **Simulate foldable screen posture**: fold and unfold VM displays across Unfolded (Flat), Half-opened (Flex), and Folded (Closed) postures with synchronized device skins and Android `device_state` posture updates
 - **Arrange your library**: press and hold a ROM and drag it up or down to reorder it (classic list and 0.0.0.3 grid), and group ROMs into named folders that open and close — drop a ROM on a folder, or use its ⋮ menu › Move to folder
 - Material 3 Expressive interface in 19 languages
 - Free and open source (GPL-3.0)

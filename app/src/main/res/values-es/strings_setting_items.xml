@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setting_btn_export">Exportar…</string>
+    <string name="setting_btn_import">Importar…</string>
+    <string name="setting_btn_browse">Explorar…</string>
+    <string name="setting_btn_reset">Restablecer…</string>
+    <string name="vm_export_sub">Guarda esta VM como un archivo .aessvm que puedes respaldar o llevar a otro dispositivo. Tú eliges si incluir el sistema, los ajustes de la VM y los datos de usuario.</string>
+    <string name="vm_import_settings_sub">Carga en esta VM los ajustes de VM de un archivo .aessvm. El firmware y los datos de esta VM no cambian.</string>
+    <string name="vmf_browse_sub">Explora los archivos dentro de esta VM. Cópialos a tu dispositivo, añade archivos desde él y crea, renombra o elimina archivos y carpetas.</string>
+    <string name="vm_reset_sub">Elimina de forma permanente las apps, cuentas, ajustes y datos internos del sistema (/data y /cache). Se conservan el firmware, los ajustes de la VM y la carpeta compartida de la tarjeta SD. Apaga primero la VM.</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">Adaty</string>
+    <string name="vs_battery_spoof">Batareýa</string>
+    <string name="vs_battery_spoof_sub">Myhman ulgama batareýasy barada aýdylýan maglumat. Zarýad derejesi we zarýadlanyş ýagdaýy henizem telefona eýerýär. Boş = adaty baha. VM doly täzeden başladylandan soň güýje girýär.</string>
+    <string name="vs_battery_tech">Tehnologiýa</string>
+    <string name="vs_battery_capacity">Sygym</string>
+    <string name="vs_battery_voltage">Naprýaženiýe</string>
+    <string name="vs_battery_temp">Temperatura</string>
+    <string name="vs_battery_cycles">Zarýad aýlawlary</string>
+    <string name="vs_battery_spoof_note">Sygym batareýanyň sysfs faýllaryna (charge_full_design we ş.m.) ýazylýar. Onuň ýerine framework-iň kuwwat profilini okaýan programmalar henizem proşiwkanyň öz sanyny görkezýär.</string>
+    <string name="vs_screen_size">Ekran ölçegi (diagonal)</string>
+    <string name="vs_screen_size_sub">Ekranyň habar berýän dýuýma düşýän piksel sanyny aýdyňlykdan hasaplap belleýär. Aýdyňlygy ýa-da Dykyzlyk sazlamasyny üýtgetmeýär. Hereketlendirijiniň täzeden ýygnalan ekran kitaphanasy gerek. VM doly täzeden başladylandan soň güýje girýär.</string>
+    <string name="vs_hdr">HDR goldawy</string>
+    <string name="vs_hdr_none">Ýok</string>
+    <string name="vs_hdr_sub">Ekranyň bardyr diýýän HDR görnüşleri. Diňe beýan: hiç hili ton öwürmesi edilmeýär. Hereketlendirijiniň täzeden ýygnalan ekran kitaphanasy gerek.</string>
+    <string name="vs_hdr_old">HDR Android 7.0-dan başlap habar berilýär.</string>
+    <string name="vs_spoof_treble">Project Treble-ni ýasama görkez</string>
+    <string name="vs_spoof_treble_sub">Programmalar VNDK wersiýaly Treble enjamyny görýär. Ýüklenenden soň ulanylýar; hakykatda hiç zat vendor bölümine bölünmeýär.</string>
+    <string name="vs_spoof_sar">system-as-root-y ýasama görkez</string>
+    <string name="vs_spoof_sar_sub">Programmalar system-as-root gurluşyny görýär. Hiç zat täzeden montaž edilmeýär.</string>
+</resources>

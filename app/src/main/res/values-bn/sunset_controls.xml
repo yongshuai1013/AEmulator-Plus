@@ -18,8 +18,8 @@
     <string name="nav_left">D-pad বাঁ</string>
     <string name="nav_right">D-pad ডান</string>
     <string name="nav_center">D-pad মাঝ</string>
-    <string name="nav_call">Call</string>
-    <string name="nav_end_call">End call</string>
+    <string name="nav_call">কল</string>
+    <string name="nav_end_call">কল শেষ করুন</string>
     <string name="nav_trackball">ট্র্যাকবল</string>
     <string name="nav_trackball_sub">ঘোরাতে নেভিগেশন বারের ওপরের বৃত্তে সোয়াইপ করুন; নির্বাচন করতে ট্যাপ করুন।</string>
     <string name="nav_dpad_mode">অ্যারো-কী মোড</string>
@@ -49,4 +49,6 @@
     <string name="vi_spen_button">S-Pen বাটন (Air Command)</string>
     <string name="vi_spen_sub">গেস্টে টাচস্ক্রিনের পাশাপাশি একটি S-Pen ডিজিটাইজার (sec_e-pen) নিবন্ধন করে এবং নেভিগেশন বারে দুটি বাটন যোগ করে। S-Pen মোড: চালু থাকাকালীন স্ক্রিনের প্রতিটি স্পর্শ গেস্টের কাছে S-Pen হিসেবে পৌঁছায় (স্টাইলাস টুল ধরন, চাপ, স্পর্শের ঠিক আগে ও পরে হোভার; একসঙ্গে একটি স্পর্শ, মাল্টি-টাচ নয়), এবং হোস্টের স্টাইলাসও হোভার করে ও তার পাশের বাটন কাজ করে। S-Pen বাটন: হোভারের সময় ট্যাপ করলে কলমের পাশের বাটন চাপা ও ছাড়া হয়, যা সেই Samsung ফার্মওয়্যারে Air Command খোলে যেখানে এটি আছে। Android 4.0 বা নতুন এবং VM-এর পূর্ণ রিস্টার্ট প্রয়োজন।</string>
     <string name="vi_spen_toggle">S-Pen মোড</string>
+    <string name="m_scale_1x_on">1× পিক্সেল আকার ব্যবহার করুন</string>
+    <string name="m_scale_1x_off">স্ক্রিন উইন্ডোতে ফিট করুন</string>
 </resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">افتراضي</string>
+    <string name="vs_battery_spoof">البطارية</string>
+    <string name="vs_battery_spoof_sub">ما يُخبَر به الضيف عن خلية بطاريته. يظل المستوى وحالة الشحن تتبع الهاتف. فارغ = الافتراضي. يسري بعد إعادة تشغيل كاملة للجهاز الافتراضي.</string>
+    <string name="vs_battery_tech">التقنية</string>
+    <string name="vs_battery_capacity">السعة</string>
+    <string name="vs_battery_voltage">الجهد</string>
+    <string name="vs_battery_temp">درجة الحرارة</string>
+    <string name="vs_battery_cycles">دورات الشحن</string>
+    <string name="vs_battery_spoof_note">تُكتب السعة في ملفات sysfs الخاصة بالبطارية (charge_full_design وما شابهها). أما التطبيقات التي تقرأ ملف تعريف الطاقة في الإطار بدلًا من ذلك فتظل تعرض رقم البرنامج الثابت نفسه.</string>
+    <string name="vs_screen_size">حجم الشاشة (القطر)</string>
+    <string name="vs_screen_size_sub">يضبط عدد البكسلات لكل بوصة التي تُبلغ عنها الشاشة، انطلاقًا من الدقة. لا يغيّر الدقة ولا إعداد الكثافة. يتطلب مكتبة العرض المعاد بناؤها الخاصة بالمحرك. يسري بعد إعادة تشغيل كاملة للجهاز الافتراضي.</string>
+    <string name="vs_hdr">دعم HDR</string>
+    <string name="vs_hdr_none">بلا</string>
+    <string name="vs_hdr_sub">أنواع HDR التي تدّعيها الشاشة. مجرد ادّعاء: لا يجري أي تعيين نغمي. يتطلب مكتبة العرض المعاد بناؤها الخاصة بالمحرك.</string>
+    <string name="vs_hdr_old">يُبلَّغ عن HDR ابتداءً من Android 7.0.</string>
+    <string name="vs_spoof_treble">انتحال Project Treble</string>
+    <string name="vs_spoof_treble_sub">ترى التطبيقات جهاز Treble مع إصدار VNDK. يُطبَّق بعد الإقلاع؛ ولا يُقسَّم فعليًا أي شيء إلى قسم vendor.</string>
+    <string name="vs_spoof_sar">انتحال system-as-root</string>
+    <string name="vs_spoof_sar_sub">ترى التطبيقات تخطيط system-as-root. لا يُعاد تركيب أي شيء.</string>
+</resources>

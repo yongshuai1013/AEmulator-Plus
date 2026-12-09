@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_camera_manager">Kamera-Manager</string>
+    <string name="cm_title">Kamera-Manager</string>
+    <string name="cm_tab_cameras">Kameras</string>
+    <string name="cm_tab_media">Medien</string>
+    <string name="cm_tab_log">Protokoll</string>
+    <string name="cm_close">Schließen</string>
+    <string name="cm_note">Wähle, was jede Gastkamera zeigt. Die Kamera meldet weiterhin genau dieselben Daten (Foto- und Vorschaugrößen, Bildraten, Zoom, Ausrichtung); nur das Bild kommt von woanders, skaliert auf die vom Gast angeforderte Größe. Änderungen gelten sofort, auch während eine Kamera-App geöffnet ist.</string>
+    <string name="cm_no_cameras">Dieser Gast hat noch keine Kamera zum Verwalten. Starte ihn mit aktivierter Kamera-Einstellung und einer Kamera am Telefon.</string>
+    <string name="cm_camera_title">Kamera %1$d · %2$s</string>
+    <string name="cm_rear">Rückseite</string>
+    <string name="cm_front">Vorderseite</string>
+    <string name="cm_reports">Meldet: %1$s Fotos, %2$s Vorschau, %3$d fps, Sensor um %4$d° gedreht</string>
+    <string name="cm_streaming">Wird gerade vom Gast verwendet</string>
+    <string name="cm_source">Bild von</string>
+    <string name="cm_source_own">Eigene Telefonkamera</string>
+    <string name="cm_source_lens">Telefonkamera %1$d · %2$s · %3$s MP</string>
+    <string name="cm_source_image">Bild: %1$s</string>
+    <string name="cm_source_video">Video: %1$s</string>
+    <string name="cm_source_pattern">Testbild</string>
+    <string name="cm_source_missing">(fehlt)</string>
+    <string name="cm_source_import">Bild oder Video hinzufügen…</string>
+    <string name="cm_swap">Vorne und hinten tauschen</string>
+    <string name="cm_reset">Alles zurücksetzen</string>
+    <string name="cm_fit">Platzierung</string>
+    <string name="cm_fit_fill">Füllen (zuschneiden)</string>
+    <string name="cm_fit_fit">Einpassen (schwarze Balken)</string>
+    <string name="cm_rotation">Bild drehen</string>
+    <string name="cm_mirror">Horizontal spiegeln</string>
+    <string name="cm_perm_note">Eine Telefonkamera benötigt die Kameraberechtigung.</string>
+    <string name="cm_grant">Erteilen</string>
+    <string name="cm_swapped_note">Fotos von einer anderen Telefonkamera oder einer gespiegelten haben die Größe des Vorschaubilds.</string>
+    <string name="cm_add_media">Bild oder Video hinzufügen</string>
+    <string name="cm_media_note">Bilder und Videos werden in die App kopiert. Ein Video läuft in Schleife ohne Ton; ein Bild bleibt unbewegt.</string>
+    <string name="cm_empty_media">Noch keine Bilder oder Videos. Füge eines hinzu und wähle es dann im Tab Kameras für eine Kamera aus.</string>
+    <string name="cm_import_busy">Wird hinzugefügt…</string>
+    <string name="cm_import_fail">Datei konnte nicht hinzugefügt werden: %1$s</string>
+    <string name="cm_kind_image">Bild</string>
+    <string name="cm_kind_video">Video</string>
+    <string name="cm_used_by">Verwendet von Kamera %1$s</string>
+    <string name="cm_delete">Löschen</string>
+    <string name="cm_clear">Leeren</string>
+</resources>

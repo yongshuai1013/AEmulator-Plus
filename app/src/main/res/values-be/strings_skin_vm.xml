@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_skin">Скін экрана</string>
+    <string name="vs_skin_default">Скін па змаўчанні: %1$s</string>
+    <string name="vs_skin_size">Экран госця па змаўчанні: %1$d×%2$d</string>
+    <string name="vs_resolution_skin_size">Разроздзь скіна (%1$d×%2$d)</string>
+    <string name="vs_resolution_skin_none">Разроздзь скіна (гэты скін не ўказвае)</string>
+    <string name="th_vm_title">Скін для гэтай ВМ</string>
+    <string name="th_vm_sub">Выберыце скін прылады толькі для гэтай ВМ або пакіньце скін па змаўчанні. Скін задае экран госця пад разроздзь тэлефона ці планшэта, які ён паказвае.</string>
+    <string name="th_vm_default">Скін па змаўчанні</string>
+    <string name="th_vm_default_sub">Цяпер: %1$s (выбрана ў наладах праграмы)</string>
+    <string name="th_default_hint">Гэта скін па змаўчанні для ўсіх ВМ; ВМ можа мець уласны скін у сваіх наладах. Кожны скін паказвае памер экрана госця рэальнай прылады, якую ён уяўляе.</string>
+</resources>

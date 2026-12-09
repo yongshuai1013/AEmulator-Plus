@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">Mặc định</string>
+    <string name="vs_battery_spoof">Pin</string>
+    <string name="vs_battery_spoof_sub">Những gì máy khách được báo về cell pin của nó. Mức pin và trạng thái sạc vẫn theo điện thoại. Để trống = mặc định. Có hiệu lực sau khi khởi động lại hoàn toàn máy ảo.</string>
+    <string name="vs_battery_tech">Công nghệ</string>
+    <string name="vs_battery_capacity">Dung lượng</string>
+    <string name="vs_battery_voltage">Điện áp</string>
+    <string name="vs_battery_temp">Nhiệt độ</string>
+    <string name="vs_battery_cycles">Chu kỳ sạc</string>
+    <string name="vs_battery_spoof_note">Dung lượng được ghi vào các tệp sysfs của pin (charge_full_design và các tệp tương tự). Các ứng dụng đọc hồ sơ nguồn của framework thay vào đó vẫn hiển thị số liệu của chính firmware.</string>
+    <string name="vs_screen_size">Kích thước màn hình (đường chéo)</string>
+    <string name="vs_screen_size_sub">Đặt số điểm ảnh trên mỗi inch mà màn hình báo cáo, tính từ độ phân giải. Không thay đổi độ phân giải hay cài đặt Mật độ. Cần thư viện hiển thị đã dựng lại của engine. Có hiệu lực sau khi khởi động lại hoàn toàn máy ảo.</string>
+    <string name="vs_hdr">Hỗ trợ HDR</string>
+    <string name="vs_hdr_none">Không có</string>
+    <string name="vs_hdr_sub">Các loại HDR mà màn hình tuyên bố hỗ trợ. Chỉ là tuyên bố: không có gì được ánh xạ tông màu. Cần thư viện hiển thị đã dựng lại của engine.</string>
+    <string name="vs_hdr_old">HDR được báo cáo từ Android 7.0.</string>
+    <string name="vs_spoof_treble">Giả lập Project Treble</string>
+    <string name="vs_spoof_treble_sub">Ứng dụng thấy một thiết bị Treble có phiên bản VNDK. Áp dụng sau khi khởi động; không có gì thực sự được tách thành phân vùng vendor.</string>
+    <string name="vs_spoof_sar">Giả lập system-as-root</string>
+    <string name="vs_spoof_sar_sub">Ứng dụng thấy bố cục system-as-root. Không có gì được gắn lại.</string>
+</resources>

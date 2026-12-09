@@ -173,8 +173,18 @@ object DeltaOta {
         return LEGACY_DEV.findAll(body.substring(0, cut)).map { it.groupValues[1] }.toSortedSet().toList()
     }
 
-    /** An incremental script patches files or blocks that exist already; a full one only writes. */
-    private fun patchesExisting(text: String) = text.contains("apply_patch") || text.contains("applypatch") || text.contains("range_sha1")
+    /**
+     * An incremental script patches files or blocks that exist already; a full one only writes. range_sha1 does not tell them
+     * apart by itself: an incremental block OTA checks the source image with it BEFORE block_image_update, but a full one (for
+     * example the Wear 6.0.1 "Patching system image unconditionally" packages) only verifies the image it wrote, AFTER it
+     * ("Verifying the updated system image..."). So a range_sha1 counts only when it comes before the first block_image_update.
+     */
+    internal fun patchesExisting(text: String): Boolean {
+        if (text.contains("apply_patch") || text.contains("applypatch")) return true
+        val check = RANGE_ANY.find(text) ?: return false
+        val update = text.indexOf("block_image_update")
+        return update < 0 || check.range.first < update
+    }
 
     private fun checkTree(paths: VmPaths) {
         val sys = File(paths.root, "system")
@@ -235,7 +245,7 @@ object DeltaOta {
      * The same for an edify script: "assert(file_getprop(build.prop, fingerprint) == A || file_getprop(...) == B)" lists the
      * build the OTA is for and, second, the one it leads to (so that it can be run again).
      */
-    private fun scriptMetadata(text: String): OtaMetadata {
+    internal fun scriptMetadata(text: String): OtaMetadata {
         val head = text.lineSequence().filter { !it.trimStart().startsWith("#") }.joinToString("\n").substringBefore("apply_patch_check")
         val fps = SCRIPT_FP.findAll(head).map { it.groupValues[1] }.distinct().toList()
         if (fps.isEmpty()) {

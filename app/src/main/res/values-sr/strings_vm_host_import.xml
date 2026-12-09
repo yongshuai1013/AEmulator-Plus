@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vmf_import_host">Увези датотеке са уређаја</string>
+    <string name="vmf_importing">Увозим датотеке…</string>
+    <string name="vmf_import_destination">Датотеке се копирају у VM на ‎/data/local/tmp‎. Прво заустави све VM-ове који раде.</string>
+    <string name="vmf_import_done">Увезено датотека: %1$d.</string>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_camera_manager">مدیر دوربین</string>
+    <string name="cm_title">مدیر دوربین</string>
+    <string name="cm_tab_cameras">دوربین‌ها</string>
+    <string name="cm_tab_media">رسانه</string>
+    <string name="cm_tab_log">گزارش</string>
+    <string name="cm_close">بستن</string>
+    <string name="cm_note">انتخاب کنید هر دوربین مهمان چه چیزی نشان دهد. دوربین دقیقاً همان مشخصات را اعلام می‌کند (اندازه عکس و پیش‌نمایش، نرخ فریم، بزرگ‌نمایی، جهت)؛ فقط تصویر از جای دیگری می‌آید و به اندازه‌ای که مهمان می‌خواهد مقیاس می‌شود. تغییرات بلافاصله اعمال می‌شود، حتی وقتی برنامه دوربین باز است.</string>
+    <string name="cm_no_cameras">این مهمان هنوز دوربینی برای مدیریت ندارد. آن را با روشن بودن تنظیم دوربین و وجود یک دوربین در گوشی راه‌اندازی کنید.</string>
+    <string name="cm_camera_title">دوربین %1$d · %2$s</string>
+    <string name="cm_rear">پشت</string>
+    <string name="cm_front">جلو</string>
+    <string name="cm_reports">اعلام می‌کند: عکس %1$s، پیش‌نمایش %2$s، %3$d fps، حسگر %4$d° چرخیده</string>
+    <string name="cm_streaming">اکنون توسط مهمان استفاده می‌شود</string>
+    <string name="cm_source">تصویر از</string>
+    <string name="cm_source_own">دوربین خود گوشی</string>
+    <string name="cm_source_lens">دوربین گوشی %1$d · %2$s · %3$s MP</string>
+    <string name="cm_source_image">تصویر: %1$s</string>
+    <string name="cm_source_video">ویدیو: %1$s</string>
+    <string name="cm_source_pattern">الگوی آزمایشی</string>
+    <string name="cm_source_missing">(موجود نیست)</string>
+    <string name="cm_source_import">افزودن تصویر یا ویدیو…</string>
+    <string name="cm_swap">جابه‌جایی دوربین جلو و پشت</string>
+    <string name="cm_reset">بازنشانی همه</string>
+    <string name="cm_fit">جای‌گذاری</string>
+    <string name="cm_fit_fill">پر کردن (برش)</string>
+    <string name="cm_fit_fit">جا دادن (نوارهای سیاه)</string>
+    <string name="cm_rotation">چرخاندن تصویر</string>
+    <string name="cm_mirror">آینه چپ به راست</string>
+    <string name="cm_perm_note">دوربین گوشی به مجوز دوربین نیاز دارد.</string>
+    <string name="cm_grant">اعطا</string>
+    <string name="cm_swapped_note">عکس‌های گرفته‌شده از دوربین دیگر گوشی یا دوربین آینه‌ای به اندازه تصویر پیش‌نمایش هستند.</string>
+    <string name="cm_add_media">افزودن تصویر یا ویدیو</string>
+    <string name="cm_media_note">تصویرها و ویدیوها داخل برنامه کپی می‌شوند. ویدیو بدون صدا و به‌صورت حلقه پخش می‌شود؛ تصویر ثابت می‌ماند.</string>
+    <string name="cm_empty_media">هنوز تصویر یا ویدیویی نیست. یکی اضافه کنید و سپس در زبانه دوربین‌ها آن را برای یک دوربین انتخاب کنید.</string>
+    <string name="cm_import_busy">در حال افزودن…</string>
+    <string name="cm_import_fail">افزودن فایل ممکن نشد: %1$s</string>
+    <string name="cm_kind_image">تصویر</string>
+    <string name="cm_kind_video">ویدیو</string>
+    <string name="cm_used_by">استفاده‌شده توسط دوربین %1$s</string>
+    <string name="cm_delete">حذف</string>
+    <string name="cm_clear">پاک کردن</string>
+</resources>

@@ -58,17 +58,21 @@ internal object MagiskCore {
     private const val ABI = "arm64-v8a"
     private const val BOOT_MARK = "# aemu: always booted Android"
 
-    data class Info(val version: String, val code: Int)
+    data class Info(val version: String, val code: Int, val packageName: String = PACKAGE)
 
     private val R_VER = Regex("""MAGISK_VER='([^']*)'""")
     private val R_CODE = Regex("""MAGISK_VER_CODE=(\d+)""")
+    private val PACKAGE_NAME = Regex("""[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+""")
 
     // ---- state ---------------------------------------------------------------------------------------------
 
     fun info(root: File): Info? = runCatching {
         val p = java.util.Properties().apply { File(root, STATE).inputStream().use { load(it) } }
+        val packageName = p.getProperty("package", PACKAGE)
+
         if (!File(root, "$BIN/magisk").isFile) return null
-        Info(p.getProperty("version") ?: return null, p.getProperty("code")?.toInt() ?: return null)
+        if (!PACKAGE_NAME.matches(packageName)) return null
+        Info(p.getProperty("version") ?: return null, p.getProperty("code")?.toInt() ?: return null, packageName)
     }.getOrNull()
 
     /** An import (or a replacement) of the Magisk APK is waiting to be installed as an app at the next boot. */
@@ -83,7 +87,8 @@ internal object MagiskCore {
      * Unpacks [apk] (the Magisk app; the stub is not enough: it carries no binaries) into the tree.
      * Throws with a readable message when the file is not a usable Magisk APK.
      */
-    fun install(root: File, apk: File): Info {
+    fun install(root: File, apk: File, packageName: String = PACKAGE): Info {
+        require(PACKAGE_NAME.matches(packageName)) { "Invalid root manager package name" }
         ZipFile(apk).use { z ->
             fun entry(vararg names: String) = names.firstNotNullOfOrNull { z.getEntry(it) }
             fun lib(vararg names: String) = entry(*names.map { "lib/$ABI/$it" }.toTypedArray())
@@ -129,9 +134,9 @@ internal object MagiskCore {
             }
             for (d in listOf("modules", "modules_update", "post-fs-data.d", "service.d", "boot-completed.d"))
                 File(root, "data/adb/$d").mkdirs()
-            File(root, STATE).writeText("version=$version\ncode=$code\n")
+            File(root, STATE).writeText("version=$version\ncode=$code\npackage=$packageName\n")
             File(root, APP_PENDING).writeText("$version\n")   // queue: the Magisk app is (re)installed at the next boot
-            return Info(version, code)
+            return Info(version, code, packageName)
         }
     }
 

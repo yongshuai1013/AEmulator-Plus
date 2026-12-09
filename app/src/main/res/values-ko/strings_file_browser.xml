@@ -30,4 +30,11 @@
     <string name="fb_search">검색</string>
     <string name="fb_search_hint">이 폴더에서 검색</string>
     <string name="fb_no_matches">일치하는 파일이나 폴더가 없습니다</string>
+    <string name="fb_search_truncated">처음 %1$d개의 일치 항목을 표시합니다. 이름을 더 입력하면 검색 범위를 좁힐 수 있습니다.</string>
+    <string name="fb_title_save">폴더에 저장</string>
+    <string name="fb_file_name">파일 이름</string>
+    <string name="fb_replace_title">파일을 바꿀까요?</string>
+    <string name="fb_replace_text">%1$s이(가) 이 폴더에 이미 있습니다. 바꿀까요?</string>
+    <string name="fb_replace">바꾸기</string>
+    <string name="fb_not_writable">이 폴더에는 쓸 수 없습니다. 다른 폴더를 선택하세요.</string>
 </resources>

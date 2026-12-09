@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vmf_import_host">Importér filer fra enheden</string>
+    <string name="vmf_importing">Importerer filer…</string>
+    <string name="vmf_import_destination">Filerne kopieres til VM\'en i /data/local/tmp. Stop alle kørende VM\'er først.</string>
+    <string name="vmf_import_done">%1$d filer importeret.</string>
+</resources>

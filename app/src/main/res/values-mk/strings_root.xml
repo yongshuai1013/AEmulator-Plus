@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vm_root_method">Root метод</string>
+    <string name="vm_root_none">Нема</string>
+    <string name="vm_root_none_sub">Не е избран root провајдер.</string>
+    <string name="vm_root_magisk">Magisk</string>
+    <string name="vm_root_supersu">SuperSU</string>
+    <string name="vm_root_chainsdd">ChainsDD Superuser</string>
+    <string name="vm_root_restart">Зачувајте и целосно рестартирајте ја ВМ за да го промените root методот.</string>
+    <string name="vm_root_magisk_sub">Користете целосен Magisk APK или компатибилен форк.</string>
+    <string name="vm_root_supersu_sub">Користете инсталациски ZIP на SuperSU со бинарни датотеки за овој гостин и APK на менаџерот.</string>
+    <string name="vm_root_chainsdd_sub">Користете инсталациски ZIP на ChainsDD Superuser со соодветната su бинарна датотека и APK на менаџерот.</string>
+    <string name="vm_root_magisk_unavailable">Magisk бара ARM64 Android гостин на нативниот мотор.</string>
+    <string name="vm_root_supersu_unavailable">SuperSU бара Android 4.3–4.4 на универзалниот мотор или Android 5.0–7.1 на нативниот мотор.</string>
+    <string name="vm_root_chainsdd_unavailable">ChainsDD Superuser е достапен за Android 1.5–4.2 на универзалниот мотор со вклучен превод.</string>
+    <string name="vm_root_legacy_runner">Овој провајдер бара ажуриран извршувач (%1$s).</string>
+    <string name="vm_root_legacy_imported_blocked">Пакетот е увезен. Активирањето и инсталацијата на менаџерот бараат ажуриран извршувач (%1$s).</string>
+    <string name="vm_root_legacy_pending">Пакетот е увезен. Зачувајте го овој метод и целосно рестартирајте ја ВМ за да се инсталира неговиот менаџер.</string>
+    <string name="vm_root_legacy_waiting">Се чека Android да го инсталира root менаџерот.</string>
+    <string name="vm_root_legacy_manager_installed">Менаџерот е инсталиран во ВМ. Извршете su -c id во школката на ВМ за да го потврдите root.</string>
+    <string name="vm_root_legacy_setup_failed">Root поставувањето не успеа: %1$s</string>
+    <string name="vm_root_pick_apk">Избери root APK</string>
+    <string name="vm_root_replace_apk">Замени root APK</string>
+    <string name="vm_root_pick_zip">Избери инсталациски ZIP</string>
+    <string name="vm_root_replace_zip">Замени инсталациски ZIP</string>
+    <string name="vm_root_remove_package">Отстрани root пакет</string>
+    <string name="vm_root_importing">Се увезува root пакет… Прво запрете ги сите ВМ.</string>
+    <string name="vm_root_imported">Root пакетот е подготвен. Зачувајте го овој метод, па стартувајте ја ВМ.</string>
+    <string name="vm_root_shell_hint">Внесете команда за извршување во ВМ.</string>
+</resources>

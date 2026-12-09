@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">Standart</string>
+    <string name="vs_battery_spoof">Batareya</string>
+    <string name="vs_battery_spoof_sub">Mehmon tizimga batareyasi haqida nima aytilishi. Quvvat darajasi va quvvatlanish holati baribir telefonga ergashadi. Boʻsh = standart. VM toʻliq qayta ishga tushirilgandan keyin kuchga kiradi.</string>
+    <string name="vs_battery_tech">Texnologiya</string>
+    <string name="vs_battery_capacity">Sigʻim</string>
+    <string name="vs_battery_voltage">Kuchlanish</string>
+    <string name="vs_battery_temp">Harorat</string>
+    <string name="vs_battery_cycles">Quvvatlash sikllari</string>
+    <string name="vs_battery_spoof_note">Sigʻim batareyaning sysfs fayllariga (charge_full_design va shu kabilar) yoziladi. Buning oʻrniga freymvorkning quvvat profilini oʻqiydigan ilovalar baribir proshivkaning oʻz raqamini koʻrsatadi.</string>
+    <string name="vs_screen_size">Ekran oʻlchami (diagonal)</string>
+    <string name="vs_screen_size_sub">Displey bildiradigan dyuymdagi piksellar sonini ruxsatdan hisoblab belgilaydi. Ruxsatni yoki Zichlik sozlamasini oʻzgartirmaydi. Dvigatelning qayta yigʻilgan displey kutubxonasi kerak. VM toʻliq qayta ishga tushirilgandan keyin kuchga kiradi.</string>
+    <string name="vs_hdr">HDR qoʻllab-quvvatlashi</string>
+    <string name="vs_hdr_none">Yoʻq</string>
+    <string name="vs_hdr_sub">Displey bor deb daʼvo qiladigan HDR turlari. Faqat daʼvo: hech qanday ton moslashtirish bajarilmaydi. Dvigatelning qayta yigʻilgan displey kutubxonasi kerak.</string>
+    <string name="vs_hdr_old">HDR Android 7.0 dan boshlab bildiriladi.</string>
+    <string name="vs_spoof_treble">Project Treble ni soxtalashtirish</string>
+    <string name="vs_spoof_treble_sub">Ilovalar VNDK versiyali Treble qurilmasini koʻradi. Yuklangandan keyin qoʻllanadi; aslida hech narsa vendor boʻlimiga ajratilmaydi.</string>
+    <string name="vs_spoof_sar">system-as-root ni soxtalashtirish</string>
+    <string name="vs_spoof_sar_sub">Ilovalar system-as-root tuzilmasini koʻradi. Hech narsa qayta ulanmaydi.</string>
+</resources>

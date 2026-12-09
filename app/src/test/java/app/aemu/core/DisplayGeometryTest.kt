@@ -66,4 +66,16 @@ class DisplayGeometryTest {
         val big = DisplayGeometry.place(DisplayGeometry.Rect(100, 100, 5, 5), DisplayGeometry.Frac(0.9f, 0.9f, 0.9f, 0.9f), 10, 10)
         assertTrue(big.left >= 5 && big.top >= 5 && big.left + big.width <= 105 && big.top + big.height <= 105)
     }
+    @Test fun scale1xMatchesGuestPixelsWhenItFitsAndShrinksWhenSmaller() {
+        // guest 480x800 inside 1080x2400 with 100px bottom controls -> exact 480x800 centered in 1080x2300
+        assertEquals(DisplayGeometry.Rect(480, 800, 300, 750), DisplayGeometry.fit(1080, 2400, 480, 800, 100, 0, false, scale1x = true))
+        // controls on top, left, right edges
+        assertEquals(DisplayGeometry.Rect(480, 800, 300, 850), DisplayGeometry.fit(1080, 2400, 480, 800, 100, 2, false, scale1x = true))
+        assertEquals(DisplayGeometry.Rect(480, 800, 210, 100), DisplayGeometry.fit(1000, 1000, 480, 800, 100, 1, false, scale1x = true))
+        assertEquals(DisplayGeometry.Rect(480, 800, 310, 100), DisplayGeometry.fit(1000, 1000, 480, 800, 100, 3, false, scale1x = true))
+        // overlay = true ignores controls strip and top-aligns when edge == BOTTOM
+        assertEquals(DisplayGeometry.Rect(480, 800, 300, 0), DisplayGeometry.fit(1080, 2400, 480, 800, 100, 0, true, scale1x = true))
+        // guest larger than available area (e.g. 1080x1920 in 1080x1080 landscape or split-screen): shrinks proportionally
+        assertEquals(DisplayGeometry.Rect(540, 960, 270, 0), DisplayGeometry.fit(1080, 1060, 1080, 1920, 100, 0, false, scale1x = true))
+    }
 }

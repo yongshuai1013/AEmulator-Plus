@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vmf_import_host">डिवाइस से फ़ाइलें आयात करें</string>
+    <string name="vmf_importing">फ़ाइलें आयात हो रही हैं…</string>
+    <string name="vmf_import_destination">फ़ाइलें ‎/data/local/tmp‎ पर VM में कॉपी की जाती हैं। पहले सभी चल रहे VM बंद करें।</string>
+    <string name="vmf_import_done">%1$d फ़ाइलें आयात हुईं।</string>
+</resources>

@@ -178,7 +178,14 @@ if not any(x[1] and not x[1][0]['isMT'] and x[1][0]['number'] == '+15551234' for
 sd = [x for x in find('0', 'setupDataCall')]
 if len(sd) != 2 or sd[0][1]['cid'] != 1 or sd[1][1]['cid'] != 2 or sd[0][1]['addresses'][0]['address'] != '10.0.2.15/24' or sd[0][1]['ifname'] != 'rmnet0': fail('data call %r' % sd)
 if find('0', 'getModemActivityInfo')[0][1]['idleModeTimeMs'] != 1: fail('activity')
-if find('0', 'getPhoneCapability')[0][1]['logicalModemIds'] != b'\x00': fail('phone capability')
+# SLOTS=2 (tests/run.sh with up2.conf): the first instance reports both modems and both SIM slots
+two = os.environ.get('SLOTS') == '2'
+if find('0', 'getPhoneCapability')[0][1]['logicalModemIds'] != (b'\x00\x01' if two else b'\x00'): fail('phone capability')
+if find('0', 'getNumOfLiveModems')[0][1] != (2 if two else 1): fail('live modems')
+if two:
+    ss = find('0', 'getSimSlotsStatus')[0][1]
+    if len(ss) != 2 or [x['portInfo'][0]['logicalSlotId'] for x in ss] != [0, 1] or ss[1]['portInfo'][0]['iccId'] != '89860100000000000002':
+        fail('sim slots status %r' % ss)
 
 print('transactions: %d requests, %d responses, %d indications, %d meta; scenarios 0,1' % (nreq, nrsp, nind, nmeta))
 if fails:

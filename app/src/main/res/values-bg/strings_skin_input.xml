@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vi_mouse">Мишка</string>
+    <string name="vi_mouse_sub">Емулиран тракпад заменя тракпад екрана: екранът става подложка за мишка. Влиза в сила при следващото пълно стартиране.</string>
+    <string name="vi_keyboard_sub">Емулирана хардуерна клавиатура и бутон за клавиатура (или клавишите, които кожата рисува). Докосването и мишката остават както са. Влиза в сила при следващото пълно стартиране.</string>
+    <string name="sk_mode_n">Режим %1$d</string>
+    <string name="sk_mode_add">Добавяне на втори режим на екрана</string>
+    <string name="sk_mode_remove">Премахване на втория режим на екрана</string>
+    <string name="sk_key_mode">Превключване на режима на екрана</string>
+    <string name="sk_key_mode_short">Режим</string>
+    <string name="sk_key_spen">Превключвател S-Pen</string>
+    <string name="sk_key_spen_short">S-Pen</string>
+    <string name="sk_key_spen_button">Страничен бутон S-Pen</string>
+    <string name="sk_key_spen_button_short">Бутон на писалка</string>
+    <string name="sk_keys_keyboard">Клавиши на клавиатура</string>
+    <string name="sk_keys_keypad">Клавиши на цифровата клавиатура</string>
+    <string name="sk_keys_gamepad">Клавиши на геймпада (Xperia Play)</string>
+    <string name="sk_keys_back">Назад</string>
+    <string name="sk_pad_sub">Изберете клавиш, после плъзнете жълтия правоъгълник върху него в картинката. Работи, докато този метод за въвеждане е включен в настройките на машината; плаващият му прозорец не се отваря.</string>
+</resources>

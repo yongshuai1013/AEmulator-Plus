@@ -1,0 +1,42 @@
+--- hardware/interfaces/camera/provider/2.4/default/CameraProvider.cpp	2026-12-05 09:18:22.483322179 +0000
++++ patched/CameraProvider.cpp	2026-12-05 09:28:32.788832731 +0000
+@@ -19,7 +19,6 @@
+ #include <android/log.h>
+ 
+ #include "CameraProvider.h"
+-#include "ExternalCameraProvider.h"
+ #include "CameraDevice_1_0.h"
+ #include "CameraDevice_3_3.h"
+ #include "CameraDevice_3_4.h"
+@@ -226,7 +225,9 @@
+     if (!match) {
+         return -1;
+     }
+-    if (deviceVersion == kHAL3_3) {
++    if (deviceVersion == kHAL3_4) {
++        return CAMERA_DEVICE_API_VERSION_3_4; // AEmulator Plus
++    } else if (deviceVersion == kHAL3_3) {
+         return CAMERA_DEVICE_API_VERSION_3_3;
+     } else if (deviceVersion == kHAL3_2) {
+         return CAMERA_DEVICE_API_VERSION_3_2;
+@@ -249,7 +250,9 @@
+     bool isV1 = deviceVersion == CAMERA_DEVICE_API_VERSION_1_0;
+     int versionMajor = isV1 ? 1 : 3;
+     int versionMinor = isV1 ? 0 : mPreferredHal3MinorVersion;
+-    if (deviceVersion == CAMERA_DEVICE_API_VERSION_3_5) {
++    if (deviceVersion == CAMERA_DEVICE_API_VERSION_3_4 ||
++            deviceVersion == CAMERA_DEVICE_API_VERSION_3_5) {
++        // AEmulator Plus: a 3.4 HAL is offered as a 3.4 device too (stock 9.0 does it for 3.5 only and shows a 3.4 HAL as 3.3)
+         versionMinor = 4;
+     }
+     char deviceName[kMaxCameraDeviceNameLen];
+@@ -620,8 +623,7 @@
+         }
+         return provider;
+     } else if (strcmp(name, kExternalProviderName) == 0) {
+-        ExternalCameraProvider* provider = new ExternalCameraProvider();
+-        return provider;
++        return nullptr; // AEmulator Plus: no external (USB) camera provider
+     }
+     ALOGE("%s: unknown instance name: %s", __FUNCTION__, name);
+     return nullptr;

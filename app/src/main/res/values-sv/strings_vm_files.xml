@@ -31,4 +31,13 @@
     <string name="vmf_bad_name">Det namnet är inte tillåtet.</string>
     <string name="vmf_exists">Ett objekt med det namnet finns redan.</string>
     <string name="vmf_no_space">Inte tillräckligt med ledigt utrymme.</string>
+    <string name="vmf_add_from_device">Lägg till fil från enheten</string>
+    <string name="vmf_replace_from_device">Ersätt från enheten</string>
+    <string name="vmf_replace_confirm_title">Ersätta filen?</string>
+    <string name="vmf_replace_confirm">Ersätta \"%1$s\" i VM:en med \"%2$s\" från enheten? Det gamla innehållet går förlorat.</string>
+    <string name="vmf_working_add">Lägger till…</string>
+    <string name="vmf_working_replace">Ersätter…</string>
+    <string name="vmf_result_added">Tillagda: %1$d. Ett namn som redan fanns fick ett nummer.</string>
+    <string name="vmf_result_replaced">\"%1$s\" ersatt.</string>
+    <string name="vmf_replace_not_file">Bara en vanlig fil kan ersättas.</string>
 </resources>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vm_root_method">Μέθοδος root</string>
+    <string name="vm_root_none">Καμία</string>
+    <string name="vm_root_none_sub">Δεν έχει επιλεγεί πάροχος root.</string>
+    <string name="vm_root_magisk">Magisk</string>
+    <string name="vm_root_supersu">SuperSU</string>
+    <string name="vm_root_chainsdd">ChainsDD Superuser</string>
+    <string name="vm_root_restart">Αποθηκεύστε και κάντε πλήρη επανεκκίνηση του VM για να αλλάξει η μέθοδος root.</string>
+    <string name="vm_root_magisk_sub">Χρησιμοποιήστε ένα πλήρες APK του Magisk ή ένα συμβατό fork.</string>
+    <string name="vm_root_supersu_sub">Χρησιμοποιήστε ένα ZIP εγκατάστασης του SuperSU με δυαδικά αρχεία για αυτόν τον επισκέπτη και το APK του διαχειριστή.</string>
+    <string name="vm_root_chainsdd_sub">Χρησιμοποιήστε ένα ZIP εγκατάστασης του ChainsDD Superuser με το αντίστοιχο δυαδικό su και το APK του διαχειριστή.</string>
+    <string name="vm_root_magisk_unavailable">Το Magisk απαιτεί επισκέπτη Android ARM64 στη native μηχανή.</string>
+    <string name="vm_root_supersu_unavailable">Το SuperSU απαιτεί Android 4.3–4.4 στην καθολική μηχανή ή Android 5.0–7.1 στη native μηχανή.</string>
+    <string name="vm_root_chainsdd_unavailable">Το ChainsDD Superuser είναι διαθέσιμο για Android 1.5–4.2 στην καθολική μηχανή με ενεργοποιημένη τη μετάφραση.</string>
+    <string name="vm_root_legacy_runner">Αυτός ο πάροχος απαιτεί ενημερωμένο runner (%1$s).</string>
+    <string name="vm_root_legacy_imported_blocked">Το πακέτο εισήχθη. Η ενεργοποίηση και η εγκατάσταση του διαχειριστή απαιτούν ενημερωμένο runner (%1$s).</string>
+    <string name="vm_root_legacy_pending">Το πακέτο εισήχθη. Αποθηκεύστε αυτή τη μέθοδο και κάντε πλήρη επανεκκίνηση του VM για να εγκατασταθεί ο διαχειριστής της.</string>
+    <string name="vm_root_legacy_waiting">Αναμονή για την εγκατάσταση του διαχειριστή root από το Android.</string>
+    <string name="vm_root_legacy_manager_installed">Ο διαχειριστής εγκαταστάθηκε στο VM. Εκτελέστε su -c id στο shell του VM για να επαληθεύσετε το root.</string>
+    <string name="vm_root_legacy_setup_failed">Η ρύθμιση του root απέτυχε: %1$s</string>
+    <string name="vm_root_pick_apk">Επιλογή APK root</string>
+    <string name="vm_root_replace_apk">Αντικατάσταση APK root</string>
+    <string name="vm_root_pick_zip">Επιλογή ZIP εγκατάστασης</string>
+    <string name="vm_root_replace_zip">Αντικατάσταση ZIP εγκατάστασης</string>
+    <string name="vm_root_remove_package">Αφαίρεση πακέτου root</string>
+    <string name="vm_root_importing">Εισαγωγή πακέτου root… Σταματήστε πρώτα όλα τα VM.</string>
+    <string name="vm_root_imported">Το πακέτο root είναι έτοιμο. Αποθηκεύστε αυτή τη μέθοδο και μετά ξεκινήστε το VM.</string>
+    <string name="vm_root_shell_hint">Πληκτρολογήστε μια εντολή για εκτέλεση στο VM.</string>
+</resources>

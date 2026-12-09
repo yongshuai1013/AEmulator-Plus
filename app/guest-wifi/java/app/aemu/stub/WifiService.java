@@ -64,7 +64,7 @@ final class WifiService extends Binder {
     private volatile int activeStd = 4;
     static final int DEFAULT_KBPS = 100000;
 
-    private boolean enabled = android.os.Build.VERSION.SDK_INT < 34;
+    private boolean enabled = Refl.SDK < 34;
     private boolean saved = true;
     private final java.util.LinkedHashSet<String> known = new java.util.LinkedHashSet<String>();
     private boolean down;          // disconnect() was called: stays off until reconnect / enableNetwork / connect
@@ -98,7 +98,7 @@ final class WifiService extends Binder {
         }
         messenger = new Messenger(new ChannelHandler(looper));
         scanHandler = new Handler(looper);
-        if (android.os.Build.VERSION.SDK_INT >= 21) {
+        if (Refl.SDK >= 21) {
             scanHandler.post(publishTask);
             scanHandler.postDelayed(refreshTask, REFRESH_MS);
         }
@@ -131,7 +131,7 @@ final class WifiService extends Binder {
         }
         Refl.log("settings reloaded: " + (1 + n.extras.size()) + " network(s)" + (drop ? ", the connected one was removed" : ""));
         update();
-        if (android.os.Build.VERSION.SDK_INT >= 21 && scanHandler != null) {
+        if (Refl.SDK >= 21 && scanHandler != null) {
             scanHandler.post(publishTask);
             scheduleScanDone();
         }
@@ -145,7 +145,7 @@ final class WifiService extends Binder {
      * moment later, in case one of those arrives after) instead of at the next periodic one.
      */
     private void kick() {
-        if (android.os.Build.VERSION.SDK_INT < 21 || scanHandler == null) return;
+        if (Refl.SDK < 21 || scanHandler == null) return;
         long now = SystemClock.elapsedRealtime();
         if (now - lastKick < 5000) return;
         lastKick = now;
@@ -162,7 +162,7 @@ final class WifiService extends Binder {
     }
 
     void republish() {
-        if (android.os.Build.VERSION.SDK_INT >= 21 && scanHandler != null) scanHandler.post(publishTask);
+        if (Refl.SDK >= 21 && scanHandler != null) scanHandler.post(publishTask);
     }
 
     void setLegacy(LegacyWifi l) {
@@ -197,7 +197,7 @@ final class WifiService extends Binder {
     private void update() {
         LegacyWifi lg = legacy;
         if (lg != null) lg.changed();
-        if (android.os.Build.VERSION.SDK_INT >= 21 && scanHandler != null) {
+        if (Refl.SDK >= 21 && scanHandler != null) {
             scanHandler.removeCallbacks(publishTask);
             scanHandler.postDelayed(publishTask, 600);
         }
@@ -214,7 +214,7 @@ final class WifiService extends Binder {
             linkSsid = now ? cur : null;
             l = listener;
         }
-        if (android.os.Build.VERSION.SDK_INT >= 21 && scanHandler != null) scanHandler.postDelayed(configsChanged, 300);
+        if (Refl.SDK >= 21 && scanHandler != null) scanHandler.postDelayed(configsChanged, 300);
         if (switched) {
             Refl.log("switched to " + cur);
             if (l != null) l.onSwitched();
@@ -403,7 +403,7 @@ final class WifiService extends Binder {
         String u = sec == null ? "" : sec.toUpperCase();
         if (u.contains("SAE") || u.contains("WPA3")) return 4;
         if (u.contains("WEP")) return 1;
-        if (u.contains("OPEN") || u.isEmpty() || u.equals("NONE")) return 0;
+        if (u.contains("OPEN") || u.length() == 0 || u.equals("NONE")) return 0;
         return 2;
     }
 
@@ -423,7 +423,7 @@ final class WifiService extends Binder {
         int cap = limitKbps();
         Refl.call(wi, "setLinkSpeed", Integer.valueOf(cap > 0 ? Math.max(1, cap / 1000) : cfg.speed));
         Refl.call(wi, "setFrequency", Integer.valueOf(frequency()));
-        if (android.os.Build.VERSION.SDK_INT >= 30) Refl.call(wi, "setWifiStandard", Integer.valueOf(wifiStd()));
+        if (Refl.SDK >= 30) Refl.call(wi, "setWifiStandard", Integer.valueOf(wifiStd()));
         Refl.call(wi, "setMeteredHint", Boolean.FALSE);
         try {
             Refl.call(wi, "setInetAddress", InetAddress.getByName(cfg.ip));
@@ -501,7 +501,7 @@ final class WifiService extends Binder {
         Refl.setField(r, "capabilities", caps);
         Refl.setField(r, "level", Integer.valueOf(rssi));
         Refl.setField(r, "frequency", Integer.valueOf(frequency));
-        if (android.os.Build.VERSION.SDK_INT >= 30) Refl.setField(r, "wifiStandard", Integer.valueOf(standard));
+        if (Refl.SDK >= 30) Refl.setField(r, "wifiStandard", Integer.valueOf(standard));
         Refl.setField(r, "timestamp", Long.valueOf(SystemClock.elapsedRealtime() * 1000L));
         if (ssid != null) Refl.setField(r, "wifiSsid", ssid);
         return r;

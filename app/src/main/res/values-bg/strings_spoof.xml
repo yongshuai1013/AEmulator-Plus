@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">По подразбиране</string>
+    <string name="vs_battery_spoof">Батерия</string>
+    <string name="vs_battery_spoof_sub">Какво се съобщава на госта за клетката на батерията. Нивото и състоянието на зареждане продължават да следват телефона. Празно = по подразбиране. Влиза в сила след пълно рестартиране на VM.</string>
+    <string name="vs_battery_tech">Технология</string>
+    <string name="vs_battery_capacity">Капацитет</string>
+    <string name="vs_battery_voltage">Напрежение</string>
+    <string name="vs_battery_temp">Температура</string>
+    <string name="vs_battery_cycles">Цикли на зареждане</string>
+    <string name="vs_battery_spoof_note">Капацитетът отива във файловете sysfs на батерията (charge_full_design и подобни). Приложения, които вместо това четат енергийния профил на фреймуърка, пак показват собствената стойност на фърмуера.</string>
+    <string name="vs_screen_size">Размер на екрана (диагонал)</string>
+    <string name="vs_screen_size_sub">Задава пикселите на инч, които дисплеят обявява, според резолюцията. Не променя резолюцията или настройката за плътност. Изисква преработената библиотека за дисплей на енджина. Влиза в сила след пълно рестартиране на VM.</string>
+    <string name="vs_hdr">Поддръжка на HDR</string>
+    <string name="vs_hdr_none">Няма</string>
+    <string name="vs_hdr_sub">Типовете HDR, които дисплеят заявява. Само заявка: не се извършва тоново картографиране. Изисква преработената библиотека за дисплей на енджина.</string>
+    <string name="vs_hdr_old">HDR се обявява от Android 7.0.</string>
+    <string name="vs_spoof_treble">Имитиране на Project Treble</string>
+    <string name="vs_spoof_treble_sub">Приложенията виждат Treble устройство с версия на VNDK. Прилага се след стартиране; нищо реално не се разделя във vendor дял.</string>
+    <string name="vs_spoof_sar">Имитиране на system-as-root</string>
+    <string name="vs_spoof_sar_sub">Приложенията виждат система system-as-root. Нищо не се монтира наново.</string>
+</resources>

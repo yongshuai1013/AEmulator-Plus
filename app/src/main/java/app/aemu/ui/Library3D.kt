@@ -49,6 +49,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.AssistChip
@@ -131,6 +132,7 @@ internal fun Library3D(
     onSettings: (GuestImage) -> Unit,
     onRename: (GuestImage) -> Unit,
     onDelete: (GuestImage) -> Unit,
+    onMoveToFolder: ((GuestImage) -> Unit)? = null,
 ) {
     if (images.isEmpty()) return
     val ctx = LocalContext.current
@@ -220,7 +222,7 @@ internal fun Library3D(
                 }
             }
             PageDots(images.size, pager.currentPage)
-            Details(current, current.id in activeVmIds, baseNameOf(current), ::start, onSettings, onRename, onDelete)
+            Details(current, current.id in activeVmIds, baseNameOf(current), ::start, onSettings, onRename, onDelete, onMoveToFolder)
         }
     }
 }
@@ -463,7 +465,8 @@ private fun PageDots(count: Int, current: Int) {
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun Details(img: GuestImage, active: Boolean, baseName: String?, onStart: (GuestImage, Boolean) -> Unit,
-                    onSettings: (GuestImage) -> Unit, onRename: (GuestImage) -> Unit, onDelete: (GuestImage) -> Unit) {
+                    onSettings: (GuestImage) -> Unit, onRename: (GuestImage) -> Unit, onDelete: (GuestImage) -> Unit,
+                    onMoveToFolder: ((GuestImage) -> Unit)? = null) {
     val ctx = LocalContext.current
     val lowPowerLabel = stringResource(R.string.lpm_start)
     Column(Modifier.fillMaxWidth().padding(horizontal = 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -498,6 +501,9 @@ private fun Details(img: GuestImage, active: Boolean, baseName: String?, onStart
             }
             FilledTonalIconButton(onClick = { onSettings(img) }) { Icon(Icons.Rounded.Tune, stringResource(R.string.settings)) }
             FilledTonalIconButton(onClick = { onRename(img) }) { Icon(Icons.Rounded.Edit, stringResource(R.string.rename)) }
+            if (onMoveToFolder != null) {
+                FilledTonalIconButton(onClick = { onMoveToFolder(img) }) { Icon(Icons.Rounded.FolderOpen, stringResource(R.string.folder_move)) }
+            }
             FilledTonalIconButton(onClick = { onDelete(img) }) { Icon(Icons.Rounded.Delete, stringResource(R.string.delete)) }
         }
     }

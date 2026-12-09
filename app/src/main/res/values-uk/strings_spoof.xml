@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">За умовчанням</string>
+    <string name="vs_battery_spoof">Батарея</string>
+    <string name="vs_battery_spoof_sub">Що гостю повідомляється про елемент батареї. Рівень і стан заряджання, як і раніше, відповідають телефону. Порожньо = за умовчанням. Набуває чинності після повного перезапуску ВМ.</string>
+    <string name="vs_battery_tech">Технологія</string>
+    <string name="vs_battery_capacity">Ємність</string>
+    <string name="vs_battery_voltage">Напруга</string>
+    <string name="vs_battery_temp">Температура</string>
+    <string name="vs_battery_cycles">Цикли заряджання</string>
+    <string name="vs_battery_spoof_note">Ємність записується у файли sysfs батареї (charge_full_design тощо). Програми, що натомість читають профіль живлення фреймворку, усе одно показують власне значення прошивки.</string>
+    <string name="vs_screen_size">Розмір екрана (діагональ)</string>
+    <string name="vs_screen_size_sub">Задає кількість пікселів на дюйм, яку повідомляє дисплей, за роздільністю. Не змінює роздільність чи параметр щільності. Потрібна перебудована бібліотека дисплея рушія. Набуває чинності після повного перезапуску ВМ.</string>
+    <string name="vs_hdr">Підтримка HDR</string>
+    <string name="vs_hdr_none">Немає</string>
+    <string name="vs_hdr_sub">Типи HDR, які заявляє дисплей. Лише заява: тонове відображення не виконується. Потрібна перебудована бібліотека дисплея рушія.</string>
+    <string name="vs_hdr_old">HDR повідомляється з Android 7.0.</string>
+    <string name="vs_spoof_treble">Імітувати Project Treble</string>
+    <string name="vs_spoof_treble_sub">Програми бачать пристрій Treble з версією VNDK. Застосовується після завантаження; насправді нічого не виділяється в розділ vendor.</string>
+    <string name="vs_spoof_sar">Імітувати system-as-root</string>
+    <string name="vs_spoof_sar_sub">Програми бачать розкладку system-as-root. Нічого не перемонтується.</string>
+</resources>

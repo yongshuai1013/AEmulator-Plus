@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_install_app">Nainstalovat aplikaci z telefonu…</string>
+    <string name="m_install_app_title">Vyberte aplikaci z tohoto telefonu</string>
+    <string name="m_install_app_sub">Zkopírujte APK aplikace již nainstalované v tomto telefonu do systému a nainstalujte ji.</string>
+    <string name="m_install_app_search">Hledat aplikace</string>
+    <string name="m_install_app_empty">Nenalezeny žádné aplikace</string>
+    <string name="m_install_app_start">Instalace %1$s…</string>
+    <string name="m_install_app_done">%1$s nainstalováno</string>
+    <string name="m_install_app_no_apk">APK této aplikace nelze přečíst</string>
+    <string name="m_install_obb">Kopírování dat hry…</string>
+    <string name="m_install_bundle_empty">V tomto souboru není APK k instalaci</string>
+    <string name="m_install_bundle_needs_api21">Tento soubor je rozdělen do několika APK a vyžaduje Android 5.0 nebo novější</string>
+    <string name="m_install_abi_hint">Nativní knihovny aplikace (%1$s) neodpovídají tomuto systému, proto nemusí běžet.</string>
+</resources>

@@ -289,7 +289,13 @@ internal fun ThemeEditor(initial: VmTheme, onCancel: () -> Unit, onSave: (VmThem
                                         })
                                         DropdownMenuItem(text = { Text(stringResource(R.string.sk_reset_screen)) },
                                             onClick = { menu = false; t = t.copy(skinScreen = SkinRect.DEFAULT_SCREEN); selected = -1 })
-                                        DropdownMenuItem(text = { Text(stringResource(R.string.sk_reset_led)) },
+                                        DropdownMenuItem(text = { Text(stringResource(if (t.skinLedHidden) R.string.sk_show_led else R.string.sk_hide_led)) },
+                                            onClick = {
+                                                menu = false
+                                                t = t.copy(skinLedHidden = !t.skinLedHidden)
+                                                selected = if (t.skinLedHidden) (if (selected == -2) -1 else selected) else -2
+                                            })
+                                        if (!t.skinLedHidden) DropdownMenuItem(text = { Text(stringResource(R.string.sk_reset_led)) },
                                             onClick = { menu = false; t = t.copy(skinLed = t.skinScreen?.let(SkinPoint::aboveScreen)); selected = -2 })
                                     }
                                     if (hasAlt) DropdownMenuItem(text = { Text(stringResource(R.string.sk_mode_remove)) }, onClick = { menu = false; removeAlt() })
@@ -386,7 +392,7 @@ private fun SkinCanvas(image: ImageBitmap, t: VmTheme, selected: Int, onSelect: 
                 .pointerInput(Unit) {
                     detectTapGestures { p ->
                         val x = p.x / size.width; val y = p.y / size.height
-                        val led = theme.skinLed ?: theme.skinScreen?.let(SkinPoint::aboveScreen)
+                        val led = if (theme.skinLedHidden) null else theme.skinLed ?: theme.skinScreen?.let(SkinPoint::aboveScreen)
                         val key = theme.skinKeys.indexOfLast { it.area.contains(x, y) }
                         onSelect(when {
                             led != null && (Offset(led.x * size.width, led.y * size.height) - p).getDistance() < handle -> -2
@@ -410,7 +416,7 @@ private fun SkinCanvas(image: ImageBitmap, t: VmTheme, selected: Int, onSelect: 
                             val screen = theme.skinScreen ?: return@detectDragGestures
                             val x = p.x / w; val y = p.y / h
                             val led = theme.skinLed ?: SkinPoint.aboveScreen(screen)
-                            val onLed = (Offset(led.x * w, led.y * h) - p).getDistance() < handle
+                            val onLed = !theme.skinLedHidden && (Offset(led.x * w, led.y * h) - p).getDistance() < handle
                             // the selected item's corners first, then the LED, then any key, then the screen
                             val selArea = when { sel >= 0 -> keys.getOrNull(sel)?.area; sel == -1 -> screen; else -> null }
                             val selCorner = selArea?.let(::corner)
@@ -489,12 +495,14 @@ private fun SkinCanvas(image: ImageBitmap, t: VmTheme, selected: Int, onSelect: 
                 // corner dots of the selected area
                 val active = when { sel >= 0 -> theme.skinKeys.getOrNull(sel)?.area; sel == -1 -> screen; else -> null }
                 // the emulated LED: a dot you drag, drawn over everything else
-                val ledAt = theme.skinLed ?: SkinPoint.aboveScreen(screen)
-                val lc = Offset(ledAt.x * w, ledAt.y * h)
-                drawCircle(Color(0xFFFF3D3D).copy(alpha = 0.55f), 11.dp.toPx(), lc)
-                drawCircle(if (sel == -2) primary else Color.White, 11.dp.toPx(), lc, style = Stroke(if (sel == -2) 3.dp.toPx() else 1.5f.dp.toPx()))
-                val lt = measurer.measure(ledName, TextStyle(color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.Bold))
-                drawText(lt, topLeft = Offset(lc.x - lt.size.width / 2f, lc.y + 13.dp.toPx()))
+                if (!theme.skinLedHidden) {
+                    val ledAt = theme.skinLed ?: SkinPoint.aboveScreen(screen)
+                    val lc = Offset(ledAt.x * w, ledAt.y * h)
+                    drawCircle(Color(0xFFFF3D3D).copy(alpha = 0.55f), 11.dp.toPx(), lc)
+                    drawCircle(if (sel == -2) primary else Color.White, 11.dp.toPx(), lc, style = Stroke(if (sel == -2) 3.dp.toPx() else 1.5f.dp.toPx()))
+                    val lt = measurer.measure(ledName, TextStyle(color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.Bold))
+                    drawText(lt, topLeft = Offset(lc.x - lt.size.width / 2f, lc.y + 13.dp.toPx()))
+                }
                 active?.let { a ->
                     for (pt in listOf(Offset(a.l * w, a.t * h), Offset(a.r * w, a.t * h), Offset(a.l * w, a.b * h), Offset(a.r * w, a.b * h))) {
                         drawCircle(Color.White, 9.dp.toPx(), pt)

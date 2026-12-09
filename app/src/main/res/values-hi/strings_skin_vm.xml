@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_skin">स्क्रीन स्किन</string>
+    <string name="vs_skin_default">डिफ़ॉल्ट स्किन: %1$s</string>
+    <string name="vs_skin_size">डिफ़ॉल्ट अतिथि स्क्रीन: %1$d×%2$d</string>
+    <string name="vs_resolution_skin_size">स्किन का रेज़ोल्यूशन (%1$d×%2$d)</string>
+    <string name="vs_resolution_skin_none">स्किन का रेज़ोल्यूशन (यह स्किन कोई नहीं बताता)</string>
+    <string name="th_vm_title">इस VM के लिए स्किन</string>
+    <string name="th_vm_sub">इस VM के लिए केवल एक डिवाइस स्किन चुनें, या डिफ़ॉल्ट स्किन रखें। स्किन अतिथि स्क्रीन को उस फ़ोन या टैबलेट के रेज़ोल्यूशन पर सेट करता है जिसे वह दिखाता है।</string>
+    <string name="th_vm_default">डिफ़ॉल्ट स्किन</string>
+    <string name="th_vm_default_sub">अभी: %1$s (ऐप सेटिंग्स में चुना गया)</string>
+    <string name="th_default_hint">यह हर VM का डिफ़ॉल्ट स्किन है; कोई VM अपनी सेटिंग्स में अपना स्किन पहन सकता है। हर स्किन उस असली डिवाइस के अतिथि स्क्रीन का आकार बताता है जिसे वह दिखाता है।</string>
+</resources>

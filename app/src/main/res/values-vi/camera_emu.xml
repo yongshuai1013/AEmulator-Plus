@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_camera_manager">Trình quản lý camera</string>
+    <string name="cm_title">Trình quản lý camera</string>
+    <string name="cm_tab_cameras">Camera</string>
+    <string name="cm_tab_media">Phương tiện</string>
+    <string name="cm_tab_log">Nhật ký</string>
+    <string name="cm_close">Đóng</string>
+    <string name="cm_note">Chọn nội dung mà mỗi camera của máy khách hiển thị. Camera vẫn báo cáo đúng các thông số như cũ (kích thước ảnh và bản xem trước, tốc độ khung hình, thu phóng, hướng); chỉ hình ảnh đến từ nơi khác, được co giãn theo kích thước mà máy khách yêu cầu. Thay đổi có hiệu lực ngay, kể cả khi ứng dụng camera đang mở.</string>
+    <string name="cm_no_cameras">Máy khách này chưa có camera nào để quản lý. Hãy khởi chạy nó khi bật cài đặt camera và có camera trên điện thoại.</string>
+    <string name="cm_camera_title">Camera %1$d · %2$s</string>
+    <string name="cm_rear">Sau</string>
+    <string name="cm_front">Trước</string>
+    <string name="cm_reports">Báo cáo: ảnh %1$s, xem trước %2$s, %3$d fps, cảm biến xoay %4$d°</string>
+    <string name="cm_streaming">Máy khách đang sử dụng</string>
+    <string name="cm_source">Hình ảnh từ</string>
+    <string name="cm_source_own">Camera điện thoại của chính nó</string>
+    <string name="cm_source_lens">Camera điện thoại %1$d · %2$s · %3$s MP</string>
+    <string name="cm_source_image">Ảnh: %1$s</string>
+    <string name="cm_source_video">Video: %1$s</string>
+    <string name="cm_source_pattern">Mẫu thử nghiệm</string>
+    <string name="cm_source_missing">(bị thiếu)</string>
+    <string name="cm_source_import">Thêm ảnh hoặc video…</string>
+    <string name="cm_swap">Hoán đổi camera trước và sau</string>
+    <string name="cm_reset">Đặt lại tất cả</string>
+    <string name="cm_fit">Cách đặt hình</string>
+    <string name="cm_fit_fill">Lấp đầy (cắt xén)</string>
+    <string name="cm_fit_fit">Vừa khung (viền đen)</string>
+    <string name="cm_rotation">Xoay hình</string>
+    <string name="cm_mirror">Lật trái sang phải</string>
+    <string name="cm_perm_note">Camera của điện thoại cần có quyền truy cập camera.</string>
+    <string name="cm_grant">Cấp quyền</string>
+    <string name="cm_swapped_note">Ảnh chụp từ camera điện thoại khác hoặc camera bị lật gương có kích thước bằng ảnh xem trước.</string>
+    <string name="cm_add_media">Thêm ảnh hoặc video</string>
+    <string name="cm_media_note">Ảnh và video được sao chép vào ứng dụng. Video phát lặp lại không có âm thanh; ảnh đứng yên.</string>
+    <string name="cm_empty_media">Chưa có ảnh hoặc video nào. Hãy thêm một mục, rồi chọn nó cho camera ở tab Camera.</string>
+    <string name="cm_import_busy">Đang thêm…</string>
+    <string name="cm_import_fail">Không thể thêm tệp: %1$s</string>
+    <string name="cm_kind_image">Ảnh</string>
+    <string name="cm_kind_video">Video</string>
+    <string name="cm_used_by">Được camera %1$s sử dụng</string>
+    <string name="cm_delete">Xóa</string>
+    <string name="cm_clear">Xóa sạch</string>
+</resources>

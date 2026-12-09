@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_skin">Skærmskin</string>
+    <string name="vs_skin_default">Standardskin: %1$s</string>
+    <string name="vs_skin_size">Standardskærm for gæsten: %1$d×%2$d</string>
+    <string name="vs_resolution_skin_size">Skinnets opløsning (%1$d×%2$d)</string>
+    <string name="vs_resolution_skin_none">Skinnets opløsning (dette skin angiver ingen)</string>
+    <string name="th_vm_title">Skin til denne maskine</string>
+    <string name="th_vm_sub">Vælg et enhedsskin kun til denne maskine, eller lad den bruge standardskinnet. Et skin sætter gæstens skærm til opløsningen på den telefon eller tablet, det viser.</string>
+    <string name="th_vm_default">Standardskin</string>
+    <string name="th_vm_default_sub">Nu: %1$s (valgt i appens indstillinger)</string>
+    <string name="th_default_hint">Dette er standardskinnet for alle maskiner; en maskine kan bruge sit eget skin i sine indstillinger. Hvert skin angiver gæsteskærmens størrelse for den rigtige enhed, det viser.</string>
+</resources>

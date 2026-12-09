@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vm_root_method">Kaedah root</string>
+    <string name="vm_root_none">Tiada</string>
+    <string name="vm_root_none_sub">Tiada penyedia root dipilih.</string>
+    <string name="vm_root_magisk">Magisk</string>
+    <string name="vm_root_supersu">SuperSU</string>
+    <string name="vm_root_chainsdd">ChainsDD Superuser</string>
+    <string name="vm_root_restart">Simpan dan mulakan semula VM sepenuhnya untuk menukar kaedah root-nya.</string>
+    <string name="vm_root_magisk_sub">Gunakan APK Magisk penuh atau fork yang serasi.</string>
+    <string name="vm_root_supersu_sub">Gunakan ZIP pemasang SuperSU dengan binari untuk tetamu ini dan APK pengurus.</string>
+    <string name="vm_root_chainsdd_sub">Gunakan ZIP pemasang ChainsDD Superuser dengan binari su yang sepadan dan APK pengurus.</string>
+    <string name="vm_root_magisk_unavailable">Magisk memerlukan tetamu Android ARM64 pada enjin natif.</string>
+    <string name="vm_root_supersu_unavailable">SuperSU memerlukan Android 4.3–4.4 pada enjin universal atau Android 5.0–7.1 pada enjin natif.</string>
+    <string name="vm_root_chainsdd_unavailable">ChainsDD Superuser tersedia untuk Android 1.5–4.2 pada enjin universal dengan terjemahan dihidupkan.</string>
+    <string name="vm_root_legacy_runner">Penyedia ini memerlukan pelari yang dikemas kini (%1$s).</string>
+    <string name="vm_root_legacy_imported_blocked">Pakej diimport. Pengaktifan dan pemasangan pengurus memerlukan pelari yang dikemas kini (%1$s).</string>
+    <string name="vm_root_legacy_pending">Pakej diimport. Simpan kaedah ini dan mulakan semula VM sepenuhnya untuk memasang pengurusnya.</string>
+    <string name="vm_root_legacy_waiting">Menunggu Android memasang pengurus root.</string>
+    <string name="vm_root_legacy_manager_installed">Pengurus dipasang dalam VM. Jalankan su -c id dalam shell VM untuk mengesahkan root.</string>
+    <string name="vm_root_legacy_setup_failed">Persediaan root gagal: %1$s</string>
+    <string name="vm_root_pick_apk">Pilih APK root</string>
+    <string name="vm_root_replace_apk">Ganti APK root</string>
+    <string name="vm_root_pick_zip">Pilih ZIP pemasang</string>
+    <string name="vm_root_replace_zip">Ganti ZIP pemasang</string>
+    <string name="vm_root_remove_package">Alih keluar pakej root</string>
+    <string name="vm_root_importing">Mengimport pakej root… Hentikan semua VM dahulu.</string>
+    <string name="vm_root_imported">Pakej root sedia. Simpan kaedah ini, kemudian mulakan VM.</string>
+    <string name="vm_root_shell_hint">Taip arahan untuk dijalankan dalam VM.</string>
+</resources>

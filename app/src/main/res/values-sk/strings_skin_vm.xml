@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_skin">Vzhľad obrazovky</string>
+    <string name="vs_skin_default">Predvolený vzhľad: %1$s</string>
+    <string name="vs_skin_size">Predvolená obrazovka hosťa: %1$d×%2$d</string>
+    <string name="vs_resolution_skin_size">Rozlíšenie vzhľadu (%1$d×%2$d)</string>
+    <string name="vs_resolution_skin_none">Rozlíšenie vzhľadu (tento vzhľad neuvádza žiadne)</string>
+    <string name="th_vm_title">Vzhľad pre túto VM</string>
+    <string name="th_vm_sub">Vyberte vzhľad zariadenia len pre túto VM, alebo ponechajte predvolený. Vzhľad nastaví obrazovku hosťa na rozlíšenie telefónu či tabletu, ktorý zobrazuje.</string>
+    <string name="th_vm_default">Predvolený vzhľad</string>
+    <string name="th_vm_default_sub">Teraz: %1$s (zvolené v nastaveniach aplikácie)</string>
+    <string name="th_default_hint">Toto je predvolený vzhľad každej VM; VM môže mať vo svojich nastaveniach vlastný vzhľad. Každý vzhľad uvádza veľkosť obrazovky hosťa skutočného zariadenia, ktoré zobrazuje.</string>
+</resources>

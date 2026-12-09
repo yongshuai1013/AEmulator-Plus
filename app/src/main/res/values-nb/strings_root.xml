@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vm_root_method">Rootmetode</string>
+    <string name="vm_root_none">Ingen</string>
+    <string name="vm_root_none_sub">Ingen rootleverandør valgt.</string>
+    <string name="vm_root_magisk">Magisk</string>
+    <string name="vm_root_supersu">SuperSU</string>
+    <string name="vm_root_chainsdd">ChainsDD Superuser</string>
+    <string name="vm_root_restart">Lagre og start VM-en helt på nytt for å endre rootmetoden.</string>
+    <string name="vm_root_magisk_sub">Bruk en fullstendig Magisk-APK eller en kompatibel fork.</string>
+    <string name="vm_root_supersu_sub">Bruk en SuperSU-installasjons-ZIP med binærfiler for denne gjesten og behandler-APK-en.</string>
+    <string name="vm_root_chainsdd_sub">Bruk en ChainsDD Superuser-installasjons-ZIP med samsvarende su-binærfil og behandler-APK.</string>
+    <string name="vm_root_magisk_unavailable">Magisk krever en ARM64-Android-gjest på den native motoren.</string>
+    <string name="vm_root_supersu_unavailable">SuperSU krever Android 4.3–4.4 på den universelle motoren eller Android 5.0–7.1 på den native motoren.</string>
+    <string name="vm_root_chainsdd_unavailable">ChainsDD Superuser er tilgjengelig for Android 1.5–4.2 på den universelle motoren med oversettelse slått på.</string>
+    <string name="vm_root_legacy_runner">Denne leverandøren krever en oppdatert runner (%1$s).</string>
+    <string name="vm_root_legacy_imported_blocked">Pakken er importert. Aktivering og installasjon av behandleren krever en oppdatert runner (%1$s).</string>
+    <string name="vm_root_legacy_pending">Pakken er importert. Lagre denne metoden og start VM-en helt på nytt for å installere behandleren.</string>
+    <string name="vm_root_legacy_waiting">Venter på at Android installerer rootbehandleren.</string>
+    <string name="vm_root_legacy_manager_installed">Behandleren er installert i VM-en. Kjør su -c id i VM-skallet for å bekrefte root.</string>
+    <string name="vm_root_legacy_setup_failed">Rootoppsettet mislyktes: %1$s</string>
+    <string name="vm_root_pick_apk">Velg root-APK</string>
+    <string name="vm_root_replace_apk">Erstatt root-APK</string>
+    <string name="vm_root_pick_zip">Velg installasjons-ZIP</string>
+    <string name="vm_root_replace_zip">Erstatt installasjons-ZIP</string>
+    <string name="vm_root_remove_package">Fjern rootpakke</string>
+    <string name="vm_root_importing">Importerer rootpakke… Stopp alle VM-er først.</string>
+    <string name="vm_root_imported">Rootpakken er klar. Lagre denne metoden, og start deretter VM-en.</string>
+    <string name="vm_root_shell_hint">Skriv en kommando som skal kjøres i VM-en.</string>
+</resources>

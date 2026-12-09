@@ -262,3 +262,145 @@ See `docs/vulkan-bridge.md`. Summary (2026-12-01):
 * `VulkanBridge`: the 32-bit driver only from API 26 (`MIN_API_32`), `bitsFor()` and its unit test.
 * `tests/run-desktop.sh --m32`: guest driver + test app as 32-bit programs against the 64-bit host: ALL PASS. Not run: the arm32 build (no ARM host here), anything on a phone or with Android's 32-bit loader.
 
+
+## 2026-12-06: animation flicker (old / new frame alternating) - layouts named to the phone's driver by fills and copy-backs
+* Suspected cause, found by reading (NOT confirmed on a phone): `ahbrec.layout` is moved by every RECORDED barrier, but the phone's image is only where the SUBMITTED work left it.
+  With a frame recorded before the one before it ran (animations), (1) `ahb_refresh` -> `ahb_upload_ex` always left the image in SHADER_READ_ONLY, and (2) `ahb_download_device` read it in the recorded
+  layout: both told the phone's driver a layout the image was not in (undefined behaviour: stale / half-decompressed pixels, a texture or window flickering between the old and the new picture).
+* `guest.c`: `ahbrec.xlayout` = layout as of the submitted command buffers (barriers are queued per command buffer, `cbt_add`, applied in `ahb_submitted` in submission order). A refill leaves the image
+  in `xlayout` (SHADER_READ_ONLY only at the bind, or when `xlayout` is a layout the host cannot take: logged), a copy-back reads in `xlayout`. Logs (first few): `window buffer WxH copied back in layout A
+  (the layout recorded so far is B)` and `texture hardware buffer ... left in SHADER_READ_ONLY`. If these appear while the flicker happens, the cause is confirmed.
+* Test: `e2e.c` (after "a texture somebody else writes"): recorded vs submitted layout, refill with the next frame only recorded / with the image in TRANSFER_SRC. Needs `aemu_vk_test_ahb_layouts`
+  (desktop builds only: the shipped drivers' export set is unchanged). Fails if `ahb_io_layout` returns the recorded layout. `run-desktop.sh` passes (lavapipe), also under ASan + UBSan.
+* Not changed: producers are still never refilled from the buffer after the bind; no hook for render-pass layout transitions (initial / final layout), which neither `layout` nor `xlayout` sees.
+* Rebuilt: arm64, x86_64, arm32, x86 guest drivers (same imports / exports as the build from the unpatched source). The host (`libaemuvk.so`) is untouched. Not run on a phone.
+
+
+## 2026-12-06 (second entry): the flicker is the texture refill racing the writer (log sduz9c, video aemu-20261206-112517)
+* Video: a screen of an animation (blurred dialog) that shows a repeating run of five pictures whose panel offset and dimming jump back and forth (the panel's top edge at about 35, 48, 48, 42, 65 on a 285 px high thumbnail,
+  instead of a steady motion), and long stretches of one old picture - frames shown out of order, not a layout glitch. The log (the build with `ahbtrace`) shows the layout fix of the entry
+  above was not the cause: every copy-back reads `layout 2 (recorded 2)`, every `submit marks img X dirty` is followed by its `copy-back img X`, the SurfaceFlinger output buffers (7b, ba, c3)
+  are written in strict rotation. What moves in lockstep are four CPU-writable RGBX textures (`usage 0x933`, 79 / b8 / c1 / c5): each is `REFILL`ed about once per frame, `count N+1 seen N`.
+* Cause (read from `gralloc_wrap.c` `w_lock`): the gralloc's write count (`meta_note.pad[0]`) is bumped when a writer LOCKS the buffer for writing - before it has drawn a pixel - and `w_unlock`
+  bumps nothing. `ahb_refresh` (before every `vkQueueSubmit`, for EVERY bound texture) filled the image when the count moved and recorded the new count as `seen`. A submit that lands inside
+  the writer's draw (SurfaceFlinger's frame for any other layer, any frame, 90-144 per second) therefore copied the buffer's OLD pixels (the ones from several frames ago, the buffer is one of
+  a rotation of four) and marked them current; the finished frame (unlock, queueBuffer) moves no count, so the compositor then sampled the old pixels. Whether a frame came out right or
+  several frames old depended on where the submit fell: old / new frames alternating. (The GL bridge reads the count when the buffer is bound as a texture, i.e. after the writer has queued it.)
+* `guest.c`: a fill now keeps a hash of the pixels it sent (`ahbrec.sig`, taken from the tight copy in the message; `ahb_hash`: four multiply chains, whole rows, every n-th row beyond 4 MB, the
+  padding of a row never counts) and a deadline `watch_until` (1 s). `ahb_refresh` still fills on a moved count, and in addition, for textures filled in the last second, hashes the live buffer
+  and fills again when it differs from what the last fill sent (`REFILL (pixels moved behind the count)` in the trace, `texture hardware buffer WxH: pixels changed after the fill although the write
+  count did not` in the log, first 12). Measured on a desktop: ~50 us per MB hashed, at most ~4 MB (about 0.1 ms for 540x960, 0.3 ms for 1080x2400) per texture per submit, only inside the window.
+  `ahbtrace`: the `skipped (producer)` lines are gone (they used up the 80 lines a second and hid the submit / copy-back lines in the last log).
+* Test: `e2e.c` "a texture whose writer LOCKED it before the pixels did" (count moves, submit fills the old pixels, pixels change without a count, next submit must show them): fails on the
+  old driver (`the image kept the pixels of the premature fill`), passes now. `run-desktop.sh` 1278 / 2152 / 1316 checks, 0 failed, also with `--asan` (lavapipe, Mesa 25.2.8).
+* Rebuilt: arm64, x86_64, arm32, x86 guest drivers (`build-guest-zig.sh all`, zig 0.17.1; the unmodified source reproduced all four shipped binaries byte for byte first; dynamic symbol
+  sets identical to the shipped ones). The host (`libaemuvk.so`) is untouched. NOT run on a phone.
+* Not covered: a writer that takes longer than a second from lock to unlock (the texture stays as it was until the next lock); a writer that changes pixels outside every sampled row of a buffer
+  bigger than 4 MB. The exact fix would be a second count bump at `w_unlock` (and "locked" state in the count), which means rebuilding `gralloc.default.so` of every Android 17 engine; not done.
+
+
+## 2026-12-06 (third entry): the write count moves again at unlock - gralloc rebuilt for every engine
+* `native/grallocwrap/gralloc_wrap.c`: `w_lock` for writing still adds 1 to `meta_note.pad[0]` and now also sets `NOTE_LOCKED` (bit 63, `note.h`) for as long as the lock is open; `w_unlock` clears the bit and adds 1 again, only when it was set
+  (unlocking a read lock moves nothing). The count therefore moves once when a writer starts and once when it has finished, so a texture fill that landed inside the writer's draw (the case of the entry above)
+  is repeated at the next submit, from the finished pixels, without the hash. The adds are atomic (the driver's own copy-back bump, `note_ctr_inc`, adds to the same word). Readers only compare the value with the one they saw (`guest.c`, `glbridge/guest.c`, host `gen`): none needed a change.
+  The 1 s hash in `guest.c` stays: it still covers a writer that never goes through this gralloc's lock / unlock (the Vulkan driver's own copy-backs, `lock_ycbcr`, which takes the wrapped module's lock directly).
+* Test: `native/grallocwrap/test_count.c` (desktop, includes `gralloc_wrap.c` with a fake wrapped module): lock / unlock / read lock / unlock without lock / failed lock / foreign handle / null handle / the driver's bump inside a lock / 4 threads; ALL PASS (also with UBSan).
+* Rebuilt with zig 0.17.1 (`native/grallocwrap/build-zig.sh`, no NDK; the 32-bit builds carry their own division helpers, `rt32.c`): arm64 of n64-23, 26-31, 33-37; arm32 of n64-23, 26-31; x86-64 of common-x86_64 and n64-30/x86_64; all with `-DAEMU_META`, 6.0 also `-DNOTE_FB_USAGE -DREAL_DIR=/system` as `build23.sh`.
+  Imports are the same set as the shipped n64-28 build (pthread_mutex_lock/unlock, getpid, socket, connect, close, write, read, dlopen, dlsym, malloc, memcpy, free, open), no atomic / compiler helpers (inline ldaxr / ldrexd / lock-prefixed on arm64 / arm32 / x86-64), export `HMI`, soname `gralloc.default.so`.
+  n64-36 and n64-37 are still byte-identical (`Gralloc5On16Test`).
+* The shipped n64-31...37 arm64 builds (6928 bytes) were older than the source: they had no `lock_ycbcr` failure log (`/data/misc/cameraserver/ycbcr.log`, import `open`); the rebuilt ones have it, like the shipped 26-30 ones.
+* NOT run on a phone / with bionic. NOT byte-reproduced: the shipped binaries come from the NDK's clang, these from zig's (sizes differ).
+
+
+## 2026-12-06 (fourth entry): the flicker is SurfaceFlinger's Vulkan textures reading frames that are still on the host (log sduz9c, videos 114021 / 130402)
+* Video 130402 (after the entries above): home screen and app drawer alternate every other frame while the drawer slides up - old and new pictures, not a layout glitch.
+* Cause (read from `glbridge/guest.c` `bridge_swap`, `glbridge/host.c` `buf_read`, `grallocwrap/gralloc_wrap.c` `w_lock` / `gpu_fetch`): a program that draws through the GL bridge does NOT write its frame into the
+  gralloc buffer's memory. `bridge_swap` counts `meta_note.pad[1]` up and sends `OP_SWAP_BUF`: the frame stays in the host's buffer of that number. The guest's memory is brought up to date only when somebody LOCKS the
+  buffer (`w_lock` -> `gpu_fetch` -> `OP_BUF_READ`; the host answers once per frame). SurfaceFlinger's old RenderEngine (GL bridge) binds the host's own buffer and never needed that; SkiaVk (this log: "Threaded RenderEngine with
+  SkiaVk Backend") reads the memory through `ahb_upload_ex`, which never fetched. It saw the frame that some other lock happened to fetch last (and the write count moves only for those locks): old and new frames alternating.
+  This also explains why the three earlier entries (layouts, count race, count at unlock) left the symptom: they fixed real races on the count, but the pixels were not in the memory to begin with.
+* `guest.c`: `ahb_frame()` reads `pad[1]`; `ahb_host_fetch()` asks the GL host for the newest frame the way `gpu_fetch` does (own connection to /dev/socket/aemu_gl, 1 s poll, rows straight into the mapping, only RGBA / RGBX);
+  `ahb_upload_ex` fetches before it reads the count (`ahbrec.seen_frame`); `ahb_refresh` fills a texture when `pad[1]` moved, not only when the write count did. A failed / broken-off fetch is not marked seen: retried at the next submit.
+  Log: `texture hardware buffer WxH: frame N fetched from the GL host` (first 8), `no GL host at ...` (twice); `ahbtrace` says `REFILL (new GL frame)`.
+* Rebuilt: arm64, x86_64, arm32, x86 guest drivers (`build-guest-zig.sh all`, zig 0.17.1). Imports identical to the previous build (poll / read / send / socket / connect / close / getpid were already imported). `guest.c` also compiles clean with gcc in the desktop-test configuration.
+* NOT run: `tests/run-desktop.sh` (no lavapipe / glslang here) and nothing on a phone. If the flicker stays, send a log with `ahbtrace` on: a `REFILL (new GL frame)` line per app frame means the fetch is running; none means the textures are not GL-bridge frames and the cause is elsewhere.
+
+
+## 2026-12-06 (fifth entry): the fourth entry's fetch stalled SurfaceFlinger - the GL-frame fetch no longer holds the driver's lock (videos 132746 / 132845)
+* Videos 132746 and 132845 (built with the fourth entry): lock screen, then black with only the status bar; later a "Pixel Launcher isn't responding" dialog and a blank launcher. Worse than the
+  alternating frames of 130402, and not a flicker: a stall. (No log came with them; what follows is read from the code and reproduced on the desktop.)
+* Cause: `ahb_refresh` called `ahb_host_fetch` for every texture whose GL frame number moved, inside `vkQueueSubmit`, WITH `G.mu` HELD, and each call is a synchronous round trip to the GL host
+  (`OP_BUF_READ`: the host waits up to 250 ms for a frame that is on its way, up to 200 ms for the GPU, reads the frame back on the phone's GPU and sends it) with a 1 s poll on the guest side.
+  Android 18 SurfaceFlinger composes through Vulkan only, so every layer of every frame is such a texture: its submits stopped for tens of ms (or far more) a frame, every other thread of the
+  process waited on the same lock, apps could not dequeue buffers (the launcher ANR). Reproduced: `tests/e2e.c` "a texture whose buffer the program drew through the GL bridge" - with a GL host
+  that takes 250 ms to answer, another thread's driver call waited 249 ms (699 ms for a 700 ms host) on the old driver.
+* Fix (`guest.c`): `ahb_refresh` is now three steps - (1) under `G.mu`, collect the textures with a newer GL frame (at most `AHB_FETCH_MAX` = 6 per submit) and their buffer ids; (2) release `G.mu`
+  and fetch (`ahb_gl_fetch`: own mutex for the one GL connection, answer read into a private buffer, wait for the answer at most 300 ms - the connection is dropped on a late answer, as a late
+  answer would be read as the next one's); (3) take `G.mu` again, find each texture by image id (it may be gone), copy the rows into its buffer, fill. A fetch that took more than 12 ms keeps
+  that texture from being fetched again for as long as it took (at most half the time goes into fetching), a failed one for 200 ms; while it waits the image keeps the previous frame. The bind
+  still fetches under the lock (once per new buffer; `ahb_host_fetch` is now a thin wrapper of the same function). New counters: the `perf` line has `GL frames fetched N x ms (MB)`, and the first
+  slow ones are logged (`GL frame fetch for a WxH texture took N ms`).
+* Test: `e2e.c` has a stand-in for the GL host (`glh_*`; the driver is built with `-DAEMU_GL_SOCKET=<out>/aemu_gl` in `run-desktop.sh`): frame fetched and filled once per frame (no second request),
+  another thread not held up while the host takes 250 ms, a host that answers after 700 ms gives up in bounded time and the picture stays. Fails on the old driver (3 checks), passes on the new one;
+  whole suite 1371 / 2207 / 1374 checks, 0 failed, also with `--asan` (`ASAN_OPTIONS=detect_leaks=0`). Lavapipe, Mesa 25.x.
+* Rebuilt: arm64, x86_64, arm32, x86 guest drivers (zig 0.17.1; the unmodified source reproduced the shipped arm64 driver byte for byte first; imports and exports of all four identical to before).
+  The host (`libaemuvk.so`) and the GL host are untouched. NOT run on a phone.
+* What to look for in the next log: the `perf` line's `GL frames fetched N x M ms`: M / 3000 is the share of time spent fetching. If it is large (the readback of a frame on the phone's GPU is the
+  real cost), the fix is to stop copying GL-bridge frames at all: import the GL host's own AHardwareBuffer of that buffer id into the Vulkan host (zero copy) - a host-side change, not done.
+  If frames still alternate while `GL frame fetch ... took` lines appear, the backoff is showing stale frames: raise `AHB_FETCH_SLOW_NS`.
+
+## 2026-12-06 (later): Graphite draws into hardware-buffer images without barriers (Android 18 SurfaceFlinger flicker, log sduz9c)
+* Symptom: only on the Graphite path (Ganesh Vulkan is fine on the same Android 18 image). The video (498 frames) shows a repeating cycle of 3-5 distinct pictures - the shade panel with and without its
+  tiles, once with no panel at all - i.e. old pictures coming back, not one animation. SurfaceFlinger's output buffers were copied back in strict rotation, so the copy-back itself was not the problem:
+  whether a frame was copied back at all was.
+* Cause (read in AOSP 17 `libs/renderengine/skia/GraphiteVkRenderEngine.cpp` and Skia `graphite/vk/VulkanTexture.cpp`, `VulkanResourceProvider.cpp`): the driver learned "the GPU wrote this hardware-buffer
+  image" (-> dirty -> copy-back at the next fence wait / semaphore export) and the image's layout ONLY from `vkCmdPipelineBarrier`. Ganesh puts a barrier around every use of an imported buffer. Graphite keeps
+  the layout of a wrapped texture across frames and emits no barrier while it does not change, draws into it through a render pass whose initialLayout / finalLayout carry the transition, and
+  snapshots (blur) through copies / blits. Such a frame never marked the image dirty: the gralloc buffer kept the frame before.
+* Fix (`guest.c`, custom entry points that call the generated ones): `vkCmdBeginRenderPass` marks every hardware-buffer image among the framebuffer's attachments written and applies the render pass's initial /
+  final layouts to the tracked layout (`vkCreateImageView` / `vkCreateFramebuffer` / `vkCreateRenderPass` and their destroys keep small id tables; only views of hardware-buffer images are kept);
+  `vkCmdCopyImage` / `BlitImage` / `ResolveImage` / `CopyBufferToImage` / `ClearColorImage` mark the destination written; `vkBeginCommandBuffer` / `vkResetCommandBuffer` drop what an earlier, never
+  submitted recording of that handle left in the per-command-buffer lists (Graphite resets a pool and re-records the same handles every frame).
+* Not covered: `vkCmdBeginRenderPass2` / dynamic rendering (neither is offered), writes by compute shaders or `vkCmdCopyBuffer`-style storage-image writes (no case seen).
+* Test: `e2e.c` `ahb_nobarrier_case`: a window buffer drawn by a clear, a render pass, a copy, and after an abandoned recording, each WITHOUT a barrier. Fails on the old driver (4 checks: every such frame keeps
+  the frame before), passes on the new one. Suite 1418 / 2254 / 1421 checks, 0 failed, also with `--asan`. Lavapipe, Mesa 25.x.
+* Rebuilt: arm64, x86_64, arm32, x86 guest drivers (zig 0.17.1); imports and exports identical to the shipped ones. Host untouched. NOT run on a phone.
+* What to look for in the next log: `hardware buffer image WxH is written by the GPU (render pass|clear|copy|blit...)` lines (first 12) show which Graphite paths were the ones that were missed. If frames still
+  alternate, the next suspect is the 3x copy-back rate (perf line: copy-backs vs submits) and compute / storage-image writes.
+
+## 2026-12-07: the barrier-free-write fix did not remove the flicker (log sduz9c, video 010113); content trace added
+* New video (438 frames): a clean cycle of 5 pictures (A B C D E, repeating) - four current ones (clock 1:01, shade at different animation steps) and one OLD one (clock 1:00, blurred backdrop, no shade
+  content) - so one picture in every five is a full frame about a minute old. Before the fix the cycle was 3-ish pictures.
+* In the log the new driver ran (the barrier-free paths are in), and the five-slot ring of 720x1280 layer textures behaves: each slot is written once per round and refilled once per round, counts equal
+  because it is a round robin, no skipped copy-backs ("drawn but not copied back" never logged), SurfaceFlinger's three output buffers (0x1b00) copied back in layout 2 in rotation. So the staleness is
+  not visible in the count / dirty / layout bookkeeping. NOT found yet.
+* Added `hashtrace` lines (guest.c, `ahb_hash_trace`): every bind / refill (hash of the pixels sent to the phone) and every copy-back (hash of the pixels read back), up to 400 a second, with a ms clock.
+  The same picture has the same hash in every program: match a writer's copy-back with SurfaceFlinger's refill of the same buffer, and look at SurfaceFlinger's own copy-backs (the frames that go to the
+  screen): a hash that repeats after tens of seconds is the old picture, and the stage where it first appears says which part is stale (writer not drawing / copy-back / refill / SF output).
+
+## 2026-12-07 (hashtrace log 011258): a consumer's import of a window buffer copied its stale pixels back over the producer's frame
+* hashtrace of the flicker stretch: SurfaceFlinger's own output (the frames that go to the screen) was `98888 98888 ...` - every 5th composed frame a different picture, each one right after a
+  copy-back of image 22a7. The 5 slots of that window's ring: four copy back one picture, 22a7 another, and 22a7's copy-back hash was IDENTICAL to its fill hash at every one of its 49 copy-backs (count
+  rising, layout 5 = SHADER_READ_ONLY: it was only sampled). The picture (687f..) was the one image `a` had copied back into the same buffer minutes earlier.
+* Cause: `producer` is taken from the buffer's usage (GPU_COLOR) or the image's COLOR_ATTACHMENT usage, and Graphite makes the images it imports renderable - so SurfaceFlinger's import of an application's window
+  buffer counted as a window buffer, and `vkCmdPipelineBarrier` marked every barrier on a window buffer as "written" (dirty). Each SF submit that sampled the buffer copied the image back - which still held
+  what it was filled with - over the buffer, undoing the application's newer frame. Ganesh imported layer buffers sampled-only, so it never got there.
+* Fix (guest.c): (1) a barrier marks an image written only when it says so: a write access in its source mask, or an old / new layout that is a write layout (TRANSFER_DST, COLOR_ATTACHMENT, GENERAL); an acquire from
+  the foreign queue into SHADER_READ_ONLY is not one. (2) A copy-back whose pixels (every row hashed) equal what the image and the buffer last agreed on (`last`: the last fill, or the last copy-back) is
+  not written: nothing was drawn since, and writing it can only destroy a newer frame. Covers every other way an image can come to be called written without having been.
+* Tests: `e2e.c` `ahb_consumer_case` (a window-usage import, the buffer overwritten by "another program", then only an acquire barrier - and a barrier with a write access but no change): both fail on the old
+  rules, pass now. Suites 1438 / 2274 / 1441 checks, 0 failed. LeakSanitizer reports 12 bytes in `tests/robust.c recv_reply` (test code, also in the tree before this change).
+* `hashtrace` stays in (400 lines / s): `copyskip` lines are the copy-backs that were not written - if the flicker is gone and `copyskip` shows the slot above, this was it.
+
+## 2026-12-07 (log 082418): SurfaceFlinger's imports of window buffers were never filled again - five ring slots frozen at their bind-time pictures
+* hashtrace: SurfaceFlinger's output was `RSTUQ RSTUQ ...` (then `VWXYZ ...`), an exact 5-picture loop, while the application's five ring slots (850 86c 89b 8ac 8c3) had settled on ONE picture and
+  SurfaceFlinger logged no `refill` at all in that stretch. The screen: the shade animation looping through five old frames, then frozen (launcher ANR: no input handled, the log's other half).
+* Cause: `ahb_refresh` skips every image with `producer` set (it is the writer, nothing to fill), and `producer` was set at the import from the buffer's usage (GPU_COLOR_OUTPUT) or the image's
+  usage (COLOR_ATTACHMENT). Window buffers have both, in every program - and Graphite imports every layer buffer it samples as a renderable image. So SurfaceFlinger's import of an application's window
+  buffer was a "producer": filled once at the import, never again. Each slot of the ring kept the picture it held when SurfaceFlinger first met it. (Ganesh imported layers sampled-only; the
+  usage alone could not tell them apart. The barrier rule fixed earlier hid half of this: the stale image used to be copied back over the frame as well.)
+* Fix (guest.c): an import is NOT a producer. The first write the GPU is seen to make makes it one: a barrier with a write access / into or out of a write layout, a render pass attachment, a copy /
+  blit / resolve / clear destination (`ahb_cmd_writes`, the barrier hook). A consumer's import is refilled whenever the buffer's write count moves, like any texture.
+* Test: `ahb_consumer_refresh_case` (window usage + COLOR_ATTACHMENT import, the application writes three frames, the consumer only samples): failed on the old driver (3 checks), passes now. Suites
+  1441 / 1479 / 1482 / 2315 checks, 0 failed, also with --asan.
+* Look for in the next log: `hashtrace refill` lines for the ring of 720x1280 windows in SurfaceFlinger (one per application frame), and SurfaceFlinger's output no longer repeating a 5-cycle.

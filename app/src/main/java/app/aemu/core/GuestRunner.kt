@@ -27,6 +27,8 @@ class GuestRunner(
     /** set by the VM at start from [BinderGuard]: preload the binder guard into every guest program of this boot */
     @Volatile var guardArmed = false
     var sdcardHost: File? = null
+    @Volatile internal var chainsDdSu: File? = null
+    @Volatile internal var superSuQemu = false
     /** user's extra qemu options from firmware settings: KEY=VALUE tokens become env vars, the rest go to qemu */
     var userQemuArgs: String = ""
 
@@ -49,13 +51,10 @@ class GuestRunner(
     val kernel: Kernel64 get() = Kernel64.forApi(img.api)
     val qemu: File get() = paths.nativeBin(
         if (engine == Engine.N64) kernel.runner
-        // x86-32: one translator (libqemu_kk_i386.so); the 2.x mmap-base fallback is an ARM linker workaround, it has no x86 build
+        // x86-32: one translator (libqemu_aemuplus_x86.so)
         else if (arch != GuestArch.ARM) arch.translator(engine)
-        // pre-1.0 images only: the translator with read-implies-exec (see LegacyFirmware.PRE_RELEASE_TRANSLATOR)
-        else if (LegacyFirmware.isPreRelease(img.release) && paths.nativeBin(LegacyFirmware.PRE_RELEASE_TRANSLATOR).canExecute()) LegacyFirmware.PRE_RELEASE_TRANSLATOR
-        // Android 1.0 / 1.1: the translator whose fb0 reports a second page (see LegacyFirmware.API1_TRANSLATOR)
-        else if (img.api in 1..2 && engine == Engine.KK && paths.nativeBin(LegacyFirmware.API1_TRANSLATOR).canExecute()) LegacyFirmware.API1_TRANSLATOR
-        else if (QemuFallback.enabled(paths) && paths.nativeBin(engine.qemuXperiaPlay).canExecute()) engine.qemuXperiaPlay else engine.qemu)
+        // ARM on the universal / 2.x engines: one translator for every release, 0.9 to 7.x (see ARM_TRANSLATOR)
+        else ARM_TRANSLATOR)
     val runner: File get() = paths.nativeBin(engine.runner)
 
     fun cmdline(argv: List<String>, propsFile: File? = null): List<String> {
@@ -68,7 +67,7 @@ class GuestRunner(
             cmd += runner.absolutePath; cmd += props.absolutePath; cmd += "30"
         }
         // (native32 runs the guest's ARM code directly on an AArch32-capable phone; an x86 guest is always translated)
-        if (arch == GuestArch.ARM && img.settings.native32 && CpuInfo.hasAArch32) {
+        if (usesDirectNative32(img)) {
             cmd += host
             cmd += argv.drop(1)
             return cmd
@@ -205,6 +204,10 @@ class GuestRunner(
         // only. LD_PRELOAD of a 32-bit library into a 64-bit program is a fatal linker error, and QEMU_SET_ENV is only
         // read by qemu-arm anyway. (run64.c do_exec drops it again when a 32-bit program starts a 64-bit one.)
         // (libaemuxattr.so is an ARM library: never for a firmware of another architecture, whose translator forwards the calls itself)
+        // Fixed for AEmulator Plus (2026-12-08): this condition also said "engine != Engine.N64", but env64 only runs for the native
+        // engine, so it was never true and no 32-bit program got the preload: Chrome's app zygote (chrome_zygote, forked from
+        // zygote_secondary under libqemu_arm.so) died on "Unable to getfilecon on /data/user_de: Function not implemented" and Chrome
+        // then crashed after "Got error connecting to zygote".
         val xattrTarget = !arch.foreign && (isPure32Tree(paths.root) || (has32BitSide(paths.root) && isGuestElf32(paths.root, program)))
         if (xattrTarget && File(paths.root, xattrPath.removePrefix("/")).isFile &&
             program?.substringAfterLast('/') != "installd") {
@@ -255,6 +258,8 @@ class GuestRunner(
         e["ANDROID_ASSETS"] = img.exports["ANDROID_ASSETS"] ?: "/system/app"
         e["EXTERNAL_STORAGE"] = img.exports["EXTERNAL_STORAGE"] ?: img.sdcardPath
         if (jamVm) e[LegacyFirmware.VM_ENV] = LegacyFirmware.VM_JAM
+        // The behaviours of the former binary-patched translator builds, each in the circumstances its build was used in (see TranslatorModes)
+        if (arch == GuestArch.ARM) e.putAll(TranslatorModes.forArm(engine, img.api, img.release, QemuFallback.enabled(paths)))
         e["ASEC_MOUNTPOINT"] = img.exports["ASEC_MOUNTPOINT"] ?: "/mnt/asec"
         e["LOOP_MOUNTPOINT"] = img.exports["LOOP_MOUNTPOINT"] ?: "/mnt/obb"
         // Modified for AEmulator Plus (2026-11-06): jars the firmware's own libandroid_runtime registers classes from, but its init.rc leaves out (see BootClasspathRepair)
@@ -275,6 +280,8 @@ class GuestRunner(
         e["AEMU_RAM_KB"] = (guestRamMb(img.api, s.ramMb) * 1024L).toString()
         // Added for AEmulator Plus (2026-11-19): size of the disk the guest reports; libaemushim takes the free space from the phone
         if (s.storageGb > 0) e["AEMU_STORAGE_BYTES"] = StorageSpoof.bytes(s.storageGb).toString()
+        // Added for AEmulator Plus (2026-12-07): the SD card's own size and the guest paths that are the card (libaemushim; the 64-bit engines read dev/.aemu-sdcard)
+        SdCardSpoof.config(s)?.let { e.putAll(SdCardSpoof.env(it, img)) }
         // Added for AEmulator Plus (2026-11-26): the fb0 buffer count libui expects from the gralloc (libaemushim's hw_get_module sets it when the gralloc left it 0)
         if (fbCountFromGralloc) e["AEMU_FB_BUFFERS"] = GrallocProbe.FB_BUFFERS.toString()
         // Added for AEmulator Plus (2026-11-19): libaemushim answers /proc/cpuinfo from the cpuinfo of the chip the VM reports,
@@ -318,8 +325,31 @@ class GuestRunner(
         if (noTcgOpt) e["DHD_NO_TCGOPT"] = "1"
         for (t in userTokens.filter(::isEnvToken)) e[t.substringBefore('=')] = t.substringAfter('=')
         e.putAll(extra)
-        if (arch != GuestArch.ARM) archFixups(e)
+        e.remove(LegacyRootPackage.CHAINSDD_ENV)
+        e.remove(LegacyRootPackage.SUPERSU_QEMU_ENV)
+        e.remove("GUEST_SUPERSU_DAEMON")
+        chainsDdSu?.let { e[LegacyRootPackage.CHAINSDD_ENV] = it.absolutePath }
+        if (superSuQemu) {
+            e[LegacyRootPackage.SUPERSU_QEMU_ENV] = paths.root.absolutePath
+            if (extra["AEMU64_SUPERSU_CONTEXT"] == "1") e["GUEST_SUPERSU_DAEMON"] = "1"
+        }
+        // (the native engine returned at the top: every guest here is started by libqemu_aemuplus_x86 / libqemu_aemuplus_arm, which read GUEST_<X>)
+        archFixups(e)
         return e
+    }
+
+    internal fun shellEnv(): Map<String, String> {
+        val id = "2000"
+        return env(mapOf(
+            "HOME" to "/data/local/tmp",
+            "TERM" to "dumb",
+            "DHD_UID" to id,
+            "DHD_GID" to id,
+            "GUEST_UID" to id,
+            "GUEST_GID" to id,
+            "GUEST_EUID" to id,
+            "GUEST_EGID" to id,
+        ))
     }
 
     /**
@@ -332,7 +362,7 @@ class GuestRunner(
     private fun archFixups(e: MutableMap<String, String>) {
         if (!arch.supportsNoSmc) { e.remove("DHD_NO_SMC"); e.remove("GUEST_NO_SMC") }
         // The stand variables (binder socket, framebuffer size, input socket, creds, owners, sdcard, net ports, uid/gid...)
-        // are named DHD_<X> for the ARM translators (libqemu_kk/gb), but libqemu_kk_i386.so (QEMU 8.2 + SENSES patches) only
+        // are named DHD_<X> for the ARM translators (libqemu_kk/gb), but libqemu_aemuplus_x86.so (QEMU 8.2 + SENSES patches) only
         // reads GUEST_<X>. With DHD_BINDER alone the x86 guest never gets a /dev/binder ("GUEST_BINDER не задан — открытие
         // отклонено" -> ENOENT): servicemanager, surfaceflinger and every other native service abort, zygote segfaults.
         // dhdrun keeps GUEST_* (it only strips DHD_*), and qemu hides GUEST_* from the guest's own environment.
@@ -367,6 +397,9 @@ class GuestRunner(
     }
 
     companion object {
+        internal fun usesDirectNative32(img: GuestImage): Boolean =
+            img.engine != Engine.N64 && img.arch == GuestArch.ARM && img.settings.native32 && CpuInfo.hasAArch32
+
         /** PATH for an interactive/adb shell: /system/bin and /system/xbin first (the firmware's /sbin-first PATH breaks pm/am) */
         fun shellPath(path: String?): String {
             val rest = (path ?: "").split(':').filter { it.isNotEmpty() && it != "/system/bin" && it != "/system/xbin" }

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_help">Aiuto</string>
+    <string name="sk_help_next">Avanti</string>
+    <string name="sk_help_done">Fine</string>
+    <string name="sk_help_skip">Salta</string>
+    <string name="sk_help_page">%1$d di %2$d</string>
+    <string name="sk_help_1_t">1. Aggiungi l\'immagine del telefono</string>
+    <string name="sk_help_1">Tocca \"Aggiungi nuovo PNG\" (in basso a destra) e scegli un\'immagine di un telefono. Funziona meglio un PNG con lo schermo trasparente. L\'app prova a trovare lo schermo da sola.</string>
+    <string name="sk_help_2_t">2. Adatta lo schermo</string>
+    <string name="sk_help_2">L\'area blu è dove viene mostrato lo schermo del sistema. Trascinala per spostarla e trascina un punto bianco d\'angolo per ridimensionarla. \"Trova schermo automaticamente\" nel menu ⋮ riprova.</string>
+    <string name="sk_help_3_t">3. Risoluzione e densità</string>
+    <string name="sk_help_3">Tocca \"Scegli risoluzione\" (in basso a sinistra) per impostare la dimensione dello schermo e i dpi del telefono nell\'immagine. L\'area blu mantiene quella forma mentre la ridimensioni. Lascia dpi vuoto per un valore automatico.</string>
+    <string name="sk_help_4_t">4. Tasti sull\'immagine</string>
+    <string name="sk_help_4">Menu ⋮ › \"Aggiungi un tasto fisico\": scegli Indietro, Home, un tasto di tastiera, tastierino o gamepad, oppure l\'interruttore S-Pen. Sotto lo schermo appare un riquadro giallo: trascinalo sul pulsante nell\'immagine e ridimensionalo. Toccare quel punto nella VM preme il tasto, e la sua finestra mobile non viene più mostrata. Tocca un riquadro per selezionarlo, poi usa \"Rimuovi tasto selezionato\" per eliminarlo.</string>
+    <string name="sk_help_5_t">5. LED, ritaglio e stile</string>
+    <string name="sk_help_5">Trascina il punto LED rosso dove si trova la luce di notifica del telefono. L\'icona dei cursori (in basso a destra) apre colori, angoli dello schermo, ritaglio della fotocamera e un\'immagine sovrapposta.</string>
+    <string name="sk_help_6_t">6. Seconda modalità di visualizzazione (facoltativa)</string>
+    <string name="sk_help_6">Menu ⋮ › \"Aggiungi una seconda modalità di visualizzazione\" dà alla skin un altro aspetto, per esempio con la tastiera scorrevole aperta o un pieghevole aperto. Passa tra Modalità 1 e Modalità 2 con i chip per modificarle, e aggiungi a ciascuna un tasto \"Cambia modalità di visualizzazione\" così la VM può alternarle. Tocca Salva quando hai finito. Questo aiuto è sempre dietro il ? in alto.</string>
+</resources>

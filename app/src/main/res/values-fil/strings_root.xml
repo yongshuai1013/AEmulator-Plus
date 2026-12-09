@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vm_root_method">Paraan ng root</string>
+    <string name="vm_root_none">Wala</string>
+    <string name="vm_root_none_sub">Walang napiling root provider.</string>
+    <string name="vm_root_magisk">Magisk</string>
+    <string name="vm_root_supersu">SuperSU</string>
+    <string name="vm_root_chainsdd">ChainsDD Superuser</string>
+    <string name="vm_root_restart">I-save at ganap na i-restart ang VM para mabago ang paraan ng root nito.</string>
+    <string name="vm_root_magisk_sub">Gumamit ng buong Magisk APK o compatible na fork.</string>
+    <string name="vm_root_supersu_sub">Gumamit ng SuperSU installer ZIP na may mga binary para sa guest na ito at ang manager APK.</string>
+    <string name="vm_root_chainsdd_sub">Gumamit ng ChainsDD Superuser installer ZIP na may katugmang su binary at manager APK.</string>
+    <string name="vm_root_magisk_unavailable">Kailangan ng Magisk ang ARM64 Android guest sa native engine.</string>
+    <string name="vm_root_supersu_unavailable">Kailangan ng SuperSU ang Android 4.3–4.4 sa universal engine o Android 5.0–7.1 sa native engine.</string>
+    <string name="vm_root_chainsdd_unavailable">Available ang ChainsDD Superuser para sa Android 1.5–4.2 sa universal engine na naka-enable ang translation.</string>
+    <string name="vm_root_legacy_runner">Kailangan ng provider na ito ng na-update na runner (%1$s).</string>
+    <string name="vm_root_legacy_imported_blocked">Na-import ang package. Kailangan ng na-update na runner (%1$s) para sa activation at pag-install ng manager.</string>
+    <string name="vm_root_legacy_pending">Na-import ang package. I-save ang paraang ito at ganap na i-restart ang VM para ma-install ang manager nito.</string>
+    <string name="vm_root_legacy_waiting">Hinihintay ang Android na i-install ang root manager.</string>
+    <string name="vm_root_legacy_manager_installed">Na-install ang manager sa VM. Patakbuhin ang su -c id sa shell ng VM para ma-verify ang root.</string>
+    <string name="vm_root_legacy_setup_failed">Nabigo ang setup ng root: %1$s</string>
+    <string name="vm_root_pick_apk">Pumili ng root APK</string>
+    <string name="vm_root_replace_apk">Palitan ang root APK</string>
+    <string name="vm_root_pick_zip">Pumili ng installer ZIP</string>
+    <string name="vm_root_replace_zip">Palitan ang installer ZIP</string>
+    <string name="vm_root_remove_package">Alisin ang root package</string>
+    <string name="vm_root_importing">Ini-import ang root package… Ihinto muna ang lahat ng VM.</string>
+    <string name="vm_root_imported">Handa na ang root package. I-save ang paraang ito, pagkatapos ay simulan ang VM.</string>
+    <string name="vm_root_shell_hint">Mag-type ng command na tatakbo sa VM.</string>
+</resources>

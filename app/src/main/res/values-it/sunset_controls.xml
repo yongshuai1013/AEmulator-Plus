@@ -49,4 +49,10 @@
     <string name="vi_spen_button">Pulsante S-Pen (Air Command)</string>
     <string name="vi_spen_sub">Registra nel guest un digitalizzatore S-Pen (sec_e-pen) accanto al touch screen e aggiunge due pulsanti alla barra di navigazione. Modalità S-Pen: finché è attiva, ogni tocco sullo schermo arriva al guest come S-Pen (tipo di strumento stilo, pressione, hover subito prima e dopo il contatto; un contatto alla volta, nessun multi-touch), e uno stilo host fa anch’esso hover e il suo tasto laterale funziona. Pulsante S-Pen: un tocco preme e rilascia il tasto laterale della penna durante l’hover, il che apre Air Command su un firmware Samsung che lo ha. Richiede Android 4.0 o successivo e un riavvio completo della VM.</string>
     <string name="vi_spen_toggle">Modalità S-Pen</string>
+    <string name="m_scale_1x_on">Usa dimensione pixel 1×</string>
+    <string name="m_scale_1x_off">Adatta lo schermo alla finestra</string>
+    <string name="vi_xperia_play">Slitta e gamepad Xperia Play</string>
+    <string name="vi_xperia_play_sub">Registra l\'interruttore della slitta dell\'Xperia Play nel sistema e aggiunge alla barra di navigazione un pulsante che fa uscire e rientrare il tastierino. Quando è fuori, un gamepad mobile (croce direzionale, Croce, Cerchio, Quadrato, Triangolo, L, R, Start, Select, Menu, Play) invia i suoi tasti al sistema, e il firmware vede la slitta aperta (il blocco tasti viene aggirato). I touchpad analogici non sono emulati. Solo per una macchina R800 (R800i, R800a, R800at, R800x); richiede un riavvio completo della VM.</string>
+    <string name="vi_xperia_play_toggle">Fai uscire il gamepad Xperia Play</string>
+    <string name="vi_xperia_play_title">Xperia Play</string>
 </resources>

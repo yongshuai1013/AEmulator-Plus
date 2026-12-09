@@ -31,4 +31,13 @@
     <string name="vmf_bad_name">その名前は使用できません。</string>
     <string name="vmf_exists">その名前の項目はすでに存在します。</string>
     <string name="vmf_no_space">空き容量が足りません。</string>
+    <string name="vmf_add_from_device">端末からファイルを追加</string>
+    <string name="vmf_replace_from_device">端末のファイルで置き換え</string>
+    <string name="vmf_replace_confirm_title">ファイルを置き換えますか？</string>
+    <string name="vmf_replace_confirm">VM 内の「%1$s」を端末の「%2$s」で置き換えますか？古い内容は失われます。</string>
+    <string name="vmf_working_add">追加中…</string>
+    <string name="vmf_working_replace">置き換え中…</string>
+    <string name="vmf_result_added">追加: %1$d。既に使われていた名前には番号が付きました。</string>
+    <string name="vmf_result_replaced">「%1$s」を置き換えました。</string>
+    <string name="vmf_replace_not_file">置き換えられるのは通常のファイルのみです。</string>
 </resources>

@@ -18,20 +18,22 @@ class WifiNeighborsTest {
         for (bars in 1..4) assertEquals(bars, (WifiEmu.rssiFor(bars) + 100) * 4 / 45)
     }
 
-    @Test fun neighboursAreStableLockedAndParseable() {
-        val a = WifiEmu.neighbors("Home")
-        assertEquals(a, WifiEmu.neighbors("Home"))
-        assertTrue(a.size in 4..5)
-        for (line in a) {
-            val f = line.split('|')
-            assertEquals(5, f.size)
-            assertTrue(f[2].contains("WPA2"))                                // never joinable
-            assertTrue(f[3].toInt() < WifiEmu.rssiFor(4))                     // weaker than ours
-            assertTrue(f[4].toInt() in 2400..5900)
-        }
-        // survives the properties file (newline separated) intact
-        assertEquals(a.joinToString("\n"), props(VmSettings(wifiSsid = "Home")).getProperty("neighbors"))
-        assertFalse(props(VmSettings(wifiNeighbors = false)).containsKey("neighbors"))
-        assertTrue(WifiEmu.neighbors("TP-Link_3F2A").none { it.startsWith("TP-Link_3F2A|") })
+    @Test fun extraNetworksAreFormattedAndFiltered() {
+        val extra1 = WifiNetworkDef("NeighborNet", "secret1234", signal = 3, security = WifiSecurity.WPA2)
+        val extraDup = WifiNetworkDef("NeighborNet", "secret1234") // duplicate SSID
+        val extraInvalidSec = WifiNetworkDef("ShortPassNet", "short", security = WifiSecurity.WPA2) // short password
+        val s = VmSettings(wifiSsid = "Home", wifiExtra = listOf(extra1, extraDup, extraInvalidSec))
+
+        val usable = WifiEmu.usableExtras(s)
+        assertEquals(1, usable.size)
+        assertEquals("NeighborNet", usable[0].ssid)
+
+        val p = props(s)
+        assertTrue(p.containsKey("extras"))
+        val extrasLine = p.getProperty("extras")!!
+        assertTrue(extrasLine.contains(WifiEmu.bssid("NeighborNet")))
+        assertTrue(extrasLine.contains("-63")) // rssi for signal 3
+
+        assertFalse(props(VmSettings(wifiExtra = emptyList())).containsKey("extras"))
     }
 }

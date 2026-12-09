@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">Sjálfgefið</string>
+    <string name="vs_battery_spoof">Rafhlaða</string>
+    <string name="vs_battery_spoof_sub">Það sem gestinum er sagt um rafhlöðuna sína. Hleðslustaða og hleðsluástand fylgja áfram símanum. Autt = sjálfgefið. Tekur gildi eftir fulla endurræsingu sýndarvélarinnar.</string>
+    <string name="vs_battery_tech">Tækni</string>
+    <string name="vs_battery_capacity">Rýmd</string>
+    <string name="vs_battery_voltage">Spenna</string>
+    <string name="vs_battery_temp">Hitastig</string>
+    <string name="vs_battery_cycles">Hleðslulotur</string>
+    <string name="vs_battery_spoof_note">Rýmdin fer í sysfs-skrár rafhlöðunnar (charge_full_design og þess háttar). Forrit sem lesa orkusnið framework í staðinn sýna áfram tölu fastbúnaðarins sjálfs.</string>
+    <string name="vs_screen_size">Skjástærð (ská)</string>
+    <string name="vs_screen_size_sub">Stillir fjölda díla á tommu sem skjárinn gefur upp, út frá upplausninni. Breytir ekki upplausninni eða stillingunni Þéttleiki. Krefst endurbyggðs skjásafns vélarinnar. Tekur gildi eftir fulla endurræsingu sýndarvélarinnar.</string>
+    <string name="vs_hdr">HDR-stuðningur</string>
+    <string name="vs_hdr_none">Ekkert</string>
+    <string name="vs_hdr_sub">HDR-gerðirnar sem skjárinn segist styðja. Aðeins yfirlýsingin: ekkert er tónvarpað. Krefst endurbyggðs skjásafns vélarinnar.</string>
+    <string name="vs_hdr_old">HDR er gefið upp frá Android 7.0.</string>
+    <string name="vs_spoof_treble">Falsa Project Treble</string>
+    <string name="vs_spoof_treble_sub">Forrit sjá Treble-tæki með VNDK-útgáfu. Beitt eftir ræsingu; ekkert er í raun aðskilið í vendor-disksneið.</string>
+    <string name="vs_spoof_sar">Falsa system-as-root</string>
+    <string name="vs_spoof_sar_sub">Forrit sjá system-as-root uppsetningu. Ekkert er endurmontað.</string>
+</resources>

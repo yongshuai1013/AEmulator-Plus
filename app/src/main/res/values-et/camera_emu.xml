@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_camera_manager">Kaamerahaldur</string>
+    <string name="cm_title">Kaamerahaldur</string>
+    <string name="cm_tab_cameras">Kaamerad</string>
+    <string name="cm_tab_media">Meedia</string>
+    <string name="cm_tab_log">Logi</string>
+    <string name="cm_close">Sulge</string>
+    <string name="cm_note">Vali, mida iga külalise kaamera näitab. Kaamera teatab endiselt täpselt samu tehnilisi andmeid (foto ja eelvaate suurused, kaadrisagedus, suum, orientatsioon); ainult pilt tuleb mujalt ja skaleeritakse külalise küsitud suuruseni. Muudatused rakenduvad kohe, ka siis, kui kaamerarakendus on avatud.</string>
+    <string name="cm_no_cameras">Sellel külalisel pole veel hallatavat kaamerat. Käivita see sisselülitatud kaamera sättega ja telefonis oleva kaameraga.</string>
+    <string name="cm_camera_title">Kaamera %1$d · %2$s</string>
+    <string name="cm_rear">Tagumine</string>
+    <string name="cm_front">Esiküljel</string>
+    <string name="cm_reports">Teatab: fotod %1$s, eelvaade %2$s, %3$d kaadrit/s, andur pööratud %4$d°</string>
+    <string name="cm_streaming">Külaline kasutab praegu</string>
+    <string name="cm_source">Pilt tuleb</string>
+    <string name="cm_source_own">Selle enda telefonikaamerast</string>
+    <string name="cm_source_lens">Telefoni kaamera %1$d · %2$s · %3$s MP</string>
+    <string name="cm_source_image">Pilt: %1$s</string>
+    <string name="cm_source_video">Video: %1$s</string>
+    <string name="cm_source_pattern">Testmuster</string>
+    <string name="cm_source_missing">(puudub)</string>
+    <string name="cm_source_import">Lisa pilt või video…</string>
+    <string name="cm_swap">Vaheta esi- ja tagakaamera</string>
+    <string name="cm_reset">Lähtesta kõik</string>
+    <string name="cm_fit">Paigutus</string>
+    <string name="cm_fit_fill">Täida (kärbi)</string>
+    <string name="cm_fit_fit">Mahuta (mustad ribad)</string>
+    <string name="cm_rotation">Pööra pilti</string>
+    <string name="cm_mirror">Peegelda vasakult paremale</string>
+    <string name="cm_perm_note">Telefoni kaamera vajab kaamera luba.</string>
+    <string name="cm_grant">Anna luba</string>
+    <string name="cm_swapped_note">Teise telefonikaameraga või peegeldatud kaameraga tehtud fotod on eelvaatepildi suurused.</string>
+    <string name="cm_add_media">Lisa pilt või video</string>
+    <string name="cm_media_note">Pildid ja videod kopeeritakse rakendusse. Video esitatakse korduvalt ilma helita; pilt jääb paigale.</string>
+    <string name="cm_empty_media">Pilte ega videoid veel pole. Lisa üks ja vali see siis vahekaardil Kaamerad kaamera jaoks.</string>
+    <string name="cm_import_busy">Lisamine…</string>
+    <string name="cm_import_fail">Faili lisamine ebaõnnestus: %1$s</string>
+    <string name="cm_kind_image">Pilt</string>
+    <string name="cm_kind_video">Video</string>
+    <string name="cm_used_by">Kasutab kaamera %1$s</string>
+    <string name="cm_delete">Kustuta</string>
+    <string name="cm_clear">Tühjenda</string>
+</resources>

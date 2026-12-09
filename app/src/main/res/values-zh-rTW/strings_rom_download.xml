@@ -10,4 +10,12 @@
     <string name="rom_dl_hide">隱藏</string>
     <string name="rom_dl_page">下載連結</string>
     <string name="rom_dl_page_text">此連結是一個網頁，輕觸後將在瀏覽器中開啟。</string>
+    <string name="catalog_search">搜尋 ROM</string>
+    <string name="catalog_search_hint">名稱、版本、作者、說明</string>
+    <string name="catalog_search_close">關閉搜尋</string>
+    <string name="catalog_search_clear">清除搜尋</string>
+    <string name="catalog_search_empty">沒有符合搜尋條件的 ROM。</string>
+    <plurals name="catalog_search_results">
+        <item quantity="other">%d 個結果</item>
+    </plurals>
 </resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vmf_import_host">Importovať súbory zo zariadenia</string>
+    <string name="vmf_importing">Importujú sa súbory…</string>
+    <string name="vmf_import_destination">Súbory sa skopírujú do VM na ‎/data/local/tmp‎. Najprv zastavte všetky bežiace VM.</string>
+    <string name="vmf_import_done">Importovaných súborov: %1$d.</string>
+</resources>

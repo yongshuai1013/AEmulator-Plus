@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_help">Ayuda</string>
+    <string name="sk_help_next">Siguiente</string>
+    <string name="sk_help_done">Listo</string>
+    <string name="sk_help_skip">Omitir</string>
+    <string name="sk_help_page">%1$d de %2$d</string>
+    <string name="sk_help_1_t">1. Añade la imagen del teléfono</string>
+    <string name="sk_help_1">Toca «Añadir PNG nuevo» (abajo a la derecha) y elige una imagen de un teléfono. Funciona mejor un PNG con la pantalla transparente. La app intenta encontrar la pantalla por sí sola.</string>
+    <string name="sk_help_2_t">2. Ajusta la pantalla</string>
+    <string name="sk_help_2">El área azul es donde se muestra la pantalla del sistema. Arrástrala para moverla y arrastra un punto blanco de una esquina para cambiar su tamaño. «Buscar pantalla automáticamente» en el menú ⋮ lo vuelve a intentar.</string>
+    <string name="sk_help_3_t">3. Resolución y densidad</string>
+    <string name="sk_help_3">Toca «Elegir resolución» (abajo a la izquierda) para fijar el tamaño de pantalla y los dpi que tenía el teléfono de la imagen. El área azul mantiene esa forma al cambiar su tamaño. Deja dpi vacío para un valor automático.</string>
+    <string name="sk_help_4_t">4. Teclas en la imagen</string>
+    <string name="sk_help_4">Menú ⋮ › «Añadir una tecla física»: elige Atrás, Inicio, una tecla de teclado, de teclado numérico o de gamepad, o el interruptor del S-Pen. Aparece un recuadro amarillo bajo la pantalla: arrástralo sobre el botón de la imagen y ajusta su tamaño. Tocar ese punto en la VM pulsa la tecla, y su ventana flotante deja de mostrarse. Toca un recuadro para seleccionarlo y luego usa «Quitar la tecla seleccionada» para eliminarlo.</string>
+    <string name="sk_help_5_t">5. LED, recorte y estilo</string>
+    <string name="sk_help_5">Arrastra el punto rojo del LED a donde está la luz de notificación del teléfono. El icono de controles deslizantes (abajo a la derecha) abre los colores, las esquinas de la pantalla, el recorte de la cámara y una imagen superpuesta.</string>
+    <string name="sk_help_6_t">6. Segundo modo de pantalla (opcional)</string>
+    <string name="sk_help_6">Menú ⋮ › «Añadir un segundo modo de pantalla» da al skin otro aspecto, por ejemplo con un teclado deslizante abierto o un plegable desplegado. Cambia entre Modo 1 y Modo 2 con los chips para editar cada uno, y añade a cada uno una tecla «Cambiar modo de pantalla» para que la VM pueda alternarlos. Toca Guardar cuando termines. Esta ayuda está siempre tras el ? de arriba.</string>
+</resources>

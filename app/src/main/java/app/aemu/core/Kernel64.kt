@@ -217,12 +217,13 @@ enum class Kernel64(
 ) {
     // Android 5.0: starts as kernel 23
     A5_0("21", 21..21, registeredNetwork = true, eglCfgTags = true, trafficAccounting = true, treble = false, eglDir = "system/lib64/egl", gles = "1", absentFeatures = emptyList(),
+        standInServices = mapOf("Exynos.HWCService" to "system/lib64/libsurfaceflinger.so", "SveService" to "system/lib64/libgui.so"),
         procFiles = mapOf("asound/cards" to "--- no soundcards ---\n")),
     // Android 5.1: starts as kernel 23. A board's own infrared HAL (consumerir.<board>.so) is set aside with the other
     // vendor HALs, and 5.1 takes "feature declared, HAL missing" for fatal.
     A5_1("22", 22..22, gpuBridge64 = true, gpuBridgeMode = "2", registeredNetwork = true, dnsLayoutProbe = true, exynosHandles = true, wideAudioFormat = true, bootImageInCache = true, ethernetStandIn = true, eglCfgTags = true, taskMapsIsSelfMaps = true, trafficAccounting = true, treble = false, eglDir = "system/lib64/egl", gles = "1",
         absentFeatures = listOf("consumerir"),
-        standInServices = mapOf("Exynos.HWCService" to "system/lib64/libsurfaceflinger.so"),
+        standInServices = mapOf("Exynos.HWCService" to "system/lib64/libsurfaceflinger.so", "SveService" to "system/lib64/libgui.so"),
         sysFiles = mapOf(
             "power/cpufreq_table" to "1500000 1400000 1300000 1200000 1100000 1000000 900000 800000 700000 600000 500000 400000\n",
             "devices/14ac0000.mali/dvfs_table" to "772 700 600 544 420 350 266\n",
@@ -233,6 +234,7 @@ enum class Kernel64(
         procFiles = mapOf("asound/cards" to "--- no soundcards ---\n")),
     // Android 6.0
     A6("23", 23..23, gpuBridge32 = "libGLES.so", gpuBridge32Open = true, gpuBridge64 = true, gpuBridgeMode = "3", registeredNetwork = true, exynosHandles = true, irFollowsHal = true, wideAudioFormat = true, xmlSettings = true, bootImageInCache = true, ethernetStandIn = true, treble = false, eglDir = "system/lib64/egl", gles = "1", absentFeatures = emptyList(),
+        standInServices = mapOf("Exynos.HWCService" to "system/lib64/libsurfaceflinger.so", "SveService" to "system/lib64/libgui.so"),
         // Qualcomm's boot animation (MIUI 9) reads the list of sound cards and takes a missing file for an open one
         // (it dies at once and the boot goes on without an animation); the phone's own list is not readable
         procFiles = mapOf("asound/cards" to "--- no soundcards ---\n"),
@@ -243,10 +245,12 @@ enum class Kernel64(
     // Android 7.0: starts as kernel 23
     A7_0("24", 24..24, gpuBridge64 = true, gpuBridgeMode = "2", bridgeAsEmulation = true, registeredNetwork = true, qcomHandles = true, irFollowsHal = true, xmlSettings = true, treble = false, eglDir = "system/lib64/egl", gles = "1", absentFeatures = emptyList(),
         eglName = "emulation",
+        standInServices = mapOf("Exynos.HWCService" to "system/lib64/libsurfaceflinger.so", "SveService" to "system/lib64/libgui.so"),
         procFiles = mapOf("asound/cards" to "--- no soundcards ---\n")),
     // Android 7.1: starts as kernel 23
     A7_1("25", 25..25, gpuBridge64 = true, gpuBridgeMode = "1", bridgeAsEmulation = true, registeredNetwork = true, qcomHandles = true, irFollowsHal = true, xmlSettings = true, treble = false, eglDir = "system/lib64/egl", gles = "1", absentFeatures = emptyList(),
         eglName = "emulation",
+        standInServices = mapOf("Exynos.HWCService" to "system/lib64/libsurfaceflinger.so", "SveService" to "system/lib64/libgui.so"),
         procFiles = mapOf("asound/cards" to "--- no soundcards ---\n"),
         // The first boot runs dex2oat over every app that came without compiled code (Google's apps on Xperia), one
         // by one, and the 32-bit ones through the translator: minutes on the boot screen. Verification is left to
@@ -685,5 +689,21 @@ enum class Kernel64(
     companion object {
         /** A release nobody has brought up yet runs on the nearest older kernel. */
         fun forApi(api: Int): Kernel64 = entries.firstOrNull { api in it.apis } ?: entries.lastOrNull { api > it.apis.last } ?: A6
+
+        /**
+         * Added for AEmulator Plus (2026-12-05): stand-ins for every release from 12 (API 31), on top of the kernel's own
+         * [standInServices] (same "file#text" rule: only a firmware whose file names the service gets one). MediaTek firmware:
+         * libpowerhalwrap (system_server calls it from NotifyAppState / NotifyAppCrash with the ActivityManagerService lock held)
+         * looks up 'vendor.mediatek.hardware.mtkpower_applist.IMtkpower_applist/default' and sleep-retries for seconds while
+         * nothing has registered it. The board's applist service is skipped (GuestVm.startService: the board's power HAL), so
+         * every call stalled the AMS lock and the Watchdog logged "Blocked in handler on main thread" (HyperOS 4.0, Android 17).
+         * An empty stand-in answers at once and the caller gets an error back instead of waiting.
+         */
+        val MTK_APPLIST_STANDIN: Map<String, String> = mapOf(
+            "vendor.mediatek.hardware.mtkpower_applist.IMtkpower_applist/default" to "system_ext/lib64/libpowerhalwrap.so#mtkpower_applist")
+
+        /** The kernel's own stand-in services plus the ones every release from 12 gets. */
+        fun standInServices(api: Int): Map<String, String> =
+            forApi(api).standInServices + (if (api >= 31) MTK_APPLIST_STANDIN else emptyMap())
     }
 }

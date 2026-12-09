@@ -326,7 +326,7 @@
     <string name="vs_strace">सेवाओं की सिस्टम कॉल ट्रेस करें</string>
     <string name="vs_strace_sub">सेवाओं के नाम अल्पविराम से अलग करके, जैसे mediaserver,zygote। इन सेवाओं को धीमा करता है और ट्रेस को उनके लॉग में लिखता है। अगले बूट पर लागू होता है।</string>
     <string name="vs_wifi">Wi-Fi नेटवर्क</string>
-    <string name="vs_wifi_sub">होस्ट के इंटरनेट को VM को Ethernet के बजाय जुड़े हुए Wi-Fi नेटवर्क के रूप में दिखाता है। Android 2.3, 4.0–17 (8–17: प्रायोगिक)। अगले बूट पर लागू होता है।</string>
+    <string name="vs_wifi_sub">होस्ट के इंटरनेट को VM को Ethernet के बजाय जुड़े हुए Wi-Fi नेटवर्क के रूप में दिखाता है। Android 1.0–17 (8–17: प्रायोगिक)। अगले बूट पर लागू होता है।</string>
     <string name="vs_wifi_ssid">नेटवर्क का नाम (SSID)</string>
     <string name="vs_wifi_ssid_sub">अधिकतम 32 बाइट</string>
     <string name="vs_wifi_ssid_error">नेटवर्क का नाम खाली नहीं हो सकता</string>
@@ -554,7 +554,7 @@
     <string name="vs_soc">गेस्ट को बताया गया चिप (SoC)</string>
     <string name="vs_soc_sub">/proc/cpuinfo और /sys/devices/soc0 में, तथा प्रॉपर्टी ro.board.platform (सभी Android संस्करण) और ro.soc.model / ro.soc.manufacturer (Android 12+) में लिखा जाता है। कोर की संख्या और CPU आवृत्तियाँ इसी पर निर्भर हैं। वर्चुअल मशीन के पूर्ण रीस्टार्ट के बाद लागू होता है।</string>
     <string name="vs_soc_default">डिफ़ॉल्ट (%1$s)</string>
-    <string name="vs_soc_host">यह डिवाइस (यह फ़ोन)</string>
+    <string name="vs_soc_host">डिफ़ॉल्ट</string>
     <string name="vs_soc_custom">कस्टम</string>
     <string name="vs_soc_preset">तैयार सेट</string>
     <string name="vs_soc_preset_title">चिप चुनें</string>
@@ -644,181 +644,93 @@
     <string name="vs_wifi_sec_wpa3">WPA3 Personal</string>
     <string name="vs_wifi_std_auto">स्वचालित</string>
 
-    <string name="setting_btn_export">निर्यात करें…</string>
 
-    <string name="setting_btn_import">आयात करें…</string>
 
-    <string name="setting_btn_browse">ब्राउज़ करें…</string>
 
-    <string name="setting_btn_reset">रीसेट करें…</string>
 
-    <string name="vm_export_sub">इस VM को ‎.aessvm‎ फ़ाइल के रूप में सहेजें जिसे आप बैकअप कर सकते हैं या दूसरे डिवाइस पर ले जा सकते हैं। सिस्टम, VM सेटिंग्स और उपयोगकर्ता डेटा शामिल करना है या नहीं, यह आप तय करें।</string>
 
-    <string name="vm_import_settings_sub">इस VM में ‎.aessvm‎ फ़ाइल से VM सेटिंग्स लोड करें। इस VM का फ़र्मवेयर और डेटा नहीं बदलता।</string>
 
-    <string name="vmf_browse_sub">इस VM के अंदर की फ़ाइलें देखें। उन्हें अपने डिवाइस पर कॉपी करें, डिवाइस से फ़ाइलें जोड़ें, और फ़ाइलें व फ़ोल्डर बनाएँ, नाम बदलें या हटाएँ।</string>
 
-    <string name="vm_reset_sub">अतिथि ऐप्स, खाते, सेटिंग्स और आंतरिक डेटा (‎/data‎ और ‎/cache‎) को स्थायी रूप से हटा देता है। फ़र्मवेयर, VM सेटिंग्स और साझा SD कार्ड फ़ोल्डर बने रहते हैं। पहले VM बंद करें।</string>
 
-    <string name="vmf_import_host">डिवाइस से फ़ाइलें आयात करें</string>
 
-    <string name="vmf_importing">फ़ाइलें आयात हो रही हैं…</string>
 
-    <string name="vmf_import_destination">फ़ाइलें ‎/data/local/tmp‎ पर VM में कॉपी की जाती हैं। पहले सभी चल रहे VM बंद करें।</string>
 
-    <string name="vmf_import_done">%1$d फ़ाइलें आयात हुईं।</string>
 
-    <string name="vs_skin">स्क्रीन स्किन</string>
 
-    <string name="vs_skin_default">डिफ़ॉल्ट स्किन: %1$s</string>
 
-    <string name="vs_skin_size">डिफ़ॉल्ट अतिथि स्क्रीन: %1$d×%2$d</string>
 
-    <string name="vs_resolution_skin_size">स्किन का रेज़ोल्यूशन (%1$d×%2$d)</string>
 
-    <string name="vs_resolution_skin_none">स्किन का रेज़ोल्यूशन (यह स्किन कोई नहीं बताता)</string>
 
-    <string name="th_vm_title">इस VM के लिए स्किन</string>
 
-    <string name="th_vm_sub">इस VM के लिए केवल एक डिवाइस स्किन चुनें, या डिफ़ॉल्ट स्किन रखें। स्किन अतिथि स्क्रीन को उस फ़ोन या टैबलेट के रेज़ोल्यूशन पर सेट करता है जिसे वह दिखाता है।</string>
 
-    <string name="th_vm_default">डिफ़ॉल्ट स्किन</string>
 
-    <string name="th_vm_default_sub">अभी: %1$s (ऐप सेटिंग्स में चुना गया)</string>
 
-    <string name="th_default_hint">यह हर VM का डिफ़ॉल्ट स्किन है; कोई VM अपनी सेटिंग्स में अपना स्किन पहन सकता है। हर स्किन उस असली डिवाइस के अतिथि स्क्रीन का आकार बताता है जिसे वह दिखाता है।</string>
 
-    <string name="vi_mouse">माउस</string>
 
-    <string name="vi_mouse_sub">एम्युलेटेड टचपैड टच स्क्रीन की जगह लेता है: स्क्रीन माउस पैड बन जाती है। अगले पूर्ण बूट पर लागू होगा।</string>
 
-    <string name="vi_keyboard_sub">एम्युलेटेड हार्डवेयर कीबोर्ड और एक कीबोर्ड बटन (या स्किन जो कुंजियाँ बनाता है)। टच और माउस जैसे हैं वैसे रहते हैं। अगले पूर्ण बूट पर लागू होगा।</string>
 
-    <string name="sk_key_mode">डिस्प्ले मोड बदलें</string>
 
-    <string name="sk_key_mode_short">मोड</string>
 
-    <string name="sk_key_spen">S-Pen स्विच</string>
 
-    <string name="sk_key_spen_short">S-Pen</string>
 
-    <string name="sk_key_spen_button">S-Pen साइड बटन</string>
 
-    <string name="sk_key_spen_button_short">पेन बटन</string>
 
-    <string name="sk_keys_keyboard">कीबोर्ड कुंजियाँ</string>
 
-    <string name="sk_keys_keypad">न्यूमेरिक कीपैड कुंजियाँ</string>
 
-    <string name="sk_keys_gamepad">गेमपैड कुंजियाँ (Xperia Play)</string>
 
-    <string name="sk_keys_back">वापस</string>
 
-    <string name="sk_mode_n">मोड %1$d</string>
 
-    <string name="sk_mode_add">दूसरा डिस्प्ले मोड जोड़ें</string>
 
-    <string name="sk_mode_remove">दूसरा डिस्प्ले मोड हटाएँ</string>
 
-    <string name="sk_pad_sub">एक कुंजी चुनें, फिर पीले बॉक्स को तस्वीर में उस पर खींचें। यह तब काम करता है जब मशीन की सेटिंग्स में वह इनपुट तरीका चालू हो; इसकी फ़्लोटिंग विंडो नहीं खुलती।</string>
 
-    <string name="sk_help">सहायता</string>
 
-    <string name="sk_help_next">आगे</string>
 
-    <string name="sk_help_done">हो गया</string>
 
-    <string name="sk_help_skip">छोड़ें</string>
 
-    <string name="sk_help_page">%2$d में से %1$d</string>
 
-    <string name="sk_help_1_t">1. फ़ोन की तस्वीर जोड़ें</string>
 
-    <string name="sk_help_2_t">2. स्क्रीन फ़िट करें</string>
 
-    <string name="sk_help_3_t">3. रेज़ोल्यूशन और घनत्व</string>
 
-    <string name="sk_help_4_t">4. तस्वीर पर कुंजियाँ</string>
 
-    <string name="sk_help_5_t">5. LED, कटआउट और शैली</string>
 
-    <string name="sk_help_6_t">6. दूसरा डिस्प्ले मोड (वैकल्पिक)</string>
 
-    <string name="sk_help_1">"नया PNG जोड़ें" (नीचे दाएँ) दबाएँ और फ़ोन की तस्वीर चुनें। पारदर्शी स्क्रीन वाला PNG सबसे अच्छा काम करता है। ऐप स्क्रीन को खुद ढूँढने की कोशिश करता है।</string>
 
-    <string name="sk_help_2">नीला क्षेत्र वह जगह है जहाँ अतिथि स्क्रीन दिखाई जाती है। खिसकाने के लिए इसे खींचें, आकार बदलने के लिए कोने का सफ़ेद बिंदु खींचें। ⋮ मेन्यू में "स्क्रीन अपने आप खोजें" फिर से कोशिश करता है।</string>
 
-    <string name="sk_help_3">"रेज़ोल्यूशन चुनें" (नीचे बाएँ) दबाएँ और तस्वीर के फ़ोन का स्क्रीन आकार व dpi सेट करें। आकार बदलते समय नीला क्षेत्र यही आकृति रखता है। स्वतः मान के लिए dpi खाली छोड़ें।</string>
 
-    <string name="fb_title_save">फ़ोल्डर में सहेजें</string>
 
-    <string name="fb_file_name">फ़ाइल नाम</string>
 
-    <string name="fb_replace_title">फ़ाइल बदलें?</string>
 
-    <string name="fb_replace_text">%1$s इस फ़ोल्डर में पहले से है। बदलें?</string>
 
-    <string name="fb_replace">बदलें</string>
 
-    <string name="fb_not_writable">इस फ़ोल्डर में लिखा नहीं जा सकता। कोई दूसरा चुनें।</string>
 
-    <string name="fb_search_truncated">पहले %1$d मिलान दिखाए जा रहे हैं। खोज सीमित करने के लिए नाम का और अधिक लिखें।</string>
 
-    <string name="m_install_app">फ़ोन से ऐप इंस्टॉल करें…</string>
 
-    <string name="m_install_app_sub">इस फ़ोन पर पहले से इंस्टॉल ऐप का APK सिस्टम में कॉपी करके इंस्टॉल करें।</string>
 
-    <string name="m_install_app_title">इस फ़ोन से एक ऐप चुनें</string>
 
-    <string name="m_install_app_search">ऐप खोजें</string>
 
-    <string name="m_install_app_empty">कोई ऐप नहीं मिला</string>
 
-    <string name="m_install_app_done">%1$s इंस्टॉल हो गया</string>
 
-    <string name="m_install_app_start">%1$s इंस्टॉल हो रहा है…</string>
 
-    <string name="m_install_app_no_apk">इस ऐप का APK पढ़ा नहीं जा सकता</string>
 
-    <string name="m_install_obb">गेम डेटा कॉपी हो रहा है…</string>
 
-    <string name="m_install_bundle_empty">इस फ़ाइल में कोई इंस्टॉल-योग्य APK नहीं मिला</string>
 
-    <string name="m_install_bundle_needs_api21">यह फ़ाइल कई APK में बँटी है और Android 5.0 या नया चाहती है</string>
 
-    <string name="m_install_abi_hint">ऐप की नेटिव लाइब्रेरी (%1$s) इस सिस्टम से मेल नहीं खातीं, इसलिए यह शायद न चले।</string>
 
-    <string name="catalog_search">ROM खोजें</string>
 
-    <string name="catalog_search_hint">नाम, संस्करण, लेखक, विवरण</string>
 
-    <string name="catalog_search_close">खोज बंद करें</string>
 
-    <string name="catalog_search_clear">खोज साफ़ करें</string>
 
-    <string name="catalog_search_empty">आपकी खोज से कोई ROM नहीं मिलता।</string>
 
-    <string name="vmf_add_from_device">डिवाइस से फ़ाइल जोड़ें</string>
 
-    <string name="vmf_replace_from_device">डिवाइस से बदलें</string>
 
-    <string name="vmf_replace_confirm_title">फ़ाइल बदलें?</string>
 
-    <string name="vmf_replace_confirm">VM में «%1$s» को डिवाइस के «%2$s» से बदलें? पुरानी सामग्री चली जाएगी।</string>
 
-    <string name="vmf_result_added">जोड़े गए: %1$d. लिए हुए नाम को संख्या मिली।</string>
 
-    <string name="vmf_result_replaced">«%1$s» बदला गया।</string>
 
-    <string name="vmf_working_add">जोड़ा जा रहा है…</string>
 
-    <string name="vmf_working_replace">बदला जा रहा है…</string>
 
-    <string name="sk_help_6">⋮ मेन्यू में "दूसरा डिस्प्ले मोड जोड़ें" स्किन को दूसरा रूप देता है, जैसे खींचा हुआ कीबोर्ड या खुला फ़ोल्डेबल। चिप्स से मोड 1 और मोड 2 के बीच बदलकर दोनों को संपादित करें, और हर एक में "डिस्प्ले मोड बदलें" कुंजी जोड़ें ताकि VM बदल सके। पूरा होने पर सहेजें दबाएँ। यह सहायता हमेशा ऊपर के ? के पीछे रहती है।</string>
 
-    <string name="vmf_replace_not_file">केवल सामान्य फ़ाइल ही बदली जा सकती है।</string>
 
-    <string name="vi_xperia_play_sub">Xperia Play के स्लाइडर स्विच को अतिथि में पंजीकृत करता है और नेविगेशन बार में बटन जोड़ता है जो कीपैड को बाहर-अंदर करता है। बाहर रहने पर फ़्लोटिंग गेमपैड अपनी कुंजियाँ अतिथि को भेजता है और फ़र्मवेयर स्लाइडर को खुला देखता है (लॉकस्क्रीन बायपास होती है)। एनालॉग टचपैड अनुकरण नहीं होते। केवल R800 के लिए; पूर्ण VM रीस्टार्ट चाहिए।</string>
 
     <plurals name="folder_roms">
         <item quantity="one">%1$d ROM</item>
@@ -830,23 +742,190 @@
         <item quantity="other">%1$d ROM</item>
     </plurals>
 
-    <plurals name="catalog_search_results">
-        <item quantity="one">%d परिणाम</item>
-        <item quantity="other">%d परिणाम</item>
-    </plurals>
 
-    <string name="sk_help_4">⋮ मेन्यू में "हार्डवेयर कुंजी जोड़ें" चुनें: Back, Home, कीबोर्ड, कीपैड, गेमपैड या S-Pen स्विच। स्क्रीन के नीचे पीला बॉक्स दिखता है: उसे तस्वीर में बटन पर खींचें और आकार बदलें। VM में उस जगह को छूने से कुंजी दबती है, और उसकी फ़्लोटिंग विंडो नहीं दिखती। चुनने के लिए बॉक्स पर टैप करें, फिर "चुनी हुई कुंजी हटाएँ"।</string>
 
-    <string name="sk_help_5">लाल LED बिंदु को वहाँ खींचें जहाँ फ़ोन की नोटिफ़िकेशन लाइट है। स्लाइडर आइकन (नीचे दाएँ) रंग, स्क्रीन के कोने, कैमरा कटआउट और ओवरले तस्वीर खोलता है।</string>
 
-    <string name="vi_xperia_play">Xperia Play स्लाइडर और गेमपैड</string>
 
-    <string name="vi_xperia_play_toggle">Xperia Play गेमपैड बाहर निकालें</string>
 
-    <string name="vi_xperia_play_title">Xperia Play</string>
     <string name="vs_vulkan">Vulkan रेंडरर</string>
     <string name="vs_vulkan_sub">Android 7.0+ 64-बिट गेस्ट को Vulkan 1.0 ड्राइवर देता है जो फ़ोन के GPU पर चलता है। प्रायोगिक: अभी तक असली फ़ोन पर परखा नहीं गया है। अगली शुरुआत पर लागू होगा।</string>
     <string name="vs_wifi_emulated_ssid_sub">अधिकतम 32 UTF-16 इकाइयाँ, या कुछ Unicode नामों के लिए 96 UTF-8 बाइट</string>
     <string name="m_sms_sender_hint">फ़ोन नंबर या भेजने वाले का नाम दर्ज करें। मॉडेम की सीमा से लंबे नाम सीधे गेस्ट के इनबॉक्स में जाते हैं।</string>
     <string name="m_sms_inbox_saved">SMS गेस्ट के इनबॉक्स में जोड़ा गया</string>
+    <string name="vs_sd">SD कार्ड</string>
+    <string name="vs_sd_off">बंद (केवल साझा फ़ोल्डर)</string>
+    <string name="vs_sd_dir">होस्ट फ़ोल्डर</string>
+    <string name="vs_sd_img">डिस्क इमेज (.img)</string>
+    <string name="vs_sd_sub">आपके चुने साइज़ का मेमोरी कार्ड, जो फ़ोन के एक फ़ोल्डर पर आधारित है (डिफ़ॉल्ट रूप से फ़ोन के स्टोरेज में AEmuPlus-SD)। खाली जगह कभी फ़ोन की असल खाली जगह से ज़्यादा नहीं होती, और उपयोग की गई = साइज़ − खाली: फ़ोन के 256 GB में से 254 GB भरे होने पर 16 GB का कार्ड 16 में से 14 GB उपयोग में दिखाता है। VM के पूरी तरह रीस्टार्ट होने के बाद लागू होता है।</string>
+    <string name="vs_sd_dir_label">फ़ोन पर फ़ोल्डर</string>
+    <string name="vs_sd_size">कार्ड का साइज़</string>
+    <string name="vs_sd_custom">कस्टम</string>
+    <string name="vs_sd_custom_hint">कस्टम साइज़ (GB)</string>
+    <string name="vs_sd_brand">कार्ड ब्रांड</string>
+    <string name="vs_sd_brand_sub">कार्ड जो निर्माता बताता है (/sys में निर्माता ID, OEM ID और उत्पाद का नाम)।</string>
+    <string name="vs_sd_kind">कार्ड का प्रकार</string>
+    <string name="vs_sd_kind_auto">साइज़ के अनुसार</string>
+    <string name="vs_sd_kind_sub">SD, SDHC या SDXC। साइज़ के अनुसार: 2 GB तक SD, 32 GB तक SDHC, उससे ऊपर SDXC।</string>
+    <string name="vs_camera_custom">कस्टम कैमरा स्पेसिफ़िकेशन</string>
+    <string name="vs_camera_custom_sub">बंद: फ़ोन के कैमरे जो कुछ देते हैं वह सब पास किया जाता है। चालू: नीचे हर कैमरा सेट करें। फ़ोन से कम मान बताया जाता है और कम नतीजा देता है; फ़ोन से ज़्यादा मान जैसा सेट किया गया है वैसा बताया जाता है और फ़ोन जितना अधिकतम कर सकता है उतना देता है। खाली = फ़ोन का अपना मान।</string>
+    <string name="vs_camera_none">कोई होस्ट कैमरा नहीं मिला (या कैमरा अनुमति अभी तक नहीं दी गई)</string>
+    <string name="vs_camera_rear">पीछे का</string>
+    <string name="vs_camera_front">आगे का</string>
+    <string name="vs_camera_summary">%1$s MP तक की फ़ोटो (%2$s), प्रीव्यू %3$s, वीडियो %4$s, %5$d fps, %6$.1f× तक ज़ूम</string>
+    <string name="vs_camera_photo">फ़ोटो साइज़ (तक)</string>
+    <string name="vs_camera_preview">प्रीव्यू साइज़</string>
+    <string name="vs_camera_video">वीडियो साइज़</string>
+    <string name="vs_camera_fps">फ़्रेम रेट (तक)</string>
+    <string name="vs_camera_zoom">ज़ूम (तक)</string>
+    <string name="vs_camera_host_auto">होस्ट (ऑटो)</string>
+    <string name="vs_camera_same_preview">प्रीव्यू जैसा</string>
+    <string name="vs_camera_host_value">होस्ट: %1$s</string>
+    <string name="vs_camera_modules">कैमरा मॉड्यूल</string>
+    <string name="vs_camera_lens">कैमरा %1$d · %2$s (होस्ट लेंस %3$s)</string>
+    <string name="vs_camera_gives">(फ़ोन %1$s देता है)</string>
+    <string name="vs_camera_custom_value">कस्टम</string>
+    <string name="vs_camera_host_details">फ़ोन का कैमरा</string>
+    <string name="vs_camera_d_res">रिज़ॉल्यूशन %1$s MP · अधिकतम रिज़ॉल्यूशन %2$s MP</string>
+    <string name="vs_camera_d_aperture">अपर्चर f/%1$s</string>
+    <string name="vs_camera_d_focal">फ़ोकल लेंथ %1$s mm (35 mm समतुल्य %2$s mm)</string>
+    <string name="vs_camera_d_sensor">सेंसर %1$s × %2$s mm, विकर्ण %3$s mm, पिक्सेल ~%4$s µm</string>
+    <string name="vs_camera_d_view">दृश्य कोण %1$s° (विकर्ण), %2$s° (क्षैतिज) · क्रॉप फ़ैक्टर %3$s×</string>
+    <string name="vs_camera_d_focus">फ़ोकस मोड: %1$s</string>
+    <string name="vs_camera_d_zoom">%1$s× तक ज़ूम</string>
+    <string name="vs_camera_d_iso">ISO %1$d–%2$d</string>
+    <string name="vs_camera_d_misc">कलर फ़िल्टर %1$s · ओरिएंटेशन %2$d° · फ़्लैश %3$s</string>
+    <string name="vs_camera_d_video">%1$s तक वीडियो</string>
+    <string name="vs_camera_d_level">Camera2 स्तर: %1$s</string>
+    <string name="vs_camera_d_formats">गेस्ट को पास किया गया: %1$s</string>
+    <string name="vs_camera_d_formats_host">केवल फ़ोन पर (अभी तक पास नहीं किया गया): %1$s</string>
+    <string name="vs_camera_yes">हाँ</string>
+    <string name="vs_camera_no">नहीं</string>
+    <string name="vs_camera_aperture">अपर्चर (f-नंबर)</string>
+    <string name="vs_camera_focal">फ़ोकल लेंथ (mm)</string>
+    <string name="vs_camera_sensor_w">सेंसर की चौड़ाई (mm)</string>
+    <string name="vs_camera_iso_min">ISO, सबसे कम</string>
+    <string name="vs_camera_iso_max">ISO, सबसे अधिक</string>
+    <string name="vs_camera_cfa">कलर फ़िल्टर</string>
+    <string name="vs_camera_orientation">सेंसर ओरिएंटेशन</string>
+    <string name="vs_camera_flash">फ़्लैश</string>
+    <string name="vs_camera_level">बताया गया Camera2 हार्डवेयर स्तर</string>
+    <string name="vs_camera_level_auto">यह कैमरा क्या मानता है (सीमित)</string>
+    <string name="vs_camera_focus_modes">फ़ोकस मोड</string>
+    <string name="vs_fingerprint">फ़िंगरप्रिंट सेंसर</string>
+    <string name="vs_fingerprint_sub">BiometricPrompt और FingerprintManager का उपयोग करने वाले ऐप के लिए गेस्ट में फ़िंगरप्रिंट सेंसर का अनुकरण करता है।</string>
+    <string name="m_fingerprint">फ़िंगरप्रिंट सेंसर</string>
+    <string name="m_fingerprint_hint">गेस्ट ऐप में बायोमेट्रिक प्रमाणीकरण के लिए फ़िंगरप्रिंट सेंसर को छूने का अनुकरण करें।</string>
+    <string name="m_fingerprint_id">उँगली ID</string>
+    <string name="m_fingerprint_match">स्पर्श (मैच)</string>
+    <string name="m_fingerprint_reject">स्पर्श (अस्वीकार)</string>
+    <string name="m_fingerprint_enroll">उँगली दर्ज करें</string>
+    <string name="m_fingerprint_remove">फ़िंगरप्रिंट साफ़ करें</string>
+    <string name="m_fingerprint_match_sent">उँगली %1$d के लिए मैच स्पर्श भेजा गया</string>
+    <string name="m_fingerprint_reject_sent">अपरिचित स्पर्श इवेंट भेजा गया</string>
+    <string name="m_fingerprint_enrolled">उँगली %1$d दर्ज की गई</string>
+    <string name="m_fingerprint_removed">उँगली %1$d साफ़ की गई</string>
+    <string name="vs_scale_1x">1× पिक्सेल स्केलिंग</string>
+    <string name="vs_scale_1x_sub">VM को उसके कॉन्फ़िगर किए पिक्सेल साइज़ (1:1 भौतिक पिक्सेल) में बिना खींचे दिखाता है, केवल विंडो छोटी होने पर ही घटाता है। डिवाइस स्किन सक्रिय होने पर अनदेखा किया जाता है।</string>
+    <string name="m_fold_screen">फ़ोल्डेबल स्क्रीन</string>
+    <string name="m_fold_title">फ़ोल्डेबल स्क्रीन की मुद्रा</string>
+    <string name="m_fold_unfolded">खुला (सपाट)</string>
+    <string name="m_fold_half">आधा खुला (Flex)</string>
+    <string name="m_fold_closed">मुड़ा हुआ (बंद)</string>
+    <string name="m_fold_simulated">फ़ोल्डेबल मुद्रा: %1$s</string>
+    <string name="sk_hide_led">LED छिपाएँ</string>
+    <string name="sk_show_led">LED दिखाएँ</string>
+    <string name="vs_sec_all">सभी</string>
+    <string name="vs_expand">मेनू फैलाएँ</string>
+    <string name="vs_contract">मेनू समेटें</string>
+    <string name="vs_resize">विंडो का आकार बदलने के लिए खींचें</string>
+    <string name="vs_columns">कॉलम</string>
+    <string name="vs_col_auto">ऑटो</string>
+    <string name="vs_col_n">%1$d कॉलम</string>
+    <string name="m_gps">GPS मैनेजर</string>
+    <string name="vs_gps">एमुलेटेड GPS</string>
+    <string name="vs_gps_sub">गेस्ट को GPS रिसीवर देता है और ⋮ मेनू में GPS मैनेजर जोड़ता है: VM चलते समय निर्देशांक टाइप करें, नक्शे पर कोई बिंदु चुनें या स्थिति को चलने दें। ऐप को नकली लोकेशन नहीं, बल्कि उपग्रहों और NMEA के साथ असली GPS फ़िक्स मिलता है। यदि वे GPS न होने की सूचना दें, तो गेस्ट में लोकेशन चालू करें। Android 1.0–17।</string>
+    <string name="gps_guest_linked">गेस्ट GPS रिसीवर कनेक्ट हो गया।</string>
+    <string name="gps_guest_waiting">गेस्ट के GPS रिसीवर की प्रतीक्षा है (गेस्ट के बूट होने पर यह कनेक्ट होता है)।</string>
+    <string name="gps_now">गेस्ट यहाँ है: %1$s</string>
+    <string name="gps_lat">अक्षांश</string>
+    <string name="gps_lon">देशांतर</string>
+    <string name="gps_alt">ऊँचाई (m)</string>
+    <string name="gps_acc">सटीकता (m)</string>
+    <string name="gps_apply">स्थिति सेट करें</string>
+    <string name="gps_map">नक्शे पर चुनें</string>
+    <string name="gps_paste">चिपकाएँ</string>
+    <string name="gps_paste_bad">क्लिपबोर्ड में कोई निर्देशांक नहीं है। \"अक्षांश, देशांतर\", डिग्री-मिनट-सेकंड या नक्शे का लिंक उपयोग करें।</string>
+    <string name="gps_places">स्थान</string>
+    <string name="gps_signal">GPS सिग्नल</string>
+    <string name="gps_signal_sub">बंद: गेस्ट को कोई फ़िक्स नहीं मिलता, जैसे सुरंग या तहखाने में।</string>
+    <string name="gps_move">गति</string>
+    <string name="gps_heading">दिशा (°, 0 = उत्तर)</string>
+    <string name="gps_start">शुरू करें</string>
+    <string name="gps_stop">रोकें</string>
+    <string name="gps_moving">चल रहा है: दिशा %1$d°, %2$s km/h</string>
+    <string name="gps_pace_walk">पैदल</string>
+    <string name="gps_pace_run">दौड़</string>
+    <string name="gps_pace_bike">साइकिल</string>
+    <string name="gps_pace_city">शहर</string>
+    <string name="gps_pace_highway">हाईवे</string>
+    <string name="gps_pace_train">ट्रेन</string>
+    <string name="gps_err_range">अक्षांश −90…90, देशांतर −180…180, सटीकता 0…5000 m होना चाहिए, ऊँचाई कोई संख्या या खाली।</string>
+    <string name="gps_err_heading">दिशा 0 से 360 के बीच की संख्या है।</string>
+    <string name="gps_log">गतिविधि</string>
+    <string name="gps_log_empty">अभी कुछ नहीं।</string>
+    <string name="gps_copy">कॉपी करें</string>
+    <string name="gps_clear">साफ़ करें</string>
+    <string name="gps_log_typed">स्थिति टाइप की गई</string>
+    <string name="gps_log_map">नक्शे पर चुनी गई</string>
+    <string name="gps_map_title">कोई स्थान चुनें</string>
+    <string name="gps_map_hint">पिन लगाने के लिए नक्शे पर टैप करें। नीला: जहाँ गेस्ट है।</string>
+    <string name="gps_map_picked">%1$s पर पिन</string>
+    <string name="gps_map_use">यह स्थान उपयोग करें</string>
+    <string name="gps_map_online">स्ट्रीट मैप</string>
+    <string name="gps_map_attr_online">© OpenStreetMap योगदानकर्ता। टाइलें फ़ोन पर कैश की जाती हैं; आउटलाइन ऑफ़लाइन काम करती हैं।</string>
+    <string name="gps_map_attr_offline">ऑफ़लाइन आउटलाइन: Natural Earth (सार्वजनिक डोमेन)। विवरण के लिए स्ट्रीट मैप चालू करें।</string>
+    <string name="m_nfc">NFC मैनेजर</string>
+    <string name="vs_nfc">एमुलेटेड NFC</string>
+    <string name="vs_nfc_sub">गेस्ट को NFC एडेप्टर देता है और ⋮ मेनू में NFC मैनेजर जोड़ता है: इसे वर्चुअल टैग या फ़ोन का अपना रीडर दें। Android 4.4–13। अगले पूर्ण बूट पर लागू होता है।</string>
+    <string name="nfc_mode_emulated">एमुलेटेड</string>
+    <string name="nfc_mode_host">फ़ोन NFC</string>
+    <string name="nfc_mode_emulated_hint">एक वर्चुअल टैग बनाएँ, उसे गेस्ट के सामने रखें और देखें कि गेस्ट उसके साथ क्या करता है।</string>
+    <string name="nfc_mode_host_hint">किसी असली टैग को फ़ोन के पीछे लगाएँ; गेस्ट उस टैग को पढ़ता है, उस पर लिखता है और उससे संवाद करता है।</string>
+    <string name="nfc_guest_linked">गेस्ट NFC सेवा कनेक्ट हो गई।</string>
+    <string name="nfc_guest_waiting">गेस्ट NFC सेवा की प्रतीक्षा है (यह सिस्टम के साथ शुरू होती है)।</string>
+    <string name="nfc_guest_adapter">गेस्ट में NFC चालू</string>
+    <string name="nfc_host_none">इस फ़ोन में NFC रीडर नहीं है।</string>
+    <string name="nfc_host_off">फ़ोन पर NFC बंद है।</string>
+    <string name="nfc_host_on">फ़ोन NFC चालू है: यह विंडो खुली रहने तक टैग पढ़े जाते हैं।</string>
+    <string name="nfc_open_settings">NFC सेटिंग खोलें</string>
+    <string name="nfc_allow_writes">गेस्ट को फ़ोन के टैग पर लिखने दें</string>
+    <string name="nfc_allow_writes_sub">डिफ़ॉल्ट रूप से बंद: कोई गेस्ट ऐप असली कार्ड को ओवरराइट कर सकता है। टैग को केवल-पढ़ने योग्य बनाने की अनुमति कभी नहीं है।</string>
+    <string name="nfc_tag_type">टैग</string>
+    <string name="nfc_kind_ntag">NTAG215 (टाइप 2)</string>
+    <string name="nfc_kind_type4">टाइप 4</string>
+    <string name="nfc_kind_isodep">ISO-DEP कार्ड</string>
+    <string name="nfc_kind_blank">खाली</string>
+    <string name="nfc_c_text">टेक्स्ट</string>
+    <string name="nfc_c_url">URL</string>
+    <string name="nfc_c_mime">MIME प्रकार</string>
+    <string name="nfc_c_payload">पेलोड</string>
+    <string name="nfc_c_hex">रॉ NDEF (hex)</string>
+    <string name="nfc_aar">Android ऐप रिकॉर्ड (पैकेज)</string>
+    <string name="nfc_aar_hint">वैकल्पिक: टैग पढ़े जाने पर Android यह ऐप खोलता है</string>
+    <string name="nfc_script">APDU स्क्रिप्ट</string>
+    <string name="nfc_script_hint">कमांड प्रीफ़िक्स = जवाब, hex, प्रति पंक्ति एक; * बाकी सबका जवाब देता है</string>
+    <string name="nfc_uid">UID (hex)</string>
+    <string name="nfc_uid_hint">रैंडम के लिए खाली छोड़ें</string>
+    <string name="nfc_err_hex">यह hex मान्य NDEF संदेश नहीं है।</string>
+    <string name="nfc_err_uid">UID %1$d बाइट का hex होना चाहिए।</string>
+    <string name="nfc_tap">टैप करें</string>
+    <string name="nfc_hold">होल्ड करें</string>
+    <string name="nfc_remove">टैग हटाएँ</string>
+    <string name="nfc_beam_out">Beam: गेस्ट से भेजने को कहें</string>
+    <string name="nfc_beam_in">Beam: गेस्ट को भेजें</string>
+    <string name="nfc_in_range">रेंज में: %1$s, UID %2$s</string>
+    <string name="nfc_log">गतिविधि</string>
+    <string name="nfc_log_empty">अभी कुछ नहीं। गेस्ट का आउटपुट (वह टैग पर क्या लिखता, भेजता या पूछता है) यहाँ दिखता है।</string>
+    <string name="nfc_copy">कॉपी करें</string>
+    <string name="nfc_clear">साफ़ करें</string>
 </resources>

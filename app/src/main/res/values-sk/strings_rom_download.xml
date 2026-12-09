@@ -10,4 +10,13 @@
     <string name="rom_dl_hide">Skryť</string>
     <string name="rom_dl_page">Odkaz na stiahnutie</string>
     <string name="rom_dl_page_text">Tento odkaz je webová stránka. Klepnutím ju otvoríte v prehliadači.</string>
+    <string name="catalog_search">Hľadať ROM</string>
+    <string name="catalog_search_hint">Názov, verzia, autor, popis</string>
+    <string name="catalog_search_close">Zavrieť hľadanie</string>
+    <string name="catalog_search_clear">Vymazať hľadanie</string>
+    <string name="catalog_search_empty">Žiadna ROM nezodpovedá hľadaniu.</string>
+    <plurals name="catalog_search_results">
+        <item quantity="one">%d výsledok</item>
+        <item quantity="other">%d výsledkov</item>
+    </plurals>
 </resources>

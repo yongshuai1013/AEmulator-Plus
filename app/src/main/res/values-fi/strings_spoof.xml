@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">Oletus</string>
+    <string name="vs_battery_spoof">Akku</string>
+    <string name="vs_battery_spoof_sub">Mitä vieraalle kerrotaan sen akkukennosta. Taso ja latauksen tila seuraavat edelleen puhelinta. Tyhjä = oletus. Tulee voimaan virtuaalikoneen täyden uudelleenkäynnistyksen jälkeen.</string>
+    <string name="vs_battery_tech">Teknologia</string>
+    <string name="vs_battery_capacity">Kapasiteetti</string>
+    <string name="vs_battery_voltage">Jännite</string>
+    <string name="vs_battery_temp">Lämpötila</string>
+    <string name="vs_battery_cycles">Latausjaksot</string>
+    <string name="vs_battery_spoof_note">Kapasiteetti menee akun sysfs-tiedostoihin (charge_full_design ja vastaavat). Sovellukset, jotka lukevat sen sijaan frameworkin virtaprofiilin, näyttävät edelleen laiteohjelmiston oman luvun.</string>
+    <string name="vs_screen_size">Näytön koko (halkaisija)</string>
+    <string name="vs_screen_size_sub">Asettaa näytön ilmoittamat pikselit tuumaa kohti tarkkuuden perusteella. Ei muuta tarkkuutta eikä Tiheys-asetusta. Vaatii moottorin uudelleenrakennetun näyttökirjaston. Tulee voimaan virtuaalikoneen täyden uudelleenkäynnistyksen jälkeen.</string>
+    <string name="vs_hdr">HDR-tuki</string>
+    <string name="vs_hdr_none">Ei mitään</string>
+    <string name="vs_hdr_sub">HDR-tyypit, joita näyttö väittää tukevansa. Vain väite: sävykartoitusta ei tehdä. Vaatii moottorin uudelleenrakennetun näyttökirjaston.</string>
+    <string name="vs_hdr_old">HDR ilmoitetaan Android 7.0:sta alkaen.</string>
+    <string name="vs_spoof_treble">Väärennä Project Treble</string>
+    <string name="vs_spoof_treble_sub">Sovellukset näkevät Treble-laitteen, jolla on VNDK-versio. Otetaan käyttöön käynnistyksen jälkeen; mitään ei todellisuudessa eroteta vendor-osioon.</string>
+    <string name="vs_spoof_sar">Väärennä system-as-root</string>
+    <string name="vs_spoof_sar_sub">Sovellukset näkevät system-as-root-rakenteen. Mitään ei liitetä uudelleen.</string>
+</resources>

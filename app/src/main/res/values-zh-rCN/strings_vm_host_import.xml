@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vmf_import_host">从设备导入文件</string>
+    <string name="vmf_importing">正在导入文件…</string>
+    <string name="vmf_import_destination">文件会复制到虚拟机的 /data/local/tmp。请先停止所有正在运行的虚拟机。</string>
+    <string name="vmf_import_done">已导入 %1$d 个文件。</string>
+</resources>

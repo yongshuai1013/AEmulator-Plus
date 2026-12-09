@@ -143,7 +143,7 @@
     <string name="vs_strace">Spåra systemanrop från tjänster</string>
     <string name="vs_strace_sub">Tjänstenamn åtskilda med kommatecken, t.ex. mediaserver,zygote. Gör dessa tjänster långsammare och skriver spårningen till deras loggar. Gäller vid nästa start.</string>
     <string name="vs_wifi">Wi-Fi-nätverk</string>
-    <string name="vs_wifi_sub">Visar värdens internet för den virtuella maskinen som ett anslutet Wi-Fi-nätverk i stället för Ethernet. Android 2.3, 4.0–17 (8–17: experimentellt). Gäller vid nästa start.</string>
+    <string name="vs_wifi_sub">Visar värdens internet för den virtuella maskinen som ett anslutet Wi-Fi-nätverk i stället för Ethernet. Android 1.0–17 (8–17: experimentellt). Gäller vid nästa start.</string>
     <string name="vs_wifi_ssid">Nätverksnamn (SSID)</string>
     <string name="vs_wifi_ssid_sub">Upp till 32 byte</string>
     <string name="vs_wifi_ssid_error">Nätverksnamnet får inte vara tomt</string>
@@ -563,7 +563,7 @@
     <string name="vs_soc">Chip (SoC) som rapporteras till gästen</string>
     <string name="vs_soc_sub">Skrivs till /proc/cpuinfo och /sys/devices/soc0 samt till egenskaperna ro.board.platform (alla Android-versioner) och ro.soc.model / ro.soc.manufacturer (Android 12+). Antal kärnor och CPU-frekvenser följer den. Gäller efter en fullständig omstart av den virtuella maskinen.</string>
     <string name="vs_soc_default">Standard (%1$s)</string>
-    <string name="vs_soc_host">Den här enheten (den här telefonen)</string>
+    <string name="vs_soc_host">Standard</string>
     <string name="vs_soc_custom">Egen</string>
     <string name="vs_soc_preset">Färdig uppsättning</string>
     <string name="vs_soc_preset_title">Välj chip</string>
@@ -653,199 +653,278 @@
     <string name="vs_wifi_sec_wpa3">WPA3 Personal</string>
     <string name="vs_wifi_std_auto">Automatiskt</string>
 
-    <string name="setting_btn_export">Exportera…</string>
 
-    <string name="setting_btn_import">Importera…</string>
 
-    <string name="setting_btn_browse">Bläddra…</string>
 
-    <string name="setting_btn_reset">Återställ…</string>
 
-    <string name="vm_export_sub">Spara den här VM:en som en ‎.aessvm‎-fil som du kan säkerhetskopiera eller flytta till en annan enhet. Du väljer om systemet, VM-inställningarna och användardata ska ingå.</string>
 
-    <string name="vm_import_settings_sub">Läs in VM-inställningarna från en ‎.aessvm‎-fil i den här VM:en. Firmware och data för den här VM:en ändras inte.</string>
 
-    <string name="vmf_browse_sub">Bläddra bland filerna i den här VM:en. Kopiera dem till din enhet, lägg till filer därifrån och skapa, byt namn på eller radera filer och mappar.</string>
 
-    <string name="vm_reset_sub">Raderar permanent gästappar, konton, inställningar och interna data (‎/data‎ och ‎/cache‎). Firmware, VM-inställningar och den delade SD-kortmappen behålls. Stäng av VM:en först.</string>
 
-    <string name="vmf_import_host">Importera filer från enheten</string>
 
-    <string name="vmf_importing">Importerar filer…</string>
 
-    <string name="vmf_import_destination">Filerna kopieras in i VM:en på ‎/data/local/tmp‎. Stoppa alla körande VM:er först.</string>
 
-    <string name="vmf_import_done">Importerade %1$d filer.</string>
 
-    <string name="vs_skin">Skärmskal</string>
 
-    <string name="vs_skin_default">Standardskal: %1$s</string>
 
-    <string name="vs_skin_size">Standard gästskärm: %1$d×%2$d</string>
 
-    <string name="vs_resolution_skin_size">Skalets upplösning (%1$d×%2$d)</string>
 
-    <string name="vs_resolution_skin_none">Skalets upplösning (det här skalet anger ingen)</string>
 
-    <string name="th_vm_title">Skal för den här VM:en</string>
 
-    <string name="th_vm_sub">Välj ett enhetsskal bara för den här VM:en, eller behåll standardskalet. Ett skal ställer in gästskärmen på upplösningen hos telefonen eller surfplattan det visar.</string>
 
-    <string name="th_vm_default">Standardskal</string>
 
-    <string name="th_vm_default_sub">Nu: %1$s (valt i appens inställningar)</string>
 
-    <string name="th_default_hint">Det här är standardskalet för varje VM; en VM kan bära sitt eget skal i sina inställningar. Varje skal anger gästskärmens storlek för den riktiga enhet det visar.</string>
 
-    <string name="vi_mouse">Mus</string>
 
-    <string name="vi_mouse_sub">En emulerad pekplatta ersätter pekskärmen: skärmen blir musmattan. Gäller vid nästa fullständiga start.</string>
 
-    <string name="vi_keyboard_sub">Ett emulerat hårdvarutangentbord och en tangentbordsknapp (eller tangenterna ett skal ritar). Pekskärm och mus förblir som de är. Gäller vid nästa fullständiga start.</string>
 
-    <string name="sk_key_mode">Byt visningsläge</string>
 
-    <string name="sk_key_mode_short">Läge</string>
 
-    <string name="sk_key_spen">S-Pen-brytare</string>
 
-    <string name="sk_key_spen_short">S-Pen</string>
 
-    <string name="sk_key_spen_button">S-Pen-sidoknapp</string>
 
-    <string name="sk_key_spen_button_short">Pennknapp</string>
 
-    <string name="sk_keys_keyboard">Tangentbordstangenter</string>
 
-    <string name="sk_keys_keypad">Siffertangenter</string>
 
-    <string name="sk_keys_gamepad">Handkontrollstangenter (Xperia Play)</string>
 
-    <string name="sk_keys_back">Tillbaka</string>
 
-    <string name="sk_mode_n">Läge %1$d</string>
 
-    <string name="sk_mode_add">Lägg till ett andra visningsläge</string>
 
-    <string name="sk_mode_remove">Ta bort det andra visningsläget</string>
 
-    <string name="sk_pad_sub">Välj en tangent och dra den gula rutan över den på bilden. Den fungerar medan den inmatningsmetoden är på i maskinens inställningar; dess flytande fönster öppnas inte.</string>
 
-    <string name="sk_help">Hjälp</string>
 
-    <string name="sk_help_next">Nästa</string>
 
-    <string name="sk_help_done">Klart</string>
 
-    <string name="sk_help_skip">Hoppa över</string>
 
-    <string name="sk_help_page">%1$d av %2$d</string>
 
-    <string name="sk_help_1_t">1. Lägg till telefonbilden</string>
 
-    <string name="sk_help_2_t">2. Anpassa skärmen</string>
 
-    <string name="sk_help_3_t">3. Upplösning och täthet</string>
 
-    <string name="sk_help_4_t">4. Tangenter på bilden</string>
 
-    <string name="sk_help_5_t">5. LED, urtag och stil</string>
 
-    <string name="sk_help_6_t">6. Andra visningsläge (valfritt)</string>
 
-    <string name="sk_help_1">Tryck på "Lägg till ny PNG" (nere till höger) och välj en bild av en telefon. En PNG med genomskinlig skärm fungerar bäst. Appen försöker hitta skärmen själv.</string>
 
-    <string name="sk_help_2">Det blå området visar gästskärmen. Dra i det för att flytta, dra i en vit hörnpunkt för att ändra storlek. "Hitta skärm automatiskt" i ⋮-menyn försöker igen.</string>
 
-    <string name="sk_help_3">Tryck på "Välj upplösning" (nere till vänster) och ställ in skärmstorlek och dpi som telefonen på bilden hade. Det blå området behåller formen när du ändrar storlek. Lämna dpi tomt för ett automatiskt värde.</string>
 
-    <string name="fb_title_save">Spara i en mapp</string>
 
-    <string name="fb_file_name">Filnamn</string>
 
-    <string name="fb_replace_title">Ersätta filen?</string>
 
-    <string name="fb_replace_text">%1$s finns redan i den här mappen. Ersätta?</string>
 
-    <string name="fb_replace">Ersätt</string>
 
-    <string name="fb_not_writable">Den här mappen går inte att skriva till. Välj en annan.</string>
 
-    <string name="fb_search_truncated">Visar de första %1$d träffarna. Skriv mer av namnet för att begränsa sökningen.</string>
 
-    <string name="m_install_app">Installera en app från telefonen…</string>
 
-    <string name="m_install_app_sub">Kopiera APK:n för en app som redan är installerad på telefonen till systemet och installera den.</string>
 
-    <string name="m_install_app_title">Välj en app från den här telefonen</string>
 
-    <string name="m_install_app_search">Sök appar</string>
 
-    <string name="m_install_app_empty">Inga appar hittades</string>
 
-    <string name="m_install_app_done">%1$s installerad</string>
 
-    <string name="m_install_app_start">Installerar %1$s…</string>
 
-    <string name="m_install_app_no_apk">APK:n för den här appen kan inte läsas</string>
 
-    <string name="m_install_obb">Kopierar speldata…</string>
 
-    <string name="m_install_bundle_empty">Ingen installerbar APK i den här filen</string>
 
-    <string name="m_install_bundle_needs_api21">Den här filen är delad i flera APK:er och kräver Android 5.0 eller nyare</string>
 
-    <string name="m_install_abi_hint">Appens inbyggda bibliotek (%1$s) passar inte för det här systemet, så den kanske inte körs.</string>
 
-    <string name="catalog_search">Sök ROM:er</string>
 
-    <string name="catalog_search_hint">Namn, version, författare, beskrivning</string>
 
-    <string name="catalog_search_close">Stäng sökningen</string>
 
-    <string name="catalog_search_clear">Rensa sökningen</string>
 
-    <string name="catalog_search_empty">Ingen ROM matchar sökningen.</string>
 
-    <string name="vmf_add_from_device">Lägg till fil från enheten</string>
 
-    <string name="vmf_replace_from_device">Ersätt från enheten</string>
 
-    <string name="vmf_replace_confirm_title">Ersätta filen?</string>
 
-    <string name="vmf_replace_confirm">Ersätta «%1$s» i VM:en med «%2$s» från enheten? Det gamla innehållet går förlorat.</string>
 
-    <string name="vmf_result_added">Tillagda: %1$d. Ett upptaget namn fick ett nummer.</string>
 
-    <string name="vmf_result_replaced">Ersatte «%1$s».</string>
 
-    <string name="vmf_working_add">Lägger till…</string>
 
-    <string name="vmf_working_replace">Ersätter…</string>
 
-    <string name="sk_help_6">"Lägg till ett andra visningsläge" i ⋮-menyn ger skalet ett annat utseende, till exempel ett utskjutet tangentbord eller en öppnad hopfällbar enhet. Växla mellan Läge 1 och Läge 2 med chipsen för att redigera varje, och lägg till en "Byt visningsläge"-tangent på varje så att VM:en kan växla. Tryck på Spara när du är klar. Den här hjälpen ligger alltid bakom ? högst upp.</string>
 
-    <string name="vmf_replace_not_file">Bara en vanlig fil kan ersättas.</string>
 
-    <string name="vi_xperia_play_sub">Registrerar Xperia Play-skjutreglagets switch i gästen och lägger till en knapp i navigeringsfältet som skjuter ut och in siffertangentbordet. Medan det är ute sänder en flytande handkontroll sina tangenter till gästen och firmware ser skjutreglaget öppet (låsskärmen kringgås). De analoga pekplattorna emuleras inte. Bara för R800; kräver full omstart av VM:en.</string>
 
-    <plurals name="catalog_search_results">
-        <item quantity="one">%d resultat</item>
-        <item quantity="other">%d resultat</item>
-    </plurals>
 
-    <string name="sk_help_4">I ⋮-menyn väljer du "Lägg till en hårdvarutangent": Back, Home, tangentbord, siffertangentbord, handkontroll eller S-Pen-brytare. Under skärmen visas en gul ruta: dra den över knappen på bilden och ändra storlek. Att röra den platsen i VM trycker på tangenten och dess flytande fönster visas inte. Tryck på en ruta för att välja den och "Ta bort vald tangent" för att radera.</string>
 
-    <string name="sk_help_5">Dra den röda LED-punkten dit telefonens aviseringsljus sitter. Reglageikonen (nere till höger) öppnar färger, skärmhörn, kameraurtaget och en överlagringsbild.</string>
 
-    <string name="vi_xperia_play">Xperia Play-skjutreglage och handkontroll</string>
 
-    <string name="vi_xperia_play_toggle">Skjut ut Xperia Play-handkontrollen</string>
 
-    <string name="vi_xperia_play_title">Xperia Play</string>
     <string name="vs_vulkan">Vulkan-renderare</string>
     <string name="vs_vulkan_sub">Ger 64-bitars Android 7.0+-gäster en Vulkan 1.0-drivrutin som körs på telefonens GPU. Experimentell: ännu inte testad på en riktig telefon. Gäller vid nästa start.</string>
     <string name="vs_wifi_emulated_ssid_sub">Upp till 32 UTF-16-enheter eller 96 UTF-8-byte för vissa Unicode-namn</string>
     <string name="m_sms_sender_hint">Ange ett telefonnummer eller ett avsändarnamn. Namn utöver modemets gränser hamnar direkt i gästens inkorg.</string>
     <string name="m_sms_inbox_saved">SMS har lagts till i gästens inkorg</string>
+    <string name="vs_sd">SD-kort</string>
+    <string name="vs_sd_off">Av (bara delad mapp)</string>
+    <string name="vs_sd_dir">Värdmapp</string>
+    <string name="vs_sd_img">Diskavbild (.img)</string>
+    <string name="vs_sd_sub">Ett minneskort i den storlek du väljer, som lagras i en mapp i telefonen (standard AEmuPlus-SD i telefonens lagring). Ledigt utrymme är aldrig mer än telefonen verkligen har, och använt = storlek − ledigt: med telefonen 254 av 256 GB full visar ett 16 GB-kort 14 av 16 GB använt. Gäller efter en fullständig omstart av VM:en.</string>
+    <string name="vs_sd_dir_label">Mapp i telefonen</string>
+    <string name="vs_sd_size">Kortstorlek</string>
+    <string name="vs_sd_custom">Anpassad</string>
+    <string name="vs_sd_custom_hint">Anpassad storlek (GB)</string>
+    <string name="vs_sd_brand">Kortmärke</string>
+    <string name="vs_sd_brand_sub">Tillverkaren som kortet rapporterar (tillverkar-ID, OEM-ID och produktnamn i /sys).</string>
+    <string name="vs_sd_kind">Korttyp</string>
+    <string name="vs_sd_kind_auto">Efter storlek</string>
+    <string name="vs_sd_kind_sub">SD, SDHC eller SDXC. Efter storlek: SD upp till 2 GB, SDHC upp till 32 GB, SDXC däröver.</string>
+    <string name="vs_camera_custom">Anpassade kameraspecifikationer</string>
+    <string name="vs_camera_custom_sub">Av: allt som telefonens kameror erbjuder skickas vidare. På: ställ in varje kamera nedan. Ett värde under telefonens rapporteras och ger mindre; ett värde över rapporteras som inställt och ger det mesta telefonen klarar. Tomt = telefonens eget.</string>
+    <string name="vs_camera_none">Ingen värdkamera hittades (eller kamerabehörighet har inte getts än)</string>
+    <string name="vs_camera_rear">Bak</string>
+    <string name="vs_camera_front">Fram</string>
+    <string name="vs_camera_summary">Foton upp till %1$s MP (%2$s), förhandsgranskning %3$s, video %4$s, %5$d fps, zoom upp till %6$.1f×</string>
+    <string name="vs_camera_photo">Fotostorlek (upp till)</string>
+    <string name="vs_camera_preview">Förhandsgranskningsstorlek</string>
+    <string name="vs_camera_video">Videostorlek</string>
+    <string name="vs_camera_fps">Bildfrekvens (upp till)</string>
+    <string name="vs_camera_zoom">Zoom (upp till)</string>
+    <string name="vs_camera_host_auto">Värd (auto)</string>
+    <string name="vs_camera_same_preview">Som förhandsgranskning</string>
+    <string name="vs_camera_host_value">Värd: %1$s</string>
+    <string name="vs_camera_modules">Kameramoduler</string>
+    <string name="vs_camera_lens">Kamera %1$d · %2$s (värdlins %3$s)</string>
+    <string name="vs_camera_gives">(telefonen ger %1$s)</string>
+    <string name="vs_camera_custom_value">Anpassad</string>
+    <string name="vs_camera_host_details">Telefonens kamera</string>
+    <string name="vs_camera_d_res">Upplösning %1$s MP · max. upplösning %2$s MP</string>
+    <string name="vs_camera_d_aperture">Bländare f/%1$s</string>
+    <string name="vs_camera_d_focal">Brännvidd %1$s mm (35 mm-ekvivalent %2$s mm)</string>
+    <string name="vs_camera_d_sensor">Sensor %1$s × %2$s mm, diagonal %3$s mm, pixel ~%4$s µm</string>
+    <string name="vs_camera_d_view">Bildvinkel %1$s° (D), %2$s° (H) · beskärningsfaktor %3$s×</string>
+    <string name="vs_camera_d_focus">Fokuslägen: %1$s</string>
+    <string name="vs_camera_d_zoom">Zoom upp till %1$s×</string>
+    <string name="vs_camera_d_iso">ISO %1$d–%2$d</string>
+    <string name="vs_camera_d_misc">Färgfilter %1$s · orientering %2$d° · blixt %3$s</string>
+    <string name="vs_camera_d_video">Video upp till %1$s</string>
+    <string name="vs_camera_d_level">Camera2-nivå: %1$s</string>
+    <string name="vs_camera_d_formats">Skickas till gästen: %1$s</string>
+    <string name="vs_camera_d_formats_host">Bara i telefonen (skickas inte vidare än): %1$s</string>
+    <string name="vs_camera_yes">ja</string>
+    <string name="vs_camera_no">nej</string>
+    <string name="vs_camera_aperture">Bländare (f-tal)</string>
+    <string name="vs_camera_focal">Brännvidd (mm)</string>
+    <string name="vs_camera_sensor_w">Sensorbredd (mm)</string>
+    <string name="vs_camera_iso_min">ISO, lägsta</string>
+    <string name="vs_camera_iso_max">ISO, högsta</string>
+    <string name="vs_camera_cfa">Färgfilter</string>
+    <string name="vs_camera_orientation">Sensororientering</string>
+    <string name="vs_camera_flash">Blixt</string>
+    <string name="vs_camera_level">Rapporterad Camera2-hårdvarunivå</string>
+    <string name="vs_camera_level_auto">Vad den här kameran klarar (limited)</string>
+    <string name="vs_camera_focus_modes">Fokuslägen</string>
+    <string name="vs_fingerprint">Fingeravtryckssensor</string>
+    <string name="vs_fingerprint_sub">Emulerar en fingeravtryckssensor i gästen för appar med BiometricPrompt och FingerprintManager.</string>
+    <string name="m_fingerprint">Fingeravtryckssensor</string>
+    <string name="m_fingerprint_hint">Simulera beröring av fingeravtryckssensorn för biometrisk autentisering i gästens appar.</string>
+    <string name="m_fingerprint_id">Finger-ID</string>
+    <string name="m_fingerprint_match">Beröring (matchar)</string>
+    <string name="m_fingerprint_reject">Beröring (avvisas)</string>
+    <string name="m_fingerprint_enroll">Registrera finger</string>
+    <string name="m_fingerprint_remove">Rensa fingeravtryck</string>
+    <string name="m_fingerprint_match_sent">Matchande beröring skickad för finger %1$d</string>
+    <string name="m_fingerprint_reject_sent">Okänd beröring skickad</string>
+    <string name="m_fingerprint_enrolled">Finger %1$d registrerat</string>
+    <string name="m_fingerprint_removed">Finger %1$d rensat</string>
+    <string name="vs_scale_1x">1×-pixelskalning</string>
+    <string name="vs_scale_1x_sub">Visa VM:en i dess inställda pixelstorlek (1:1 fysiska pixlar) utan att sträcka, och krymp bara om fönstret är mindre. Ignoreras medan ett enhetsskal är aktivt.</string>
+    <string name="m_fold_screen">Vikskärm</string>
+    <string name="m_fold_title">Hållning för vikbar skärm</string>
+    <string name="m_fold_unfolded">Utvikt (platt)</string>
+    <string name="m_fold_half">Halvöppen (Flex)</string>
+    <string name="m_fold_closed">Hopvikt (stängd)</string>
+    <string name="m_fold_simulated">Vikhållning: %1$s</string>
+    <string name="sk_hide_led">Dölj LED</string>
+    <string name="sk_show_led">Visa LED</string>
+    <string name="vs_sec_all">Alla</string>
+    <string name="vs_expand">Expandera menyn</string>
+    <string name="vs_contract">Fäll ihop menyn</string>
+    <string name="vs_resize">Dra för att ändra fönstrets storlek</string>
+    <string name="vs_columns">Kolumner</string>
+    <string name="vs_col_auto">Auto</string>
+    <string name="vs_col_n">%1$d kol.</string>
+    <string name="m_gps">GPS-hanterare</string>
+    <string name="vs_gps">Emulerad GPS</string>
+    <string name="vs_gps_sub">Ger gästen en GPS-mottagare och lägger till en GPS-hanterare i ⋮-menyn: skriv koordinater, välj en punkt på en karta eller låt positionen röra sig medan VM:en körs. Appar får en riktig GPS-position med satelliter och NMEA, inte en simulerad plats. Om de rapporterar att GPS saknas, slå på Plats i gästen. Android 1.0–17.</string>
+    <string name="gps_guest_linked">Gästens GPS-mottagare ansluten.</string>
+    <string name="gps_guest_waiting">Väntar på gästens GPS-mottagare (den ansluter när gästen har startat).</string>
+    <string name="gps_now">Gästen är på %1$s</string>
+    <string name="gps_lat">Latitud</string>
+    <string name="gps_lon">Longitud</string>
+    <string name="gps_alt">Höjd (m)</string>
+    <string name="gps_acc">Noggrannhet (m)</string>
+    <string name="gps_apply">Ange position</string>
+    <string name="gps_map">Välj på karta</string>
+    <string name="gps_paste">Klistra in</string>
+    <string name="gps_paste_bad">Urklipp innehåller inga koordinater. Använd \"lat, lon\", grader-minuter-sekunder eller en kartlänk.</string>
+    <string name="gps_places">Platser</string>
+    <string name="gps_signal">GPS-signal</string>
+    <string name="gps_signal_sub">Av: gästen får inga positioner, som i en tunnel eller källare.</string>
+    <string name="gps_move">Förflytta</string>
+    <string name="gps_heading">Kurs (°, 0 = norr)</string>
+    <string name="gps_start">Starta</string>
+    <string name="gps_stop">Stoppa</string>
+    <string name="gps_moving">I rörelse: kurs %1$d°, %2$s km/h</string>
+    <string name="gps_pace_walk">Gång</string>
+    <string name="gps_pace_run">Löpning</string>
+    <string name="gps_pace_bike">Cykel</string>
+    <string name="gps_pace_city">Stad</string>
+    <string name="gps_pace_highway">Motorväg</string>
+    <string name="gps_pace_train">Tåg</string>
+    <string name="gps_err_range">Latitud måste vara −90…90, longitud −180…180, noggrannhet 0…5000 m, höjd ett tal eller tomt.</string>
+    <string name="gps_err_heading">Kursen är ett tal från 0 till 360.</string>
+    <string name="gps_log">Aktivitet</string>
+    <string name="gps_log_empty">Inget än.</string>
+    <string name="gps_copy">Kopiera</string>
+    <string name="gps_clear">Rensa</string>
+    <string name="gps_log_typed">position inskriven</string>
+    <string name="gps_log_map">vald på kartan</string>
+    <string name="gps_map_title">Välj en plats</string>
+    <string name="gps_map_hint">Tryck på kartan för att sätta en nål. Blått: där gästen är.</string>
+    <string name="gps_map_picked">Nål vid %1$s</string>
+    <string name="gps_map_use">Använd den här platsen</string>
+    <string name="gps_map_online">Gatukarta</string>
+    <string name="gps_map_attr_online">© OpenStreetMap-bidragsgivare. Kartrutor cachas i telefonen; konturer fungerar offline.</string>
+    <string name="gps_map_attr_offline">Offlinekonturer: Natural Earth (allmän egendom). Slå på gatukartan för detaljer.</string>
+    <string name="m_nfc">NFC-hanterare</string>
+    <string name="vs_nfc">Emulerad NFC</string>
+    <string name="vs_nfc_sub">Ger gästen en NFC-adapter och lägger till en NFC-hanterare i ⋮-menyn: mata den med virtuella taggar eller telefonens egen läsare. Android 4.4–13. Gäller vid nästa fullständiga start.</string>
+    <string name="nfc_mode_emulated">Emulerad</string>
+    <string name="nfc_mode_host">Telefonens NFC</string>
+    <string name="nfc_mode_emulated_hint">Skapa en virtuell tagg, håll den framför gästen och se vad gästen gör med den.</string>
+    <string name="nfc_mode_host_hint">Håll en riktig tagg mot telefonens baksida; gästen läser, skriver och kommunicerar med den taggen.</string>
+    <string name="nfc_guest_linked">Gästens NFC-tjänst ansluten.</string>
+    <string name="nfc_guest_waiting">Väntar på gästens NFC-tjänst (den startar med systemet).</string>
+    <string name="nfc_guest_adapter">NFC på i gästen</string>
+    <string name="nfc_host_none">Den här telefonen har ingen NFC-läsare.</string>
+    <string name="nfc_host_off">NFC är avstängt i telefonen.</string>
+    <string name="nfc_host_on">Telefonens NFC är på: taggar läses medan det här fönstret är öppet.</string>
+    <string name="nfc_open_settings">Öppna NFC-inställningar</string>
+    <string name="nfc_allow_writes">Låt gästen skriva till telefonens taggar</string>
+    <string name="nfc_allow_writes_sub">Av som standard: en app i gästen skulle kunna skriva över ett riktigt kort. Att göra en tagg skrivskyddad tillåts aldrig.</string>
+    <string name="nfc_tag_type">Tagg</string>
+    <string name="nfc_kind_ntag">NTAG215 (typ 2)</string>
+    <string name="nfc_kind_type4">Typ 4</string>
+    <string name="nfc_kind_isodep">ISO-DEP-kort</string>
+    <string name="nfc_kind_blank">Tom</string>
+    <string name="nfc_c_text">Text</string>
+    <string name="nfc_c_url">URL</string>
+    <string name="nfc_c_mime">MIME-typ</string>
+    <string name="nfc_c_payload">Innehåll</string>
+    <string name="nfc_c_hex">Rå NDEF (hex)</string>
+    <string name="nfc_aar">Android-appost (paket)</string>
+    <string name="nfc_aar_hint">Valfritt: Android öppnar den här appen när taggen läses</string>
+    <string name="nfc_script">APDU-skript</string>
+    <string name="nfc_script_hint">kommandoprefix = svar, hex, ett per rad; * svarar på allt annat</string>
+    <string name="nfc_uid">UID (hex)</string>
+    <string name="nfc_uid_hint">Lämna tomt för ett slumpmässigt</string>
+    <string name="nfc_err_hex">Hex-värdet är inte ett giltigt NDEF-meddelande.</string>
+    <string name="nfc_err_uid">UID måste vara %1$d byte hex.</string>
+    <string name="nfc_tap">Tryck</string>
+    <string name="nfc_hold">Håll</string>
+    <string name="nfc_remove">Ta bort tagg</string>
+    <string name="nfc_beam_out">Beam: be gästen skicka</string>
+    <string name="nfc_beam_in">Beam: skicka till gästen</string>
+    <string name="nfc_in_range">Inom räckhåll: %1$s, UID %2$s</string>
+    <string name="nfc_log">Aktivitet</string>
+    <string name="nfc_log_empty">Inget än. Gästens utdata (vad den skriver, skickar eller frågar taggen) visas här.</string>
+    <string name="nfc_copy">Kopiera</string>
+    <string name="nfc_clear">Rensa</string>
 </resources>

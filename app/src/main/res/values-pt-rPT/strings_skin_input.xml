@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vi_mouse">Rato</string>
+    <string name="vi_mouse_sub">Um touchpad emulado substitui o ecrã tátil: o ecrã torna-se o tapete do rato. Aplica-se no próximo arranque completo.</string>
+    <string name="vi_keyboard_sub">Um teclado físico emulado e um botão de teclado (ou as teclas que uma skin desenha). O toque e o rato ficam como estão. Aplica-se no próximo arranque completo.</string>
+    <string name="sk_mode_n">Modo %1$d</string>
+    <string name="sk_mode_add">Adicionar um segundo modo de ecrã</string>
+    <string name="sk_mode_remove">Remover o segundo modo de ecrã</string>
+    <string name="sk_key_mode">Mudar modo de ecrã</string>
+    <string name="sk_key_mode_short">Modo</string>
+    <string name="sk_key_spen">Interruptor da S-Pen</string>
+    <string name="sk_key_spen_short">S-Pen</string>
+    <string name="sk_key_spen_button">Botão lateral da S-Pen</string>
+    <string name="sk_key_spen_button_short">Botão caneta</string>
+    <string name="sk_keys_keyboard">Teclas do teclado</string>
+    <string name="sk_keys_keypad">Teclas do teclado numérico</string>
+    <string name="sk_keys_gamepad">Teclas do gamepad (Xperia Play)</string>
+    <string name="sk_keys_back">Voltar</string>
+    <string name="sk_pad_sub">Escolha uma tecla e depois arraste a caixa amarela para cima dela na imagem. Funciona enquanto esse método de introdução estiver ativado nas definições da máquina; a sua janela não abre.</string>
+</resources>

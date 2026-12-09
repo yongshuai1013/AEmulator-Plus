@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vm_root_method">Root 方式</string>
+    <string name="vm_root_none">无</string>
+    <string name="vm_root_none_sub">未选择 Root 提供程序。</string>
+    <string name="vm_root_magisk">Magisk</string>
+    <string name="vm_root_supersu">SuperSU</string>
+    <string name="vm_root_chainsdd">ChainsDD Superuser</string>
+    <string name="vm_root_restart">保存并完全重启虚拟机以更改其 Root 方式。</string>
+    <string name="vm_root_magisk_sub">使用完整的 Magisk APK 或兼容的分支版本。</string>
+    <string name="vm_root_supersu_sub">使用包含此客户机所需二进制文件的 SuperSU 安装 ZIP 以及管理器 APK。</string>
+    <string name="vm_root_chainsdd_sub">使用包含匹配 su 二进制文件的 ChainsDD Superuser 安装 ZIP 以及管理器 APK。</string>
+    <string name="vm_root_magisk_unavailable">Magisk 需要在原生引擎上运行 ARM64 Android 客户机。</string>
+    <string name="vm_root_supersu_unavailable">SuperSU 需要通用引擎上的 Android 4.3–4.4，或原生引擎上的 Android 5.0–7.1。</string>
+    <string name="vm_root_chainsdd_unavailable">ChainsDD Superuser 适用于通用引擎上启用转译的 Android 1.5–4.2。</string>
+    <string name="vm_root_legacy_runner">此提供程序需要更新的运行器（%1$s）。</string>
+    <string name="vm_root_legacy_imported_blocked">软件包已导入。激活和安装管理器需要更新的运行器（%1$s）。</string>
+    <string name="vm_root_legacy_pending">软件包已导入。保存此方式并完全重启虚拟机以安装其管理器。</string>
+    <string name="vm_root_legacy_waiting">正在等待 Android 安装 Root 管理器。</string>
+    <string name="vm_root_legacy_manager_installed">管理器已安装到虚拟机中。在虚拟机 Shell 中运行 su -c id 以验证 Root。</string>
+    <string name="vm_root_legacy_setup_failed">Root 设置失败：%1$s</string>
+    <string name="vm_root_pick_apk">选择 Root APK</string>
+    <string name="vm_root_replace_apk">替换 Root APK</string>
+    <string name="vm_root_pick_zip">选择安装 ZIP</string>
+    <string name="vm_root_replace_zip">替换安装 ZIP</string>
+    <string name="vm_root_remove_package">移除 Root 软件包</string>
+    <string name="vm_root_importing">正在导入 Root 软件包… 请先停止所有虚拟机。</string>
+    <string name="vm_root_imported">Root 软件包已就绪。保存此方式，然后启动虚拟机。</string>
+    <string name="vm_root_shell_hint">输入要在虚拟机中运行的命令。</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_help">Hilfe</string>
+    <string name="sk_help_next">Weiter</string>
+    <string name="sk_help_done">Fertig</string>
+    <string name="sk_help_skip">Überspringen</string>
+    <string name="sk_help_page">%1$d von %2$d</string>
+    <string name="sk_help_1_t">1. Das Telefonbild hinzufügen</string>
+    <string name="sk_help_1">Tippe auf „Neues PNG hinzufügen“ (unten rechts) und wähle ein Bild eines Telefons. Am besten eignet sich ein PNG mit durchsichtigem Bildschirm. Die App versucht, den Bildschirm selbst zu finden.</string>
+    <string name="sk_help_2_t">2. Den Bildschirm anpassen</string>
+    <string name="sk_help_2">Im blauen Bereich wird der Bildschirm des Systems angezeigt. Ziehe ihn, um ihn zu verschieben, und ziehe einen weißen Eckpunkt, um die Größe zu ändern. „Bildschirm automatisch finden“ im ⋮-Menü versucht es erneut.</string>
+    <string name="sk_help_3_t">3. Auflösung und Dichte</string>
+    <string name="sk_help_3">Tippe auf „Auflösung wählen“ (unten links), um die Bildschirmgröße und die dpi des abgebildeten Telefons festzulegen. Der blaue Bereich behält diese Form beim Ändern der Größe. Lass dpi leer für einen automatischen Wert.</string>
+    <string name="sk_help_4_t">4. Tasten auf dem Bild</string>
+    <string name="sk_help_4">⋮-Menü › „Hardwaretaste hinzufügen“: Wähle Zurück, Home, eine Tastatur-, Tastenfeld- oder Gamepad-Taste oder den S-Pen-Schalter. Unter dem Bildschirm erscheint ein gelbes Feld: Ziehe es auf die Taste im Bild und passe die Größe an. Eine Berührung dieser Stelle in der VM drückt die Taste, und ihr schwebendes Fenster wird nicht mehr angezeigt. Tippe auf ein Feld, um es auszuwählen, und lösche es dann mit „Ausgewählte Taste entfernen“.</string>
+    <string name="sk_help_5_t">5. LED, Aussparung und Stil</string>
+    <string name="sk_help_5">Ziehe den roten LED-Punkt an die Stelle der Benachrichtigungs-LED des Telefons. Das Schieberegler-Symbol (unten rechts) öffnet Farben, Bildschirmecken, die Kamera-Aussparung und ein Overlay-Bild.</string>
+    <string name="sk_help_6_t">6. Zweiter Anzeigemodus (optional)</string>
+    <string name="sk_help_6">⋮-Menü › „Zweiten Anzeigemodus hinzufügen“ gibt dem Skin ein weiteres Aussehen, zum Beispiel mit ausgefahrener Tastatur oder aufgeklapptem Foldable. Wechsle mit den Chips zwischen Modus 1 und Modus 2, um jeden zu bearbeiten, und füge jedem eine Taste „Anzeigemodus wechseln“ hinzu, damit die VM zwischen ihnen umschalten kann. Tippe auf Speichern, wenn du fertig bist. Diese Hilfe findest du immer hinter dem ? oben.</string>
+</resources>

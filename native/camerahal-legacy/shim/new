@@ -1,0 +1,6 @@
+#ifndef AEMU_NEW_SHIM
+#define AEMU_NEW_SHIM
+/* placement new only: the guest of 2.3 has no libstdc++ */
+inline void *operator new(unsigned, void *p) { return p; }
+inline void operator delete(void *, void *) { }
+#endif

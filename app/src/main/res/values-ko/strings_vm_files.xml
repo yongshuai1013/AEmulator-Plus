@@ -31,4 +31,13 @@
     <string name="vmf_bad_name">사용할 수 없는 이름입니다.</string>
     <string name="vmf_exists">같은 이름의 항목이 이미 있습니다.</string>
     <string name="vmf_no_space">여유 공간이 부족합니다.</string>
+    <string name="vmf_add_from_device">기기에서 파일 추가</string>
+    <string name="vmf_replace_from_device">기기 파일로 바꾸기</string>
+    <string name="vmf_replace_confirm_title">파일을 바꿀까요?</string>
+    <string name="vmf_replace_confirm">VM의 \"%1$s\"을(를) 기기의 \"%2$s\"(으)로 바꿀까요? 이전 내용은 사라집니다.</string>
+    <string name="vmf_working_add">추가 중…</string>
+    <string name="vmf_working_replace">바꾸는 중…</string>
+    <string name="vmf_result_added">추가됨: %1$d. 이미 사용 중인 이름에는 번호가 붙었습니다.</string>
+    <string name="vmf_result_replaced">\"%1$s\"을(를) 바꿨습니다.</string>
+    <string name="vmf_replace_not_file">일반 파일만 바꿀 수 있습니다.</string>
 </resources>

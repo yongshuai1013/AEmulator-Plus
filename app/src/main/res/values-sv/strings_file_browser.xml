@@ -30,4 +30,11 @@
     <string name="fb_search">Sök</string>
     <string name="fb_search_hint">Sök i denna mapp</string>
     <string name="fb_no_matches">Inga filer eller mappar matchar</string>
+    <string name="fb_search_truncated">Visar de första %1$d träffarna. Skriv mer av namnet för att begränsa sökningen.</string>
+    <string name="fb_title_save">Spara i en mapp</string>
+    <string name="fb_file_name">Filnamn</string>
+    <string name="fb_replace_title">Ersätta filen?</string>
+    <string name="fb_replace_text">%1$s finns redan i den här mappen. Ersätta den?</string>
+    <string name="fb_replace">Ersätt</string>
+    <string name="fb_not_writable">Det går inte att skriva till den här mappen. Välj en annan.</string>
 </resources>

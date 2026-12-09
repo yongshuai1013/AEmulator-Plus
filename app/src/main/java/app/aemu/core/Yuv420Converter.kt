@@ -8,8 +8,8 @@ object Yuv420Converter {
     fun nv21(sourceWidth: Int, sourceHeight: Int, planes: List<Plane>,
              cropLeft: Int = 0, cropTop: Int = 0, cropWidth: Int = sourceWidth, cropHeight: Int = sourceHeight,
              width: Int = CameraProtocol.WIDTH, height: Int = CameraProtocol.HEIGHT): ByteArray {
-        require(sourceWidth in 2..8192 && sourceHeight in 2..8192 && planes.size == 3)
-        require(width in 2..1920 && height in 2..1080 && width % 2 == 0 && height % 2 == 0)
+        require(sourceWidth in 2..16384 && sourceHeight in 2..16384 && planes.size == 3)
+        require(width in 2..3840 && height in 2..3840 && width % 2 == 0 && height % 2 == 0)
         require(cropLeft >= 0 && cropTop >= 0 && cropWidth >= 2 && cropHeight >= 2 &&
             cropLeft.toLong() + cropWidth <= sourceWidth && cropTop.toLong() + cropHeight <= sourceHeight)
         require(cropLeft % 2 == 0 && cropTop % 2 == 0)
@@ -26,6 +26,26 @@ object Yuv420Converter {
             return p.buffer.get(index.toInt())
         }
         val out = ByteArray(width * height * 3 / 2)
+        // Same size in and out (the usual case for a passed-through preview): row copies instead of a sample per pixel.
+        if (cw == width && ch == height && (left and 1) == 0 && (top and 1) == 0 &&
+            planes[0].pixelStride == 1 && planes[1].pixelStride == planes[2].pixelStride && planes[1].pixelStride in 1..2) {
+            val y = planes[0]
+            for (row in 0 until height) {
+                val b = y.buffer.duplicate(); b.position(y.buffer.position() + (top + row) * y.rowStride + left)
+                b.get(out, row * width, width)
+            }
+            var o = width * height
+            val u = planes[1]; val v = planes[2]
+            for (row in 0 until height / 2) {
+                val base = (top / 2 + row)
+                for (col in 0 until width / 2) {
+                    val sx = left / 2 + col
+                    out[o++] = v.buffer.get(v.buffer.position() + base * v.rowStride + sx * v.pixelStride)
+                    out[o++] = u.buffer.get(u.buffer.position() + base * u.rowStride + sx * u.pixelStride)
+                }
+            }
+            return out
+        }
         var index = 0
         for (y in 0 until height) for (x in 0 until width) {
             out[index++] = sample(planes[0], left + x * cw / width, top + y * ch / height)

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vm_root_method">Método de root</string>
+    <string name="vm_root_none">Nenhum</string>
+    <string name="vm_root_none_sub">Nenhum provedor de root selecionado.</string>
+    <string name="vm_root_magisk">Magisk</string>
+    <string name="vm_root_supersu">SuperSU</string>
+    <string name="vm_root_chainsdd">ChainsDD Superuser</string>
+    <string name="vm_root_restart">Salve e reinicie a VM por completo para mudar o método de root.</string>
+    <string name="vm_root_magisk_sub">Use um APK completo do Magisk ou um fork compatível.</string>
+    <string name="vm_root_supersu_sub">Use um ZIP instalador do SuperSU com binários para este convidado e o APK do gerenciador.</string>
+    <string name="vm_root_chainsdd_sub">Use um ZIP instalador do ChainsDD Superuser com o binário su correspondente e o APK do gerenciador.</string>
+    <string name="vm_root_magisk_unavailable">O Magisk requer um convidado Android ARM64 no motor nativo.</string>
+    <string name="vm_root_supersu_unavailable">O SuperSU requer Android 4.3–4.4 no motor universal ou Android 5.0–7.1 no motor nativo.</string>
+    <string name="vm_root_chainsdd_unavailable">O ChainsDD Superuser está disponível para Android 1.5–4.2 no motor universal com a tradução ativada.</string>
+    <string name="vm_root_legacy_runner">Este provedor requer um runner atualizado (%1$s).</string>
+    <string name="vm_root_legacy_imported_blocked">Pacote importado. A ativação e a instalação do gerenciador requerem um runner atualizado (%1$s).</string>
+    <string name="vm_root_legacy_pending">Pacote importado. Salve este método e reinicie a VM por completo para instalar o gerenciador.</string>
+    <string name="vm_root_legacy_waiting">Aguardando o Android instalar o gerenciador de root.</string>
+    <string name="vm_root_legacy_manager_installed">Gerenciador instalado na VM. Execute su -c id no shell da VM para verificar o root.</string>
+    <string name="vm_root_legacy_setup_failed">Falha na configuração do root: %1$s</string>
+    <string name="vm_root_pick_apk">Escolher APK de root</string>
+    <string name="vm_root_replace_apk">Substituir APK de root</string>
+    <string name="vm_root_pick_zip">Escolher ZIP instalador</string>
+    <string name="vm_root_replace_zip">Substituir ZIP instalador</string>
+    <string name="vm_root_remove_package">Remover pacote de root</string>
+    <string name="vm_root_importing">Importando pacote de root… Pare todas as VMs primeiro.</string>
+    <string name="vm_root_imported">Pacote de root pronto. Salve este método e depois inicie a VM.</string>
+    <string name="vm_root_shell_hint">Digite um comando para executar na VM.</string>
+</resources>

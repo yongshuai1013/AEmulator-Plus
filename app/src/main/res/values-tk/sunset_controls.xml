@@ -18,8 +18,8 @@
     <string name="nav_left">D-pad çepe</string>
     <string name="nav_right">D-pad saga</string>
     <string name="nav_center">D-pad merkez</string>
-    <string name="nav_call">Call</string>
-    <string name="nav_end_call">End call</string>
+    <string name="nav_call">Jaň et</string>
+    <string name="nav_end_call">Jaňy tamamla</string>
     <string name="nav_trackball">Trekbol</string>
     <string name="nav_trackball_sub">Aýlamak üçin nawigasiýa panelinden ýokardaky tegelegi süýşüriň; saýlamak üçin basyň.</string>
     <string name="nav_dpad_mode">Ok düwmeleri tertibi</string>
@@ -49,4 +49,6 @@
     <string name="vi_spen_button">S-Pen düwmesi (Air Command)</string>
     <string name="vi_spen_sub">Myhmanda duýgy ekrany bilen birlikde S-Pen sanlaşdyryjysyny (sec_e-pen) hasaba alýar we nawigasiýa zolagyna iki düwme goşýar. S-Pen režimi: açyk wagtynda ekrandaky her bir degme myhmana S-Pen hökmünde ýetýär (stilus gural görnüşi, basyş, degmeden öň we soň howada durmak; bir gezekde bir degme, multi-touch ýok), hossadyň stilusy hem howada durýar we gapdal düwmesi işleýär. S-Pen düwmesi: howada durka degmek kalemiň gapdal düwmesini basyp goýberýär, bu bolsa şol funksiýasy bolan Samsung firmware-de Air Command açýar. Android 4.0 ýa-da täze we VM-i doly täzeden işe goýbermek gerek.</string>
     <string name="vi_spen_toggle">S-Pen režimi</string>
+    <string name="m_scale_1x_on">1× piksel ölçegini ulan</string>
+    <string name="m_scale_1x_off">Ekrany penjirä sygdyr</string>
 </resources>

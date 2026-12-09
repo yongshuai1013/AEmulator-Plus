@@ -2,7 +2,7 @@
 
 ARM32 standard HAL1 module, module/device version 1.0. Independent of Sony or
 Samsung sensor drivers. `TreeFixer` installs it only with the per-ROM opt-in;
-`ro.hardware.camera=aemu_host` selects it on newer ROM loaders. Older API 14–20
+`ro.hardware.camera=oem` selects it on newer ROM loaders (installed as `camera.oem.so`; the asset keeps its build name; see `core/HalNames.kt`). Older API 14–20
 loaders ignore that class property; a reversible `camera.default.so` fallback
 is installed as well. Existing default files/symlinks are backed up and restored
 when camera access is disabled. Firmware APKs/ODEX are never patched.
@@ -81,3 +81,55 @@ uses global hardware/board/platform/arch variants followed by `default`;
 [Lollipop hardware.c](https://raw.githubusercontent.com/aosp-mirror/platform_hardware_libhardware/android-5.0.0_r1/hardware.c)
 adds the per-class `ro.hardware.camera` lookup. The ZR's stock libhardware
 matches the old path, verified by the optional loader integration test.
+
+## Host passthrough ("CAM2", AEmulator Plus 2026-12-03)
+
+The guest camera is the phone's camera, not a fixed 640×480 one. `HostCameraBridge` reads the host's Camera2
+characteristics (`HostCameraCaps`), optionally narrows them with the machine's *Custom camera specs*
+(`CameraSpec`, never beyond what the host does), and gives the HAL a ready HAL1 parameter string (op 3). The HAL parses it,
+accepts only values it lists, and forwards what the guest picks:
+
+- preview/video size: any listed host size, streamed as NV21 `FRM2` frames (host default: up to 1080p; custom up to 4K);
+  video frames are scaled to `video-size` when it differs from the preview
+- frame rate: `preview-fps-range` is mapped to the closest Camera2 `AE_TARGET_FPS_RANGE` (host default list reaches 60 fps)
+- zoom (`zoom-ratios`, CONTROL_ZOOM_RATIO or crop region), flash (torch live, on/auto at the still), focus mode,
+  exposure compensation: changed while previewing via op 4; `autoFocus()` runs a real AF trigger (op 5)
+- stills: a real Camera2 JPEG at the chosen `picture-size` (all host JPEG sizes incl. the sensor's high-resolution modes,
+  e.g. 50 MP) over a second connection while the preview keeps running; EXIF orientation comes from the host (`JPEG_ORIENTATION`).
+  If a phone cannot combine the preview and a full-size JPEG stream, stills fall back to the preview frame.
+
+Request (60 bytes): `CAM2` + 14 int32: operation, camera, quality, preview w/h, picture w/h, fps lo/hi (x1000), zoom
+(percent), flash, focus, exposure, rotation. Replies: `PRM2`, `FRM2`/`JPG2` (24-byte header), `ACK2`, `ERR1`.
+The old 16-byte `CAM1` requests are still served (640×480), so a HAL built before this keeps working.
+
+Known limits: ultra-high-resolution sensor modes that need `SENSOR_PIXEL_MODE_MAXIMUM_RESOLUTION` are not used;
+multi-camera zoom lens switching is the host's logical camera's own; a big preview costs emulated-CPU time because the
+HAL draws every frame (that is why the host default stops at 1080p). The native arm64 engine's old
+`native/camerahal-n64` camera (`CameraFeed`, text protocol) stays 640×480 and is what runs with the setting off.
+
+### Native arm64 engine and Android 2.3 (2026-12-05)
+
+With *Host camera* on, the same bridge (`/dev/aemu_camera`) serves the native engine through other HAL builds, installed as
+`camera.oem.so` (the assets are named `camera.aemu_host*.so`) and selected by `ro.hardware.camera=oem` (`core/CameraSupport.kt` has the table):
+`build-zig.sh` (HAL1: arm64 module 1.0 / 2.4, arm32 module 2.4), `../camerahal-n64/build3-host-zig.sh` (HAL 3.2 / 3.3 / 3.4 for Android 8.0+: see the table below,
+`camera_hal3_host.c`), `../camerahal-legacy/build.sh` (Android 2.3's `libcamera.so`, `camera_hal_gb.cpp`). All are built with zig against stand-in
+libc/libdl, no NDK. Widths of HAL 3 preview streams are multiples of 16 (the engine's gralloc has no row padding then).
+Parameter key `aemu-sensor-mm` (sensor size) is for HAL 3's characteristics. Untested on a device: see NOTICE.md.
+
+### Camera device versions of the native engine (2026-12-05)
+
+The native engine's HAL 3 is one source (`camera_hal3_host.c`) built for three declared camera device versions; they behave the
+same (the structures the HAL touches have the same layout in 3.2, 3.3 and 3.4: physical-camera fields come with 3.5). Only the
+version a release's camera provider can load differs (`core/CameraSupport.kt`):
+
+| Android | engine HAL | file |
+|---|---|---|
+| 5.0 - 7.1 | HAL1 | `camera.aemu_host64.so`, `camera.aemu_host_24.so`, `camera.aemu_host.so` |
+| 8.0 (26) | HAL 3.2 | `camera.aemu_host3_32.so` |
+| 8.1 (27) | HAL 3.3 | `camera.aemu_host3_notags.so` |
+| 9 - 17 (28 - 37) | HAL 3.4 | `camera.aemu_host3_34_notags.so` (9, 10, 17), `camera.aemu_host3_34.so` (11 - 16, MIUI vendor tags) |
+
+**The 3.4 files are built and shipped but not selected yet.** No engine tree has `camera.device@3.4-impl.so` and the shipped
+`camera.provider@2.4-impl.so` libraries only know the 3.2 and 3.3 devices (checked with `strings`), so a 3.4 HAL would show the guest
+no camera. `TreeFixer` selects 3.4 only when the tree has that library; until then 9 and 10 keep HAL1 module 2.4 and 11 - 17 the 3.3 HAL.
+Android 8.0 / 8.1 moved from HAL1 module 2.4 to HAL 3.2 / 3.3 (their providers load those devices): untested on a device.

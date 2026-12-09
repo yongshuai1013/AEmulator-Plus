@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vm_root_method">Root-Methode</string>
+    <string name="vm_root_none">Keine</string>
+    <string name="vm_root_none_sub">Kein Root-Anbieter ausgewählt.</string>
+    <string name="vm_root_magisk">Magisk</string>
+    <string name="vm_root_supersu">SuperSU</string>
+    <string name="vm_root_chainsdd">ChainsDD Superuser</string>
+    <string name="vm_root_restart">Speichere und starte die VM vollständig neu, um ihre Root-Methode zu ändern.</string>
+    <string name="vm_root_magisk_sub">Verwende eine vollständige Magisk-APK oder einen kompatiblen Fork.</string>
+    <string name="vm_root_supersu_sub">Verwende eine SuperSU-Installer-ZIP mit Binärdateien für diesen Gast und die Manager-APK.</string>
+    <string name="vm_root_chainsdd_sub">Verwende eine ChainsDD-Superuser-Installer-ZIP mit passender su-Binärdatei und Manager-APK.</string>
+    <string name="vm_root_magisk_unavailable">Magisk erfordert einen ARM64-Android-Gast auf der nativen Engine.</string>
+    <string name="vm_root_supersu_unavailable">SuperSU erfordert Android 4.3–4.4 auf der universellen Engine oder Android 5.0–7.1 auf der nativen Engine.</string>
+    <string name="vm_root_chainsdd_unavailable">ChainsDD Superuser ist für Android 1.5–4.2 auf der universellen Engine mit aktivierter Übersetzung verfügbar.</string>
+    <string name="vm_root_legacy_runner">Dieser Anbieter erfordert einen aktualisierten Runner (%1$s).</string>
+    <string name="vm_root_legacy_imported_blocked">Paket importiert. Aktivierung und Manager-Installation erfordern einen aktualisierten Runner (%1$s).</string>
+    <string name="vm_root_legacy_pending">Paket importiert. Speichere diese Methode und starte die VM vollständig neu, um ihren Manager zu installieren.</string>
+    <string name="vm_root_legacy_waiting">Warte darauf, dass Android den Root-Manager installiert.</string>
+    <string name="vm_root_legacy_manager_installed">Manager in der VM installiert. Führe su -c id in der VM-Shell aus, um Root zu prüfen.</string>
+    <string name="vm_root_legacy_setup_failed">Root-Einrichtung fehlgeschlagen: %1$s</string>
+    <string name="vm_root_pick_apk">Root-APK auswählen</string>
+    <string name="vm_root_replace_apk">Root-APK ersetzen</string>
+    <string name="vm_root_pick_zip">Installer-ZIP auswählen</string>
+    <string name="vm_root_replace_zip">Installer-ZIP ersetzen</string>
+    <string name="vm_root_remove_package">Root-Paket entfernen</string>
+    <string name="vm_root_importing">Root-Paket wird importiert… Stoppe zuerst alle VMs.</string>
+    <string name="vm_root_imported">Root-Paket bereit. Speichere diese Methode und starte dann die VM.</string>
+    <string name="vm_root_shell_hint">Gib einen Befehl ein, der in der VM ausgeführt wird.</string>
+</resources>

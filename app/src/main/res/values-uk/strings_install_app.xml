@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_install_app">Встановити застосунок із телефона…</string>
+    <string name="m_install_app_title">Виберіть застосунок із цього телефона</string>
+    <string name="m_install_app_sub">Копіюйте APK застосунку, уже встановленого на цьому телефоні, в систему та встановіть його.</string>
+    <string name="m_install_app_search">Пошук застосунків</string>
+    <string name="m_install_app_empty">Застосунків не знайдено</string>
+    <string name="m_install_app_start">Встановлення %1$s…</string>
+    <string name="m_install_app_done">%1$s встановлено</string>
+    <string name="m_install_app_no_apk">APK цього застосунку не читається</string>
+    <string name="m_install_obb">Копіювання даних гри…</string>
+    <string name="m_install_bundle_empty">У цьому файлі немає APK для встановлення</string>
+    <string name="m_install_bundle_needs_api21">Цей файл поділено на кілька APK і він потребує Android 5.0 або новішого</string>
+    <string name="m_install_abi_hint">Нативні бібліотеки застосунку (%1$s) не відповідають цій системі, тож він може не працювати.</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_skin">Изглед екрана</string>
+    <string name="vs_skin_default">Подразумевани изглед: %1$s</string>
+    <string name="vs_skin_size">Подразумевани екран госта: %1$d×%2$d</string>
+    <string name="vs_resolution_skin_size">Резолуција изгледа (%1$d×%2$d)</string>
+    <string name="vs_resolution_skin_none">Резолуција изгледа (овај изглед не наводи ниједну)</string>
+    <string name="th_vm_title">Изглед за овај VM</string>
+    <string name="th_vm_sub">Изабери изглед уређаја само за овај VM или остави подразумевани. Изглед поставља екран госта на резолуцију телефона или таблета који приказује.</string>
+    <string name="th_vm_default">Подразумевани изглед</string>
+    <string name="th_vm_default_sub">Сада: %1$s (изабрано у подешавањима апликације)</string>
+    <string name="th_default_hint">Ово је подразумевани изглед сваког VM-а; VM може да носи сопствени изглед у својим подешавањима. Сваки изглед наводи величину екрана госта стварног уређаја који приказује.</string>
+</resources>

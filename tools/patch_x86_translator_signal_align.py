@@ -7,7 +7,7 @@ Why: the translators build the signal frame at a 16-byte aligned address, so a h
     i386:    esp % 16 == 0   (the i386 ABI wants esp % 16 == 12)
 Android is built with aligned SSE stores (movaps against rbp/rsp-relative slots), so the first one in a handler (vsnprintf in bionic's
 crash-signal handler, for one) takes a #GP, which QEMU reports as SIGSEGV inside the handler. The signal is blocked there, so the guest dies
-with "qemu: uncaught target signal 11". libqemu_kk_i386.so is not affected (older, SENSES-patched translator) and is not touched.
+with "qemu: uncaught target signal 11". libqemu_aemuplus_x86.so is not affected (older, SENSES-patched translator) and is not touched.
 
 What: the frame moves 8 bytes (x86-64) / 4 bytes (i386) *down*, so that frame % 16 == 8 / 12, and the FP/XSAVE area stays at the very same
 absolute address (it needs 16 / 64 byte alignment itself, which is why it can't just move with the frame). Nothing is added to the stack

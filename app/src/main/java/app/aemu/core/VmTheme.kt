@@ -56,6 +56,8 @@ data class VmTheme(
     val skinOverlay: String? = null,
     /** where the emulated LED sits on the skin picture; a skin saved without it gets the spot above its screen when read */
     val skinLed: SkinPoint? = null,
+    /** the skin shows no LED at all: it is not drawn on the skin and the editor has no dot to place ([skinLed] is kept for when it comes back) */
+    val skinLedHidden: Boolean = false,
     /** the screen of the skin is a circle (a watch): the guest shows through a round window */
     val skinRound: Boolean = false,
     /** the guest's display is turned on the skin picture, clockwise degrees (0, 90, 180, 270): the ROM is not touched, only the way it is drawn */
@@ -101,6 +103,7 @@ data class VmTheme(
             if (skinDensity > 0) put("skinDensity", skinDensity)
             if (skinCutout != SkinCutout.NONE) put("skinCutout", skinCutout.name)
             if (skinOverlay != null) put("skinOverlay", skinOverlay)
+            if (skinLedHidden) put("skinLedHidden", true)
             if (skinRound) put("skinRound", true)
             if (skinRotation != 0) put("skinRotation", skinRotation)
             if (skinSoftButtons) put("skinSoftButtons", true)
@@ -117,7 +120,7 @@ data class VmTheme(
     fun withLook(m: SkinMode): VmTheme = m.applyTo(this)
 
     /** The part of this theme that differs between the two display modes. */
-    fun look(): SkinMode = SkinMode(frameImage, skinScreen, skinWidth, skinHeight, skinKeys, skinLed, skinCutout, skinOverlay, skinRound, skinRotation)
+    fun look(): SkinMode = SkinMode(frameImage, skinScreen, skinWidth, skinHeight, skinKeys, skinLed, skinCutout, skinOverlay, skinRound, skinRotation, skinLedHidden)
 
     /** This theme in software buttons mode: the app's own navigation key zones are taken off both looks and nothing is added. */
     fun withSoftButtons(): VmTheme = copy(skinSoftButtons = true, skinKeys = skinKeys.filter { it.action !is SkinAction.Nav },
@@ -158,6 +161,7 @@ data class VmTheme(
                 skinWidth = o.optInt("skinWidth").coerceIn(0, 8192), skinHeight = o.optInt("skinHeight").coerceIn(0, 8192),
                 skinKeys = o.optJSONArray("skinKeys")?.let { a -> List(a.length()) { a.optJSONObject(it)?.let(SkinKey::fromJson) }.filterNotNull().take(MAX_KEYS) } ?: emptyList(),
                 skinLed = SkinPoint.fromJson(o.optJSONArray("skinLed")),
+                skinLedHidden = o.optBoolean("skinLedHidden"),
                 skinDensity = o.optInt("skinDensity").takeIf { it in 80..1000 } ?: 0,
                 skinCutout = SkinCutout.parse(o.optString("skinCutout")),
                 skinOverlay = if (o.isNull("skinOverlay")) null else o.optString("skinOverlay").takeIf { safeFileName(it) },

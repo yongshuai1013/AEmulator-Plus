@@ -38,4 +38,19 @@ class CameraProtocolTest {
     @Test(expected = IllegalArgumentException::class) fun rejectsInvalidOrientation() {
         CameraProtocol.information(listOf(CameraProtocol.Info(0, 45)))
     }
+
+    @Test fun lensListAndExtendedRequests() {
+        val infos = List(4) { CameraProtocol.Info(if (it == 1) 1 else 0, 90) }
+        val b = ByteBuffer.wrap(CameraProtocol.information(infos, "INF2")).order(ByteOrder.LITTLE_ENDIAN)
+        assertEquals(40, b.capacity()); assertEquals(4, b.getInt(4)); assertEquals(1, b.getInt(8 + 8))
+        assertThrows(IllegalArgumentException::class.java) { CameraProtocol.information(infos) }                    // INF1 stays at two
+        fun req(op: Int, cam: Int, focus: Int = 2) = CameraProtocolV2.encode(CameraProtocolV2.Request(op, cam, focus = focus))
+        assertNotNull(CameraProtocolV2.request(req(CameraProtocolV2.OP_LENSES, 0)))
+        assertNull(CameraProtocolV2.request(req(CameraProtocolV2.OP_LENSES, 1)))
+        assertNotNull(CameraProtocolV2.request(req(CameraProtocolV2.OP_PARAMS, 3)))                                  // a lens past the first two
+        assertNull(CameraProtocolV2.request(req(CameraProtocolV2.OP_PARAMS, 8)))
+        for (f in 0..6) assertNotNull(CameraProtocolV2.request(req(CameraProtocolV2.OP_CONTROL, 0, f)))
+        assertNull(CameraProtocolV2.request(req(CameraProtocolV2.OP_CONTROL, 0, 7)))
+        assertNull(CameraProtocol.request(ByteBuffer.allocate(16).order(ByteOrder.LITTLE_ENDIAN).apply { put("CAM1".toByteArray()); putInt(1); putInt(2); putInt(0) }.array()))   // CAM1 stays at two cameras
+    }
 }

@@ -155,7 +155,7 @@ static void init_lock(void) {
 #ifndef PF_INTERVAL_NS
 #define PF_INTERVAL_NS 3000000000ull                           /* (desktop tests shorten it) */
 #endif
-enum { PF_SCAN, PF_PULL, PF_UP, PF_DOWN, PF_PRESENT, PF_N };
+enum { PF_SCAN, PF_PULL, PF_UP, PF_DOWN, PF_PRESENT, PF_FETCH, PF_N };
 /* (i386 aligns a uint64_t to 4 bytes inside a struct; a 64-bit atomic wants 8, or it may split a cache line: the counters ask for it. No change on the 64-bit targets.) */
 typedef uint64_t aemu_u64a __attribute__((aligned(8)));
 static struct {
@@ -185,12 +185,13 @@ static void pf_tick(void) {
     uint64_t sub = PF_X(PF.submits), scanned = PF_X(PF.scanned), n[PF_N], ns[PF_N], by[PF_N];
     for (int i = 0; i < PF_N; i++) { n[i] = PF_X(PF.n[i]); ns[i] = PF_X(PF.ns[i]); by[i] = PF_X(PF.bytes[i]); }
     double sec = (double)(t - last) / 1e9;
-    LOGV("perf %.1fs: submits %llu | shadow scan %llu ms (%llu MB compared, %llu MB sent) | pull %llu x %llu ms | buffer fill %llu x %llu ms (%llu MB) | buffer copy-back %llu x %llu ms (%llu MB) | present %llu x %llu ms (%llu MB) | host-visible memory: %llu shared (%llu MB), %llu copied (%llu MB)",
+    LOGV("perf %.1fs: submits %llu | shadow scan %llu ms (%llu MB compared, %llu MB sent) | pull %llu x %llu ms | buffer fill %llu x %llu ms (%llu MB) | buffer copy-back %llu x %llu ms (%llu MB) | present %llu x %llu ms (%llu MB) | GL frames fetched %llu x %llu ms (%llu MB) | host-visible memory: %llu shared (%llu MB), %llu copied (%llu MB)",
          sec, (unsigned long long)sub, (unsigned long long)(ns[PF_SCAN] / 1000000), (unsigned long long)(scanned >> 20), (unsigned long long)(by[PF_SCAN] >> 20),
          (unsigned long long)n[PF_PULL], (unsigned long long)(ns[PF_PULL] / 1000000),
          (unsigned long long)n[PF_UP], (unsigned long long)(ns[PF_UP] / 1000000), (unsigned long long)(by[PF_UP] >> 20),
          (unsigned long long)n[PF_DOWN], (unsigned long long)(ns[PF_DOWN] / 1000000), (unsigned long long)(by[PF_DOWN] >> 20),
          (unsigned long long)n[PF_PRESENT], (unsigned long long)(ns[PF_PRESENT] / 1000000), (unsigned long long)(by[PF_PRESENT] >> 20),
+         (unsigned long long)n[PF_FETCH], (unsigned long long)(ns[PF_FETCH] / 1000000), (unsigned long long)(by[PF_FETCH] >> 20),
          (unsigned long long)__atomic_load_n(&PF.shared_n, __ATOMIC_RELAXED), (unsigned long long)(__atomic_load_n(&PF.shared_bytes, __ATOMIC_RELAXED) >> 20),
          (unsigned long long)__atomic_load_n(&PF.shadow_n, __ATOMIC_RELAXED), (unsigned long long)(__atomic_load_n(&PF.shadow_bytes, __ATOMIC_RELAXED) >> 20));
 }
@@ -1410,10 +1411,29 @@ typedef struct ahbrec {
     int fd; uint32_t stride, offset; size_t msize; uint8_t *map;        /* the buffer: our own descriptor of the gralloc buffer (it outlives the AHardwareBuffer's reference), mapped on first use */
     uint64_t seen;                                                      /* the gralloc buffer's count of writes (meta_note.pad[0]) when its pixels were last put into the image: a texture is filled again when the count moves */
     int producer, bound, dirty, colorusage, said;   /* producer: the GPU writes it (window buffer, or an image that went to a write layout); dirty: a submit with a command buffer that wrote it went through, not copied back yet */
-    VkImageLayout layout;                                               /* the layout the image is in as far as the barriers said (UNDEFINED: none yet) */
+    VkImageLayout layout;                                               /* the layout the image is in as far as the barriers RECORDED said (UNDEFINED: none yet) */
+    VkImageLayout xlayout;                                              /* the layout the phone's image is really in: as far as the SUBMITTED command buffers' barriers (and our own fills) said, in submission order (UNDEFINED: none yet).
+                                                                         * `layout` runs ahead of it whenever a frame is recorded before the one before it has been submitted / run: a fill or a copy-back that used `layout` named a
+                                                                         * layout the image was not in (undefined behaviour on the phone's driver: stale or half-compressed pixels - a picture flickering between the old and the new frame) */
+    uint64_t last; int has_last;                                        /* hash (every row) of the pixels this image and the gralloc buffer last agreed on: what the last fill sent, or the last copy-back wrote (see ahb_download_device) */
+    uint32_t reflay;                                                    /* (tests) the layout the last fill left the image in */
+    uint64_t seen_frame;                                                /* a texture: the GL bridge's frame number (meta_note.pad[1]) of the frame whose pixels were last in the buffer's memory when the image was filled (see ahb_host_fetch) */
+    uint64_t nofetch_until; int fresh;                                  /* a texture: no GL-frame fetch before this time (pf_now ns; backoff after a slow / failed one); fresh: a fetch just put a new frame into the memory (the next fill sends it) */
+    uint64_t sig, watch_until; int has_sig;                             /* a texture: hash of the pixels the last fill sent, and until when (pf_now ns) the buffer is checked against it at every submit (ahb_refresh) */
 } ahbrec;
 static ahbrec *g_ahb;
 static ahbrec *ahb_find(uint64_t image) { for (ahbrec *r = g_ahb; r; r = r->next) if (r->image == image) return r; return 0; }
+#ifdef AEMU_VK_ENV_SOCKET
+/* (tests) the layouts the driver holds for a hardware buffer image: as recorded, as submitted, and the one the last fill left it in */
+EXPORT int aemu_vk_test_ahb_layouts(uint64_t image, uint32_t *recorded, uint32_t *submitted, uint32_t *refill) {
+    pthread_once(&g_once, init_lock);
+    pthread_mutex_lock(&G.mu);
+    ahbrec *r = ahb_find(image);
+    if (r) { *recorded = (uint32_t)r->layout; *submitted = (uint32_t)r->xlayout; *refill = r->reflay; }
+    pthread_mutex_unlock(&G.mu);
+    return r != 0;
+}
+#endif
 static void ahb_free(ahbrec *r) {
     if (r->map) munmap(r->map, r->msize);
     if (r->fd >= 0) close(r->fd);
@@ -1456,6 +1476,78 @@ static uint64_t ahb_count(ahbrec *r) {
     const struct meta_note *n = (const struct meta_note *)(r->map + r->msize - META_ROOM);
     return n->magic == META_NOTE ? note_ctr_get(n) : 0;
 }
+/* ---- frames that live on the host ----
+ * A program that draws through the GL bridge (every app of a guest whose hwui is not on Vulkan) leaves its frame in the HOST's buffer of the same number (glbridge
+ * OP_SWAP_BUF): the guest's memory of that gralloc buffer is only brought up to date when somebody LOCKS it (grallocwrap `w_lock` asks the host, OP_BUF_READ, and the host
+ * answers once per frame). SurfaceFlinger's GL bridge never needed that (it binds the host's own buffer as the texture). SurfaceFlinger over Vulkan reads the memory
+ * directly, so whatever frame was last fetched by somebody else's lock was what it composed: the frame the program had drawn since was missing, and a screen of
+ * animation alternated between the new picture and an old one (only when another lock happened to fetch). The frame number is meta_note.pad[1] (the program's swap
+ * counts it up before it sends the frame). A texture whose number moved is fetched here, the same way the gralloc does it, before it is filled. G.mu held. */
+#ifndef AEMU_GL_SOCKET
+#define AEMU_GL_SOCKET "/dev/socket/aemu_gl"
+#endif
+#define AEMU_GL_OP_BUF_READ 0x4014u   /* (OP_BUF_READ of glbridge/common.h: u64 id, u64 frame, u32 w, u32 h -> u32 1 and w*h*4 bytes (RGBA, top row first) when the host's frame is newer than the memory, else u32 0) */
+static uint64_t ahb_frame(ahbrec *r) {
+    if (!r->map || r->msize < META_ROOM + 4096) return 0;
+    const struct meta_note *n = (const struct meta_note *)(r->map + r->msize - META_ROOM);
+    if (n->magic != META_NOTE) return 0;
+    const aemu_u64a *c = (const aemu_u64a *)&n->pad[1];       /* (8 bytes after the write count, so 8-aligned like it) */
+    return __atomic_load_n(c, __ATOMIC_SEQ_CST);
+}
+static int g_gl_fd = -1, g_gl_pid, g_gl_broken;
+static pthread_mutex_t g_gl_mu = PTHREAD_MUTEX_INITIALIZER;      /* the one connection to the GL host (several threads of a process submit); NEVER taken with G.mu waiting on it */
+#define AHB_GL_WAIT_MS 300                                          /* the host itself waits up to 250 ms for a frame that is on its way, and 200 ms for the GPU: this is the most a submit is held up by one fetch */
+static int ahb_gl_wait(int fd, int ms) {
+    struct pollfd p; p.fd = fd; p.events = POLLIN; p.revents = 0;
+    return poll(&p, 1, ms) > 0 && (p.revents & POLLIN);
+}
+/* Asks the GL host for the buffer `id`'s newest frame (OP_BUF_READ) and puts its w x h RGBA pixels, tight, into `tight` (w*h*4 bytes). Touches no driver state and takes no G.mu,
+ * so it can run while other threads of the process go on using the driver. Returns 1 when pixels were written, 0 when there was nothing to write (the memory already has the frame,
+ * or the host has nothing newer), -1 when the host could not be asked or the answer broke off. */
+static int ahb_gl_fetch(uint64_t id, uint64_t frame, uint32_t w, uint32_t h, uint8_t *tight) {
+    int ret;
+    pthread_mutex_lock(&g_gl_mu);
+    if (g_gl_fd >= 0 && g_gl_pid != getpid()) g_gl_fd = -1;      /* (a forked child: the connection is the parent's) */
+    if (g_gl_fd < 0) {
+        if (g_gl_broken && g_gl_pid == getpid()) { pthread_mutex_unlock(&g_gl_mu); return 0; }
+        struct sockaddr_un a = { .sun_family = AF_UNIX };
+        strncpy(a.sun_path, AEMU_GL_SOCKET, sizeof(a.sun_path) - 1);
+        int fd = socket(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0);
+        g_gl_pid = getpid();
+        if (fd >= 0 && connect(fd, (struct sockaddr *)&a, sizeof(a)) < 0) { close(fd); fd = -1; }
+        if (fd < 0) { g_gl_broken = 1; static int said; if (said++ < 2) LOGV("no GL host at %s: frames of GL programs cannot be fetched for Vulkan textures", AEMU_GL_SOCKET); pthread_mutex_unlock(&g_gl_mu); return -1; }
+        g_gl_fd = fd; g_gl_broken = 0;
+    }
+    struct { uint32_t op, len; uint64_t id, frame; uint32_t w, h; } __attribute__((packed)) q = { AEMU_GL_OP_BUF_READ, 24, id, frame, w, h };
+    uint32_t ok = 0;
+    if (write_full(g_gl_fd, &q, sizeof q) < 0 || !ahb_gl_wait(g_gl_fd, AHB_GL_WAIT_MS) || read_full(g_gl_fd, &ok, 4) < 0) { close(g_gl_fd); g_gl_fd = -1; ret = -1; }   /* (a late answer would be read as the next one's: the connection goes) */
+    else if (!ok) ret = 0;
+    else if (read_full(g_gl_fd, tight, (size_t)w * h * 4) < 0) { close(g_gl_fd); g_gl_fd = -1; ret = -1; }                                                         /* (a half frame: not marked seen, asked again later) */
+    else ret = 1;
+    pthread_mutex_unlock(&g_gl_mu);
+    return ret;
+}
+/* tight rows into the buffer's memory */
+static void ahb_put_rows(ahbrec *r, const uint8_t *tight) {
+    uint8_t *base = ahb_base(r);
+    if (!base) return;
+    size_t row = (size_t)r->w * 4, pitch = (size_t)r->stride * 4;
+    for (uint32_t y = 0; y < r->h; y++) memcpy(base + y * pitch, tight + y * row, row);
+}
+/* The same, for a caller that holds G.mu anyway (a texture's first fill at the bind): brings the buffer's memory up to the host's newest frame. Same results as ahb_gl_fetch. */
+static int ahb_host_fetch(ahbrec *r, uint64_t frame) {
+    const struct meta_note *n;
+    if (!frame || r->bpp != 4 || !ahb_base(r)) return 0;
+    n = (const struct meta_note *)(r->map + r->msize - META_ROOM);
+    uint8_t *tight = (uint8_t *)malloc((size_t)r->w * r->h * 4);
+    if (!tight) return -1;
+    uint64_t t0 = pf_now();
+    int got = ahb_gl_fetch(n->id, frame, r->w, r->h, tight);
+    pf_add(PF_FETCH, t0, got > 0 ? (uint64_t)r->w * r->h * 4 : 0);
+    if (got > 0) ahb_put_rows(r, tight);
+    free(tight);
+    return got;
+}
 static int ahb_rows(ahbrec *r, uint8_t *tight, int to_buffer) {
     uint8_t *base = ahb_base(r);
     if (!base) return 0;
@@ -1465,6 +1557,56 @@ static int ahb_rows(ahbrec *r, uint8_t *tight, int to_buffer) {
         else memcpy(tight + y * row, base + y * pitch, row);
     }
     return 1;
+}
+/* A texture's pixels, boiled down to 64 bits, to tell whether a buffer still holds what its image was filled with. `p` points at the first row, `row` is the bytes of one row
+ * that count (width x bytes per pixel), `pitch` the distance between rows (the stride of the live buffer; `row` for the tight copy a fill sends). Big buffers are read every
+ * n-th row only (about 4 MB a check) - the same rows for both, so a live buffer and its tight copy hash alike. Four independent multiply chains (no
+ * dependency between the words), 32 bytes a step; the bytes are read with memcpy (the buffer is being written by other processes while we look: a torn read only gives
+ * a hash that differs, i.e. one more fill). */
+#define AHB_HASH_MAX (4u << 20)
+static uint64_t ahb_hash_cap(const uint8_t *p, size_t row, size_t pitch, uint32_t h, size_t cap) {
+    size_t step = 1, total = row * h;
+    if (total > cap) step = (total + cap - 1) / cap;
+    const uint64_t K = 0x100000001b3ull;
+    uint64_t a = 0xcbf29ce484222325ull, b = 0x9e3779b97f4a7c15ull, c = 0xc2b2ae3d27d4eb4full, d = 0x165667b19e3779f9ull;
+    for (size_t y = 0; y < h; y += step) {
+        const uint8_t *q = p + y * pitch;
+        size_t i = 0;
+        for (; i + 32 <= row; i += 32) {
+            uint64_t v[4]; memcpy(v, q + i, 32);
+            a = (a ^ v[0]) * K; b = (b ^ v[1]) * K; c = (c ^ v[2]) * K; d = (d ^ v[3]) * K;
+        }
+        for (; i < row; i++) a = (a ^ q[i]) * K;
+        a ^= (uint64_t)y << 17; b += a >> 29;   /* (the row's number: the same rows in another order are another picture) */
+    }
+    return a ^ (b * 0x9e3779b97f4a7c15ull) ^ (c * 31) ^ (d * 131);
+}
+static uint64_t ahb_hash(const uint8_t *p, size_t row, size_t pitch, uint32_t h) { return ahb_hash_cap(p, row, pitch, h, AHB_HASH_MAX); }
+/* every row (the guard against writing back what the image only holds because we filled it): a few rows a picture differs in must not be missed */
+static uint64_t ahb_hash_full(const uint8_t *p, size_t row, size_t pitch, uint32_t h) { return ahb_hash_cap(p, row, pitch, h, (size_t)-1); }
+#define AHB_WATCH_NS 1000000000ull   /* how long after a fill a texture's buffer is compared with the fill at every submit */
+/* Trace (diagnosis of a picture flickering between an old and a new frame): the state of every hardware-buffer image at each refresh / copy-back, at most 80 lines a second
+ * (tag aemu-vk, prefix "ahbtrace"). Costs a clock read per call. */
+static int ahb_trace_ok(void) {
+    static uint64_t win; static int n; uint64_t t = pf_now();
+    if (t - win > 1000000000ull) { win = t; n = 0; }
+    return n++ < 80;
+}
+/* Content trace (diagnosis, 2026-12-07): one line per fill / copy-back of a hardware-buffer image with a hash of the pixels, up to 400 a second ("hashtrace"). The same picture has the same
+ * hash in every program: a writer's copy-back and SurfaceFlinger's fill of the same buffer match, and SurfaceFlinger's own copy-back is the frame that goes to the screen. A picture
+ * that comes back after a minute shows up as a hash that was already seen. t is in ms (monotonic, mod 100000). */
+static void ahb_hash_trace(const char *stage, const ahbrec *r, uint64_t hash) {
+    static uint64_t win; static int n; uint64_t t = pf_now();
+    if (t - win > 1000000000ull) { win = t; n = 0; }
+    if (n++ >= 400) return;
+    LOGV("hashtrace %s t=%llu img %llx %ux%u count %llu hash %016llx", stage, (unsigned long long)((t / 1000000ull) % 100000ull), (unsigned long long)r->image, r->w, r->h, (unsigned long long)ahb_count((ahbrec *)r), (unsigned long long)hash);
+}
+/* the layout the phone's image is in now (as far as the submitted work says); the recorded one only when nothing was submitted yet */
+static VkImageLayout ahb_io_layout(const ahbrec *r) { return r->xlayout != VK_IMAGE_LAYOUT_UNDEFINED ? r->xlayout : r->layout; }
+/* the layouts the host's IMAGE_READ / IMAGE_WRITE take (host.c io_layout_ok) */
+static int ahb_io_ok(VkImageLayout l) {
+    return l == VK_IMAGE_LAYOUT_GENERAL || l == VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL || l == VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL ||
+           l == VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL || l == VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL || (uint32_t)l == 1000001002u /* PRESENT_SRC_KHR */;
 }
 static VkQueue dev_queue(VkDevice device) {
     struct aemu_obj *d = (struct aemu_obj *)device;
@@ -1480,23 +1622,44 @@ static void ahb_upload_ex(ahbrec *r, int refresh) {
     size_t size = (size_t)r->w * r->h * r->bpp;
     if (!q) return;
     if (!ahb_base(r)) return;                                             /* (maps the buffer: the count lives in its last bytes) */
+    {   /* a frame the program drew through the GL bridge is on the host until somebody asks for it (see ahb_host_fetch): ask before the pixels are read */
+        uint64_t fr = ahb_frame(r);
+        if (!refresh && fr && fr != r->seen_frame) {                  /* (a refill is preceded by ahb_refresh's own fetch, made without G.mu) */
+            int got = ahb_host_fetch(r, fr);
+            if (got > 0) { static int said; if (said++ < 8) LOGV("texture hardware buffer %ux%u: frame %llu fetched from the GL host", r->w, r->h, (unsigned long long)fr); }
+            if (got >= 0) r->seen_frame = fr;                             /* (a fetch that failed is tried again at the next submit) */
+        }
+    }
     r->seen = ahb_count(r);                                               /* (read before the pixels: a write that lands while they are copied moves the count again, and the next submit fills the image again) */
+    /* The layout the fill leaves the image in. At the bind it is SHADER_READ_ONLY (what the image is taken to be in from then on). A fill of a texture that somebody else wrote
+     * afterwards (refresh) must leave it where the program's next barrier expects it - the layout of the submitted work (ahb_io_layout) - and not in SHADER_READ_ONLY whatever
+     * the program did with it: that named a wrong old layout to the phone's driver whenever the texture was in another layout (GENERAL, a transfer layout ...). */
+    VkImageLayout fin = VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
+    if (refresh) {
+        VkImageLayout want = ahb_io_layout(r);
+        if (ahb_io_ok(want)) fin = want;
+        else { static int said; if (said++ < 4) LOGV("texture hardware buffer %ux%u is in layout %d, which a fill cannot restore: left in SHADER_READ_ONLY", r->w, r->h, (int)want); r->xlayout = fin; }
+    }
     uint64_t pf0 = pf_now();
     Wr *w = vkb_begin(VKB_OP_IMAGE_WRITE, 1);
     if (!w) return;
-    wr_u64(w, vkb_obj_id(q)); wr_u64(w, r->image); wr_u32(w, 0); wr_u32(w, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL);
+    wr_u64(w, vkb_obj_id(q)); wr_u64(w, r->image); wr_u32(w, 0); wr_u32(w, (uint32_t)fin);
     wr_u32(w, r->w); wr_u32(w, r->h); wr_u32(w, r->bpp);
     /* the rows go straight into the message (no tight copy first); the block is padded to 4 like wr_bytes does */
     size_t pad = (4 - (size & 3)) & 3;
     wr_reserve(w, size + pad);
     if (!w->err) {
         ahb_rows(r, w->p + w->len, 0);
+        r->sig = ahb_hash(w->p + w->len, (size_t)r->w * r->bpp, (size_t)r->w * r->bpp, r->h);   /* (of the copy that is sent: it cannot move under us) */
+        r->has_sig = 1; r->watch_until = pf_now() + AHB_WATCH_NS;
+        r->last = ahb_hash_full(w->p + w->len, (size_t)r->w * r->bpp, (size_t)r->w * r->bpp, r->h); r->has_last = 1;
+        ahb_hash_trace(refresh ? "refill" : "bind", r, r->sig);
         if (pad) memset(w->p + w->len + size, 0, pad);
         w->len += size + pad;
     }
     Rd *rd = vkb_call();
     pf_add(PF_UP, pf0, size);
-    if (rd) { VkResult res = (VkResult)rd_u32(rd); if (res == VK_SUCCESS) { if (!refresh) r->layout = VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL; } else LOGV("a hardware buffer image could not be filled: %d", (int)res); vkb_done(rd); }
+    if (rd) { VkResult res = (VkResult)rd_u32(rd); if (res == VK_SUCCESS) { r->reflay = (uint32_t)fin; if (!refresh) r->layout = r->xlayout = VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL; } else LOGV("a hardware buffer image could not be filled: %d", (int)res); vkb_done(rd); }
 }
 static void ahb_upload(ahbrec *r) { ahb_upload_ex(r, 0); }
 /* A texture is a buffer somebody else writes: SurfaceFlinger's screenshot of a window (the launcher draws it zoomed during an app's open / close animation, as a Flutter
@@ -1504,16 +1667,79 @@ static void ahb_upload(ahbrec *r) { ahb_upload_ex(r, 0); }
  * got afterwards never reached the GPU and the animation showed the old (empty or previous) picture. The gralloc counts every write (meta_note.pad[0]; the copy-backs below
  * count too): before a submit, a texture whose count moved since its image was filled is filled again. Producers (a window's buffers, images the GPU wrote) are the GPU's
  * and are never filled from the buffer after the bind. G.mu is taken here. */
+#define AHB_FETCH_MAX 6                  /* GL frames fetched per submit (the rest wait for the next one) */
+#define AHB_FETCH_SLOW_NS 12000000ull    /* a fetch slower than this keeps its texture from being fetched again for as long as it took (at most half the time goes into fetching) */
+#define AHB_FETCH_FAIL_NS 200000000ull   /* ... and one that failed, for this long */
+typedef struct { uint64_t image, id, frame; uint32_t w, h; uint8_t *px; int got; uint64_t end, took; } ahbfetch;
 static void ahb_refresh(void) {
+    ahbfetch fx[AHB_FETCH_MAX]; int nf = 0;
     pthread_once(&g_once, init_lock);
     pthread_mutex_lock(&G.mu);
+    /* 1. which textures have a newer frame on the GL host (the program drew through the GL bridge and swapped: the frame is on the host until somebody asks for it, see
+     * ahb_gl_fetch). The question is asked WITHOUT G.mu: a round trip to the host (a readback of the frame on the phone's GPU, 2 MB at 540x960) used to be made right here
+     * with the lock held, once per texture per submit - SurfaceFlinger composes every layer of every frame this way, so its submits stopped for tens of ms a frame (black
+     * screen, "Pixel Launcher isn't responding") and every other thread of the process waited on the lock too. */
+    uint64_t now = pf_now();
+    for (ahbrec *r = g_ahb; r && nf < AHB_FETCH_MAX; r = r->next) {
+        if (!r->bound || r->producer || r->fd < 0 || !r->map || r->bpp != 4) continue;
+        uint64_t fr = ahb_frame(r);
+        if (!fr || fr == r->seen_frame || now < r->nofetch_until) continue;
+        const struct meta_note *n = (const struct meta_note *)(r->map + r->msize - META_ROOM);
+        if ((int)r->w <= 0 || (int)r->h <= 0 || (size_t)r->w * r->h > ((size_t)64 << 20) / 4) continue;
+        ahbfetch *f = &fx[nf];
+        f->image = r->image; f->id = n->id; f->frame = fr; f->w = r->w; f->h = r->h; f->px = (uint8_t *)malloc((size_t)r->w * r->h * 4); f->got = 0; f->end = f->took = 0;
+        if (f->px) nf++;
+    }
+    if (nf) {
+        pthread_mutex_unlock(&G.mu);
+        for (int i = 0; i < nf; i++) {
+            uint64_t t0 = pf_now();
+            fx[i].got = ahb_gl_fetch(fx[i].id, fx[i].frame, fx[i].w, fx[i].h, fx[i].px);
+            fx[i].end = pf_now(); fx[i].took = fx[i].end - t0;
+            pf_add(PF_FETCH, t0, fx[i].got > 0 ? (uint64_t)fx[i].w * fx[i].h * 4 : 0);
+        }
+        pthread_mutex_lock(&G.mu);
+        for (int i = 0; i < nf; i++) {
+            ahbrec *r = ahb_find(fx[i].image);                                /* (it may have been destroyed meanwhile) */
+            if (r && r->bound && r->map) {
+                if (fx[i].got >= 0) {
+                    if (fx[i].got > 0) { ahb_put_rows(r, fx[i].px); r->fresh = 1; static int said; if (said++ < 8) LOGV("texture hardware buffer %ux%u: frame %llu fetched from the GL host (%llu us)", r->w, r->h, (unsigned long long)fx[i].frame, (unsigned long long)(fx[i].took / 1000)); }
+                    r->seen_frame = fx[i].frame;
+                } else r->nofetch_until = fx[i].end + AHB_FETCH_FAIL_NS;      /* (not marked seen: asked again once the backoff is over) */
+                if (fx[i].took > AHB_FETCH_SLOW_NS) {
+                    uint64_t until = fx[i].end + fx[i].took; if (until > r->nofetch_until) r->nofetch_until = until;
+                    static int slow; if (slow++ < 12) LOGV("GL frame fetch for a %ux%u texture took %llu ms: this texture is not fetched again for as long", r->w, r->h, (unsigned long long)(fx[i].took / 1000000));
+                }
+            }
+            free(fx[i].px);
+        }
+    }
+    /* 2. fills */
     for (ahbrec *r = g_ahb; r; r = r->next) {
-        if (!r->bound || r->producer || r->fd < 0 || !r->map) continue;
+        if (!r->bound || r->producer || r->fd < 0 || !r->map) {
+            if (r->fd >= 0 && !r->bound && ahb_trace_ok()) LOGV("ahbtrace refresh img %llx %ux%u: not bound", (unsigned long long)r->image, r->w, r->h);
+            continue;
+        }
         uint64_t c = ahb_count(r);
-        if (!c || c == r->seen) continue;
+        int hostnew = r->fresh; r->fresh = 0;                                 /* (a frame from the GL host was put into the memory just now) */
+        int fill = (c && c != r->seen) || hostnew, behind = 0;
+        /* The count moves when a writer LOCKS the buffer for writing (gralloc), before it has drawn a pixel. A fill triggered by that (a submit for any other reason comes
+         * in the middle of the writer's frame) took the pixels the buffer had BEFORE the frame, recorded the new count as seen, and the finished frame (unlock, queue) moves
+         * nothing any more: the compositor then sampled a picture from several frames ago whenever a submit happened to land inside a writer's draw, and the screen flickered
+         * between old and new frames. So, for a while after every fill, the buffer is also compared with what the fill sent (a hash of its rows) and filled again when it
+         * differs. Costs about 50 us per MB read (at most ~4 MB) per texture per submit, only for textures filled in the last second. */
+        if (!fill && r->has_sig && pf_now() < r->watch_until) {
+            uint8_t *base = ahb_base(r);
+            if (base && ahb_hash(base, (size_t)r->w * r->bpp, (size_t)r->stride * r->bpp, r->h) != r->sig) fill = behind = 1;
+        }
+        if (ahb_trace_ok()) LOGV("ahbtrace refresh img %llx %ux%u: count %llu seen %llu -> %s", (unsigned long long)r->image, r->w, r->h, (unsigned long long)c, (unsigned long long)r->seen, !fill ? "no refill" : behind ? "REFILL (pixels moved behind the count)" : hostnew ? "REFILL (new GL frame)" : "REFILL");
+        if (!fill) continue;
         uint64_t was = r->seen;
         ahb_upload_ex(r, 1);
-        static int n; if (n++ < 12) LOGV("texture hardware buffer %ux%u changed (writes %llu -> %llu): filled again", r->w, r->h, (unsigned long long)was, (unsigned long long)c);
+        static int n; if (n++ < 12) {
+            if (behind) LOGV("texture hardware buffer %ux%u: pixels changed after the fill although the write count did not (the writer finished after the fill): filled again", r->w, r->h);
+            else LOGV("texture hardware buffer %ux%u changed (writes %llu -> %llu): filled again", r->w, r->h, (unsigned long long)was, (unsigned long long)c);
+        }
     }
     pthread_mutex_unlock(&G.mu);
 }
@@ -1531,17 +1757,37 @@ static void cbw_add(VkCommandBuffer cb, uint64_t image) {
     }
     g_cbw[g_cbw_n].cb = cb; g_cbw[g_cbw_n].image = image; g_cbw_n++;
 }
+/* The layout transitions a command buffer's barriers make to a hardware buffer's image, in recording order: applied to `xlayout` (not before) when a submit carries the command buffer.
+ * (A command buffer is taken to be submitted once, like cbw above; one never submitted is dropped when the list is full.) */
+typedef struct { VkCommandBuffer cb; uint64_t image; VkImageLayout layout; } cbtrans;
+static cbtrans *g_cbt; static size_t g_cbt_n, g_cbt_cap;
+static void cbt_add(VkCommandBuffer cb, uint64_t image, VkImageLayout layout) {
+    if (g_cbt_n == g_cbt_cap) {
+        if (g_cbt_cap >= 8192) { memmove(g_cbt, g_cbt + 4096, (g_cbt_n - 4096) * sizeof *g_cbt); g_cbt_n -= 4096; }
+        else { size_t nc = g_cbt_cap ? g_cbt_cap * 2 : 256; cbtrans *p = (cbtrans *)realloc(g_cbt, nc * sizeof *p); if (!p) return; g_cbt = p; g_cbt_cap = nc; }
+    }
+    g_cbt[g_cbt_n].cb = cb; g_cbt[g_cbt_n].image = image; g_cbt[g_cbt_n].layout = layout; g_cbt_n++;
+}
+static void cbt_apply(VkCommandBuffer cb) {   /* G.mu held: this command buffer's transitions, in order, then they are gone */
+    size_t keep = 0;
+    for (size_t k = 0; k < g_cbt_n; k++) {
+        if (g_cbt[k].cb == cb) { ahbrec *r = ahb_find(g_cbt[k].image); if (r) r->xlayout = g_cbt[k].layout; }
+        else g_cbt[keep++] = g_cbt[k];
+    }
+    g_cbt_n = keep;
+}
 static void ahb_submitted(uint32_t n, const VkSubmitInfo *s) {
     if (!s || !n) return;
     pthread_once(&g_once, init_lock);
     pthread_mutex_lock(&G.mu);
-    for (uint32_t i = 0; i < n && g_cbw_n; i++)
+    for (uint32_t i = 0; i < n && (g_cbw_n || g_cbt_n); i++)
         for (uint32_t j = 0; j < s[i].commandBufferCount && s[i].pCommandBuffers; j++) {
             VkCommandBuffer cb = s[i].pCommandBuffers[j];
+            if (g_cbt_n) cbt_apply(cb);
             for (size_t k = 0; k < g_cbw_n;) {
                 if (g_cbw[k].cb != cb) { k++; continue; }
                 ahbrec *r = ahb_find(g_cbw[k].image);
-                if (r) r->dirty = 1;
+                if (r) { r->dirty = 1; if (ahb_trace_ok()) LOGV("ahbtrace submit marks img %llx %ux%u dirty", (unsigned long long)r->image, r->w, r->h); }
                 g_cbw[k] = g_cbw[--g_cbw_n];
             }
         }
@@ -1567,12 +1813,15 @@ static void ahb_download_device(VkDevice device) {
     for (ahbrec *r = g_ahb; r; r = r->next) {
         if (r->dev != id || !r->producer || !r->dirty) continue;
         r->dirty = 0;
-        if (!r->bound || r->layout == VK_IMAGE_LAYOUT_UNDEFINED) { if (r->said++ < 3) LOGV("a window buffer was drawn but is %s: not copied back", r->bound ? "in an unknown layout" : "not bound"); continue; }
+        VkImageLayout lay = ahb_io_layout(r);   /* (the layout the image is in on the phone, not the one the frames recorded since have moved `layout` to) */
+        if (!r->bound || lay == VK_IMAGE_LAYOUT_UNDEFINED || !ahb_io_ok(lay)) { if (r->said++ < 3) LOGV("a window buffer was drawn but is %s: not copied back", r->bound ? "in an unknown layout" : "not bound"); continue; }
+        if (ahb_trace_ok()) LOGV("ahbtrace copy-back img %llx %ux%u: layout %d (recorded %d) count before %llu", (unsigned long long)r->image, r->w, r->h, (int)lay, (int)r->layout, (unsigned long long)ahb_count(r));
+        if (lay != r->layout) { static int diff; if (diff++ < 6) LOGV("window buffer %ux%u copied back in layout %d (the layout recorded so far is %d)", r->w, r->h, (int)lay, (int)r->layout); }
         VkQueue q = dev_queue(device);
         uint64_t pf0 = pf_now();
         Wr *w = q ? vkb_begin(VKB_OP_IMAGE_READ, 1) : 0;
         if (!w) continue;
-        wr_u64(w, vkb_obj_id(q)); wr_u64(w, r->image); wr_u32(w, (uint32_t)r->layout);
+        wr_u64(w, vkb_obj_id(q)); wr_u64(w, r->image); wr_u32(w, (uint32_t)lay);
         Rd *rd = vkb_call();
         if (!rd) continue;
         pf_add(PF_DOWN, pf0, (uint64_t)r->w * r->h * r->bpp);
@@ -1580,8 +1829,16 @@ static void ahb_download_device(VkDevice device) {
         if (res == VK_SUCCESS) {
             uint32_t pw = rd_u32(rd), ph = rd_u32(rd), pb = rd_u32(rd);
             if (rd->err || pw != r->w || ph != r->h || pb != r->bpp || rd_left(rd) < (size_t)pw * ph * pb) LOGV("a window buffer came back in a shape that is not its own");
-            else if (!ahb_rows(r, (uint8_t *)rd->p, 1)) LOGV("a window buffer cannot be written");
-            else { ahb_wrote(r); static int n; if (n++ < 6) { size_t nz = 0; const uint8_t *q = (const uint8_t *)rd->p; for (size_t i = 0; i < (size_t)pw * ph * pb && i < 4096 * 64; i += 61) nz += q[i] != 0; LOGV("window buffer %ux%u copied back (layout %d, %zu sampled bytes non-zero)", pw, ph, (int)r->layout, nz); } }
+            else {
+                /* The image holds exactly what we last put into the buffer (or last wrote back): nothing the GPU drew since. Writing it back would put OLD pixels over whatever another program has
+                 * written into the buffer meanwhile - SurfaceFlinger imports an application's window buffer to sample it (Graphite makes that image renderable, so it counts as a window
+                 * buffer here), every submit of it moved the buffer's image through a barrier, and its stale copy overwrote the application's new frame: one picture in five old (hashtrace
+                 * of 2026-12-07: a slot whose copy-back hash never differed from its fill hash, the picture of a frame a minute old). */
+                uint64_t hh = ahb_hash_full((const uint8_t *)rd->p, (size_t)pw * pb, (size_t)pw * pb, ph);
+                if (r->has_last && hh == r->last) { ahb_hash_trace("copyskip", r, hh); vkb_done(rd); continue; }
+                if (!ahb_rows(r, (uint8_t *)rd->p, 1)) { LOGV("a window buffer cannot be written"); vkb_done(rd); continue; }
+                r->last = hh; r->has_last = 1;
+                ahb_hash_trace("copyback", r, hh); ahb_wrote(r); static int n; if (n++ < 6) { size_t nz = 0; const uint8_t *q = (const uint8_t *)rd->p; for (size_t i = 0; i < (size_t)pw * ph * pb && i < 4096 * 64; i += 61) nz += q[i] != 0; LOGV("window buffer %ux%u copied back (layout %d, %zu sampled bytes non-zero)", pw, ph, (int)lay, nz); } }
         } else LOGV("a window buffer could not be read back: %d", (int)res);
         vkb_done(rd);
     }
@@ -1664,8 +1921,13 @@ static VKAPI_ATTR VkResult VKAPI_CALL aemu_vkAllocateMemory(VkDevice device, con
             r = alloc_memory_plain(device, &c, a, out);
             if (r == VK_SUCCESS) {
                 rec->fd = fd; rec->stride = desc.stride; rec->offset = (uint32_t)h->offset; rec->msize = (size_t)h->size;
-                rec->producer = (desc.usage & AHB_USAGE_GPU_COLOR) != 0 || rec->colorusage;
-                { static int n; if (n++ < 12) LOGV("hardware buffer %ux%u stride %u format %u usage 0x%llx: %s", desc.width, desc.height, desc.stride, desc.format, (unsigned long long)desc.usage, rec->producer ? "window (copied back)" : "texture (copied in)"); }
+                /* NOT a producer yet. The buffer's usage (GPU_COLOR_OUTPUT) and the image's (COLOR_ATTACHMENT) only say that SOME program draws into the buffer: SurfaceFlinger's Graphite imports every
+                 * layer buffer it samples as a renderable image, so an import of an application's window buffer looked like the application's own - a "producer", which is never filled again from
+                 * the buffer. The compositor kept sampling the picture the buffer held at the import: each slot of a ring frozen at its own old frame, five pictures shown over and over (hashtrace
+                 * of 2026-12-07: SurfaceFlinger's output `RSTUQ RSTUQ ...` while the application's slots had long settled on one picture, no fill logged). What makes an image a producer is the GPU
+                 * being seen to write it: a barrier into a write layout, a render pass, a copy / blit / clear (here and in aemu_vkCmdBeginRenderPass / ahb_cmd_writes). */
+                rec->producer = 0;
+                { static int n; if (n++ < 12) LOGV("hardware buffer %ux%u stride %u format %u usage 0x%llx: %s", desc.width, desc.height, desc.stride, desc.format, (unsigned long long)desc.usage, ((desc.usage & AHB_USAGE_GPU_COLOR) != 0 || rec->colorusage) ? "window (copied back once the GPU is seen writing it)" : "texture (copied in)"); }
             } else close(fd);
         }
     }
@@ -1678,7 +1940,7 @@ static VKAPI_ATTR VkResult VKAPI_CALL aemu_vkBindImageMemory(VkDevice device, Vk
     pthread_once(&g_once, init_lock);
     pthread_mutex_lock(&G.mu);
     ahbrec *rec = ahb_find((uint64_t)image);
-    if (rec && rec->fd >= 0 && !rec->bound) { rec->bound = 1; ahb_upload(rec); }   /* (a window's buffer too: another image of the same buffer - hwui's hardware bitmap uploader - may have drawn into it) */
+    if (rec && rec->fd >= 0 && !rec->bound) { rec->bound = 1; ahb_upload(rec); if (ahb_trace_ok()) LOGV("ahbtrace bind img %llx %ux%u: %s, count %llu", (unsigned long long)rec->image, rec->w, rec->h, rec->producer ? "producer" : "texture", (unsigned long long)ahb_count(rec)); }   /* (a window's buffer too: another image of the same buffer - hwui's hardware bitmap uploader - may have drawn into it) */
     pthread_mutex_unlock(&G.mu);
     return r;
 }
@@ -1702,12 +1964,19 @@ static VKAPI_ATTR void VKAPI_CALL aemu_vkCmdPipelineBarrier(VkCommandBuffer cb, 
                      * (SkImages::TextureFromAHardwareBufferWithData) makes a buffer with GPU_SAMPLED_IMAGE only (usage 0x100), writes the bitmap into it with a transfer and
                      * waits on a fence: it was taken for a texture (copied in, never out), so every bitmap made that way - Launcher3's icons - was empty. What decides
                      * is the layout the barrier moves the image to: a write layout makes it a producer. */
-                    if (!rec->producer && (b->newLayout == VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL || b->newLayout == VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL || b->newLayout == VK_IMAGE_LAYOUT_GENERAL)) {
-                        rec->producer = 1;
-                        static int said; if (said++ < 12) LOGV("hardware buffer image %ux%u is written by the GPU (layout %d): copied back after the submit", rec->w, rec->h, (int)b->newLayout);
+                    /* A barrier is a sign of a WRITE only when it makes one visible (a write access in its source mask) or moves the image from / to a layout it is written in. The sampled use of an
+                     * image (an acquire from the foreign queue into SHADER_READ_ONLY, with no source access) is not: marking every barrier on a window buffer made a consumer's import copy its
+                     * stale pixels back over the producer's frame. The first write seen makes the image a producer (see the import). */
+                    {
+                        static const VkAccessFlags WR = VK_ACCESS_SHADER_WRITE_BIT | VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT | VK_ACCESS_TRANSFER_WRITE_BIT | VK_ACCESS_MEMORY_WRITE_BIT | VK_ACCESS_HOST_WRITE_BIT;
+                        #define WRITE_LAYOUT(l) ((l) == VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL || (l) == VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL || (l) == VK_IMAGE_LAYOUT_GENERAL)
+                        if ((b->srcAccessMask & WR) || WRITE_LAYOUT(b->oldLayout) || WRITE_LAYOUT(b->newLayout)) {
+                            if (!rec->producer) { rec->producer = 1; static int said; if (said++ < 12) LOGV("hardware buffer image %ux%u is written by the GPU (layout %d): copied back after the submit", rec->w, rec->h, (int)b->newLayout); }
+                            cbw_add(cb, (uint64_t)b->image);   /* (copied back after the submit that carries this command buffer) */
+                        }
+                        #undef WRITE_LAYOUT
                     }
-                    if (rec->producer) cbw_add(cb, (uint64_t)b->image);                                                           /* (copied back after the submit that carries this command buffer) */
-                    if (b->newLayout != VK_IMAGE_LAYOUT_UNDEFINED && b->newLayout != VK_IMAGE_LAYOUT_PREINITIALIZED) rec->layout = b->newLayout;
+                    if (b->newLayout != VK_IMAGE_LAYOUT_UNDEFINED && b->newLayout != VK_IMAGE_LAYOUT_PREINITIALIZED) { rec->layout = b->newLayout; cbt_add(cb, (uint64_t)b->image, b->newLayout); }
                 }
                 if (qf_foreign(b->srcQueueFamilyIndex) || qf_foreign(b->dstQueueFamilyIndex)) b->srcQueueFamilyIndex = b->dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
             }
@@ -1727,6 +1996,154 @@ static VKAPI_ATTR void VKAPI_CALL aemu_vkCmdPipelineBarrier(VkCommandBuffer cb, 
     if (fix != small) free(fix);
     if (bfix != bsmall) free(bfix);
 }
+
+/* ---- what a command buffer does to a hardware-buffer image WITHOUT a barrier ----
+ * Until now the driver learned that the GPU wrote an AHardwareBuffer image (so that it must be copied back into the gralloc buffer) and which layout the image is in
+ * only from vkCmdPipelineBarrier. Ganesh puts a barrier around every use, Graphite does not: an image it already holds in COLOR_ATTACHMENT_OPTIMAL is drawn to through
+ * a render pass whose initialLayout / finalLayout carry the transition, blur snapshots and uploads are copies / blits into it, and its layout is remembered across
+ * frames (no barrier while it stays in a read-only layout). A frame drawn that way never marked the image dirty, so SurfaceFlinger's output (or an app's window) kept the
+ * pixels of the frame before: old and new pictures alternating. Tracked here, in recording order per command buffer, the same way the barriers are:
+ *   - vkCmdBeginRenderPass: every hardware-buffer image among the framebuffer's attachments is written; the render pass's initial / final layouts are applied;
+ *   - vkCmdCopyImage / BlitImage / ResolveImage / CopyBufferToImage / ClearColorImage: the destination image is written.
+ * A command buffer that is begun or reset again forgets what an earlier, never submitted recording of it said (Graphite resets and re-records the same handles). */
+#define VW_MAX_ATT 8
+typedef struct vwrec { struct vwrec *next; uint64_t view, image; } vwrec;
+typedef struct fbrec { struct fbrec *next; uint64_t fb; uint32_t n; struct { uint32_t idx; uint64_t image; } a[VW_MAX_ATT]; } fbrec;
+typedef struct rprec { struct rprec *next; uint64_t rp; uint32_t n; struct { VkImageLayout init, fin; } a[VW_MAX_ATT * 2]; } rprec;
+static vwrec *g_vw; static fbrec *g_fb; static rprec *g_rp;
+static VKAPI_ATTR VkResult VKAPI_CALL aemu_vkCreateImageView(VkDevice device, const VkImageViewCreateInfo *ci, const VkAllocationCallbacks *a, VkImageView *pView) {
+    VkResult r = gen_vkCreateImageView(device, ci, a, pView);
+    if (r == VK_SUCCESS && ci && pView) {
+        pthread_once(&g_once, init_lock);
+        pthread_mutex_lock(&G.mu);
+        if (g_ahb && ahb_find((uint64_t)ci->image)) {
+            vwrec *v = (vwrec *)malloc(sizeof *v);
+            if (v) { v->view = (uint64_t)*pView; v->image = (uint64_t)ci->image; v->next = g_vw; g_vw = v; }
+        }
+        pthread_mutex_unlock(&G.mu);
+    }
+    return r;
+}
+static VKAPI_ATTR void VKAPI_CALL aemu_vkDestroyImageView(VkDevice device, VkImageView view, const VkAllocationCallbacks *a) {
+    if (g_vw) {
+        pthread_once(&g_once, init_lock);
+        pthread_mutex_lock(&G.mu);
+        for (vwrec **pp = &g_vw; *pp; pp = &(*pp)->next) if ((*pp)->view == (uint64_t)view) { vwrec *v = *pp; *pp = v->next; free(v); break; }
+        pthread_mutex_unlock(&G.mu);
+    }
+    gen_vkDestroyImageView(device, view, a);
+}
+static VKAPI_ATTR VkResult VKAPI_CALL aemu_vkCreateFramebuffer(VkDevice device, const VkFramebufferCreateInfo *ci, const VkAllocationCallbacks *a, VkFramebuffer *pFb) {
+    VkResult r = gen_vkCreateFramebuffer(device, ci, a, pFb);
+    if (r == VK_SUCCESS && ci && pFb && ci->pAttachments && ci->attachmentCount && g_vw) {
+        pthread_once(&g_once, init_lock);
+        pthread_mutex_lock(&G.mu);
+        fbrec *f = 0;
+        for (uint32_t i = 0; i < ci->attachmentCount; i++)
+            for (vwrec *v = g_vw; v; v = v->next)
+                if (v->view == (uint64_t)ci->pAttachments[i]) {
+                    if (!f) { f = (fbrec *)calloc(1, sizeof *f); if (!f) break; f->fb = (uint64_t)*pFb; }
+                    if (f->n < VW_MAX_ATT) { f->a[f->n].idx = i; f->a[f->n].image = v->image; f->n++; }
+                    break;
+                }
+        if (f) { f->next = g_fb; g_fb = f; }
+        pthread_mutex_unlock(&G.mu);
+    }
+    return r;
+}
+static VKAPI_ATTR void VKAPI_CALL aemu_vkDestroyFramebuffer(VkDevice device, VkFramebuffer fb, const VkAllocationCallbacks *a) {
+    if (g_fb) {
+        pthread_once(&g_once, init_lock);
+        pthread_mutex_lock(&G.mu);
+        for (fbrec **pp = &g_fb; *pp; pp = &(*pp)->next) if ((*pp)->fb == (uint64_t)fb) { fbrec *f = *pp; *pp = f->next; free(f); break; }
+        pthread_mutex_unlock(&G.mu);
+    }
+    gen_vkDestroyFramebuffer(device, fb, a);
+}
+static VKAPI_ATTR VkResult VKAPI_CALL aemu_vkCreateRenderPass(VkDevice device, const VkRenderPassCreateInfo *ci, const VkAllocationCallbacks *a, VkRenderPass *pRp) {
+    VkResult r = gen_vkCreateRenderPass(device, ci, a, pRp);
+    if (r == VK_SUCCESS && ci && pRp && ci->pAttachments && ci->attachmentCount) {
+        rprec *p = (rprec *)calloc(1, sizeof *p);
+        if (p) {
+            p->rp = (uint64_t)*pRp; p->n = ci->attachmentCount < VW_MAX_ATT * 2 ? ci->attachmentCount : VW_MAX_ATT * 2;
+            for (uint32_t i = 0; i < p->n; i++) { p->a[i].init = ci->pAttachments[i].initialLayout; p->a[i].fin = ci->pAttachments[i].finalLayout; }
+            pthread_once(&g_once, init_lock);
+            pthread_mutex_lock(&G.mu);
+            p->next = g_rp; g_rp = p;
+            pthread_mutex_unlock(&G.mu);
+        }
+    }
+    return r;
+}
+static VKAPI_ATTR void VKAPI_CALL aemu_vkDestroyRenderPass(VkDevice device, VkRenderPass rp, const VkAllocationCallbacks *a) {
+    if (g_rp) {
+        pthread_once(&g_once, init_lock);
+        pthread_mutex_lock(&G.mu);
+        for (rprec **pp = &g_rp; *pp; pp = &(*pp)->next) if ((*pp)->rp == (uint64_t)rp) { rprec *p = *pp; *pp = p->next; free(p); break; }
+        pthread_mutex_unlock(&G.mu);
+    }
+    gen_vkDestroyRenderPass(device, rp, a);
+}
+/* G.mu held: the image is written by the GPU through this command buffer */
+static void ahb_cmd_writes(VkCommandBuffer cb, uint64_t image, const char *how) {
+    ahbrec *rec = ahb_find(image);
+    if (!rec) return;
+    if (!rec->producer) { rec->producer = 1; static int said; if (said++ < 12) LOGV("hardware buffer image %ux%u is written by the GPU (%s): copied back after the submit", rec->w, rec->h, how); }
+    cbw_add(cb, image);
+}
+static int layout_known(VkImageLayout l) { return l != VK_IMAGE_LAYOUT_UNDEFINED && l != VK_IMAGE_LAYOUT_PREINITIALIZED; }
+static VKAPI_ATTR void VKAPI_CALL aemu_vkCmdBeginRenderPass(VkCommandBuffer cb, const VkRenderPassBeginInfo *bi, VkSubpassContents contents) {
+    if (bi && g_fb) {
+        pthread_once(&g_once, init_lock);
+        pthread_mutex_lock(&G.mu);
+        for (fbrec *f = g_fb; f; f = f->next) {
+            if (f->fb != (uint64_t)bi->framebuffer) continue;
+            rprec *rp = 0; for (rprec *p = g_rp; p; p = p->next) if (p->rp == (uint64_t)bi->renderPass) { rp = p; break; }
+            for (uint32_t k = 0; k < f->n; k++) {
+                ahb_cmd_writes(cb, f->a[k].image, "render pass");
+                ahbrec *rec = ahb_find(f->a[k].image);
+                if (rec && rp && f->a[k].idx < rp->n) {
+                    VkImageLayout in = rp->a[f->a[k].idx].init, out = rp->a[f->a[k].idx].fin;
+                    if (layout_known(in)) cbt_add(cb, f->a[k].image, in);
+                    if (layout_known(out)) { cbt_add(cb, f->a[k].image, out); rec->layout = out; }
+                }
+            }
+            break;
+        }
+        pthread_mutex_unlock(&G.mu);
+    }
+    gen_vkCmdBeginRenderPass(cb, bi, contents);
+}
+#define DST_WRITES(cb, img, how) do { pthread_once(&g_once, init_lock); pthread_mutex_lock(&G.mu); if (g_ahb) ahb_cmd_writes((cb), (uint64_t)(img), (how)); pthread_mutex_unlock(&G.mu); } while (0)
+static VKAPI_ATTR void VKAPI_CALL aemu_vkCmdCopyImage(VkCommandBuffer cb, VkImage si, VkImageLayout sl, VkImage di, VkImageLayout dl, uint32_t n, const VkImageCopy *r) {
+    DST_WRITES(cb, di, "copy"); gen_vkCmdCopyImage(cb, si, sl, di, dl, n, r);
+}
+static VKAPI_ATTR void VKAPI_CALL aemu_vkCmdBlitImage(VkCommandBuffer cb, VkImage si, VkImageLayout sl, VkImage di, VkImageLayout dl, uint32_t n, const VkImageBlit *r, VkFilter f) {
+    DST_WRITES(cb, di, "blit"); gen_vkCmdBlitImage(cb, si, sl, di, dl, n, r, f);
+}
+static VKAPI_ATTR void VKAPI_CALL aemu_vkCmdResolveImage(VkCommandBuffer cb, VkImage si, VkImageLayout sl, VkImage di, VkImageLayout dl, uint32_t n, const VkImageResolve *r) {
+    DST_WRITES(cb, di, "resolve"); gen_vkCmdResolveImage(cb, si, sl, di, dl, n, r);
+}
+static VKAPI_ATTR void VKAPI_CALL aemu_vkCmdCopyBufferToImage(VkCommandBuffer cb, VkBuffer sb, VkImage di, VkImageLayout dl, uint32_t n, const VkBufferImageCopy *r) {
+    DST_WRITES(cb, di, "buffer copy"); gen_vkCmdCopyBufferToImage(cb, sb, di, dl, n, r);
+}
+static VKAPI_ATTR void VKAPI_CALL aemu_vkCmdClearColorImage(VkCommandBuffer cb, VkImage im, VkImageLayout l, const VkClearColorValue *c, uint32_t n, const VkImageSubresourceRange *r) {
+    DST_WRITES(cb, im, "clear"); gen_vkCmdClearColorImage(cb, im, l, c, n, r);
+}
+/* a command buffer that starts recording again (vkBeginCommandBuffer, vkResetCommandBuffer; a pool reset is followed by a begin) drops what an earlier recording of it left */
+static void cb_forget(VkCommandBuffer cb) {
+    if (!g_cbw_n && !g_cbt_n) return;
+    pthread_once(&g_once, init_lock);
+    pthread_mutex_lock(&G.mu);
+    size_t keep = 0;
+    for (size_t k = 0; k < g_cbw_n; k++) if (g_cbw[k].cb != cb) g_cbw[keep++] = g_cbw[k];
+    g_cbw_n = keep; keep = 0;
+    for (size_t k = 0; k < g_cbt_n; k++) if (g_cbt[k].cb != cb) g_cbt[keep++] = g_cbt[k];
+    g_cbt_n = keep;
+    pthread_mutex_unlock(&G.mu);
+}
+static VKAPI_ATTR VkResult VKAPI_CALL aemu_vkBeginCommandBuffer(VkCommandBuffer cb, const VkCommandBufferBeginInfo *bi) { cb_forget(cb); return gen_vkBeginCommandBuffer(cb, bi); }
+static VKAPI_ATTR VkResult VKAPI_CALL aemu_vkResetCommandBuffer(VkCommandBuffer cb, VkCommandBufferResetFlags f) { cb_forget(cb); return gen_vkResetCommandBuffer(cb, f); }
 
 /* The loader fails vkCreateDevice ("missing dev proc") when an extension the driver lists has a command the driver lacks (seen on Android 17: hwui, "Failed to create
  * logical device"). Exporting a device memory as an AHardwareBuffer is not offered (nothing makes buffers for the guest's gralloc on the phone): the command is here and says so. */
@@ -1789,6 +2206,8 @@ static const entry g_table[] = {
     Y(vkAllocateMemory) Y(vkMapMemory) Y(vkUnmapMemory) Y(vkFlushMappedMemoryRanges) Y(vkInvalidateMappedMemoryRanges)
     Y(vkCreateImage) Y(vkDestroyImage) Y(vkGetSwapchainGrallocUsageANDROID) Y(vkGetSwapchainGrallocUsage2ANDROID) Y(vkAcquireImageANDROID)
     Y(vkQueueSignalReleaseImageANDROID) Y(vkCmdPipelineBarrier) Y(vkBindImageMemory)
+    Y(vkCreateImageView) Y(vkDestroyImageView) Y(vkCreateFramebuffer) Y(vkDestroyFramebuffer) Y(vkCreateRenderPass) Y(vkDestroyRenderPass) Y(vkCmdBeginRenderPass)
+    Y(vkCmdCopyImage) Y(vkCmdBlitImage) Y(vkCmdResolveImage) Y(vkCmdCopyBufferToImage) Y(vkCmdClearColorImage) Y(vkBeginCommandBuffer) Y(vkResetCommandBuffer)
     Y(vkGetSemaphoreFdKHR) Y(vkImportSemaphoreFdKHR) Y(vkGetAndroidHardwareBufferPropertiesANDROID) Y(vkGetMemoryAndroidHardwareBufferANDROID)
     Y(vkGetPipelineCacheData) Y(vkGetImageSparseMemoryRequirements) Y(vkQueueBindSparse)
     /* Vulkan 1.1's device commands (core names; the _KHR names below are the same functions) */

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">Padrão</string>
+    <string name="vs_battery_spoof">Bateria</string>
+    <string name="vs_battery_spoof_sub">O que é informado ao convidado sobre a célula da bateria. O nível e o estado de carga continuam seguindo o celular. Vazio = padrão. Entra em vigor após reiniciar a VM por completo.</string>
+    <string name="vs_battery_tech">Tecnologia</string>
+    <string name="vs_battery_capacity">Capacidade</string>
+    <string name="vs_battery_voltage">Tensão</string>
+    <string name="vs_battery_temp">Temperatura</string>
+    <string name="vs_battery_cycles">Ciclos de carga</string>
+    <string name="vs_battery_spoof_note">A capacidade vai para os arquivos sysfs da bateria (charge_full_design e similares). Apps que leem o perfil de energia do framework continuam mostrando o valor do firmware.</string>
+    <string name="vs_screen_size">Tamanho da tela (diagonal)</string>
+    <string name="vs_screen_size_sub">Define os pixels por polegada que a tela informa, a partir da resolução. Não muda a resolução nem a configuração de densidade. Requer a biblioteca de tela recompilada do motor. Entra em vigor após reiniciar a VM por completo.</string>
+    <string name="vs_hdr">Suporte a HDR</string>
+    <string name="vs_hdr_none">Nenhum</string>
+    <string name="vs_hdr_sub">Os tipos de HDR que a tela declara. Apenas a declaração: nenhum mapeamento de tons é feito. Requer a biblioteca de tela recompilada do motor.</string>
+    <string name="vs_hdr_old">O HDR é informado a partir do Android 7.0.</string>
+    <string name="vs_spoof_treble">Simular Project Treble</string>
+    <string name="vs_spoof_treble_sub">Os apps veem um dispositivo Treble com uma versão VNDK. Aplicado após a inicialização; nada é realmente separado em uma partição vendor.</string>
+    <string name="vs_spoof_sar">Simular system-as-root</string>
+    <string name="vs_spoof_sar_sub">Os apps veem um layout system-as-root. Nada é remontado.</string>
+</resources>

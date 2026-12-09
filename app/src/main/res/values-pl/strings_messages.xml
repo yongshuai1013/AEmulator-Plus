@@ -212,7 +212,7 @@
     <string name="as_original_row">Oryginał: %1$s</string>
     <string name="sms_default_body">Cześć od AEmulator Plus</string>
     <string name="theme_original">Oryginalny</string>
-    <string name="theme_sunset">Sunset</string>
+    <string name="theme_sunset">Zachód słońca</string>
     <string name="sim_country_emulator">Emulator</string>
     <string name="catalog_err_invalid_url">Nieprawidłowy adres URL katalogu</string>
     <string name="catalog_err_too_many_redirects">Zbyt wiele przekierowań</string>

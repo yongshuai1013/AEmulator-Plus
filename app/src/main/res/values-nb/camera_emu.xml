@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_camera_manager">Kamerabehandler</string>
+    <string name="cm_title">Kamerabehandler</string>
+    <string name="cm_tab_cameras">Kameraer</string>
+    <string name="cm_tab_media">Medier</string>
+    <string name="cm_tab_log">Logg</string>
+    <string name="cm_close">Lukk</string>
+    <string name="cm_note">Velg hva hvert kamera i gjesten viser. Kameraet fortsetter å rapportere nøyaktig de samme spesifikasjonene (foto- og forhåndsvisningsstørrelser, bildefrekvenser, zoom, retning); bare bildet kommer fra et annet sted, skalert til størrelsen gjesten ber om. Endringer gjelder med en gang, også mens en kameraapp er åpen.</string>
+    <string name="cm_no_cameras">Denne gjesten har ikke noe kamera å behandle ennå. Start den med kamerainnstillingen på og et kamera på telefonen.</string>
+    <string name="cm_camera_title">Kamera %1$d · %2$s</string>
+    <string name="cm_rear">Bak</string>
+    <string name="cm_front">Front</string>
+    <string name="cm_reports">Rapporterer: bilder %1$s, forhåndsvisning %2$s, %3$d fps, sensor dreid %4$d°</string>
+    <string name="cm_streaming">Brukes av gjesten nå</string>
+    <string name="cm_source">Bilde fra</string>
+    <string name="cm_source_own">Sitt eget telefonkamera</string>
+    <string name="cm_source_lens">Telefonkamera %1$d · %2$s · %3$s MP</string>
+    <string name="cm_source_image">Bilde: %1$s</string>
+    <string name="cm_source_video">Video: %1$s</string>
+    <string name="cm_source_pattern">Testmønster</string>
+    <string name="cm_source_missing">(mangler)</string>
+    <string name="cm_source_import">Legg til et bilde eller en video…</string>
+    <string name="cm_swap">Bytt front og bak</string>
+    <string name="cm_reset">Tilbakestill alt</string>
+    <string name="cm_fit">Plassering</string>
+    <string name="cm_fit_fill">Fyll (beskjær)</string>
+    <string name="cm_fit_fit">Tilpass (svarte felt)</string>
+    <string name="cm_rotation">Roter bildet</string>
+    <string name="cm_mirror">Speilvend venstre mot høyre</string>
+    <string name="cm_perm_note">Et telefonkamera krever kameratillatelse.</string>
+    <string name="cm_grant">Gi</string>
+    <string name="cm_swapped_note">Bilder tatt fra et annet telefonkamera eller et speilvendt har samme størrelse som forhåndsvisningsbildet.</string>
+    <string name="cm_add_media">Legg til bilde eller video</string>
+    <string name="cm_media_note">Bilder og videoer kopieres inn i appen. En video spilles i løkke uten lyd; et bilde står stille.</string>
+    <string name="cm_empty_media">Ingen bilder eller videoer ennå. Legg til en, og velg den deretter for et kamera på fanen Kameraer.</string>
+    <string name="cm_import_busy">Legger til…</string>
+    <string name="cm_import_fail">Kunne ikke legge til filen: %1$s</string>
+    <string name="cm_kind_image">Bilde</string>
+    <string name="cm_kind_video">Video</string>
+    <string name="cm_used_by">Brukes av kamera %1$s</string>
+    <string name="cm_delete">Slett</string>
+    <string name="cm_clear">Tøm</string>
+</resources>

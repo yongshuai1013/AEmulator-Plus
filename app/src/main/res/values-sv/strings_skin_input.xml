@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vi_mouse">Mus</string>
+    <string name="vi_mouse_sub">En emulerad pekplatta ersätter pekskärmen: skärmen blir musmattan. Gäller vid nästa fullständiga start.</string>
+    <string name="vi_keyboard_sub">Ett emulerat hårdvarutangentbord och en tangentbordsknapp (eller knapparna ett skal ritar). Pekskärm och mus förblir som de är. Gäller vid nästa fullständiga start.</string>
+    <string name="sk_mode_n">Läge %1$d</string>
+    <string name="sk_mode_add">Lägg till ett andra visningsläge</string>
+    <string name="sk_mode_remove">Ta bort det andra visningsläget</string>
+    <string name="sk_key_mode">Byt visningsläge</string>
+    <string name="sk_key_mode_short">Läge</string>
+    <string name="sk_key_spen">S-Pen-omkopplare</string>
+    <string name="sk_key_spen_short">S-Pen</string>
+    <string name="sk_key_spen_button">S-Pens sidoknapp</string>
+    <string name="sk_key_spen_button_short">Pennknapp</string>
+    <string name="sk_keys_keyboard">Tangentbordsknappar</string>
+    <string name="sk_keys_keypad">Knappsatsknappar</string>
+    <string name="sk_keys_gamepad">Handkontrollsknappar (Xperia Play)</string>
+    <string name="sk_keys_back">Tillbaka</string>
+    <string name="sk_pad_sub">Välj en knapp och dra sedan den gula rutan över den på bilden. Den fungerar medan den inmatningsmetoden är på i maskinens inställningar; dess fönster öppnas inte.</string>
+</resources>

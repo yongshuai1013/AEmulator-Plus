@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_install_app">App van telefoon installeren…</string>
+    <string name="m_install_app_title">Kies een app op deze telefoon</string>
+    <string name="m_install_app_sub">Kopieer de APK van een app die al op deze telefoon staat naar het systeem en installeer hem.</string>
+    <string name="m_install_app_search">Apps zoeken</string>
+    <string name="m_install_app_empty">Geen apps gevonden</string>
+    <string name="m_install_app_start">%1$s installeren…</string>
+    <string name="m_install_app_done">%1$s geïnstalleerd</string>
+    <string name="m_install_app_no_apk">De APK van deze app kan niet worden gelezen</string>
+    <string name="m_install_obb">Gamegegevens kopiëren…</string>
+    <string name="m_install_bundle_empty">Geen installeerbare APK gevonden in dit bestand</string>
+    <string name="m_install_bundle_needs_api21">Dit bestand is opgesplitst in meerdere APK\'s, waarvoor Android 5.0 of nieuwer nodig is</string>
+    <string name="m_install_abi_hint">De native bibliotheken van de app (%1$s) passen niet bij dit systeem, dus hij werkt mogelijk niet.</string>
+</resources>

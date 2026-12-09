@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vm_root_method">Способ получения root</string>
+    <string name="vm_root_none">Нет</string>
+    <string name="vm_root_none_sub">Root-провайдер не выбран.</string>
+    <string name="vm_root_magisk">Magisk</string>
+    <string name="vm_root_supersu">SuperSU</string>
+    <string name="vm_root_chainsdd">ChainsDD Superuser</string>
+    <string name="vm_root_restart">Сохраните и полностью перезапустите VM, чтобы сменить способ root.</string>
+    <string name="vm_root_magisk_sub">Используйте полный APK Magisk или совместимый форк.</string>
+    <string name="vm_root_supersu_sub">Используйте установочный ZIP SuperSU с бинарными файлами для этого гостя и APK менеджера.</string>
+    <string name="vm_root_chainsdd_sub">Используйте установочный ZIP ChainsDD Superuser с подходящим бинарным файлом su и APK менеджера.</string>
+    <string name="vm_root_magisk_unavailable">Для Magisk нужен гость Android ARM64 на нативном движке.</string>
+    <string name="vm_root_supersu_unavailable">Для SuperSU нужен Android 4.3–4.4 на универсальном движке или Android 5.0–7.1 на нативном движке.</string>
+    <string name="vm_root_chainsdd_unavailable">ChainsDD Superuser доступен для Android 1.5–4.2 на универсальном движке с включённой трансляцией.</string>
+    <string name="vm_root_legacy_runner">Этому провайдеру нужен обновлённый раннер (%1$s).</string>
+    <string name="vm_root_legacy_imported_blocked">Пакет импортирован. Для активации и установки менеджера нужен обновлённый раннер (%1$s).</string>
+    <string name="vm_root_legacy_pending">Пакет импортирован. Сохраните этот способ и полностью перезапустите VM, чтобы установить его менеджер.</string>
+    <string name="vm_root_legacy_waiting">Ожидание установки root-менеджера системой Android.</string>
+    <string name="vm_root_legacy_manager_installed">Менеджер установлен в VM. Выполните su -c id в оболочке VM, чтобы проверить root.</string>
+    <string name="vm_root_legacy_setup_failed">Не удалось настроить root: %1$s</string>
+    <string name="vm_root_pick_apk">Выбрать root-APK</string>
+    <string name="vm_root_replace_apk">Заменить root-APK</string>
+    <string name="vm_root_pick_zip">Выбрать установочный ZIP</string>
+    <string name="vm_root_replace_zip">Заменить установочный ZIP</string>
+    <string name="vm_root_remove_package">Удалить root-пакет</string>
+    <string name="vm_root_importing">Импорт root-пакета… Сначала остановите все VM.</string>
+    <string name="vm_root_imported">Root-пакет готов. Сохраните этот способ, затем запустите VM.</string>
+    <string name="vm_root_shell_hint">Введите команду для выполнения в VM.</string>
+</resources>

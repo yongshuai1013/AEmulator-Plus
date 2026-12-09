@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">默认</string>
+    <string name="vs_battery_spoof">电池</string>
+    <string name="vs_battery_spoof_sub">告诉客户机其电芯的信息。电量和充电状态仍跟随手机。留空 = 默认值。完全重启虚拟机后生效。</string>
+    <string name="vs_battery_tech">技术</string>
+    <string name="vs_battery_capacity">容量</string>
+    <string name="vs_battery_voltage">电压</string>
+    <string name="vs_battery_temp">温度</string>
+    <string name="vs_battery_cycles">充电循环次数</string>
+    <string name="vs_battery_spoof_note">容量会写入电池的 sysfs 文件（charge_full_design 等）。改为读取框架电源配置文件的应用仍会显示固件自身的数值。</string>
+    <string name="vs_screen_size">屏幕尺寸（对角线）</string>
+    <string name="vs_screen_size_sub">根据分辨率设置显示屏报告的每英寸像素数。不会更改分辨率或密度设置。需要引擎重新编译的显示库。完全重启虚拟机后生效。</string>
+    <string name="vs_hdr">HDR 支持</string>
+    <string name="vs_hdr_none">无</string>
+    <string name="vs_hdr_sub">显示屏声明的 HDR 类型。仅为声明：不进行色调映射。需要引擎重新编译的显示库。</string>
+    <string name="vs_hdr_old">HDR 从 Android 7.0 起报告。</string>
+    <string name="vs_spoof_treble">伪装 Project Treble</string>
+    <string name="vs_spoof_treble_sub">应用会看到带有 VNDK 版本的 Treble 设备。启动后应用；并不会真正拆分出 vendor 分区。</string>
+    <string name="vs_spoof_sar">伪装 system-as-root</string>
+    <string name="vs_spoof_sar_sub">应用会看到 system-as-root 布局。不会重新挂载任何内容。</string>
+</resources>

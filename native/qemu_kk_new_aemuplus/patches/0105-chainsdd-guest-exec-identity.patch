@@ -1,0 +1,7 @@
+--- a/linux-user/syscall.c
++++ b/linux-user/syscall.c
+@@ -9937,3 +9937,3 @@
+-        int nid = guest_fwinit() ? guest_ids_child_env(idenv, GUEST_IDS_ENV_N) : 0;
++        int nid = guest_ids_exec_env(idenv, GUEST_IDS_ENV_N, reenter ? reenter[5] : NULL);
+         /*
+          * ★ SELinux «всё разрешено» (патч 0086): ребёнок начинает с контекстом

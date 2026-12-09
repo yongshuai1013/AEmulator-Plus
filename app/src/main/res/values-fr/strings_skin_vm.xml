@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_skin">Skin d’écran</string>
+    <string name="vs_skin_default">Skin par défaut : %1$s</string>
+    <string name="vs_skin_size">Écran du système par défaut : %1$d×%2$d</string>
+    <string name="vs_resolution_skin_size">Résolution du skin (%1$d×%2$d)</string>
+    <string name="vs_resolution_skin_none">Résolution du skin (ce skin n’en indique aucune)</string>
+    <string name="th_vm_title">Skin pour cette machine</string>
+    <string name="th_vm_sub">Choisissez un skin d’appareil pour cette machine uniquement, ou laissez-lui le skin par défaut. Un skin règle l’écran du système sur la résolution du téléphone ou de la tablette qu’il représente.</string>
+    <string name="th_vm_default">Skin par défaut</string>
+    <string name="th_vm_default_sub">Actuellement : %1$s (choisi dans les paramètres de l’appli)</string>
+    <string name="th_default_hint">C’est le skin par défaut de toutes les machines ; une machine peut porter son propre skin dans ses paramètres. Chaque skin indique la taille d’écran de l’appareil réel qu’il représente.</string>
+</resources>

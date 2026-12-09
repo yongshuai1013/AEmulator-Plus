@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vmf_import_host">Імпорт файлів із пристрою</string>
+    <string name="vmf_importing">Імпортування файлів…</string>
+    <string name="vmf_import_destination">Файли копіюються в VM за шляхом ‎/data/local/tmp‎. Спершу зупиніть усі запущені VM.</string>
+    <string name="vmf_import_done">Імпортовано файлів: %1$d.</string>
+</resources>

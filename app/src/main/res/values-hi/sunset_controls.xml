@@ -49,4 +49,10 @@
     <string name="vi_spen_button">S-Pen बटन (Air Command)</string>
     <string name="vi_spen_sub">गेस्ट में टचस्क्रीन के साथ-साथ एक S-Pen डिजिटाइज़र (sec_e-pen) रजिस्टर करता है और नेविगेशन बार में दो बटन जोड़ता है। S-Pen मोड: चालू रहने के दौरान स्क्रीन का हर स्पर्श गेस्ट तक S-Pen के रूप में पहुँचता है (स्टाइलस टूल प्रकार, दबाव, संपर्क से ठीक पहले और बाद में हॉवर; एक समय में एक संपर्क, मल्टी-टच नहीं), और होस्ट का स्टाइलस भी हॉवर करता है तथा उसका साइड बटन काम करता है। S-Pen बटन: हॉवर के दौरान टैप करने पर पेन का साइड बटन दबता और छूटता है, जिससे उस Samsung फ़र्मवेयर पर Air Command खुलता है जिसमें यह मौजूद है। Android 4.0 या नया और VM का पूर्ण रीस्टार्ट आवश्यक है।</string>
     <string name="vi_spen_toggle">S-Pen मोड</string>
+    <string name="vi_xperia_play">Xperia Play स्लाइडर और गेमपैड</string>
+    <string name="vi_xperia_play_sub">Xperia Play के स्लाइडर स्विच को अतिथि में पंजीकृत करता है और नेविगेशन बार में बटन जोड़ता है जो कीपैड को बाहर-अंदर करता है। बाहर रहने पर फ़्लोटिंग गेमपैड अपनी कुंजियाँ अतिथि को भेजता है और फ़र्मवेयर स्लाइडर को खुला देखता है (लॉकस्क्रीन बायपास होती है)। एनालॉग टचपैड अनुकरण नहीं होते। केवल R800 के लिए; पूर्ण VM रीस्टार्ट चाहिए।</string>
+    <string name="vi_xperia_play_toggle">Xperia Play गेमपैड बाहर निकालें</string>
+    <string name="vi_xperia_play_title">Xperia Play</string>
+    <string name="m_scale_1x_on">1× पिक्सेल साइज़ उपयोग करें</string>
+    <string name="m_scale_1x_off">स्क्रीन को विंडो में फ़िट करें</string>
 </resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">Predeterminado</string>
+    <string name="vs_battery_spoof">Batería</string>
+    <string name="vs_battery_spoof_sub">Lo que se le dice al invitado sobre su celda de batería. El nivel y el estado de carga siguen al teléfono. Vacío = predeterminado. Se aplica tras reiniciar la VM por completo.</string>
+    <string name="vs_battery_tech">Tecnología</string>
+    <string name="vs_battery_capacity">Capacidad</string>
+    <string name="vs_battery_voltage">Voltaje</string>
+    <string name="vs_battery_temp">Temperatura</string>
+    <string name="vs_battery_cycles">Ciclos de carga</string>
+    <string name="vs_battery_spoof_note">La capacidad se escribe en los archivos sysfs de la batería (charge_full_design y similares). Las apps que leen en su lugar el perfil de energía del framework siguen mostrando la cifra del firmware.</string>
+    <string name="vs_screen_size">Tamaño de pantalla (diagonal)</string>
+    <string name="vs_screen_size_sub">Fija los píxeles por pulgada que informa la pantalla a partir de la resolución. No cambia la resolución ni el ajuste de densidad. Requiere la biblioteca de pantalla recompilada del motor. Se aplica tras reiniciar la VM por completo.</string>
+    <string name="vs_hdr">Compatibilidad con HDR</string>
+    <string name="vs_hdr_none">Ninguno</string>
+    <string name="vs_hdr_sub">Los tipos de HDR que declara la pantalla. Solo la declaración: no se hace mapeo de tonos. Requiere la biblioteca de pantalla recompilada del motor.</string>
+    <string name="vs_hdr_old">El HDR se informa a partir de Android 7.0.</string>
+    <string name="vs_spoof_treble">Simular Project Treble</string>
+    <string name="vs_spoof_treble_sub">Las apps ven un dispositivo Treble con una versión de VNDK. Se aplica tras el arranque; nada se separa realmente en una partición vendor.</string>
+    <string name="vs_spoof_sar">Simular system-as-root</string>
+    <string name="vs_spoof_sar_sub">Las apps ven un diseño system-as-root. No se vuelve a montar nada.</string>
+</resources>

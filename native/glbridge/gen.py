@@ -194,10 +194,39 @@ def expr(e, params):
     return re.sub(r'\{(\d+)\}', lambda m: params[int(m.group(1))][1], e)
 
 
+GETERROR = r'''/* Added for AEmulator Plus, 2026-12-08: glGetError of hwui. A context that stays on SwiftShader (or falls back to it) answers
+ * glGetError itself, so the draining the host does for a bridged context never happens, and hwui (Android 10+) is
+ * LOG_ALWAYS_FATAL on any GL error ("GL errors!", SIGABRT in RenderThread). For a caller in libhwui the queue is emptied and
+ * only an error that means the context is unusable (out of memory, context lost) is handed on. Every other caller (an app, a
+ * game that probes for a feature) gets the driver's answer as it is. */
+static int aemu_caller_is_hwui(void *ret) {
+    static void *hw_base, *other_base;      /* (racy and harmless: a wrong guess is looked up again) */
+    Dl_info di;
+    if (!dladdr(ret, &di) || !di.dli_fbase) return 0;
+    if (di.dli_fbase == hw_base) return 1;
+    if (di.dli_fbase == other_base) return 0;
+    if (di.dli_fname && strstr(di.dli_fname, "libhwui")) { hw_base = di.dli_fbase; return 1; }
+    other_base = di.dli_fbase;
+    return 0;
+}
+EXPORT GLenum glGetError(void) {
+    GLenum (*f)(void) = (GLenum (*)(void))TBL()[IDX_glGetError];
+    GLenum e = f();
+    if (!e || !aemu_caller_is_hwui(__builtin_return_address(0))) return e;
+    int n = 1;
+    while (n < 32 && f()) n++;
+    static unsigned logged;
+    if (logged++ < 20) LOG("GL error 0x%x (%d queued) seen by hwui: not passed on", e, n);
+    return (e == 0x0505 /* GL_OUT_OF_MEMORY */ || e == 0x0507 /* GL_CONTEXT_LOST */) ? e : 0;
+}'''
+
 g = ['/* written by gen.py */', KNOWN] + others + ['', 'enum {'] + ['    IDX_%s,' % f[0] for f in funcs] + ['    N_FUNCS', '};',
      '#define N_CORE %d' % len(core), 'static const char *const kNames[N_FUNCS] = {'] + ['    "%s",' % f[0] for f in funcs] + ['};', '']
 for f in funcs:
     call = '(%sTBL()[IDX_%s])(%s)' % (fnptr(f), f[0], ', '.join(p[1] for p in f[2]))
+    if f[0] == 'glGetError':
+        g.append(GETERROR)
+        continue
     g.append('EXPORT %s { %s%s; }' % (proto(f), '' if f[1] == 'void' else 'return ', call))
 g += ['static void k_%s(%s);' % (n, ', '.join('%s %s' % p for p in funcs[index[n]][2])) for n in HOOK]
 g += ['', 'static void *const kStubs[N_FUNCS] = {'] + ['    (void *)%s,' % f[0] for f in funcs] + ['};', '']

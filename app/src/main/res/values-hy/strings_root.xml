@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vm_root_method">Root եղանակ</string>
+    <string name="vm_root_none">Չկա</string>
+    <string name="vm_root_none_sub">Root մատակարար ընտրված չէ։</string>
+    <string name="vm_root_magisk">Magisk</string>
+    <string name="vm_root_supersu">SuperSU</string>
+    <string name="vm_root_chainsdd">ChainsDD Superuser</string>
+    <string name="vm_root_restart">Պահեք և լիովին վերագործարկեք VM-ը՝ դրա root եղանակը փոխելու համար։</string>
+    <string name="vm_root_magisk_sub">Օգտագործեք Magisk-ի լրիվ APK կամ համատեղելի ֆորկ։</string>
+    <string name="vm_root_supersu_sub">Օգտագործեք SuperSU-ի տեղադրիչի ZIP՝ այս հյուրի երկուական ֆայլերով և կառավարչի APK-ով։</string>
+    <string name="vm_root_chainsdd_sub">Օգտագործեք ChainsDD Superuser-ի տեղադրիչի ZIP՝ համապատասխան su երկուական ֆայլով և կառավարչի APK-ով։</string>
+    <string name="vm_root_magisk_unavailable">Magisk-ը պահանջում է ARM64 Android հյուր բնիկ շարժիչի վրա։</string>
+    <string name="vm_root_supersu_unavailable">SuperSU-ը պահանջում է Android 4.3–4.4 ունիվերսալ շարժիչի վրա կամ Android 5.0–7.1 բնիկ շարժիչի վրա։</string>
+    <string name="vm_root_chainsdd_unavailable">ChainsDD Superuser-ը հասանելի է Android 1.5–4.2-ի համար ունիվերսալ շարժիչի վրա՝ թարգմանությունը միացրած։</string>
+    <string name="vm_root_legacy_runner">Այս մատակարարը պահանջում է թարմացված runner (%1$s)։</string>
+    <string name="vm_root_legacy_imported_blocked">Փաթեթը ներմուծվեց։ Ակտիվացումը և կառավարչի տեղադրումը պահանջում են թարմացված runner (%1$s)։</string>
+    <string name="vm_root_legacy_pending">Փաթեթը ներմուծվեց։ Պահեք այս եղանակը և լիովին վերագործարկեք VM-ը՝ դրա կառավարիչը տեղադրելու համար։</string>
+    <string name="vm_root_legacy_waiting">Սպասում է, որ Android-ը տեղադրի root կառավարիչը։</string>
+    <string name="vm_root_legacy_manager_installed">Կառավարիչը տեղադրվեց VM-ում։ Root-ը ստուգելու համար VM-ի shell-ում գործարկեք su -c id։</string>
+    <string name="vm_root_legacy_setup_failed">Root-ի կարգավորումը ձախողվեց. %1$s</string>
+    <string name="vm_root_pick_apk">Ընտրել root APK</string>
+    <string name="vm_root_replace_apk">Փոխարինել root APK-ը</string>
+    <string name="vm_root_pick_zip">Ընտրել տեղադրիչի ZIP</string>
+    <string name="vm_root_replace_zip">Փոխարինել տեղադրիչի ZIP-ը</string>
+    <string name="vm_root_remove_package">Հեռացնել root փաթեթը</string>
+    <string name="vm_root_importing">Root փաթեթը ներմուծվում է… Նախ կանգնեցրեք բոլոր VM-ները։</string>
+    <string name="vm_root_imported">Root փաթեթը պատրաստ է։ Պահեք այս եղանակը, ապա գործարկեք VM-ը։</string>
+    <string name="vm_root_shell_hint">Մուտքագրեք VM-ում գործարկելու հրաման։</string>
+</resources>

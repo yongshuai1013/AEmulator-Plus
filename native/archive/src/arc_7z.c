@@ -2,7 +2,9 @@
  * Streaming 7z reader on the 7-Zip LZMA SDK (public domain): the SDK parses the headers, this file decodes folders as a
  * stream instead of into one buffer, so a multi-gigabyte solid system.img is never held in memory.
  * Streamed: Copy, LZMA, LZMA2, PPMd, BZip2, Deflate, optionally followed by a BCJ / ARM / ARM64 / ARMT / PPC / SPARC /
- * IA64 / RISC-V / Delta filter. Other folders (BCJ2) are unpacked into memory when they are not bigger than mem_cap.
+ * IA64 / RISC-V / Delta filter. BCJ2 folders (7-Zip's layout: main / call / jump streams packed with Copy, LZMA, LZMA2 or PPMd and the
+ * range coder stream stored) are streamed too: each of the four inputs is its own decoder feeding the SDK's incremental Bcj2Dec.
+ * Other folders are unpacked into memory when they are not bigger than mem_cap.
  */
 #include <stdlib.h>
 #include <string.h>
@@ -10,6 +12,7 @@
 #include "7z.h"
 #include "7zCrc.h"
 #include "Alloc.h"
+#include "Bcj2.h"
 #include "Bra.h"
 #include "CpuArch.h"
 #include "Delta.h"
@@ -18,6 +21,8 @@
 #include "Ppmd7.h"
 
 #define IBCAP (1u << 20)       /* packed bytes read from the archive at a time */
+#define SUBIBCAP (1u << 18)    /* the same for one of the four BCJ2 inputs */
+#define SUBOBCAP (1u << 18)    /* decoded bytes held for one BCJ2 input (main; call, jump and range coder streams are smaller) */
 #define FBCAP (1u << 18)       /* filter window */
 #define SKIPCAP (1u << 16)
 
@@ -76,7 +81,16 @@ struct fdec {
     int filt; uint32_t pc, xstate; unsigned delta; uint8_t dstate[DELTA_STATE_SIZE];
     uint8_t *fb; size_t fb_pos, fb_ready, fb_len; int fb_end;
     uint64_t out_left;
+    size_t ibcap;
+    /* BCJ2: the four inputs (MAIN, CALL, JUMP, RC) are decoders of their own; ob[i] holds what they have produced and Bcj2Dec not yet taken */
+    int bcj2;
+    CBcj2Dec *bd;
+    fdec *sub[BCJ2_NUM_STREAMS];
+    uint8_t *ob[BCJ2_NUM_STREAMS];
+    size_t ob_pos[BCJ2_NUM_STREAMS], ob_len[BCJ2_NUM_STREAMS], ob_cap[BCJ2_NUM_STREAMS];
 };
+
+static int64_t bcj2_read(fdec *f, uint8_t *dst, size_t cap);
 
 /* ---- the archive as an SDK stream ---------------------------------------------------------------------------- */
 
@@ -122,7 +136,7 @@ typedef struct {
     const Byte *data;           /* coder properties are relative to this */
     const UInt64 *us;           /* unpack size of every coder */
     const UInt64 *pp;           /* pack stream positions */
-    int streamable, mk, filt;
+    int streamable, mk, filt, bcj2;
 } fplan;
 
 static int plan_folder(const arc7z *a, uint32_t fi, fplan *p) {
@@ -144,7 +158,16 @@ static int plan_folder(const arc7z *a, uint32_t fi, fplan *p) {
         p->filt = filter_kind((uint32_t)f->Coders[1].MethodID);
         if (!p->filt) p->mk = 0;
     }
-    p->streamable = p->mk != 0;
+    else if (f->NumCoders == 4 && f->NumPackStreams == 4 && f->NumBonds == 3 && (uint32_t)f->Coders[3].MethodID == ID_BCJ2 &&
+             f->Coders[3].NumStreams == 4 && f->PackStreams[0] == 2 && f->PackStreams[1] == 6 && f->PackStreams[2] == 1 && f->PackStreams[3] == 0 &&
+             f->Bonds[0].InIndex == 5 && f->Bonds[0].OutIndex == 0 && f->Bonds[1].InIndex == 4 && f->Bonds[1].OutIndex == 1 &&
+             f->Bonds[2].InIndex == 3 && f->Bonds[2].OutIndex == 2) {
+        /* the layout of 7-Zip and of the SDK's own decoder: coders 0 / 1 / 2 produce the JUMP / CALL / MAIN streams, pack stream 1 is the range coder */
+        int i, ok = 1;
+        for (i = 0; i < 3; i++) if (f->Coders[i].NumStreams != 1 || !main_kind((uint32_t)f->Coders[i].MethodID)) ok = 0;
+        if (ok) p->bcj2 = 1;
+    }
+    p->streamable = p->mk != 0 || p->bcj2;
     return ARC_OK;
 }
 
@@ -167,8 +190,8 @@ static int refill(fdec *f) {
     size_t rem = f->ib_len - f->ib_pos;
     if (f->ib_pos && rem) memmove(f->ib, f->ib + f->ib_pos, rem);
     f->ib_pos = 0; f->ib_len = rem;
-    if (f->pk_left && f->ib_len < IBCAP) {
-        size_t want = IBCAP - f->ib_len;
+    if (f->pk_left && f->ib_len < f->ibcap) {
+        size_t want = f->ibcap - f->ib_len;
         if (want > f->pk_left) want = (size_t)f->pk_left;
         int64_t n = f->a->src.read_at(f->a->src.ctx, f->pk_pos, f->ib + f->ib_len, want);
         if (n < 0) return ARC_E_IO;
@@ -245,7 +268,7 @@ static int64_t main_read(fdec *f, uint8_t *dst, size_t cap) {
             if (r < 0) return r;
             if (used == 0) {
                 if (eof) return ARC_E_TRUNCATED;
-                if (avail == IBCAP) return ARC_E_DATA;
+                if (avail == f->ibcap) return ARC_E_DATA;
                 { int rr = refill(f); if (rr < 0) return rr; }
             }
         }
@@ -285,7 +308,8 @@ static int64_t fdec_read(fdec *f, uint8_t *dst, size_t cap) {
         f->mem_pos += k; f->out_left -= k;
         return (int64_t)k;
     }
-    if (f->filt == F_NONE) n = main_read(f, dst, cap);
+    if (f->bcj2) n = bcj2_read(f, dst, cap);
+    else if (f->filt == F_NONE) n = main_read(f, dst, cap);
     else {
         while (f->fb_ready == f->fb_pos) {
             size_t tail = f->fb_len - f->fb_ready;
@@ -314,13 +338,148 @@ static int64_t fdec_read(fdec *f, uint8_t *dst, size_t cap) {
 }
 
 static void fdec_free(fdec *f) {
+    unsigned i;
     if (!f) return;
+    for (i = 0; i < BCJ2_NUM_STREAMS; i++) { fdec_free(f->sub[i]); free(f->ob[i]); }
+    free(f->bd);
     if (f->lz_alloc == M_LZMA) LzmaDec_Free(&f->lz, &g_Alloc);
     else if (f->lz_alloc == M_LZMA2) Lzma2Dec_Free(&f->lz2, &g_Alloc);
     if (f->pp_alloc) Ppmd7_Free(&f->pp, &g_Alloc);
     if (f->ex && f->exst) f->ex->destroy(f->exst);
     free(f->ib); free(f->fb); free(f->mem);
     free(f);
+}
+
+/* Sets up the decoder [mk] (coder [c] with its properties at [props_base]; c is NULL for stored data) of [f]: it reads the packed
+ * bytes [pk_pos, pk_pos + pk_left) of the archive and produces [usize] bytes. On failure the caller frees [f]. */
+static int fdec_init_main(fdec *f, int mk, const CSzCoderInfo *c, const Byte *props_base, uint64_t usize, uint64_t pk_pos, uint64_t pk_left, size_t ibcap) {
+    int rc = ARC_OK;
+    SRes r = SZ_OK;
+    const Byte *props = c ? props_base + c->PropsOffset : NULL;
+    f->mk = mk; f->main_left = usize; f->pk_pos = pk_pos; f->pk_left = pk_left; f->ibcap = ibcap;
+    f->ib = (uint8_t *)malloc(ibcap);
+    if (!f->ib) return ARC_E_MEM;
+    if (!c && mk != M_COPY) return ARC_E_UNSUPPORTED;
+    switch (mk) {
+    case M_COPY: break;
+    case M_LZMA: {
+        Byte pr[5];
+        UInt32 dict;
+        if (c->PropsSize != 5) { rc = ARC_E_UNSUPPORTED; break; }
+        memcpy(pr, props, 5);
+        dict = GetUi32(pr + 1);
+        if (f->main_left < dict) { dict = f->main_left < 4096 ? 4096 : (UInt32)f->main_left; SetUi32(pr + 1, dict); } /* window no bigger than the data */
+        f->lz_alloc = M_LZMA;
+        LzmaDec_CONSTRUCT(&f->lz);
+        r = LzmaDec_Allocate(&f->lz, pr, 5, &g_Alloc);
+        if (r == SZ_OK) LzmaDec_Init(&f->lz);
+        break;
+    }
+    case M_LZMA2: {
+        unsigned q, pb;
+        if (c->PropsSize != 1 || props[0] > 40) { rc = ARC_E_UNSUPPORTED; break; }
+        pb = props[0];
+        for (q = 0; q < pb; q++) if ((((uint64_t)2 | (q & 1)) << (q / 2 + 11)) >= f->main_left) break;
+        f->lz_alloc = M_LZMA2;
+        Lzma2Dec_CONSTRUCT(&f->lz2);
+        r = Lzma2Dec_Allocate(&f->lz2, (Byte)q, &g_Alloc);
+        if (r == SZ_OK) Lzma2Dec_Init(&f->lz2);
+        break;
+    }
+    case M_PPMD: {
+        unsigned order;
+        UInt32 mem;
+        if (c->PropsSize != 5) { rc = ARC_E_UNSUPPORTED; break; }
+        order = props[0]; mem = GetUi32(props + 1);
+        if (order < PPMD7_MIN_ORDER || order > PPMD7_MAX_ORDER || mem < PPMD7_MIN_MEM_SIZE || mem > PPMD7_MAX_MEM_SIZE) { rc = ARC_E_UNSUPPORTED; break; }
+        Ppmd7_Construct(&f->pp);
+        if (!Ppmd7_Alloc(&f->pp, mem, &g_Alloc)) { r = SZ_ERROR_MEM; break; }
+        f->pp_alloc = 1;
+        Ppmd7_Init(&f->pp, order);
+        f->ppi.vt.Read = pp_read; f->ppi.f = f;
+        break;
+    }
+    case M_DEFLATE: f->ex = &arc_ops_zlib; f->exst = f->ex->create(ARC_DEFLATE); if (!f->exst) r = SZ_ERROR_MEM; break;
+    case M_BZIP2: f->ex = &arc_ops_bz2; f->exst = f->ex->create(ARC_BZIP2); if (!f->exst) r = SZ_ERROR_MEM; break;
+    }
+    if (r != SZ_OK) rc = map_sres(r);
+    return rc;
+}
+
+/* ---- BCJ2: four decoders feeding the SDK's incremental Bcj2Dec ----------------------------------------------------------- */
+
+/* Makes room in input stream [i]'s buffer and decodes more of it. CALL / JUMP are consumed in units of 4 bytes, so Bcj2Dec is only
+ * shown a multiple of 4 of them (see bcj2_read); here we only make sure that at least one new unit is there. */
+static int bcj2_fill(fdec *f, unsigned i) {
+    fdec *s = f->sub[i];
+    size_t pos = f->ob_pos[i], len = f->ob_len[i], need = BCJ2_IS_32BIT_STREAM(i) ? 4 : 1;
+    if (pos) { memmove(f->ob[i], f->ob[i] + pos, len - pos); len -= pos; f->ob_pos[i] = 0; }
+    while (len < need) {
+        int64_t n = main_read(s, f->ob[i] + len, f->ob_cap[i] - len);
+        if (n < 0) { f->ob_len[i] = len; return (int)n; }
+        if (n == 0) { f->ob_len[i] = len; return ARC_E_TRUNCATED; }   /* the stream ended while the decoder still needs bytes of it */
+        len += (size_t)n;
+    }
+    /* top it up while the decoder is cheap to feed: whatever the stream has ready without waiting is taken */
+    while (len < f->ob_cap[i] && s->main_left) {
+        int64_t n = main_read(s, f->ob[i] + len, f->ob_cap[i] - len);
+        if (n < 0) { f->ob_len[i] = len; return (int)n; }
+        if (n == 0) break;
+        len += (size_t)n;
+        if (len >= f->ob_cap[i] / 2) break;
+    }
+    f->ob_len[i] = len;
+    return ARC_OK;
+}
+
+static int64_t bcj2_read(fdec *f, uint8_t *dst, size_t cap) {
+    CBcj2Dec *d = f->bd;
+    for (;;) {
+        unsigned i;
+        SRes r;
+        for (i = 0; i < BCJ2_NUM_STREAMS; i++) {
+            size_t avail = f->ob_len[i] - f->ob_pos[i];
+            if (BCJ2_IS_32BIT_STREAM(i)) avail &= ~(size_t)3;
+            d->bufs[i] = f->ob[i] + f->ob_pos[i];
+            d->lims[i] = d->bufs[i] + avail;
+        }
+        d->dest = dst; d->destLim = dst + cap;
+        r = Bcj2Dec_Decode(d);
+        for (i = 0; i < BCJ2_NUM_STREAMS; i++) f->ob_pos[i] = (size_t)(d->bufs[i] - f->ob[i]);
+        if (r != SZ_OK || d->state == BCJ2_DEC_STATE_ERROR) return ARC_E_DATA;
+        if (d->dest != dst) return (int64_t)(d->dest - dst);
+        if (d->state >= BCJ2_NUM_STREAMS) return ARC_E_DATA;   /* no output and no input wanted: cannot happen with cap > 0 */
+        { int rc = bcj2_fill(f, d->state); if (rc != ARC_OK) return rc; }
+    }
+}
+
+static int bcj2_open(arc7z *a, fdec *f, const fplan *p) {
+    /* BCJ2 input -> producing coder (-1: stored, straight from the pack stream) and pack stream; 7-Zip's layout, checked in plan_folder */
+    static const int coder_of[BCJ2_NUM_STREAMS] = { 2, 1, 0, -1 };
+    static const int pack_of[BCJ2_NUM_STREAMS] = { 0, 2, 3, 1 };
+    unsigned i;
+    f->bcj2 = 1;
+    f->bd = (CBcj2Dec *)malloc(sizeof *f->bd);
+    if (!f->bd) return ARC_E_MEM;
+    Bcj2Dec_Init(f->bd);
+    for (i = 0; i < BCJ2_NUM_STREAMS; i++) {
+        uint64_t pks = p->pp[pack_of[i]], pkn = p->pp[pack_of[i] + 1] - p->pp[pack_of[i]];
+        int rc;
+        fdec *s = (fdec *)calloc(1, sizeof *s);
+        if (!s) return ARC_E_MEM;
+        f->sub[i] = s;
+        s->a = a;
+        if (coder_of[i] >= 0) {
+            const CSzCoderInfo *c = &p->fo.Coders[coder_of[i]];
+            rc = fdec_init_main(s, main_kind((uint32_t)c->MethodID), c, p->data, p->us[coder_of[i]], a->db.dataPos + pks, pkn, SUBIBCAP);
+        } else
+            rc = fdec_init_main(s, M_COPY, NULL, p->data, pkn, a->db.dataPos + pks, pkn, SUBIBCAP);
+        if (rc != ARC_OK) return rc;
+        f->ob_cap[i] = i == BCJ2_STREAM_MAIN ? SUBOBCAP : (1u << 16);
+        f->ob[i] = (uint8_t *)malloc(f->ob_cap[i]);
+        if (!f->ob[i]) return ARC_E_MEM;
+    }
+    return ARC_OK;
 }
 
 static int fdec_open(arc7z *a, uint32_t fi, fdec **out) {
@@ -345,61 +504,15 @@ static int fdec_open(arc7z *a, uint32_t fi, fdec **out) {
         *out = f;
         return ARC_OK;
     }
-    f->mk = p.mk; f->filt = p.filt;
-    f->main_left = p.us[0];
-    f->pk_pos = a->db.dataPos + p.pp[0];
-    f->pk_left = p.pp[1] - p.pp[0];
-    f->ib = (uint8_t *)malloc(IBCAP);
-    if (!f->ib) { fdec_free(f); return ARC_E_MEM; }
-    {
-        const CSzCoderInfo *c = &p.fo.Coders[0];
-        const Byte *props = p.data + c->PropsOffset;
-        SRes r = SZ_OK;
-        switch (p.mk) {
-        case M_COPY: break;
-        case M_LZMA: {
-            Byte pr[5];
-            UInt32 dict;
-            if (c->PropsSize != 5) { rc = ARC_E_UNSUPPORTED; break; }
-            memcpy(pr, props, 5);
-            dict = GetUi32(pr + 1);
-            if (f->main_left < dict) { dict = f->main_left < 4096 ? 4096 : (UInt32)f->main_left; SetUi32(pr + 1, dict); } /* window no bigger than the data */
-            f->lz_alloc = M_LZMA;
-            LzmaDec_CONSTRUCT(&f->lz);
-            r = LzmaDec_Allocate(&f->lz, pr, 5, &g_Alloc);
-            if (r == SZ_OK) LzmaDec_Init(&f->lz);
-            break;
-        }
-        case M_LZMA2: {
-            unsigned q, pb;
-            if (c->PropsSize != 1 || props[0] > 40) { rc = ARC_E_UNSUPPORTED; break; }
-            pb = props[0];
-            for (q = 0; q < pb; q++) if ((((uint64_t)2 | (q & 1)) << (q / 2 + 11)) >= f->main_left) break;
-            f->lz_alloc = M_LZMA2;
-            Lzma2Dec_CONSTRUCT(&f->lz2);
-            r = Lzma2Dec_Allocate(&f->lz2, (Byte)q, &g_Alloc);
-            if (r == SZ_OK) Lzma2Dec_Init(&f->lz2);
-            break;
-        }
-        case M_PPMD: {
-            unsigned order;
-            UInt32 mem;
-            if (c->PropsSize != 5) { rc = ARC_E_UNSUPPORTED; break; }
-            order = props[0]; mem = GetUi32(props + 1);
-            if (order < PPMD7_MIN_ORDER || order > PPMD7_MAX_ORDER || mem < PPMD7_MIN_MEM_SIZE || mem > PPMD7_MAX_MEM_SIZE) { rc = ARC_E_UNSUPPORTED; break; }
-            Ppmd7_Construct(&f->pp);
-            if (!Ppmd7_Alloc(&f->pp, mem, &g_Alloc)) { r = SZ_ERROR_MEM; break; }
-            f->pp_alloc = 1;
-            Ppmd7_Init(&f->pp, order);
-            f->ppi.vt.Read = pp_read; f->ppi.f = f;
-            break;
-        }
-        case M_DEFLATE: f->ex = &arc_ops_zlib; f->exst = f->ex->create(ARC_DEFLATE); if (!f->exst) r = SZ_ERROR_MEM; break;
-        case M_BZIP2: f->ex = &arc_ops_bz2; f->exst = f->ex->create(ARC_BZIP2); if (!f->exst) r = SZ_ERROR_MEM; break;
-        }
-        if (rc == ARC_OK && r != SZ_OK) rc = map_sres(r);
+    if (p.bcj2) {
+        rc = bcj2_open(a, f, &p);
         if (rc != ARC_OK) { fdec_free(f); return rc; }
+        *out = f;
+        return ARC_OK;
     }
+    f->filt = p.filt;
+    rc = fdec_init_main(f, p.mk, &p.fo.Coders[0], p.data, p.us[0], a->db.dataPos + p.pp[0], p.pp[1] - p.pp[0], IBCAP);
+    if (rc != ARC_OK) { fdec_free(f); return rc; }
     if (p.filt) {
         const CSzCoderInfo *c = &p.fo.Coders[1];
         const Byte *props = p.data + c->PropsOffset;

@@ -10,4 +10,13 @@
     <string name="rom_dl_hide">Ausblenden</string>
     <string name="rom_dl_page">Download-Link</string>
     <string name="rom_dl_page_text">Dieser Link ist eine Webseite. Antippen öffnet sie im Browser.</string>
+    <string name="catalog_search">ROMs suchen</string>
+    <string name="catalog_search_hint">Name, Version, Autor, Beschreibung</string>
+    <string name="catalog_search_close">Suche schließen</string>
+    <string name="catalog_search_clear">Suche leeren</string>
+    <string name="catalog_search_empty">Keine ROMs entsprechen deiner Suche.</string>
+    <plurals name="catalog_search_results">
+        <item quantity="one">%d Ergebnis</item>
+        <item quantity="other">%d Ergebnisse</item>
+    </plurals>
 </resources>

@@ -18,8 +18,8 @@
     <string name="nav_left">D-pad чап</string>
     <string name="nav_right">D-pad рост</string>
     <string name="nav_center">D-pad марказ</string>
-    <string name="nav_call">Call</string>
-    <string name="nav_end_call">End call</string>
+    <string name="nav_call">Занг</string>
+    <string name="nav_end_call">Анҷоми занг</string>
     <string name="nav_trackball">Трекбол</string>
     <string name="nav_trackball_sub">Барои ғелонидан доираи болои панели паймоишро кашед; барои интихоб пахш кунед.</string>
     <string name="nav_dpad_mode">Реҷаи тугмаҳои тир</string>
@@ -49,4 +49,6 @@
     <string name="vi_spen_button">Тугмаи S-Pen (Air Command)</string>
     <string name="vi_spen_sub">Дар меҳмон дар паҳлӯи экрани ламсӣ рақамкунандаи S-Pen (sec_e-pen)-ро ба қайд мегирад ва ба тасмаи паймоиш ду тугма илова мекунад. Реҷаи S-Pen: ҳангоми фаъол будан ҳар ламс ба экран ба меҳмон ҳамчун S-Pen мерасад (навъи асбоб қалам, фишор, шинобарӣ пеш ва баъди тамос; дар як вақт як тамос, бидуни мултитач), қалами хост низ шинобарӣ мекунад ва тугмаи паҳлӯии он кор мекунад. Тугмаи S-Pen: ламс ҳангоми шинобарӣ тугмаи паҳлӯии қаламро пахш ва раҳо мекунад, ки дар firmware-и Samsung дорои ин функсия Air Command-ро мекушояд. Android 4.0 ё навтар ва оғозкунии пурраи мошини виртуалӣ лозим аст.</string>
     <string name="vi_spen_toggle">Реҷаи S-Pen</string>
+    <string name="m_scale_1x_on">Истифодаи андозаи пиксели 1×</string>
+    <string name="m_scale_1x_off">Мутобиқ кардани экран ба равзана</string>
 </resources>

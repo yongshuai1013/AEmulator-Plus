@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_camera_manager">Kamera dolandyryjysy</string>
+    <string name="cm_title">Kamera dolandyryjysy</string>
+    <string name="cm_tab_cameras">Kameralar</string>
+    <string name="cm_tab_media">Media</string>
+    <string name="cm_tab_log">Žurnal</string>
+    <string name="cm_close">Ýap</string>
+    <string name="cm_note">Myhman ulgamyň her kamerasynyň nämäni görkezjekdigini saýlaň. Kamera şol bir häsiýetleri habar bermegini dowam etdirýär (surat we deslapky görnüş ölçegleri, kadr ýygylygy, ulaltma, ugur); diňe şekil başga ýerden gelýär we myhman ulgamyň soraýan ölçegine getirilýär. Üýtgeşmeler kamera programmasy açykka-da derrew güýje girýär.</string>
+    <string name="cm_no_cameras">Bu myhman ulgamda entek dolandyrar ýaly kamera ýok. Kamera sazlamasy açyk we telefonda kamera bar ýagdaýda başladyň.</string>
+    <string name="cm_camera_title">Kamera %1$d · %2$s</string>
+    <string name="cm_rear">Yzky</string>
+    <string name="cm_front">Öňki</string>
+    <string name="cm_reports">Habar berýär: %1$s surat, %2$s deslapky görnüş, %3$d fps, datçik %4$d° öwrülen</string>
+    <string name="cm_streaming">Häzir myhman ulgam ulanýar</string>
+    <string name="cm_source">Şekiliň çeşmesi</string>
+    <string name="cm_source_own">Telefonyň degişli öz kamerasy</string>
+    <string name="cm_source_lens">Telefon kamerasy %1$d · %2$s · %3$s MP</string>
+    <string name="cm_source_image">Surat: %1$s</string>
+    <string name="cm_source_video">Wideo: %1$s</string>
+    <string name="cm_source_pattern">Synag nagşy</string>
+    <string name="cm_source_missing">(ýok)</string>
+    <string name="cm_source_import">Surat ýa-da wideo goş…</string>
+    <string name="cm_swap">Öňki we yzky kameralary çalyş</string>
+    <string name="cm_reset">Ählisini nola getir</string>
+    <string name="cm_fit">Ýerleşdiriş</string>
+    <string name="cm_fit_fill">Doldur (gyrkyp)</string>
+    <string name="cm_fit_fit">Sygdyr (gara zolaklar)</string>
+    <string name="cm_rotation">Şekili öwür</string>
+    <string name="cm_mirror">Çepden saga aýnala</string>
+    <string name="cm_perm_note">Telefon kamerasy üçin kamera rugsady gerek.</string>
+    <string name="cm_grant">Rugsat ber</string>
+    <string name="cm_swapped_note">Telefonyň başga ýa-da aýnalanan kamerasyndan alnan suratlar deslapky görnüş şekiliniň ölçeginde bolýar.</string>
+    <string name="cm_add_media">Surat ýa-da wideo goş</string>
+    <string name="cm_media_note">Suratlar we wideolar programma göçürilýär. Wideo sessiz gaýtalanyp oýnalýar; surat gozganmaýar.</string>
+    <string name="cm_empty_media">Entek surat ýa-da wideo ýok. Birini goşuň, soňra Kameralar goýmasynda ony kamera üçin saýlaň.</string>
+    <string name="cm_import_busy">Goşulýar…</string>
+    <string name="cm_import_fail">Faýly goşup bolmady: %1$s</string>
+    <string name="cm_kind_image">Surat</string>
+    <string name="cm_kind_video">Wideo</string>
+    <string name="cm_used_by">%1$s kamera ulanýar</string>
+    <string name="cm_delete">Poz</string>
+    <string name="cm_clear">Arassala</string>
+</resources>

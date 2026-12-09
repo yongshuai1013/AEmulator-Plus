@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_skin">화면 스킨</string>
+    <string name="vs_skin_default">기본 스킨: %1$s</string>
+    <string name="vs_skin_size">기본 게스트 화면: %1$d×%2$d</string>
+    <string name="vs_resolution_skin_size">스킨 해상도(%1$d×%2$d)</string>
+    <string name="vs_resolution_skin_none">스킨 해상도(이 스킨은 지정하지 않음)</string>
+    <string name="th_vm_title">이 머신의 스킨</string>
+    <string name="th_vm_sub">이 머신에만 쓸 기기 스킨을 고르거나 기본 스킨을 쓰게 하세요. 스킨은 게스트 화면을 스킨이 보여 주는 휴대폰이나 태블릿의 해상도로 설정합니다.</string>
+    <string name="th_vm_default">기본 스킨</string>
+    <string name="th_vm_default_sub">현재: %1$s(앱 설정에서 선택)</string>
+    <string name="th_default_hint">모든 머신의 기본 스킨입니다. 머신은 자체 설정에서 별도의 스킨을 쓸 수 있습니다. 각 스킨에는 보여 주는 실제 기기의 게스트 화면 크기가 표시됩니다.</string>
+</resources>

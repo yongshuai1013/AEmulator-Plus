@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">Па змаўчанні</string>
+    <string name="vs_battery_spoof">Батарэя</string>
+    <string name="vs_battery_spoof_sub">Што госцю паведамляецца пра элемент батарэі. Узровень і стан зарадкі, як і раней, адпавядаюць тэлефону. Пуста = па змаўчанні. Уступае ў сілу пасля поўнага перазапуску ВМ.</string>
+    <string name="vs_battery_tech">Тэхналогія</string>
+    <string name="vs_battery_capacity">Ёмістасць</string>
+    <string name="vs_battery_voltage">Напружанне</string>
+    <string name="vs_battery_temp">Тэмпература</string>
+    <string name="vs_battery_cycles">Цыклы зарадкі</string>
+    <string name="vs_battery_spoof_note">Ёмістасць запісваецца ў файлы sysfs батарэі (charge_full_design і падобныя). Праграмы, што замест гэтага чытаюць профіль сілкавання фрэймворка, усё роўна паказваюць уласнае значэнне прашыўкі.</string>
+    <string name="vs_screen_size">Памер экрана (дыяганаль)</string>
+    <string name="vs_screen_size_sub">Задае колькасць пікселяў на цалю, якую паведамляе дысплей, па раздзяляльнасці. Не змяняе раздзяляльнасць або параметр шчыльнасці. Патрэбна перабудаваная бібліятэка дысплея рухавіка. Уступае ў сілу пасля поўнага перазапуску ВМ.</string>
+    <string name="vs_hdr">Падтрымка HDR</string>
+    <string name="vs_hdr_none">Няма</string>
+    <string name="vs_hdr_sub">Тыпы HDR, якія заяўляе дысплей. Толькі заява: танавае адлюстраванне не выконваецца. Патрэбна перабудаваная бібліятэка дысплея рухавіка.</string>
+    <string name="vs_hdr_old">HDR паведамляецца з Android 7.0.</string>
+    <string name="vs_spoof_treble">Імітаваць Project Treble</string>
+    <string name="vs_spoof_treble_sub">Праграмы бачаць прыладу Treble з версіяй VNDK. Ужываецца пасля загрузкі; насамрэч нічога не выдзяляецца ў раздзел vendor.</string>
+    <string name="vs_spoof_sar">Імітаваць system-as-root</string>
+    <string name="vs_spoof_sar_sub">Праграмы бачаць раскладку system-as-root. Нічога не перамантуецца.</string>
+</resources>

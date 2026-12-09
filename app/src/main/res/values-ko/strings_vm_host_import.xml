@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vmf_import_host">기기에서 파일 가져오기</string>
+    <string name="vmf_importing">파일 가져오는 중…</string>
+    <string name="vmf_import_destination">파일은 VM의 /data/local/tmp에 복사됩니다. 먼저 실행 중인 모든 VM을 중지하세요.</string>
+    <string name="vmf_import_done">파일 %1$d개를 가져왔습니다.</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">Alapértelmezett</string>
+    <string name="vs_battery_spoof">Akkumulátor</string>
+    <string name="vs_battery_spoof_sub">Mit közöl a vendéggel az akkumulátorcellájáról. A töltöttségi szint és a töltési állapot továbbra is a telefont követi. Üres = az alapértelmezett. A virtuális gép teljes újraindítása után lép érvénybe.</string>
+    <string name="vs_battery_tech">Technológia</string>
+    <string name="vs_battery_capacity">Kapacitás</string>
+    <string name="vs_battery_voltage">Feszültség</string>
+    <string name="vs_battery_temp">Hőmérséklet</string>
+    <string name="vs_battery_cycles">Töltési ciklusok</string>
+    <string name="vs_battery_spoof_note">A kapacitás az akkumulátor sysfs fájljaiba kerül (charge_full_design és hasonlók). A keretrendszer energiaprofilját olvasó alkalmazások továbbra is a firmware saját értékét mutatják.</string>
+    <string name="vs_screen_size">Képernyőméret (átló)</string>
+    <string name="vs_screen_size_sub">A felbontásból beállítja a kijelző által jelentett hüvelykenkénti képpontszámot. Nem módosítja a felbontást vagy a Sűrűség beállítást. A motor újraépített kijelzőkönyvtárát igényli. A virtuális gép teljes újraindítása után lép érvénybe.</string>
+    <string name="vs_hdr">HDR-támogatás</string>
+    <string name="vs_hdr_none">Nincs</string>
+    <string name="vs_hdr_sub">A kijelző által támogatottnak jelzett HDR-típusok. Csak jelzés: semmilyen tónusleképezés nem történik. A motor újraépített kijelzőkönyvtárát igényli.</string>
+    <string name="vs_hdr_old">A HDR az Android 7.0-tól jelenik meg.</string>
+    <string name="vs_spoof_treble">Project Treble hamisítása</string>
+    <string name="vs_spoof_treble_sub">Az alkalmazások VNDK-verziójú Treble eszközt látnak. Indítás után lép érvénybe; valójában semmi sem kerül külön vendor partícióba.</string>
+    <string name="vs_spoof_sar">System-as-root hamisítása</string>
+    <string name="vs_spoof_sar_sub">Az alkalmazások system-as-root elrendezést látnak. Semmi sem csatolódik újra.</string>
+</resources>

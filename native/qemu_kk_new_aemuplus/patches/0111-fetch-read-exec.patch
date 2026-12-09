@@ -1,0 +1,62 @@
+Выборка команды из читаемой памяти (GUEST_FETCH_READ_EXEC=1): READ_IMPLIES_EXEC для образов до Android 1.0.
+
+Симптом. Прошивки до 1.0 (HTC «Sooner», сборка 20645) пишут код сканлиний PixelFlinger в
+кучу и прыгают туда. Ядро того времени это исполняло (READ_IMPLIES_EXEC у гостей без
+PT_GNU_STACK). Со штатным транслятором surfaceflinger и среда исполнения падали с
+SIGSEGV (si_code=2, PC в странице rw-), служба завершалась кодом 139.
+
+Решение. Проверка, которую get_page_addr_code_hostp() делает для выборки команды, принимает
+PAGE_READ или PAGE_EXEC вместо одного PAGE_EXEC (страница вспомогательных вызовов ядра ARM
+0xffff0000 только исполняемая — её пропускает PAGE_EXEC). Это ровно то, что делала одна
+команда прежней сборки libqemu_arm_pre1.0 (tools/make_pre1_translator.py): ни mmap, ни mprotect,
+ни другие потребители probe_access_internal не затронуты. Включается переменной
+GUEST_FETCH_READ_EXEC=1, которую приложение ставит только для образов до 1.0.
+
+--- a/accel/tcg/user-exec.c
++++ b/accel/tcg/user-exec.c
+@@ -980,11 +980,45 @@
+     return size ? g2h(env_cpu(env), addr) : NULL;
+ }
+ 
++/*
++ * GUEST_FETCH_READ_EXEC=1: instruction fetch from readable memory (patch 0111).
++ *
++ * Pre-1.0 Android (HTC "Sooner", build 20645) generates PixelFlinger scanline code
++ * into the heap and jumps there. The kernel of that time ran it: ARM guests without
++ * PT_GNU_STACK get READ_IMPLIES_EXEC. With the stock fetch check (PAGE_EXEC only)
++ * surfaceflinger and the runtime died with SIGSEGV (si_code=2, PC in an rw- page)
++ * and the service exited with code 139.
++ *
++ * What changes: the test that get_page_addr_code_hostp() makes for a fetch accepts
++ * PAGE_READ or PAGE_EXEC instead of PAGE_EXEC alone (the ARM kernel-helper page at
++ * 0xffff0000 is execute-only, so it still passes by PAGE_EXEC). Nothing else: not
++ * mmap or mprotect, not the other users of probe_access_internal(), no personality.
++ * It is on only for pre-1.0 images (the app sets the variable), where it used to be
++ * a one-instruction change of the former pre-1.0 translator build.
++ */
++static bool fetch_read_exec(void)
++{
++    static int v = -1;
++
++    if (v < 0) {
++        const char *e = getenv("GUEST_FETCH_READ_EXEC");
++        v = e && *e && *e != '0';
++    }
++    return v;
++}
++
+ tb_page_addr_t get_page_addr_code_hostp(CPUArchState *env, vaddr addr,
+                                         void **hostp)
+ {
+     int flags;
+ 
++    if (fetch_read_exec() && guest_addr_valid_untagged(addr) &&
++        (page_get_flags(addr) & PAGE_READ)) {
++        if (hostp) {
++            *hostp = g2h_untagged(addr);
++        }
++        return addr;
++    }
+     flags = probe_access_internal(env, addr, 1, MMU_INST_FETCH, false, 0);
+     g_assert(flags == 0);
+ 

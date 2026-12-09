@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_skin">Skärmskal</string>
+    <string name="vs_skin_default">Standardskal: %1$s</string>
+    <string name="vs_skin_size">Standardskärm för gästen: %1$d×%2$d</string>
+    <string name="vs_resolution_skin_size">Skalets upplösning (%1$d×%2$d)</string>
+    <string name="vs_resolution_skin_none">Skalets upplösning (det här skalet anger ingen)</string>
+    <string name="th_vm_title">Skal för den här maskinen</string>
+    <string name="th_vm_sub">Välj ett enhetsskal bara för den här maskinen, eller låt den använda standardskalet. Ett skal ställer in gästens skärm på upplösningen för telefonen eller surfplattan som det visar.</string>
+    <string name="th_vm_default">Standardskal</string>
+    <string name="th_vm_default_sub">Nu: %1$s (valt i appens inställningar)</string>
+    <string name="th_default_hint">Det här är standardskalet för alla maskiner; en maskin kan ha ett eget skal i sina inställningar. Varje skal anger gästskärmens storlek för den riktiga enhet det visar.</string>
+</resources>

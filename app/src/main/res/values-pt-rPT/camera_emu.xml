@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_camera_manager">Gestor de câmaras</string>
+    <string name="cm_title">Gestor de câmaras</string>
+    <string name="cm_tab_cameras">Câmaras</string>
+    <string name="cm_tab_media">Multimédia</string>
+    <string name="cm_tab_log">Registo</string>
+    <string name="cm_close">Fechar</string>
+    <string name="cm_note">Escolha o que cada câmara do convidado mostra. A câmara continua a reportar exatamente as mesmas especificações (tamanhos de foto e pré-visualização, taxas de fotogramas, zoom, orientação); só a imagem vem de outro lado, redimensionada para o tamanho que o convidado pede. As alterações aplicam-se de imediato, mesmo com uma aplicação de câmara aberta.</string>
+    <string name="cm_no_cameras">Este convidado ainda não tem câmara para gerir. Inicie-o com a definição de câmara ativada e uma câmara no telemóvel.</string>
+    <string name="cm_camera_title">Câmara %1$d · %2$s</string>
+    <string name="cm_rear">Traseira</string>
+    <string name="cm_front">Frontal</string>
+    <string name="cm_reports">Reporta: fotos %1$s, pré-visualização %2$s, %3$d fps, sensor rodado %4$d°</string>
+    <string name="cm_streaming">Em uso pelo convidado agora</string>
+    <string name="cm_source">Imagem de</string>
+    <string name="cm_source_own">A sua própria câmara do telemóvel</string>
+    <string name="cm_source_lens">Câmara do telemóvel %1$d · %2$s · %3$s MP</string>
+    <string name="cm_source_image">Imagem: %1$s</string>
+    <string name="cm_source_video">Vídeo: %1$s</string>
+    <string name="cm_source_pattern">Padrão de teste</string>
+    <string name="cm_source_missing">(em falta)</string>
+    <string name="cm_source_import">Adicionar uma imagem ou vídeo…</string>
+    <string name="cm_swap">Trocar frontal e traseira</string>
+    <string name="cm_reset">Repor tudo</string>
+    <string name="cm_fit">Posicionamento</string>
+    <string name="cm_fit_fill">Preencher (recortar)</string>
+    <string name="cm_fit_fit">Ajustar (barras pretas)</string>
+    <string name="cm_rotation">Rodar imagem</string>
+    <string name="cm_mirror">Espelhar da esquerda para a direita</string>
+    <string name="cm_perm_note">Uma câmara do telemóvel requer a autorização de câmara.</string>
+    <string name="cm_grant">Conceder</string>
+    <string name="cm_swapped_note">As fotos tiradas a partir de outra câmara do telemóvel ou de uma espelhada têm o tamanho da imagem de pré-visualização.</string>
+    <string name="cm_add_media">Adicionar imagem ou vídeo</string>
+    <string name="cm_media_note">As imagens e vídeos são copiados para a aplicação. Um vídeo é reproduzido em ciclo sem som; uma imagem fica estática.</string>
+    <string name="cm_empty_media">Ainda não há imagens nem vídeos. Adicione um e depois escolha-o para uma câmara no separador Câmaras.</string>
+    <string name="cm_import_busy">A adicionar…</string>
+    <string name="cm_import_fail">Não foi possível adicionar o ficheiro: %1$s</string>
+    <string name="cm_kind_image">Imagem</string>
+    <string name="cm_kind_video">Vídeo</string>
+    <string name="cm_used_by">Usado pela câmara %1$s</string>
+    <string name="cm_delete">Eliminar</string>
+    <string name="cm_clear">Limpar</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">Réamhshocrú</string>
+    <string name="vs_battery_spoof">Ceallra</string>
+    <string name="vs_battery_spoof_sub">An rud a insítear don aoi faoina chill cheallra. Leanann an leibhéal agus an staid luchtaithe an guthán fós. Folamh = an réamhshocrú. Beidh feidhm aige tar éis atosú iomlán an mheaisín fhíorúil.</string>
+    <string name="vs_battery_tech">Teicneolaíocht</string>
+    <string name="vs_battery_capacity">Toilleadh</string>
+    <string name="vs_battery_voltage">Voltas</string>
+    <string name="vs_battery_temp">Teocht</string>
+    <string name="vs_battery_cycles">Timthriallta luchtaithe</string>
+    <string name="vs_battery_spoof_note">Téann an toilleadh chuig comhaid sysfs an cheallra (charge_full_design agus a leithéid). Taispeánann aipeanna a léann próifíl chumhachta an fhráma ina ionad sin figiúr féin na ndochtearraí fós.</string>
+    <string name="vs_screen_size">Méid an scáileáin (trasnán)</string>
+    <string name="vs_screen_size_sub">Socraíonn sé na picteilíní in aghaidh an orlaigh a thuairiscíonn an taispeáint, ón taifeach. Ní athraíonn sé an taifeach ná an socrú Dlús. Teastaíonn leabharlann taispeána atógtha an innill. Beidh feidhm aige tar éis atosú iomlán an mheaisín fhíorúil.</string>
+    <string name="vs_hdr">Tacaíocht HDR</string>
+    <string name="vs_hdr_none">Ceann ar bith</string>
+    <string name="vs_hdr_sub">Na cineálacha HDR a éilíonn an taispeáint. An t-éileamh amháin: ní dhéantar aon mhapáil toin. Teastaíonn leabharlann taispeána atógtha an innill.</string>
+    <string name="vs_hdr_old">Tuairiscítear HDR ó Android 7.0 ar aghaidh.</string>
+    <string name="vs_spoof_treble">Bréagaigh Project Treble</string>
+    <string name="vs_spoof_treble_sub">Feiceann aipeanna gléas Treble le leagan VNDK. Cuirtear i bhfeidhm é tar éis tosaithe; ní dhéantar aon rud a scoilt i ndáiríre i gcreatlach vendor.</string>
+    <string name="vs_spoof_sar">Bréagaigh system-as-root</string>
+    <string name="vs_spoof_sar_sub">Feiceann aipeanna leagan amach system-as-root. Ní athghlactar aon rud.</string>
+</resources>

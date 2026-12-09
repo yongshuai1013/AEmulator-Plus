@@ -1,0 +1,238 @@
+--- a/linux-user/syscall.c
++++ b/linux-user/syscall.c
+@@ -1788,7 +1788,7 @@
+     return 0;
+ }
+ 
+-static inline abi_long target_to_host_cmsg(struct msghdr *msgh,
++static inline abi_long target_to_host_cmsg(int fd, struct msghdr *msgh,
+                                            struct target_msghdr *target_msgh)
+ {
+     struct cmsghdr *cmsg = CMSG_FIRSTHDR(msgh);
+@@ -1858,6 +1858,11 @@
+             __get_user(cred->pid, &target_cred->pid);
+             __get_user(cred->uid, &target_cred->uid);
+             __get_user(cred->gid, &target_cred->gid);
++            if (guest_ids_supersu_socket_fd(fd)) {
++                cred->pid = getpid();
++                cred->uid = getuid();
++                cred->gid = getgid();
++            }
+         } else if (cmsg->cmsg_level == SOL_ALG) {
+             uint32_t *dst = (uint32_t *)data;
+ 
+@@ -1882,7 +1887,7 @@
+     return 0;
+ }
+ 
+-static inline abi_long host_to_target_cmsg(struct target_msghdr *target_msgh,
++static inline abi_long host_to_target_cmsg(int fd, struct target_msghdr *target_msgh,
+                                            struct msghdr *msgh)
+ {
+     struct cmsghdr *cmsg = CMSG_FIRSTHDR(msgh);
+@@ -1988,7 +1993,13 @@
+                 struct ucred *cred = (struct ucred *)data;
+                 struct target_ucred *target_cred =
+                     (struct target_ucred *)target_data;
+-
++                int uid, gid;
++
++                if (cred->uid == getuid() && guest_ids_supersu_socket_fd(fd) &&
++                    guest_ids_peercred(cred->pid, &uid, &gid)) {
++                    cred->uid = uid;
++                    cred->gid = gid;
++                }
+                 __put_user(cred->pid, &target_cred->pid);
+                 __put_user(cred->uid, &target_cred->uid);
+                 __put_user(cred->gid, &target_cred->gid);
+@@ -3601,7 +3612,7 @@
+             }
+             g_free(host_msg);
+         } else {
+-            ret = target_to_host_cmsg(&msg, msgp);
++            ret = target_to_host_cmsg(fd, &msg, msgp);
+             if (ret == 0) {
+                 ret = get_errno(safe_sendmsg(fd, &msg, flags));
+             }
+@@ -3634,7 +3645,7 @@
+                                                MIN(msg.msg_iov->iov_len, len));
+             }
+             if (!is_error(ret)) {
+-                ret = host_to_target_cmsg(msgp, &msg);
++                ret = host_to_target_cmsg(fd, msgp, &msg);
+             }
+             if (!is_error(ret)) {
+                 msgp->msg_namelen = tswap32(msg.msg_namelen);
+@@ -8512,6 +8524,19 @@
+     struct stat sb;
+     if (fstat(fd, &sb) == 0) {
+         guest_own_note(&sb, uid, gid);
++    }
++}
++
++static mode_t supersu_request_creation_mode(const char *path, mode_t mode)
++{
++    return mode == 0600 && guest_ids_supersu_request_dir(path) ? 0700 : mode;
++}
++
++static void supersu_request_stat(const char *path, struct stat *st)
++{
++    if (S_ISDIR(st->st_mode) && (st->st_mode & 0677) == 0600 &&
++        guest_ids_supersu_request_dir(path)) {
++        st->st_mode &= ~S_IXUSR;
+     }
+ }
+ 
+@@ -9375,6 +9400,7 @@
+     long pid;
+     int fd, i, n, ntok = 0;
+     size_t rl;
++    ssize_t mapped;
+ 
+     /* ★ 0095 (Р-116): и /proc/<pid>/task/<tid>/exe — чей путь, решает guest_proc.c. */
+     if (!guest_proc_owner_path(pathname, &pid, &rest) || strcmp(rest, "exe") != 0 ||
+@@ -9406,7 +9432,8 @@
+         }
+     }
+     if (!root || !root[0]) {
+-        return -EACCES;
++        mapped = guest_ids_supersu_app_exe(pid, out, cap);
++        return mapped > 0 ? mapped : -EACCES;
+     }
+     rl = strlen(root);
+     for (i = 0; i < ntok; i++) {
+@@ -9420,7 +9447,8 @@
+             return (ssize_t)len;
+         }
+     }
+-    return -EACCES;
++    mapped = guest_ids_supersu_app_exe(pid, out, cap);
++    return mapped > 0 ? mapped : -EACCES;
+ }
+ 
+ static int guest_cmdline_of_other(const char *pathname, int *out)
+@@ -9587,8 +9615,11 @@
+      * транслятор (guest_selinux.c). Только при GUEST_FWINIT=1 и GUEST_SELINUX=1.
+      */
+     {
+-        int sfd;
+-
++        int sfd = guest_ids_supersu_proc_open(fname, flags);
++
++        if (sfd >= 0) {
++            return sfd;
++        }
+         if (guest_selinux_try_open(fname, flags, &sfd)) {
+             return sfd < 0 ? -host_to_target_errno(errno) : sfd;
+         }
+@@ -11080,7 +11111,17 @@
+     case TARGET_NR_chmod:
+         if (!(p = lock_user_string(arg1)))
+             return -TARGET_EFAULT;
+-        ret = get_errno(chmod(path(p), guest_chmod_mode(path(p), arg2)));
++        {
++            const char *host = path(p);
++            mode_t mode = guest_chmod_mode(host, arg2);
++            struct stat entry;
++
++            if (arg2 == 0600 && guest_ids_supersu_request_dir(p) &&
++                lstat(path_nofollow_at(AT_FDCWD, p), &entry) == 0 && S_ISDIR(entry.st_mode)) {
++                mode |= S_IXUSR;
++            }
++            ret = get_errno(chmod(host, mode));
++        }
+         unlock_user(p, arg1, 0);
+         return ret;
+ #endif
+@@ -11466,7 +11507,9 @@
+              */
+             const char *hp = path(p);
+ 
+-            ret = get_errno(mkdir(hp, guest_dir_mode(arg2)));
++            mode_t mode = supersu_request_creation_mode(p, arg2);
++
++            ret = get_errno(mkdir(hp, guest_dir_mode(mode)));
+             if (ret == 0) {
+                 guest_own_note_path(hp, 1, (uint32_t)guest_ids_geteuid(),
+                                   (uint32_t)guest_ids_getegid());
+@@ -11482,7 +11525,9 @@
+         {
+             const char *hp = path_at(arg1, p);
+ 
+-            ret = get_errno(mkdirat(arg1, hp, guest_dir_mode(arg3)));
++            mode_t mode = supersu_request_creation_mode(p, arg3);
++
++            ret = get_errno(mkdirat(arg1, hp, guest_dir_mode(mode)));
+             /*
+              * ⚠️ Только абсолютный путь (или AT_FDCWD): карта работает по
+              * пути, а относительный считается от чужого описателя.
+@@ -12484,8 +12529,17 @@
+     case TARGET_NR_fchmodat:
+         if (!(p = lock_user_string(arg2)))
+             return -TARGET_EFAULT;
+-        ret = get_errno(fchmodat(arg1, path_at(arg1, p),
+-                                 guest_chmod_mode(path_at(arg1, p), arg3), 0));
++        {
++            const char *host = path_at(arg1, p);
++            mode_t mode = guest_chmod_mode(host, arg3);
++            struct stat entry;
++
++            if (arg3 == 0600 && guest_ids_supersu_request_dir(p) &&
++                lstat(path_nofollow_at(arg1, p), &entry) == 0 && S_ISDIR(entry.st_mode)) {
++                mode |= S_IXUSR;
++            }
++            ret = get_errno(fchmodat(arg1, host, mode, 0));
++        }
+         unlock_user(p, arg2, 0);
+         return ret;
+ #endif
+@@ -12819,6 +12873,9 @@
+             return -TARGET_EFAULT;
+         }
+         ret = get_errno(stat(path(p), &st));
++        if (!is_error(ret)) {
++            supersu_request_stat(p, &st);
++        }
+         unlock_user(p, arg1, 0);
+         goto do_stat;
+ #endif
+@@ -12828,6 +12885,9 @@
+             return -TARGET_EFAULT;
+         }
+         ret = get_errno(lstat(path_nofollow_at(AT_FDCWD, p), &st));
++        if (!is_error(ret)) {
++            supersu_request_stat(p, &st);
++        }
+         unlock_user(p, arg1, 0);
+         goto do_stat;
+ #endif
+@@ -13736,6 +13796,9 @@
+             return -TARGET_EFAULT;
+         }
+         ret = get_errno(stat(path(p), &st));
++        if (!is_error(ret)) {
++            supersu_request_stat(p, &st);
++        }
+         unlock_user(p, arg1, 0);
+         if (!is_error(ret))
+             ret = host_to_target_stat64(cpu_env, arg2, &st);
+@@ -13747,6 +13810,9 @@
+             return -TARGET_EFAULT;
+         }
+         ret = get_errno(lstat(path_nofollow_at(AT_FDCWD, p), &st));
++        if (!is_error(ret)) {
++            supersu_request_stat(p, &st);
++        }
+         unlock_user(p, arg1, 0);
+         if (!is_error(ret))
+             ret = host_to_target_stat64(cpu_env, arg2, &st);
+@@ -13772,6 +13838,9 @@
+         ret = get_errno(fstatat(arg1, (arg4 & AT_SYMLINK_NOFOLLOW) ?
+                                 path_nofollow_at(arg1, p) : path_at(arg1, p),
+                                 &st, arg4));
++        if (!is_error(ret)) {
++            supersu_request_stat(p, &st);
++        }
+         unlock_user(p, arg2, 0);
+         if (!is_error(ret))
+             ret = host_to_target_stat64(cpu_env, arg3, &st);

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_camera_manager">Kamera meneceri</string>
+    <string name="cm_title">Kamera meneceri</string>
+    <string name="cm_tab_cameras">Kameralar</string>
+    <string name="cm_tab_media">Media</string>
+    <string name="cm_tab_log">Jurnal</string>
+    <string name="cm_close">Bağla</string>
+    <string name="cm_note">Qonağın hər kamerasında nəyin göstəriləcəyini seçin. Kamera eyni xüsusiyyətləri (foto və önizləmə ölçüləri, kadr tezliyi, zoom, istiqamət) bildirməyə davam edir; yalnız şəkil başqa yerdən gəlir və qonağın istədiyi ölçüyə uyğunlaşdırılır. Dəyişikliklər, kamera tətbiqi açıq olduqda belə, dərhal tətbiq olunur.</string>
+    <string name="cm_no_cameras">Bu qonaqda idarə ediləcək kamera hələ yoxdur. Onu kamera parametri aktiv və telefonda kamera olmaqla işə salın.</string>
+    <string name="cm_camera_title">Kamera %1$d · %2$s</string>
+    <string name="cm_rear">Arxa</string>
+    <string name="cm_front">Ön</string>
+    <string name="cm_reports">Bildirir: foto %1$s, önizləmə %2$s, %3$d kadr/s, sensor %4$d° çevrilib</string>
+    <string name="cm_streaming">Hazırda qonaq tərəfindən istifadə olunur</string>
+    <string name="cm_source">Şəkil mənbəyi</string>
+    <string name="cm_source_own">Öz telefon kamerası</string>
+    <string name="cm_source_lens">Telefon kamerası %1$d · %2$s · %3$s MP</string>
+    <string name="cm_source_image">Şəkil: %1$s</string>
+    <string name="cm_source_video">Video: %1$s</string>
+    <string name="cm_source_pattern">Test şablonu</string>
+    <string name="cm_source_missing">(tapılmır)</string>
+    <string name="cm_source_import">Şəkil və ya video əlavə et…</string>
+    <string name="cm_swap">Ön və arxanı dəyişdir</string>
+    <string name="cm_reset">Hamısını sıfırla</string>
+    <string name="cm_fit">Yerləşmə</string>
+    <string name="cm_fit_fill">Doldur (kəs)</string>
+    <string name="cm_fit_fit">Sığdır (qara zolaqlar)</string>
+    <string name="cm_rotation">Şəkli çevir</string>
+    <string name="cm_mirror">Soldan sağa güzgü</string>
+    <string name="cm_perm_note">Telefon kamerası kamera icazəsi tələb edir.</string>
+    <string name="cm_grant">İcazə ver</string>
+    <string name="cm_swapped_note">Başqa telefon kamerası ilə və ya güzgülənmiş kamera ilə çəkilmiş fotoların ölçüsü önizləmə şəklinin ölçüsündədir.</string>
+    <string name="cm_add_media">Şəkil və ya video əlavə et</string>
+    <string name="cm_media_note">Şəkillər və videolar tətbiqin içinə kopyalanır. Video səssiz və dövrə şəklində oynadılır; şəkil isə hərəkətsiz qalır.</string>
+    <string name="cm_empty_media">Hələ şəkil və ya video yoxdur. Birini əlavə edin, sonra Kameralar vərəqindən kamera üçün seçin.</string>
+    <string name="cm_import_busy">Əlavə edilir…</string>
+    <string name="cm_import_fail">Fayl əlavə edilə bilmədi: %1$s</string>
+    <string name="cm_kind_image">Şəkil</string>
+    <string name="cm_kind_video">Video</string>
+    <string name="cm_used_by">%1$s kamerası istifadə edir</string>
+    <string name="cm_delete">Sil</string>
+    <string name="cm_clear">Təmizlə</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">Προεπιλογή</string>
+    <string name="vs_battery_spoof">Μπαταρία</string>
+    <string name="vs_battery_spoof_sub">Τι λέγεται στον επισκέπτη για το στοιχείο της μπαταρίας του. Η στάθμη και η κατάσταση φόρτισης εξακολουθούν να ακολουθούν το τηλέφωνο. Κενό = η προεπιλογή. Ισχύει μετά από πλήρη επανεκκίνηση του VM.</string>
+    <string name="vs_battery_tech">Τεχνολογία</string>
+    <string name="vs_battery_capacity">Χωρητικότητα</string>
+    <string name="vs_battery_voltage">Τάση</string>
+    <string name="vs_battery_temp">Θερμοκρασία</string>
+    <string name="vs_battery_cycles">Κύκλοι φόρτισης</string>
+    <string name="vs_battery_spoof_note">Η χωρητικότητα πηγαίνει στα αρχεία sysfs της μπαταρίας (charge_full_design και παρόμοια). Οι εφαρμογές που διαβάζουν αντ\' αυτού το προφίλ ισχύος του framework εξακολουθούν να δείχνουν την τιμή του ίδιου του firmware.</string>
+    <string name="vs_screen_size">Μέγεθος οθόνης (διαγώνιος)</string>
+    <string name="vs_screen_size_sub">Ορίζει τα pixel ανά ίντσα που δηλώνει η οθόνη, με βάση την ανάλυση. Δεν αλλάζει την ανάλυση ούτε τη ρύθμιση Πυκνότητας. Απαιτεί την ανακατασκευασμένη βιβλιοθήκη οθόνης της μηχανής. Ισχύει μετά από πλήρη επανεκκίνηση του VM.</string>
+    <string name="vs_hdr">Υποστήριξη HDR</string>
+    <string name="vs_hdr_none">Καμία</string>
+    <string name="vs_hdr_sub">Οι τύποι HDR που ισχυρίζεται η οθόνη. Μόνο ο ισχυρισμός: δεν γίνεται tone mapping. Απαιτεί την ανακατασκευασμένη βιβλιοθήκη οθόνης της μηχανής.</string>
+    <string name="vs_hdr_old">Το HDR δηλώνεται από το Android 7.0.</string>
+    <string name="vs_spoof_treble">Πλαστογράφηση Project Treble</string>
+    <string name="vs_spoof_treble_sub">Οι εφαρμογές βλέπουν μια συσκευή Treble με έκδοση VNDK. Εφαρμόζεται μετά την εκκίνηση· στην πραγματικότητα τίποτα δεν διαχωρίζεται σε διαμέρισμα vendor.</string>
+    <string name="vs_spoof_sar">Πλαστογράφηση system-as-root</string>
+    <string name="vs_spoof_sar_sub">Οι εφαρμογές βλέπουν διάταξη system-as-root. Τίποτα δεν επανατοποθετείται (remount).</string>
+</resources>

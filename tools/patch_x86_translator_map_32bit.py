@@ -8,7 +8,7 @@ linux-user ignores the flag: the 13-entry mmap_flags_tbl (0x1046ff8, walked by t
 the low 32 bits of the reference, 0xdde95000, which is not mapped: the next read of the array length ([ref + 8]) is a SIGSEGV in zygote
 (KXmlParser.setInput+198, system_server, VoldStub, ... all "page aligned reference, fault at +8").
 libqemu_i386.so is not touched: a 32-bit guest has no MAP_32BIT and its mappings are below 4 GiB anyway (mmap_find_vma starts at
-task_unmapped_base 0x40000000 and refuses what h2g_valid() does not accept). libqemu_kk_i386.so is not touched either.
+task_unmapped_base 0x40000000 and refuses what h2g_valid() does not accept). libqemu_aemuplus_x86.so is not touched either.
 
 What: three changes, all inside the file's existing headroom (no address of the program moves):
   * mmap_flags_tbl entry 12 (0x10470b8) is MAP_UNINITIALIZED, which maps to host 0, i.e. it does nothing. It becomes

@@ -30,4 +30,11 @@
     <string name="imp_archive_alone">Ein VM-Backup (.aessvm) muss für sich allein importiert werden, nicht zusammen mit anderen Dateien.</string>
     <string name="imp_joining">%2$d Teile von %1$s werden zusammengefügt…</string>
     <string name="imp_split_missing">Teil %2$s des geteilten Archivs %1$s fehlt. Wähle alle Teile aus oder lege sie in denselben Ordner.</string>
+    <string name="fb_search_truncated">Die ersten %1$d Treffer werden angezeigt. Gib mehr vom Namen ein, um die Suche einzugrenzen.</string>
+    <string name="fb_title_save">In einem Ordner speichern</string>
+    <string name="fb_file_name">Dateiname</string>
+    <string name="fb_replace_title">Datei ersetzen?</string>
+    <string name="fb_replace_text">%1$s ist in diesem Ordner bereits vorhanden. Ersetzen?</string>
+    <string name="fb_replace">Ersetzen</string>
+    <string name="fb_not_writable">In diesen Ordner kann nicht geschrieben werden. Wähle einen anderen.</string>
 </resources>

@@ -18,9 +18,9 @@
     <string name="nav_left">D-pad αριστερά</string>
     <string name="nav_right">D-pad δεξιά</string>
     <string name="nav_center">D-pad κέντρο</string>
-    <string name="nav_call">Call</string>
-    <string name="nav_end_call">End call</string>
-    <string name="nav_trackball">Trackball</string>
+    <string name="nav_call">Κλήση</string>
+    <string name="nav_end_call">Τερματισμός κλήσης</string>
+    <string name="nav_trackball">Ιχνόσφαιρα</string>
     <string name="nav_trackball_sub">Σύρετε στον κύκλο πάνω από τη γραμμή πλοήγησης για κύλιση· πατήστε για επιλογή.</string>
     <string name="nav_dpad_mode">Λειτουργία πλήκτρων βελών</string>
     <string name="nav_dpad_sub">Ανενεργή: πραγματικά σχετικά συμβάντα trackball για τις εφαρμογές επισκέπτη. Ενεργή: πατήματα πλήκτρων D-pad. Δεν στέλνει και τα δύο.</string>
@@ -49,4 +49,6 @@
     <string name="vi_spen_button">Κουμπί S-Pen (Air Command)</string>
     <string name="vi_spen_sub">Καταχωρίζει στον guest έναν ψηφιοποιητή S-Pen (sec_e-pen) δίπλα στην οθόνη αφής και προσθέτει δύο κουμπιά στη γραμμή πλοήγησης. Λειτουργία S-Pen: όσο είναι ενεργή, κάθε άγγιγμα στην οθόνη φτάνει στον guest ως S-Pen (τύπος εργαλείου γραφίδα, πίεση, αιώρηση αμέσως πριν και μετά την επαφή· μία επαφή κάθε φορά, χωρίς multi-touch), και μια γραφίδα του host αιωρείται επίσης και το πλαϊνό της κουμπί λειτουργεί. Κουμπί S-Pen: ένα άγγιγμα πατά και απελευθερώνει το πλαϊνό κουμπί της πένιας κατά την αιώρηση, που ανοίγει το Air Command σε firmware Samsung που το έχει. Απαιτεί Android 4.0 ή νεότερο και πλήρη επανεκκίνηση της εικονικής μηχανής.</string>
     <string name="vi_spen_toggle">Λειτουργία S-Pen</string>
+    <string name="m_scale_1x_on">Χρήση μεγέθους pixel 1×</string>
+    <string name="m_scale_1x_off">Προσαρμογή οθόνης στο παράθυρο</string>
 </resources>

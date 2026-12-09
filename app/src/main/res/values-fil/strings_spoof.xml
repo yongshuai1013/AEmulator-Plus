@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">Default</string>
+    <string name="vs_battery_spoof">Baterya</string>
+    <string name="vs_battery_spoof_sub">Ang sinasabi sa guest tungkol sa battery cell nito. Sumusunod pa rin sa telepono ang antas at estado ng pag-charge. Walang laman = ang default. Magiging aktibo pagkatapos ng buong pag-restart ng VM.</string>
+    <string name="vs_battery_tech">Teknolohiya</string>
+    <string name="vs_battery_capacity">Kapasidad</string>
+    <string name="vs_battery_voltage">Boltahe</string>
+    <string name="vs_battery_temp">Temperatura</string>
+    <string name="vs_battery_cycles">Mga cycle ng pag-charge</string>
+    <string name="vs_battery_spoof_note">Napupunta ang kapasidad sa mga sysfs file ng baterya (charge_full_design at iba pa). Ang mga app na binabasa sa halip ang power profile ng framework ay ipinapakita pa rin ang sariling numero ng firmware.</string>
+    <string name="vs_screen_size">Laki ng screen (diagonal)</string>
+    <string name="vs_screen_size_sub">Itinatakda ang mga pixel kada pulgada na iniuulat ng display, mula sa resolution. Hindi nito binabago ang resolution o ang setting na Density. Kailangan ang muling binuong display library ng engine. Magiging aktibo pagkatapos ng buong pag-restart ng VM.</string>
+    <string name="vs_hdr">Suporta sa HDR</string>
+    <string name="vs_hdr_none">Wala</string>
+    <string name="vs_hdr_sub">Ang mga uri ng HDR na inaangkin ng display. Pag-aangkin lang: walang tone mapping. Kailangan ang muling binuong display library ng engine.</string>
+    <string name="vs_hdr_old">Iniuulat ang HDR mula sa Android 7.0.</string>
+    <string name="vs_spoof_treble">I-spoof ang Project Treble</string>
+    <string name="vs_spoof_treble_sub">Nakikita ng mga app ang isang Treble device na may bersyon ng VNDK. Inaaplay pagkatapos mag-boot; walang talagang hinahating bahagi sa vendor partition.</string>
+    <string name="vs_spoof_sar">I-spoof ang system-as-root</string>
+    <string name="vs_spoof_sar_sub">Nakikita ng mga app ang system-as-root na layout. Walang nire-remount.</string>
+</resources>

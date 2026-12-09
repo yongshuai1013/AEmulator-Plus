@@ -32,7 +32,7 @@ internal fun VmHostFileImportSection(img: GuestImage, busy: Boolean) {
     var message by remember(img.id) { mutableStateOf<String?>(null) }
     var importing by remember(img.id) { mutableStateOf(false) }
     // the built-in file browser (several files at once, with its search), or the system picker when that is off in the app settings
-    val picker = rememberFilePicker(multiple = true) { uris ->
+    val picker = rememberFilePicker(multiple = true, folders = true) { uris ->
         if (uris.isNotEmpty()) {
             importing = true
             message = null

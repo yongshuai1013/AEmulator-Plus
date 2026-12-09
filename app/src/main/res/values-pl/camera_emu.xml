@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_camera_manager">Menedżer aparatów</string>
+    <string name="cm_title">Menedżer aparatów</string>
+    <string name="cm_tab_cameras">Aparaty</string>
+    <string name="cm_tab_media">Multimedia</string>
+    <string name="cm_tab_log">Dziennik</string>
+    <string name="cm_close">Zamknij</string>
+    <string name="cm_note">Wybierz, co pokazuje każdy aparat gościa. Aparat nadal zgłasza dokładnie te same parametry (rozmiary zdjęć i podglądu, liczbę klatek, zoom, orientację); tylko obraz pochodzi skądinąd, przeskalowany do rozmiaru, o który prosi gość. Zmiany działają od razu, także przy otwartej aplikacji aparatu.</string>
+    <string name="cm_no_cameras">Ten gość nie ma jeszcze aparatu do zarządzania. Uruchom go z włączonym ustawieniem aparatu i aparatem w telefonie.</string>
+    <string name="cm_camera_title">Aparat %1$d · %2$s</string>
+    <string name="cm_rear">Tylny</string>
+    <string name="cm_front">Przedni</string>
+    <string name="cm_reports">Zgłasza: zdjęcia %1$s, podgląd %2$s, %3$d kl./s, czujnik obrócony o %4$d°</string>
+    <string name="cm_streaming">Teraz używany przez gościa</string>
+    <string name="cm_source">Obraz z</string>
+    <string name="cm_source_own">Własny aparat telefonu</string>
+    <string name="cm_source_lens">Aparat telefonu %1$d · %2$s · %3$s MP</string>
+    <string name="cm_source_image">Obraz: %1$s</string>
+    <string name="cm_source_video">Wideo: %1$s</string>
+    <string name="cm_source_pattern">Obraz testowy</string>
+    <string name="cm_source_missing">(brak)</string>
+    <string name="cm_source_import">Dodaj obraz lub wideo…</string>
+    <string name="cm_swap">Zamień przedni i tylny</string>
+    <string name="cm_reset">Resetuj wszystko</string>
+    <string name="cm_fit">Rozmieszczenie</string>
+    <string name="cm_fit_fill">Wypełnij (przytnij)</string>
+    <string name="cm_fit_fit">Dopasuj (czarne pasy)</string>
+    <string name="cm_rotation">Obróć obraz</string>
+    <string name="cm_mirror">Odbij lewo-prawo</string>
+    <string name="cm_perm_note">Aparat telefonu wymaga uprawnienia do aparatu.</string>
+    <string name="cm_grant">Przyznaj</string>
+    <string name="cm_swapped_note">Zdjęcia z innego aparatu telefonu lub z odbitego mają rozmiar obrazu podglądu.</string>
+    <string name="cm_add_media">Dodaj obraz lub wideo</string>
+    <string name="cm_media_note">Obrazy i filmy są kopiowane do aplikacji. Wideo odtwarza się w pętli bez dźwięku; obraz pozostaje nieruchomy.</string>
+    <string name="cm_empty_media">Brak obrazów i filmów. Dodaj jeden, a potem wybierz go dla aparatu na karcie Aparaty.</string>
+    <string name="cm_import_busy">Dodawanie…</string>
+    <string name="cm_import_fail">Nie udało się dodać pliku: %1$s</string>
+    <string name="cm_kind_image">Obraz</string>
+    <string name="cm_kind_video">Wideo</string>
+    <string name="cm_used_by">Używany przez aparat %1$s</string>
+    <string name="cm_delete">Usuń</string>
+    <string name="cm_clear">Wyczyść</string>
+</resources>

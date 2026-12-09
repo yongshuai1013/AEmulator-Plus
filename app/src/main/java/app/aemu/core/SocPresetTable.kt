@@ -410,6 +410,9 @@ object SocPresetTable {
         qc("sm8250ab", "Snapdragon 865+ SM8250-AB", "SM8250-AB", "kona", "", 8, A64_V82,
            listOf(c(4, 0x41, 0, 0xd05, 0, 1800, 300), c(3, 0x41, 0, 0xd0d, 0, 2420, 710), c(1, 0x41, 0, 0xd0d, 0, 3100, 844)), "Adreno (TM) 650", "7 nm"),
         // ==== MediaTek, oldest first
+        // Added for AEmulator Plus (2026-12-08): MT6589 (BLU Life One and many other 2013 phones): 4 x Cortex-A7 up to 1.2 GHz, PowerVR SGX544 MP, 28 nm.
+        // The cores / clock / GPU are MediaTek's launch figures; no dump of the chip was read, so the revision (r0p3) is the MT6582's and is unverified.
+        mt("mt6589", "MediaTek MT6589", "MT6589", "mt6589", "6589", 7, V7, listOf(c(4, 0x41, 0, 0xc07, 3, 1200, 598)), "PowerVR SGX544 MP", IMG, "28 nm"),
         mt("mt6582", "MediaTek MT6582", "MT6582", "mt6582", "6582", 7, V7, listOf(c(4, 0x41, 0, 0xc07, 3, 1300, 598)), "Mali-400 MP", ARM_GPU, "28 nm"),
         mt("mt6592", "MediaTek MT6592", "MT6592", "mt6592", "6592", 7, V7, listOf(c(8, 0x41, 0, 0xc07, 3, 1700, 598)), "Mali-450 MP", ARM_GPU, "28 nm"),
         mt("mt6580", "MediaTek MT6580",                 "MT6580", "mt6580", "6580", 7, V7,       listOf(c(4, 0x41, 0, 0xc07, 5, 1300, 598)),                                  "Mali-400 MP",     "ARM",    "28 nm", serial = "1385207349", bogo = "26.00"),

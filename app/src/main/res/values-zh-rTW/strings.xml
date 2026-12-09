@@ -143,7 +143,7 @@
     <string name="vs_strace">追蹤服務的系統呼叫</string>
     <string name="vs_strace_sub">服務名稱以逗號分隔，例如 mediaserver,zygote。會拖慢這些服務，並將追蹤記錄寫入其日誌。下次開機時生效。</string>
     <string name="vs_wifi">Wi-Fi 網路</string>
-    <string name="vs_wifi_sub">將主機的網際網路以已連線的 Wi-Fi 網路（而非乙太網路）呈現給虛擬機器。適用於 Android 2.3, 4.0–17（8–17：實驗性）。下次開機時生效。</string>
+    <string name="vs_wifi_sub">將主機的網際網路以已連線的 Wi-Fi 網路（而非乙太網路）呈現給虛擬機器。適用於 Android 1.0–17（8–17：實驗性）。下次開機時生效。</string>
     <string name="vs_wifi_ssid">網路名稱（SSID）</string>
     <string name="vs_wifi_ssid_sub">最多 32 位元組</string>
     <string name="vs_wifi_ssid_error">網路名稱不可為空白</string>
@@ -554,7 +554,7 @@
     <string name="vs_soc">向虛擬機回報的晶片（SoC）</string>
     <string name="vs_soc_sub">寫入 /proc/cpuinfo、/sys/devices/soc0，以及屬性 ro.board.platform（所有 Android 版本）與 ro.soc.model / ro.soc.manufacturer（Android 12+）。核心數與 CPU 頻率也跟著改變。完全重新啟動虛擬機後生效。</string>
     <string name="vs_soc_default">預設（%1$s）</string>
-    <string name="vs_soc_host">本機（這支手機）</string>
+    <string name="vs_soc_host">預設</string>
     <string name="vs_soc_custom">自訂</string>
     <string name="vs_soc_preset">預設集</string>
     <string name="vs_soc_preset_title">選擇晶片</string>
@@ -644,181 +644,93 @@
     <string name="vs_wifi_sec_wpa3">WPA3 Personal</string>
     <string name="vs_wifi_std_auto">自動</string>
 
-    <string name="setting_btn_export">匯出…</string>
 
-    <string name="setting_btn_import">匯入…</string>
 
-    <string name="setting_btn_browse">瀏覽…</string>
 
-    <string name="setting_btn_reset">重設…</string>
 
-    <string name="vm_export_sub">將此虛擬機儲存為 .aessvm 檔案，可備份或搬到其他裝置。是否包含系統、虛擬機設定與使用者資料由你決定。</string>
 
-    <string name="vm_import_settings_sub">從此虛擬機讀取 .aessvm 檔案裡的虛擬機設定。此虛擬機的固件與資料不會改變。</string>
 
-    <string name="vmf_browse_sub">瀏覽此虛擬機內部的檔案。可以把檔案複製到你的裝置、從裝置加入檔案，也能新增、改名或刪除檔案與資料夾。</string>
 
-    <string name="vm_reset_sub">永久刪除訪客應用、帳戶、設定與內部資料（/data 與 /cache）。固件、虛擬機設定和共享 SD 卡資料夾會保留。請先關閉虛擬機。</string>
 
-    <string name="vmf_import_host">從裝置匯入檔案</string>
 
-    <string name="vmf_importing">正在匯入檔案…</string>
 
-    <string name="vmf_import_destination">檔案會複製到虛擬機內的 ‎/data/local/tmp‎。請先停止所有正在運行的虛擬機。</string>
 
-    <string name="vmf_import_done">已匯入 %1$d 個檔案。</string>
 
-    <string name="vs_skin">螢幕外觀</string>
 
-    <string name="vs_skin_default">預設外觀：%1$s</string>
 
-    <string name="vs_skin_size">預設訪客螢幕：%1$d×%2$d</string>
 
-    <string name="vs_resolution_skin_size">外觀的解析度（%1$d×%2$d）</string>
 
-    <string name="vs_resolution_skin_none">外觀的解析度（此外觀未指定）</string>
 
-    <string name="th_vm_title">此機器的外觀</string>
 
-    <string name="th_vm_sub">只為這台虛擬機選擇裝置外觀，或保留預設外觀。外觀會把訪客螢幕設為所模擬手機或平板的解析度。</string>
 
-    <string name="th_vm_default">預設外觀</string>
 
-    <string name="th_vm_default_sub">目前：%1$s（在應用程式設定中選擇）</string>
 
-    <string name="th_default_hint">這是每台虛擬機的預設外觀；虛擬機可以在自己的設定裡使用專屬外觀。每個外觀都標出它所模擬真實裝置的訪客螢幕尺寸。</string>
 
-    <string name="vi_mouse">滑鼠</string>
 
-    <string name="vi_mouse_sub">模擬觸控板取代觸控螢幕：螢幕變成滑鼠墊。下次完整啟動時生效。</string>
 
-    <string name="vi_keyboard_sub">模擬硬體鍵盤和一個鍵盤按鈕（或外觀繪製的按鍵）。觸控和滑鼠維持原樣。下次完整啟動時生效。</string>
 
-    <string name="sk_key_mode">切換顯示模式</string>
 
-    <string name="sk_key_mode_short">模式</string>
 
-    <string name="sk_key_spen">S-Pen 開關</string>
 
-    <string name="sk_key_spen_short">S-Pen</string>
 
-    <string name="sk_key_spen_button">S-Pen 側鍵</string>
 
-    <string name="sk_key_spen_button_short">筆鍵</string>
 
-    <string name="sk_keys_keyboard">鍵盤按鍵</string>
 
-    <string name="sk_keys_keypad">數字鍵盤按鍵</string>
 
-    <string name="sk_keys_gamepad">遊戲手把按鍵（Xperia Play）</string>
 
-    <string name="sk_keys_back">返回</string>
 
-    <string name="sk_mode_n">模式 %1$d</string>
 
-    <string name="sk_mode_add">新增第二個顯示模式</string>
 
-    <string name="sk_mode_remove">移除第二個顯示模式</string>
 
-    <string name="sk_pad_sub">選擇一個按鍵，然後把圖上的黃色框拖到它上面。該輸入方式在機器設定裡開啟時才會生效；它的浮動視窗不會打開。</string>
 
-    <string name="sk_help">說明</string>
 
-    <string name="sk_help_next">下一步</string>
 
-    <string name="sk_help_done">完成</string>
 
-    <string name="sk_help_skip">略過</string>
 
-    <string name="sk_help_page">第 %1$d / %2$d 頁</string>
 
-    <string name="sk_help_1_t">1. 加入手機圖片</string>
 
-    <string name="sk_help_2_t">2. 調整螢幕</string>
 
-    <string name="sk_help_3_t">3. 解析度與密度</string>
 
-    <string name="sk_help_4_t">4. 圖片上的按鍵</string>
 
-    <string name="sk_help_5_t">5. LED、開孔與樣式</string>
 
-    <string name="sk_help_6_t">6. 第二個顯示模式（選填）</string>
 
-    <string name="sk_help_1">點右下角「加入新 PNG」，選擇一張手機圖片。螢幕透明的 PNG 效果最好。應用程式會自己嘗試找到螢幕位置。</string>
 
-    <string name="sk_help_2">藍色區域就是顯示訪客螢幕的位置。拖動可移動，拖動角上的白點可縮放。⋮ 選單裡的「自動尋找螢幕」會重新嘗試。</string>
 
-    <string name="sk_help_3">點左下角「選擇解析度」，設定圖中手機原有的螢幕尺寸和 dpi。縮放時藍色區域會保持該形狀。dpi 留空表示自動取值。</string>
 
-    <string name="fb_title_save">儲存到資料夾</string>
 
-    <string name="fb_file_name">檔案名稱</string>
 
-    <string name="fb_replace_title">取代檔案？</string>
 
-    <string name="fb_replace_text">%1$s 已存在於此資料夾。要取代嗎？</string>
 
-    <string name="fb_replace">取代</string>
 
-    <string name="fb_not_writable">此資料夾無法寫入。請選擇其他資料夾。</string>
 
-    <string name="fb_search_truncated">僅顯示前 %1$d 個匹配項。多輸入一些名稱可縮小搜尋範圍。</string>
 
-    <string name="m_install_app">從手機安裝應用程式…</string>
 
-    <string name="m_install_app_sub">把本機已安裝應用的 APK 複製進系統並安裝。</string>
 
-    <string name="m_install_app_title">從此手機選擇應用程式</string>
 
-    <string name="m_install_app_search">搜尋應用程式</string>
 
-    <string name="m_install_app_empty">找不到應用程式</string>
 
-    <string name="m_install_app_done">%1$s 已安裝</string>
 
-    <string name="m_install_app_start">正在安裝 %1$s…</string>
 
-    <string name="m_install_app_no_apk">無法讀取此應用程式的 APK</string>
 
-    <string name="m_install_obb">正在複製遊戲資料…</string>
 
-    <string name="m_install_bundle_empty">此檔案中沒有可安裝的 APK</string>
 
-    <string name="m_install_bundle_needs_api21">此檔案被拆分為多個 APK，需要 Android 5.0 或更高版本</string>
 
-    <string name="m_install_abi_hint">應用程式的原生函式庫（%1$s）與此系統不符，可能無法執行。</string>
 
-    <string name="catalog_search">搜尋 ROM</string>
 
-    <string name="catalog_search_hint">名稱、版本、作者、說明</string>
 
-    <string name="catalog_search_close">關閉搜尋</string>
 
-    <string name="catalog_search_clear">清除搜尋</string>
 
-    <string name="catalog_search_empty">沒有符合搜尋的 ROM。</string>
 
-    <string name="vmf_add_from_device">從裝置加入檔案</string>
 
-    <string name="vmf_replace_from_device">從裝置取代</string>
 
-    <string name="vmf_replace_confirm_title">取代檔案？</string>
 
-    <string name="vmf_replace_confirm">用裝置的「%2$s」取代虛擬機中的「%1$s」？舊內容將遺失。</string>
 
-    <string name="vmf_result_added">已加入 %1$d 個。重名檔案自動編號。</string>
 
-    <string name="vmf_result_replaced">已取代「%1$s」。</string>
 
-    <string name="vmf_working_add">正在加入…</string>
 
-    <string name="vmf_working_replace">正在取代…</string>
 
-    <string name="sk_help_6">⋮ 選單裡的「加入第二個顯示模式」會給外觀另一種樣子，例如滑出的鍵盤或展開的折疊機。用晶片在模式 1 和模式 2 之間切換並分別編輯，再給每個模式加一個「切換顯示模式」按鍵，虛擬機就能切換。完成後點儲存。這份說明一直在頂部的 ? 後面。</string>
 
-    <string name="vmf_replace_not_file">只能取代一般檔案。</string>
 
-    <string name="vi_xperia_play_sub">在訪客中註冊 Xperia Play 的滑蓋開關，並在導覽列加一個按鈕來推出、收回數字鍵盤。滑蓋推出時，浮動手把（D-pad、Cross、Circle、Square、Triangle、L、R、Start、Select、Menu、Play）把按鍵送給訪客，固件會看到滑蓋已打開（跳過鎖屏）。類比觸控板不進行模擬。僅適用於 R800 機型；需要完全重新啟動虛擬機。</string>
 
     <plurals name="folder_roms">
         <item quantity="one">%1$d 個 ROM</item>
@@ -830,23 +742,190 @@
         <item quantity="other">%1$d 個 ROM</item>
     </plurals>
 
-    <plurals name="catalog_search_results">
-        <item quantity="one">%d 個結果</item>
-        <item quantity="other">%d 個結果</item>
-    </plurals>
 
-    <string name="sk_help_4">⋮ 選單裡選「加入硬體按鍵」：Back、Home、鍵盤、數字鍵盤、手把或 S-Pen 開關。螢幕下方會出現黃色框，把它拖到圖片裡的按鈕上並調整大小。在虛擬機裡觸摸該位置就會按下該鍵，其浮動視窗不再顯示。點一下框可選取它，再用「移除選取的按鍵」刪除。</string>
 
-    <string name="sk_help_5">把紅色 LED 點拖到手機通知燈的位置。滑桿圖示（右下角）可以打開顏色、螢幕圓角、相機開孔和疊加圖片。</string>
 
-    <string name="vi_xperia_play">Xperia Play 滑蓋與手把</string>
 
-    <string name="vi_xperia_play_toggle">滑出 Xperia Play 手把</string>
 
-    <string name="vi_xperia_play_title">Xperia Play</string>
     <string name="vs_vulkan">Vulkan 轉譯器</string>
     <string name="vs_vulkan_sub">為 Android 7.0+ 64 位元客體提供在手機 GPU 上執行的 Vulkan 1.0 驅動程式。實驗性功能：尚未在真機上測試。下次啟動時生效。</string>
     <string name="vs_wifi_emulated_ssid_sub">最多 32 個 UTF-16 單位，部分 Unicode 名稱最多 96 個 UTF-8 位元組</string>
     <string name="m_sms_sender_hint">輸入電話號碼或寄件者名稱。超出數據機限制的名稱會直接進入客體收件匣。</string>
     <string name="m_sms_inbox_saved">簡訊已新增至客體收件匣</string>
+    <string name="vs_sd">SD 卡</string>
+    <string name="vs_sd_off">關閉（僅共用資料夾）</string>
+    <string name="vs_sd_dir">主機資料夾</string>
+    <string name="vs_sd_img">磁碟映像檔（.img）</string>
+    <string name="vs_sd_sub">一張你選擇容量的記憶卡，以手機上的資料夾為後端（預設為手機儲存空間中的 AEmuPlus-SD）。可用空間永遠不會超過手機實際擁有的空間，已用 = 容量 − 可用：手機 256 GB 中已用 254 GB 時，16 GB 的卡會顯示已用 14 GB／16 GB。完全重新啟動虛擬機器後生效。</string>
+    <string name="vs_sd_dir_label">手機上的資料夾</string>
+    <string name="vs_sd_size">卡片容量</string>
+    <string name="vs_sd_custom">自訂</string>
+    <string name="vs_sd_custom_hint">自訂容量（GB）</string>
+    <string name="vs_sd_brand">卡片品牌</string>
+    <string name="vs_sd_brand_sub">卡片回報的製造商（/sys 中的製造商 ID、OEM ID 和產品名稱）。</string>
+    <string name="vs_sd_kind">卡片類型</string>
+    <string name="vs_sd_kind_auto">依容量</string>
+    <string name="vs_sd_kind_sub">SD、SDHC 或 SDXC。依容量：SD 最大 2 GB，SDHC 最大 32 GB，更大為 SDXC。</string>
+    <string name="vs_camera_custom">自訂相機規格</string>
+    <string name="vs_camera_custom_sub">關閉：直接傳遞手機相機提供的所有內容。開啟：在下方設定每個相機。低於手機的值會被回報並提供較低的能力；高於手機的值會依設定回報並提供手機的最大能力。空白 = 使用手機本身的值。</string>
+    <string name="vs_camera_none">找不到主機相機（或尚未授予相機權限）</string>
+    <string name="vs_camera_rear">後置</string>
+    <string name="vs_camera_front">前置</string>
+    <string name="vs_camera_summary">相片最高 %1$s MP（%2$s），預覽 %3$s，影片 %4$s，%5$d fps，縮放最高 %6$.1f×</string>
+    <string name="vs_camera_photo">相片尺寸（最高）</string>
+    <string name="vs_camera_preview">預覽尺寸</string>
+    <string name="vs_camera_video">影片尺寸</string>
+    <string name="vs_camera_fps">影格速率（最高）</string>
+    <string name="vs_camera_zoom">縮放（最高）</string>
+    <string name="vs_camera_host_auto">主機（自動）</string>
+    <string name="vs_camera_same_preview">與預覽相同</string>
+    <string name="vs_camera_host_value">主機：%1$s</string>
+    <string name="vs_camera_modules">相機模組</string>
+    <string name="vs_camera_lens">相機 %1$d · %2$s（主機鏡頭 %3$s）</string>
+    <string name="vs_camera_gives">（手機提供 %1$s）</string>
+    <string name="vs_camera_custom_value">自訂</string>
+    <string name="vs_camera_host_details">手機相機</string>
+    <string name="vs_camera_d_res">解析度 %1$s MP · 最大解析度 %2$s MP</string>
+    <string name="vs_camera_d_aperture">光圈 f/%1$s</string>
+    <string name="vs_camera_d_focal">焦距 %1$s mm（35 mm 等效 %2$s mm）</string>
+    <string name="vs_camera_d_sensor">感光元件 %1$s × %2$s mm，對角線 %3$s mm，像素約 %4$s µm</string>
+    <string name="vs_camera_d_view">視角 %1$s°（對角）、%2$s°（水平）· 裁切係數 %3$s×</string>
+    <string name="vs_camera_d_focus">對焦模式：%1$s</string>
+    <string name="vs_camera_d_zoom">縮放最高 %1$s×</string>
+    <string name="vs_camera_d_iso">ISO %1$d–%2$d</string>
+    <string name="vs_camera_d_misc">濾色片 %1$s · 方向 %2$d° · 閃光燈 %3$s</string>
+    <string name="vs_camera_d_video">影片最高 %1$s</string>
+    <string name="vs_camera_d_level">Camera2 等級：%1$s</string>
+    <string name="vs_camera_d_formats">傳遞給客體：%1$s</string>
+    <string name="vs_camera_d_formats_host">僅在手機上（尚未傳遞）：%1$s</string>
+    <string name="vs_camera_yes">是</string>
+    <string name="vs_camera_no">否</string>
+    <string name="vs_camera_aperture">光圈（f 值）</string>
+    <string name="vs_camera_focal">焦距（mm）</string>
+    <string name="vs_camera_sensor_w">感光元件寬度（mm）</string>
+    <string name="vs_camera_iso_min">ISO 最低值</string>
+    <string name="vs_camera_iso_max">ISO 最高值</string>
+    <string name="vs_camera_cfa">濾色片</string>
+    <string name="vs_camera_orientation">感光元件方向</string>
+    <string name="vs_camera_flash">閃光燈</string>
+    <string name="vs_camera_level">回報的 Camera2 硬體等級</string>
+    <string name="vs_camera_level_auto">此相機實際支援的等級（limited）</string>
+    <string name="vs_camera_focus_modes">對焦模式</string>
+    <string name="vs_fingerprint">指紋感應器</string>
+    <string name="vs_fingerprint_sub">在客體中模擬指紋感應器，供使用 BiometricPrompt 和 FingerprintManager 的應用程式使用。</string>
+    <string name="m_fingerprint">指紋感應器</string>
+    <string name="m_fingerprint_hint">模擬觸碰指紋感應器，用於客體應用程式中的生物辨識驗證。</string>
+    <string name="m_fingerprint_id">手指 ID</string>
+    <string name="m_fingerprint_match">觸碰（符合）</string>
+    <string name="m_fingerprint_reject">觸碰（拒絕）</string>
+    <string name="m_fingerprint_enroll">登錄手指</string>
+    <string name="m_fingerprint_remove">清除指紋</string>
+    <string name="m_fingerprint_match_sent">已為手指 %1$d 傳送符合觸碰</string>
+    <string name="m_fingerprint_reject_sent">已傳送無法辨識的觸碰事件</string>
+    <string name="m_fingerprint_enrolled">已登錄手指 %1$d</string>
+    <string name="m_fingerprint_removed">已清除手指 %1$d</string>
+    <string name="vs_scale_1x">1× 像素縮放</string>
+    <string name="vs_scale_1x_sub">以設定的像素尺寸（1:1 實體像素）顯示虛擬機器而不拉伸，僅在視窗較小時縮小。啟用裝置外觀時會忽略此設定。</string>
+    <string name="m_fold_screen">摺疊螢幕</string>
+    <string name="m_fold_title">摺疊螢幕姿態</string>
+    <string name="m_fold_unfolded">展開（平放）</string>
+    <string name="m_fold_half">半開（Flex）</string>
+    <string name="m_fold_closed">摺疊（闔上）</string>
+    <string name="m_fold_simulated">摺疊姿態：%1$s</string>
+    <string name="sk_hide_led">隱藏 LED</string>
+    <string name="sk_show_led">顯示 LED</string>
+    <string name="vs_sec_all">全部</string>
+    <string name="vs_expand">展開選單</string>
+    <string name="vs_contract">收合選單</string>
+    <string name="vs_resize">拖曳以調整視窗大小</string>
+    <string name="vs_columns">欄數</string>
+    <string name="vs_col_auto">自動</string>
+    <string name="vs_col_n">%1$d 欄</string>
+    <string name="m_gps">GPS 管理員</string>
+    <string name="vs_gps">模擬 GPS</string>
+    <string name="vs_gps_sub">為客體提供 GPS 接收器，並在 ⋮ 選單中加入 GPS 管理員：在虛擬機器執行時輸入座標、在地圖上選點或讓位置移動。應用程式取得的是含衛星與 NMEA 資料的真實 GPS 定位，而非模擬位置。如果應用程式回報沒有 GPS，請在客體中開啟定位。Android 1.0–17。</string>
+    <string name="gps_guest_linked">客體 GPS 接收器已連線。</string>
+    <string name="gps_guest_waiting">正在等待客體的 GPS 接收器（客體開機完成後會連線）。</string>
+    <string name="gps_now">客體位於 %1$s</string>
+    <string name="gps_lat">緯度</string>
+    <string name="gps_lon">經度</string>
+    <string name="gps_alt">海拔（公尺）</string>
+    <string name="gps_acc">精確度（公尺）</string>
+    <string name="gps_apply">設定位置</string>
+    <string name="gps_map">在地圖上選擇</string>
+    <string name="gps_paste">貼上</string>
+    <string name="gps_paste_bad">剪貼簿中沒有座標。請使用「緯度, 經度」、度分秒格式或地圖連結。</string>
+    <string name="gps_places">地點</string>
+    <string name="gps_signal">GPS 訊號</string>
+    <string name="gps_signal_sub">關閉：客體收不到定位，就像在隧道或地下室中。</string>
+    <string name="gps_move">移動</string>
+    <string name="gps_heading">方向（°，0 = 北）</string>
+    <string name="gps_start">開始</string>
+    <string name="gps_stop">停止</string>
+    <string name="gps_moving">移動中：方向 %1$d°，%2$s km/h</string>
+    <string name="gps_pace_walk">步行</string>
+    <string name="gps_pace_run">跑步</string>
+    <string name="gps_pace_bike">騎乘</string>
+    <string name="gps_pace_city">市區</string>
+    <string name="gps_pace_highway">高速公路</string>
+    <string name="gps_pace_train">火車</string>
+    <string name="gps_err_range">緯度必須為 −90…90，經度 −180…180，精確度 0…5000 公尺，海拔為數字或空白。</string>
+    <string name="gps_err_heading">方向是 0 到 360 之間的數字。</string>
+    <string name="gps_log">活動</string>
+    <string name="gps_log_empty">目前沒有內容。</string>
+    <string name="gps_copy">複製</string>
+    <string name="gps_clear">清除</string>
+    <string name="gps_log_typed">已輸入位置</string>
+    <string name="gps_log_map">在地圖上選擇</string>
+    <string name="gps_map_title">選擇位置</string>
+    <string name="gps_map_hint">輕觸地圖放置圖釘。藍色：客體所在位置。</string>
+    <string name="gps_map_picked">圖釘位於 %1$s</string>
+    <string name="gps_map_use">使用此位置</string>
+    <string name="gps_map_online">街道地圖</string>
+    <string name="gps_map_attr_online">© OpenStreetMap 貢獻者。圖磚會快取在手機上；輪廓可離線使用。</string>
+    <string name="gps_map_attr_offline">離線輪廓：Natural Earth（公有領域）。開啟街道地圖以檢視細節。</string>
+    <string name="m_nfc">NFC 管理員</string>
+    <string name="vs_nfc">模擬 NFC</string>
+    <string name="vs_nfc_sub">為客體提供 NFC 介面卡，並在 ⋮ 選單中加入 NFC 管理員：提供虛擬標籤或手機本身的讀取器。Android 4.4–13。下次完全開機時生效。</string>
+    <string name="nfc_mode_emulated">模擬</string>
+    <string name="nfc_mode_host">手機 NFC</string>
+    <string name="nfc_mode_emulated_hint">建立一個虛擬標籤，放到客體前方，觀察客體如何處理它。</string>
+    <string name="nfc_mode_host_hint">將真實標籤靠近手機背面；客體會讀取、寫入該標籤並與之通訊。</string>
+    <string name="nfc_guest_linked">客體 NFC 服務已連線。</string>
+    <string name="nfc_guest_waiting">正在等待客體 NFC 服務（隨系統啟動）。</string>
+    <string name="nfc_guest_adapter">客體中 NFC 已開啟</string>
+    <string name="nfc_host_none">此手機沒有 NFC 讀取器。</string>
+    <string name="nfc_host_off">手機上的 NFC 已關閉。</string>
+    <string name="nfc_host_on">手機 NFC 已開啟：此視窗開啟時會讀取標籤。</string>
+    <string name="nfc_open_settings">開啟 NFC 設定</string>
+    <string name="nfc_allow_writes">允許客體寫入手機讀取的標籤</string>
+    <string name="nfc_allow_writes_sub">預設關閉：客體應用程式可能會覆寫真實卡片。永遠不允許將標籤設為唯讀。</string>
+    <string name="nfc_tag_type">標籤</string>
+    <string name="nfc_kind_ntag">NTAG215（Type 2）</string>
+    <string name="nfc_kind_type4">Type 4</string>
+    <string name="nfc_kind_isodep">ISO-DEP 卡片</string>
+    <string name="nfc_kind_blank">空白</string>
+    <string name="nfc_c_text">文字</string>
+    <string name="nfc_c_url">URL</string>
+    <string name="nfc_c_mime">MIME 類型</string>
+    <string name="nfc_c_payload">酬載</string>
+    <string name="nfc_c_hex">原始 NDEF（十六進位）</string>
+    <string name="nfc_aar">Android 應用程式記錄（套件）</string>
+    <string name="nfc_aar_hint">選用：讀取標籤時 Android 會開啟此應用程式</string>
+    <string name="nfc_script">APDU 指令碼</string>
+    <string name="nfc_script_hint">指令前綴 = 回應，十六進位，每行一條；* 回應其他所有指令</string>
+    <string name="nfc_uid">UID（十六進位）</string>
+    <string name="nfc_uid_hint">留空則隨機產生</string>
+    <string name="nfc_err_hex">該十六進位不是有效的 NDEF 訊息。</string>
+    <string name="nfc_err_uid">UID 必須為 %1$d 位元組的十六進位。</string>
+    <string name="nfc_tap">輕觸</string>
+    <string name="nfc_hold">保持</string>
+    <string name="nfc_remove">移除標籤</string>
+    <string name="nfc_beam_out">Beam：要求客體傳送</string>
+    <string name="nfc_beam_in">Beam：傳送給客體</string>
+    <string name="nfc_in_range">在範圍內：%1$s，UID %2$s</string>
+    <string name="nfc_log">活動</string>
+    <string name="nfc_log_empty">目前沒有內容。客體的輸出（寫入、傳送或向標籤要求的內容）會顯示在這裡。</string>
+    <string name="nfc_copy">複製</string>
+    <string name="nfc_clear">清除</string>
 </resources>

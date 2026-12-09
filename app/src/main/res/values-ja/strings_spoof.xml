@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">既定</string>
+    <string name="vs_battery_spoof">バッテリー</string>
+    <string name="vs_battery_spoof_sub">ゲストにバッテリーセルについて伝える内容。残量と充電状態は引き続きスマホに従います。空欄 = 既定値。VM の完全な再起動後に有効になります。</string>
+    <string name="vs_battery_tech">技術</string>
+    <string name="vs_battery_capacity">容量</string>
+    <string name="vs_battery_voltage">電圧</string>
+    <string name="vs_battery_temp">温度</string>
+    <string name="vs_battery_cycles">充電サイクル</string>
+    <string name="vs_battery_spoof_note">容量はバッテリーの sysfs ファイル（charge_full_design など）に書き込まれます。代わりにフレームワークの電力プロファイルを読むアプリは、ファームウェア本来の値を表示し続けます。</string>
+    <string name="vs_screen_size">画面サイズ（対角）</string>
+    <string name="vs_screen_size_sub">解像度から、ディスプレイが報告する 1 インチあたりのピクセル数を設定します。解像度や密度の設定は変わりません。エンジンの再ビルドされたディスプレイライブラリが必要です。VM の完全な再起動後に有効になります。</string>
+    <string name="vs_hdr">HDR 対応</string>
+    <string name="vs_hdr_none">なし</string>
+    <string name="vs_hdr_sub">ディスプレイが対応を主張する HDR の種類。主張のみで、トーンマッピングは行いません。エンジンの再ビルドされたディスプレイライブラリが必要です。</string>
+    <string name="vs_hdr_old">HDR は Android 7.0 以降で報告されます。</string>
+    <string name="vs_spoof_treble">Project Treble を偽装</string>
+    <string name="vs_spoof_treble_sub">アプリには VNDK バージョンを持つ Treble デバイスとして見えます。起動後に適用され、実際に vendor パーティションに分割されるわけではありません。</string>
+    <string name="vs_spoof_sar">system-as-root を偽装</string>
+    <string name="vs_spoof_sar_sub">アプリには system-as-root のレイアウトとして見えます。再マウントは行いません。</string>
+</resources>

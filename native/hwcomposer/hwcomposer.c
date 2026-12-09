@@ -322,7 +322,14 @@ static void fb_flush(void) {
 static void put_px(int x, int y, uint8_t r, uint8_t g, uint8_t b) {
     if (g_fbbpp == 16) {
         uint16_t *d = (uint16_t *)(g_frame + (size_t)y * g_fb_linebytes) + x;
-        *d = (uint16_t)(((r >> 3) << 11) | ((g >> 2) << 5) | (b >> 3));
+        /* 4x4 ordered dither: cutting 8 bits down to 5/6/5 bands a smooth gradient with faint red / green / blue edges */
+        static const uint8_t bayer[4][4] = { { 0, 8, 2, 10 }, { 12, 4, 14, 6 }, { 3, 11, 1, 9 }, { 15, 7, 13, 5 } };
+        unsigned t = bayer[y & 3][x & 3];
+        unsigned rr = r + ((t * 8 + 4) >> 4), gg = g + ((t * 4 + 2) >> 4), bb = b + ((t * 8 + 4) >> 4);
+        if (rr > 255) rr = 255;
+        if (gg > 255) gg = 255;
+        if (bb > 255) bb = 255;
+        *d = (uint16_t)(((rr >> 3) << 11) | ((gg >> 2) << 5) | (bb >> 3));
     } else {
         uint8_t *d = g_frame + (size_t)y * g_fb_linebytes + (size_t)x * 4;
         d[0] = r; d[1] = g; d[2] = b; d[3] = 0xff;

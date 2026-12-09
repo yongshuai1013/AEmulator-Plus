@@ -19,8 +19,8 @@
     <string name="nav_left">D-pad მარცხნივ</string>
     <string name="nav_right">D-pad მარჯვნივ</string>
     <string name="nav_center">D-pad ცენტრი</string>
-    <string name="nav_call">Call</string>
-    <string name="nav_end_call">End call</string>
+    <string name="nav_call">ზარი</string>
+    <string name="nav_end_call">ზარის დასრულება</string>
     <string name="nav_trackball">ტრეკბოლი</string>
     <string name="nav_trackball_sub">გადაატარეთ თითი სანავიგაციო პანელის ზემოთ მდებარე წრეზე გადასაგორებლად; შეხებით აირჩევთ.</string>
     <string name="nav_dpad_mode">ისრების ღილაკების რეჟიმი</string>
@@ -50,4 +50,6 @@
     <string name="vi_spen_button">S-Pen ღილაკი (Air Command)</string>
     <string name="vi_spen_sub">სტუმარში ტაჩსკრინის გვერდით რეგისტრირდება S-Pen დიგიტაიზერი (sec_e-pen) და ნავიგაციის პანელს ორი ღილაკი ემატება. S-Pen რეჟიმი: ჩართულობისას ეკრანის ყოველი შეხება სტუმართან S-Pen-ის სახით მიდის (სტილუსის ინსტრუმენტის ტიპი, წნევა, ჰოვერი შეხებამდე და მის შემდეგ; ერთდროულად ერთი შეხება, მულტიტაჩი არ არის) და ჰოსტის სტილუსიც ჰოვერობს და მისი გვერდითი ღილაკი მუშაობს. S-Pen ღილაკი: ჰოვერის დროს ერთი დაჭერა ღილაკს წაუქებს კალამს გვერდითი ღილაკისას, რაც Air Command-ს აღიქვამს Samsung-ის firmware-ზე, სადაც ეს ფუნქცია არსებობს. ნებისმიერს სჭირდება Android 4.0 ან უფრო ახალი და VM-ის სრული გადაგეშვა.</string>
     <string name="vi_spen_toggle">S-Pen რეჟიმი</string>
+    <string name="m_scale_1x_on">1× პიქსელის ზომის გამოყენება</string>
+    <string name="m_scale_1x_off">ეკრანის ფანჯარაში ჩატევა</string>
 </resources>

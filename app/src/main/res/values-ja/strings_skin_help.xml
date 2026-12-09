@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_help">ヘルプ</string>
+    <string name="sk_help_next">次へ</string>
+    <string name="sk_help_done">完了</string>
+    <string name="sk_help_skip">スキップ</string>
+    <string name="sk_help_page">%1$d / %2$d</string>
+    <string name="sk_help_1_t">1. スマホの画像を追加</string>
+    <string name="sk_help_1">「新しい PNG を追加」（右下）をタップしてスマホの画像を選びます。画面部分が透明な PNG が最適です。アプリが自動で画面を探します。</string>
+    <string name="sk_help_2_t">2. 画面を合わせる</string>
+    <string name="sk_help_2">青い領域にゲストの画面が表示されます。ドラッグで移動し、白い角の点をドラッグでサイズ変更します。⋮ メニューの「画面を自動検出」で再試行できます。</string>
+    <string name="sk_help_3_t">3. 解像度と密度</string>
+    <string name="sk_help_3">「解像度を選択」（左下）をタップして、画像のスマホの画面サイズと dpi を設定します。サイズ変更中も青い領域はその形を保ちます。dpi を空にすると自動値になります。</string>
+    <string name="sk_help_4_t">4. 画像上のキー</string>
+    <string name="sk_help_4">⋮ メニュー ›「ハードウェアキーを追加」：戻る、ホーム、キーボード・キーパッド・ゲームパッドのキー、または S ペンスイッチを選びます。画面の下に黄色の枠が現れるので、画像のボタンの上にドラッグしてサイズを合わせます。VM でその場所に触れるとキーが押され、そのフローティングウィンドウは表示されなくなります。枠をタップして選択し、「選択したキーを削除」で削除できます。</string>
+    <string name="sk_help_5_t">5. LED、切り欠き、スタイル</string>
+    <string name="sk_help_5">赤い LED の点をスマホの通知ランプの位置にドラッグします。スライダーアイコン（右下）で色、画面の角、カメラの切り欠き、オーバーレイ画像を設定できます。</string>
+    <string name="sk_help_6_t">6. 2 つ目の表示モード（任意）</string>
+    <string name="sk_help_6">⋮ メニュー ›「2 つ目の表示モードを追加」でスキンに別の見た目を加えられます。たとえばスライド式キーボードを開いた状態や、折りたたみ端末を開いた状態です。チップでモード 1 とモード 2 を切り替えてそれぞれを編集し、VM が切り替えられるよう各モードに「表示モードを切替」キーを追加してください。終わったら保存をタップします。このヘルプはいつでも上部の ? から開けます。</string>
+</resources>

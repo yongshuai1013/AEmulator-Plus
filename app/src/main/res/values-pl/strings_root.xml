@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vm_root_method">Metoda root</string>
+    <string name="vm_root_none">Brak</string>
+    <string name="vm_root_none_sub">Nie wybrano dostawcy roota.</string>
+    <string name="vm_root_restart">Zapisz i w pełni zrestartuj maszynę wirtualną, aby zmienić jej metodę root.</string>
+    <string name="vm_root_magisk_sub">Użyj pełnego pliku APK Magisk lub zgodnego forka.</string>
+    <string name="vm_root_supersu_sub">Użyj instalatora SuperSU w formacie ZIP z plikami binarnymi dla tego gościa oraz pliku APK menedżera.</string>
+    <string name="vm_root_chainsdd_sub">Użyj instalatora ChainsDD Superuser w formacie ZIP z pasującym plikiem binarnym su i plikiem APK menedżera.</string>
+    <string name="vm_root_magisk_unavailable">Magisk wymaga gościa Android ARM64 na silniku natywnym.</string>
+    <string name="vm_root_supersu_unavailable">SuperSU wymaga Androida 4.3–4.4 na silniku uniwersalnym lub Androida 5.0–7.1 na silniku natywnym.</string>
+    <string name="vm_root_chainsdd_unavailable">ChainsDD Superuser jest dostępny dla Androida 1.5–4.2 na silniku uniwersalnym z włączonym tłumaczeniem.</string>
+    <string name="vm_root_legacy_runner">Ten dostawca wymaga zaktualizowanego modułu uruchomieniowego (%1$s).</string>
+    <string name="vm_root_legacy_imported_blocked">Pakiet zaimportowany. Aktywacja i instalacja menedżera wymagają zaktualizowanego modułu uruchomieniowego (%1$s).</string>
+    <string name="vm_root_legacy_pending">Pakiet zaimportowany. Zapisz tę metodę i w pełni zrestartuj maszynę wirtualną, aby zainstalować jej menedżera.</string>
+    <string name="vm_root_legacy_waiting">Oczekiwanie, aż Android zainstaluje menedżera roota.</string>
+    <string name="vm_root_legacy_manager_installed">Menedżer zainstalowany w maszynie wirtualnej. Uruchom su -c id w powłoce maszyny wirtualnej, aby sprawdzić root.</string>
+    <string name="vm_root_legacy_setup_failed">Konfiguracja roota nie powiodła się: %1$s</string>
+    <string name="vm_root_pick_apk">Wybierz plik APK roota</string>
+    <string name="vm_root_replace_apk">Zastąp plik APK roota</string>
+    <string name="vm_root_pick_zip">Wybierz instalator ZIP</string>
+    <string name="vm_root_replace_zip">Zastąp instalator ZIP</string>
+    <string name="vm_root_remove_package">Usuń pakiet roota</string>
+    <string name="vm_root_importing">Importowanie pakietu roota… Najpierw zatrzymaj wszystkie maszyny wirtualne.</string>
+    <string name="vm_root_imported">Pakiet roota gotowy. Zapisz tę metodę, a następnie uruchom maszynę wirtualną.</string>
+    <string name="vm_root_shell_hint">Wpisz polecenie do uruchomienia w maszynie wirtualnej.</string>
+    <string name="vm_root_magisk">Magisk</string>
+    <string name="vm_root_supersu">SuperSU</string>
+    <string name="vm_root_chainsdd">ChainsDD Superuser</string>
+</resources>

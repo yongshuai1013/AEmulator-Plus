@@ -31,4 +31,13 @@
     <string name="vmf_bad_name">Tento názov nie je povolený.</string>
     <string name="vmf_exists">Položka s týmto názvom už existuje.</string>
     <string name="vmf_no_space">Nie je dostatok voľného miesta.</string>
+    <string name="vmf_add_from_device">Pridať súbor zo zariadenia</string>
+    <string name="vmf_replace_from_device">Nahradiť zo zariadenia</string>
+    <string name="vmf_replace_confirm_title">Nahradiť súbor?</string>
+    <string name="vmf_replace_confirm">Nahradiť „%1$s“ vo VM súborom „%2$s“ zo zariadenia? Starý obsah sa stratí.</string>
+    <string name="vmf_working_add">Pridávanie…</string>
+    <string name="vmf_working_replace">Nahrádzanie…</string>
+    <string name="vmf_result_added">Pridané: %1$d. Obsadený názov dostal číslo.</string>
+    <string name="vmf_result_replaced">Nahradené: „%1$s“.</string>
+    <string name="vmf_replace_not_file">Nahradiť možno len bežný súbor.</string>
 </resources>

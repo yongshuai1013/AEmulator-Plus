@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_camera_manager">Kamerahallinta</string>
+    <string name="cm_title">Kamerahallinta</string>
+    <string name="cm_tab_cameras">Kamerat</string>
+    <string name="cm_tab_media">Media</string>
+    <string name="cm_tab_log">Loki</string>
+    <string name="cm_close">Sulje</string>
+    <string name="cm_note">Valitse, mitä kukin vieraan kamera näyttää. Kamera ilmoittaa edelleen täsmälleen samat tiedot (valokuvien ja esikatselun koot, kuvataajuudet, zoom, suunta); vain kuva tulee muualta ja skaalataan vieraan pyytämään kokoon. Muutokset tulevat voimaan heti, myös kamerasovelluksen ollessa auki.</string>
+    <string name="cm_no_cameras">Tällä vieraalla ei ole vielä hallittavaa kameraa. Käynnistä se kamera-asetus päällä ja puhelimessa oleva kamera käytössä.</string>
+    <string name="cm_camera_title">Kamera %1$d · %2$s</string>
+    <string name="cm_rear">Takakamera</string>
+    <string name="cm_front">Etukamera</string>
+    <string name="cm_reports">Ilmoittaa: valokuvat %1$s, esikatselu %2$s, %3$d kuvaa/s, anturi käännetty %4$d°</string>
+    <string name="cm_streaming">Vieras käyttää tällä hetkellä</string>
+    <string name="cm_source">Kuvan lähde</string>
+    <string name="cm_source_own">Sen oma puhelimen kamera</string>
+    <string name="cm_source_lens">Puhelimen kamera %1$d · %2$s · %3$s MP</string>
+    <string name="cm_source_image">Kuva: %1$s</string>
+    <string name="cm_source_video">Video: %1$s</string>
+    <string name="cm_source_pattern">Testikuvio</string>
+    <string name="cm_source_missing">(puuttuu)</string>
+    <string name="cm_source_import">Lisää kuva tai video…</string>
+    <string name="cm_swap">Vaihda etu- ja takakamera</string>
+    <string name="cm_reset">Nollaa kaikki</string>
+    <string name="cm_fit">Sijoittelu</string>
+    <string name="cm_fit_fill">Täytä (rajaa)</string>
+    <string name="cm_fit_fit">Sovita (mustat palkit)</string>
+    <string name="cm_rotation">Käännä kuvaa</string>
+    <string name="cm_mirror">Peilaa vasemmalta oikealle</string>
+    <string name="cm_perm_note">Puhelimen kamera vaatii kameraoikeuden.</string>
+    <string name="cm_grant">Myönnä</string>
+    <string name="cm_swapped_note">Toisella puhelimen kameralla tai peilatulla kameralla otetut valokuvat ovat esikatselukuvan kokoisia.</string>
+    <string name="cm_add_media">Lisää kuva tai video</string>
+    <string name="cm_media_note">Kuvat ja videot kopioidaan sovellukseen. Video toistetaan silmukkana ilman ääntä; kuva pysyy paikallaan.</string>
+    <string name="cm_empty_media">Kuvia tai videoita ei ole vielä. Lisää yksi ja valitse se sitten kameralle Kamerat-välilehdellä.</string>
+    <string name="cm_import_busy">Lisätään…</string>
+    <string name="cm_import_fail">Tiedoston lisääminen epäonnistui: %1$s</string>
+    <string name="cm_kind_image">Kuva</string>
+    <string name="cm_kind_video">Video</string>
+    <string name="cm_used_by">Käyttää kamera %1$s</string>
+    <string name="cm_delete">Poista</string>
+    <string name="cm_clear">Tyhjennä</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vmf_import_host">從裝置匯入檔案</string>
+    <string name="vmf_importing">正在匯入檔案…</string>
+    <string name="vmf_import_destination">檔案會複製到虛擬機器的 /data/local/tmp。請先停止所有執行中的虛擬機器。</string>
+    <string name="vmf_import_done">已匯入 %1$d 個檔案。</string>
+</resources>

@@ -18,8 +18,8 @@
     <string name="nav_left">D-pad balra</string>
     <string name="nav_right">D-pad jobbra</string>
     <string name="nav_center">D-pad közép</string>
-    <string name="nav_call">Call</string>
-    <string name="nav_end_call">End call</string>
+    <string name="nav_call">Hívás</string>
+    <string name="nav_end_call">Hívás befejezése</string>
     <string name="nav_trackball">Trackball</string>
     <string name="nav_trackball_sub">Húzza az ujját a navigációs sáv feletti körön a gördítéshez; koppintson a kiválasztáshoz.</string>
     <string name="nav_dpad_mode">Nyílbillentyű mód</string>
@@ -49,4 +49,6 @@
     <string name="vi_spen_button">S-Pen gomb (Air Command)</string>
     <string name="vi_spen_sub">S-Pen digitalizálót (sec_e-pen) regisztrál a vendégben az érintőképernyő mellett, és két gombot ad a navigációs sávhoz. S-Pen mód: amíg be van kapcsolva, minden képernyőérintés S-Penként érkezik a vendéghez (stílus eszköztípus, nyomás, lebegés közvetlenül a kapcsolat előtt és után; egyszerre egy érintés, multitouch nélkül), és a host toll is lebeg, oldalsó gombja működik. S-Pen gomb: a lebegés közbeni kopogás lenyomja és elengedi a toll oldalsó gombját, ami Air Commandot nyit az olyan Samsung firmware-en, amelyen van. Android 4.0 vagy újabb és a VM teljes újraindítása szükséges.</string>
     <string name="vi_spen_toggle">S-Pen mód</string>
+    <string name="m_scale_1x_on">1×-es képpontméret használata</string>
+    <string name="m_scale_1x_off">Képernyő illesztése az ablakhoz</string>
 </resources>

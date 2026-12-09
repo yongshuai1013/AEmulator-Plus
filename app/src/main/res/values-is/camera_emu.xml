@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_camera_manager">Myndavélastjórnandi</string>
+    <string name="cm_title">Myndavélastjórnandi</string>
+    <string name="cm_tab_cameras">Myndavélar</string>
+    <string name="cm_tab_media">Miðlar</string>
+    <string name="cm_tab_log">Annáll</string>
+    <string name="cm_close">Loka</string>
+    <string name="cm_note">Veldu hvað hver myndavél gestsins sýnir. Myndavélin heldur áfram að gefa upp nákvæmlega sömu eiginleika (stærðir mynda og forskoðunar, rammahraða, aðdrátt, stefnu); aðeins myndin kemur annars staðar frá, skölluð í þá stærð sem gesturinn biður um. Breytingar taka gildi strax, líka meðan myndavélaforrit er opið.</string>
+    <string name="cm_no_cameras">Þessi gestur er ekki enn með neina myndavél til að stjórna. Ræstu hann með kveikt á myndavélarstillingunni og myndavél í símanum.</string>
+    <string name="cm_camera_title">Myndavél %1$d · %2$s</string>
+    <string name="cm_rear">Aftari</string>
+    <string name="cm_front">Fremri</string>
+    <string name="cm_reports">Gefur upp: myndir %1$s, forskoðun %2$s, %3$d fps, skynjari snúinn um %4$d°</string>
+    <string name="cm_streaming">Gesturinn er að nota hana núna</string>
+    <string name="cm_source">Mynd frá</string>
+    <string name="cm_source_own">Eigin símamyndavél hennar</string>
+    <string name="cm_source_lens">Símamyndavél %1$d · %2$s · %3$s MP</string>
+    <string name="cm_source_image">Mynd: %1$s</string>
+    <string name="cm_source_video">Myndskeið: %1$s</string>
+    <string name="cm_source_pattern">Prófunarmynstur</string>
+    <string name="cm_source_missing">(vantar)</string>
+    <string name="cm_source_import">Bæta við mynd eða myndskeiði…</string>
+    <string name="cm_swap">Skipta á fremri og aftari</string>
+    <string name="cm_reset">Endurstilla allt</string>
+    <string name="cm_fit">Staðsetning</string>
+    <string name="cm_fit_fill">Fylla (klippa)</string>
+    <string name="cm_fit_fit">Laga að (svartar rendur)</string>
+    <string name="cm_rotation">Snúa mynd</string>
+    <string name="cm_mirror">Spegla frá vinstri til hægri</string>
+    <string name="cm_perm_note">Símamyndavél þarf myndavélarheimild.</string>
+    <string name="cm_grant">Veita</string>
+    <string name="cm_swapped_note">Myndir teknar með annarri símamyndavél eða speglaðri myndavél eru jafn stórar og forskoðunarmyndin.</string>
+    <string name="cm_add_media">Bæta við mynd eða myndskeiði</string>
+    <string name="cm_media_note">Myndir og myndskeið eru afrituð inn í forritið. Myndskeið spilast í lykkju án hljóðs; mynd stendur kyrr.</string>
+    <string name="cm_empty_media">Engar myndir eða myndskeið enn. Bættu einu við og veldu það síðan fyrir myndavél á flipanum Myndavélar.</string>
+    <string name="cm_import_busy">Bæti við…</string>
+    <string name="cm_import_fail">Gat ekki bætt skránni við: %1$s</string>
+    <string name="cm_kind_image">Mynd</string>
+    <string name="cm_kind_video">Myndskeið</string>
+    <string name="cm_used_by">Notuð af myndavél %1$s</string>
+    <string name="cm_delete">Eyða</string>
+    <string name="cm_clear">Hreinsa</string>
+</resources>

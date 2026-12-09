@@ -1,0 +1,91 @@
+Верхние папки дерева прошивки — ветвь гостя (GUEST_PATH_TOPDIRS=1): пути ещё не существующих файлов в /cust, /preload… идут в дерево.
+
+Симптом. Создать, переименовать или открыть ещё не существующий файл под /cust,
+/preload, /carrier, /hw_product, /persist, /mi_ext… (init.rc `mkdir /cust/x`, служба,
+пишущая /cust/log, точка монтирования) уходило в файловую систему ТЕЛЕФОНА
+(EACCES / EROFS / ENOENT), хотя раздел импортирован и его папка в дереве есть.
+
+Причина. path() берёт путь под корнем дерева, если он там есть, а несуществующий —
+только под ветвями из таблицы guest_write_roots (/data, /system, /vendor…). Всё
+остальное шло к хозяину.
+
+Решение. Если таблица промолчала, под корнем смотрится первая составляющая пути:
+есть такая папка — путь гостевой. Список разделов читается из дерева, вести его не
+надо. Не берутся proc, dev, sys (/dev/socket и /sys/fs/selinux идут через таблицу,
+как прежде), «.», «..» и составляющая длиннее 128 байт — те же правила, что у прежней
+правки двоичного файла (tools/patch_qemu_guest_roots.py). Включается только
+переменной GUEST_PATH_TOPDIRS=1; приложение ставит её там, где раньше стояла та сборка
+(универсальный движок, любой выпуск). Без переменной путь идёт как прежде.
+
+--- a/util/path.c
++++ b/util/path.c
+@@ -174,6 +174,60 @@
+     return true;
+ }
+ 
++/*
++ * GUEST_PATH_TOPDIRS=1 (patch 0109): ANY top-level directory of the tree is guest-rooted.
++ *
++ * Symptom. Creating, renaming or opening a file that does not exist yet below /cust,
++ * /preload, /carrier, /hw_product, /persist, /mi_ext ... (an init.rc "mkdir /cust/x", a
++ * service writing /cust/log, a mount point) went to the PHONE's file system (EACCES /
++ * EROFS / ENOENT) although the partition is imported and its directory is in the tree:
++ * the table guest_write_roots above names only the known branches.
++ *
++ * What. When the table gives up, the first component C of the path is looked at: if
++ * <root>/C exists, the path is guest-rooted exactly as if C were in the table. The
++ * list of partitions is read from the tree at run time. proc, dev and sys (the kernel's
++ * own trees: /dev/socket and /sys/fs/selinux still go through the table), ".", ".." and
++ * a component longer than 128 bytes never qualify. It is on for the universal engine
++ * (the app sets the variable), where it was a patch of the former translator build.
++ */
++static bool top_dirs_rooted(void)
++{
++    static int v = -1;
++
++    if (v < 0) {
++        const char *e = getenv("GUEST_PATH_TOPDIRS");
++        v = e && *e && *e != '0';
++    }
++    return v;
++}
++
++static bool top_dir_in_tree(const char *name)
++{
++    const char *c, *e;
++    size_t n;
++    char *probe;
++    bool ret;
++
++    if (!top_dirs_rooted() || name[0] != '/') {
++        return false;
++    }
++    c = name + 1;
++    e = strchr(c, '/');
++    n = e ? (size_t)(e - c) : strlen(c);
++    if (n == 0 || n > 128) {
++        return false;
++    }
++    if ((n == 1 && c[0] == '.') || (n == 2 && c[0] == '.' && c[1] == '.') ||
++        (n == 4 && !strncmp(c, "proc", 4)) || (n == 3 && !strncmp(c, "dev", 3)) ||
++        (n == 3 && !strncmp(c, "sys", 3))) {
++        return false;
++    }
++    probe = g_strdup_printf("%s/%.*s", base, (int)n, c);
++    ret = access(probe, F_OK) == 0;
++    g_free(probe);
++    return ret;
++}
++
+ static bool under_guest_write_root(const char *name)
+ {
+     int i;
+@@ -190,7 +244,7 @@
+             return true;
+         }
+     }
+-    return false;
++    return top_dir_in_tree(name);
+ }
+ 
+ /*

@@ -16,7 +16,7 @@
     <string name="fb_hidden">Gizlin</string>
     <string name="fb_selected">%1$d saýlandy</string>
     <string name="fb_clear">Arassala</string>
-    <string name="fb_import">Import</string>
+    <string name="fb_import">Import et</string>
     <string name="fb_empty">Bu ýerde hiç zat ýok</string>
     <string name="fb_unreadable">Bu bukjany okap bolmaýar. Android käbir bukjalary (meselem, başga programmalaryň maglumatlaryny) ähli programmalar üçin ýapyk saklaýar.</string>
     <string name="fb_access_title">Faýllara girmäge rugsat ber</string>

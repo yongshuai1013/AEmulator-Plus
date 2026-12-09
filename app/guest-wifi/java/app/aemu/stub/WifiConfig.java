@@ -54,7 +54,7 @@ final class WifiConfig {
     /** The band as the guest can show it: 6 GHz from Android 12 (API 31) on; "24", "5", "dual" (2.4 + 5) or "6". */
     static String bandOf(String b) {
         if ("5".equals(b) || "dual".equals(b)) return b;
-        if ("6".equals(b)) return android.os.Build.VERSION.SDK_INT >= 31 ? "6" : "5";
+        if ("6".equals(b)) return Refl.SDK >= 31 ? "6" : "5";
         return "24";
     }
 
@@ -92,7 +92,7 @@ final class WifiConfig {
 
     /** WifiInfo / ScanResult standard code (Android 11+): 4 = 11n, 5 = 11ac, 6 = 11ax, 8 = 11be (Android 13+); "auto" follows the band. */
     static int standardCode(String standard, String band) {
-        if ("be".equals(standard)) return android.os.Build.VERSION.SDK_INT >= 33 ? 8 : 6;
+        if ("be".equals(standard)) return Refl.SDK >= 33 ? 8 : 6;
         if ("ax".equals(standard)) return 6;
         if ("ac".equals(standard)) return 5;
         if ("n".equals(standard)) return 4;

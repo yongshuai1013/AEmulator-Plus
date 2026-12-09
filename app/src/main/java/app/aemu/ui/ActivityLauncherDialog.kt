@@ -142,6 +142,7 @@ internal fun ActivityLauncherDialog(vm: GuestVm, onDismiss: () -> Unit) {
     fun back() { if (selected != null) { selected = null; query = "" } else onDismiss() }
 
     Dialog(onDismissRequest = ::back, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+        VmDialogWindowConfig()
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
             Column(Modifier.fillMaxSize().safeDrawingPadding()) {
                 Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {

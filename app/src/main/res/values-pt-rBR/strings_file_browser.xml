@@ -30,4 +30,11 @@
     <string name="imp_archive_alone">Um backup de VM (.aessvm) deve ser importado sozinho, não junto com outros arquivos.</string>
     <string name="imp_joining">Juntando %2$d partes de %1$s…</string>
     <string name="imp_split_missing">A parte %2$s do arquivo dividido %1$s está faltando. Selecione todas as partes ou deixe-as em uma única pasta.</string>
+    <string name="fb_search_truncated">Mostrando as primeiras %1$d correspondências. Digite mais do nome para refinar a busca.</string>
+    <string name="fb_title_save">Salvar em uma pasta</string>
+    <string name="fb_file_name">Nome do arquivo</string>
+    <string name="fb_replace_title">Substituir arquivo?</string>
+    <string name="fb_replace_text">%1$s já existe nesta pasta. Substituir?</string>
+    <string name="fb_replace">Substituir</string>
+    <string name="fb_not_writable">Não é possível gravar nesta pasta. Escolha outra.</string>
 </resources>

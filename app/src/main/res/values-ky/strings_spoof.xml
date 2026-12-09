@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">Демейки</string>
+    <string name="vs_battery_spoof">Батарея</string>
+    <string name="vs_battery_spoof_sub">Конокко анын батарея уячасы тууралуу эмне айтылат. Деңгээл жана кубатталуу абалы мурдагыдай телефонго ылайык болот. Бош = демейки. VMди толугу менен кайра иштеткенден кийин күчүнө кирет.</string>
+    <string name="vs_battery_tech">Технология</string>
+    <string name="vs_battery_capacity">Сыйымдуулук</string>
+    <string name="vs_battery_voltage">Чыңалуу</string>
+    <string name="vs_battery_temp">Температура</string>
+    <string name="vs_battery_cycles">Кубаттоо циклдери</string>
+    <string name="vs_battery_spoof_note">Сыйымдуулук батареянын sysfs файлдарына жазылат (charge_full_design жана ушул сыяктуулар). Анын ордуна framework кубат профилин окуган колдонмолор прошивканын өзүнүн санын көрсөтө берет.</string>
+    <string name="vs_screen_size">Экрандын өлчөмү (диагональ)</string>
+    <string name="vs_screen_size_sub">Экран билдирген дюймдагы пиксель санын чечилиштен коёт. Чечилишти же «Тыгыздык» жөндөөсүн өзгөртпөйт. Кыймылдаткычтын кайра курулган дисплей китепканасы керек. VMди толугу менен кайра иштеткенден кийин күчүнө кирет.</string>
+    <string name="vs_hdr">HDR колдоосу</string>
+    <string name="vs_hdr_none">Жок</string>
+    <string name="vs_hdr_sub">Дисплей жарыялаган HDR түрлөрү. Жарыялоо гана: тон картасы жасалбайт. Кыймылдаткычтын кайра курулган дисплей китепканасы керек.</string>
+    <string name="vs_hdr_old">HDR Android 7.0дөн баштап билдирилет.</string>
+    <string name="vs_spoof_treble">Project Treble\'ди жасалмалоо</string>
+    <string name="vs_spoof_treble_sub">Колдонмолор VNDK версиясы бар Treble түзмөгүн көрүшөт. Жүктөлгөндөн кийин колдонулат; чындыгында эч нерсе vendor бөлүгүнө бөлүнбөйт.</string>
+    <string name="vs_spoof_sar">system-as-root\'ту жасалмалоо</string>
+    <string name="vs_spoof_sar_sub">Колдонмолор system-as-root түзүлүшүн көрүшөт. Эч нерсе кайра бириктирилбейт.</string>
+</resources>

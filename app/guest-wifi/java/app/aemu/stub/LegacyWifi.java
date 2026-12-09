@@ -115,7 +115,7 @@ final class LegacyWifi {
         }
         send(am, ns, true);
 
-        if (Build.VERSION.SDK_INT < 14 && connected) {
+        if (Refl.SDK < 14 && connected) {
             Intent rs = new Intent(RSSI_CHANGED);
             rs.addFlags(FLAG_REGISTERED_ONLY);
             rs.putExtra("newRssi", svc.rssi());

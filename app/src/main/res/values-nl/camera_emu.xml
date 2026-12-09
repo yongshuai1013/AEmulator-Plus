@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_camera_manager">Camerabeheer</string>
+    <string name="cm_title">Camerabeheer</string>
+    <string name="cm_tab_cameras">Camera\'s</string>
+    <string name="cm_tab_media">Media</string>
+    <string name="cm_tab_log">Logboek</string>
+    <string name="cm_close">Sluiten</string>
+    <string name="cm_note">Kies wat elke camera van de gast toont. De camera blijft precies dezelfde specificaties melden (foto- en voorbeeldformaten, framerates, zoom, oriëntatie); alleen het beeld komt van elders, geschaald naar het formaat dat de gast vraagt. Wijzigingen gelden meteen, ook terwijl een camera-app open is.</string>
+    <string name="cm_no_cameras">Deze gast heeft nog geen camera om te beheren. Start hem met de camera-instelling aan en een camera op de telefoon.</string>
+    <string name="cm_camera_title">Camera %1$d · %2$s</string>
+    <string name="cm_rear">Achter</string>
+    <string name="cm_front">Voor</string>
+    <string name="cm_reports">Meldt: foto\'s %1$s, voorbeeld %2$s, %3$d fps, sensor gedraaid %4$d°</string>
+    <string name="cm_streaming">Nu in gebruik door de gast</string>
+    <string name="cm_source">Beeld van</string>
+    <string name="cm_source_own">Eigen telefooncamera</string>
+    <string name="cm_source_lens">Telefooncamera %1$d · %2$s · %3$s MP</string>
+    <string name="cm_source_image">Afbeelding: %1$s</string>
+    <string name="cm_source_video">Video: %1$s</string>
+    <string name="cm_source_pattern">Testbeeld</string>
+    <string name="cm_source_missing">(ontbreekt)</string>
+    <string name="cm_source_import">Afbeelding of video toevoegen…</string>
+    <string name="cm_swap">Voor en achter wisselen</string>
+    <string name="cm_reset">Alles herstellen</string>
+    <string name="cm_fit">Plaatsing</string>
+    <string name="cm_fit_fill">Vullen (bijsnijden)</string>
+    <string name="cm_fit_fit">Passend (zwarte balken)</string>
+    <string name="cm_rotation">Beeld draaien</string>
+    <string name="cm_mirror">Links-rechts spiegelen</string>
+    <string name="cm_perm_note">Een telefooncamera heeft de cameratoestemming nodig.</string>
+    <string name="cm_grant">Toestaan</string>
+    <string name="cm_swapped_note">Foto\'s van een andere telefooncamera of een gespiegelde hebben het formaat van het voorbeeldbeeld.</string>
+    <string name="cm_add_media">Afbeelding of video toevoegen</string>
+    <string name="cm_media_note">Afbeeldingen en video\'s worden naar de app gekopieerd. Een video speelt in een lus zonder geluid; een afbeelding blijft stilstaan.</string>
+    <string name="cm_empty_media">Nog geen afbeeldingen of video\'s. Voeg er een toe en kies die dan voor een camera op het tabblad Camera\'s.</string>
+    <string name="cm_import_busy">Toevoegen…</string>
+    <string name="cm_import_fail">Kan het bestand niet toevoegen: %1$s</string>
+    <string name="cm_kind_image">Afbeelding</string>
+    <string name="cm_kind_video">Video</string>
+    <string name="cm_used_by">Gebruikt door camera %1$s</string>
+    <string name="cm_delete">Verwijderen</string>
+    <string name="cm_clear">Wissen</string>
+</resources>

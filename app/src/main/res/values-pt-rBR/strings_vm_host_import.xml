@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vmf_import_host">Importar arquivos do dispositivo</string>
+    <string name="vmf_importing">Importando arquivos…</string>
+    <string name="vmf_import_destination">Os arquivos são copiados para a VM em /data/local/tmp. Pare todas as VMs em execução primeiro.</string>
+    <string name="vmf_import_done">%1$d arquivos importados.</string>
+</resources>

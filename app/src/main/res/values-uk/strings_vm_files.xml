@@ -31,4 +31,13 @@
     <string name="vmf_bad_name">Ця назва недопустима.</string>
     <string name="vmf_exists">Елемент із такою назвою вже існує.</string>
     <string name="vmf_no_space">Недостатньо вільного місця.</string>
+    <string name="vmf_add_from_device">Додати файл із пристрою</string>
+    <string name="vmf_replace_from_device">Замінити з пристрою</string>
+    <string name="vmf_replace_confirm_title">Замінити файл?</string>
+    <string name="vmf_replace_confirm">Замінити «%1$s» у VM на «%2$s» з пристрою? Старий вміст буде втрачено.</string>
+    <string name="vmf_working_add">Додавання…</string>
+    <string name="vmf_working_replace">Заміна…</string>
+    <string name="vmf_result_added">Додано: %1$d. Зайнята назва отримала номер.</string>
+    <string name="vmf_result_replaced">«%1$s» замінено.</string>
+    <string name="vmf_replace_not_file">Замінити можна лише звичайний файл.</string>
 </resources>

@@ -309,7 +309,7 @@ internal object VmFileOps {
     }
 
     /**
-     * Adds the picked host files to [destDir] (a folder of this VM) as new files, mode 0644. A name that is taken gets
+     * Adds the picked host files (and folders, with their content) to [destDir] (a folder of this VM) as new files, mode 0644. A name that is taken gets
      * "name (2).ext": nothing existing is overwritten here (see [replaceFromHost]). A failure removes what this call made.
      */
     fun addFromHost(ctx: Context, id: String, uris: List<Uri>, destDir: File, progress: (String) -> Unit): Int = exclusive(ctx) {
@@ -325,6 +325,11 @@ internal object VmFileOps {
                 if (!validName(name)) localizedError("That name is not allowed", R.string.vmf_bad_name)
                 progress(name)
                 val dest = uniqueIn(destDir, name)
+                if (VmHostFileImport.isFolder(uri)) {
+                    VmHostFileImport.importFolder(File(uri.path!!), dest, progress)
+                    created += dest
+                    continue
+                }
                 val temp = Files.createTempFile(destDir.toPath(), ".aemu-add-", ".tmp")
                 try {
                     copyFromHost(ctx, uri, temp)
@@ -336,7 +341,7 @@ internal object VmFileOps {
             refreshSize(ctx, id, paths)
             created.size
         } catch (t: Throwable) {
-            created.asReversed().forEach { runCatching { Files.deleteIfExists(it.toPath()) } }
+            created.asReversed().forEach { runCatching { VmHostFileImport.deleteTree(it) } }
             throw t
         }
     }

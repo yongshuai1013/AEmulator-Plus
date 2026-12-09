@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_camera_manager">Gestionnaire de caméras</string>
+    <string name="cm_title">Gestionnaire de caméras</string>
+    <string name="cm_tab_cameras">Caméras</string>
+    <string name="cm_tab_media">Médias</string>
+    <string name="cm_tab_log">Journal</string>
+    <string name="cm_close">Fermer</string>
+    <string name="cm_note">Choisissez ce que montre chaque caméra de l\'invité. La caméra continue de déclarer exactement les mêmes caractéristiques (tailles de photo et d\'aperçu, fréquences d\'images, zoom, orientation) ; seule l\'image vient d\'ailleurs, mise à l\'échelle demandée par l\'invité. Les changements s\'appliquent immédiatement, même quand une appli photo est ouverte.</string>
+    <string name="cm_no_cameras">Cet invité n\'a pas encore de caméra à gérer. Démarrez-le avec le réglage caméra activé et une caméra sur le téléphone.</string>
+    <string name="cm_camera_title">Caméra %1$d · %2$s</string>
+    <string name="cm_rear">Arrière</string>
+    <string name="cm_front">Avant</string>
+    <string name="cm_reports">Déclare : photos %1$s, aperçu %2$s, %3$d i/s, capteur tourné de %4$d°</string>
+    <string name="cm_streaming">Utilisée par l\'invité en ce moment</string>
+    <string name="cm_source">Image provenant de</string>
+    <string name="cm_source_own">Sa propre caméra du téléphone</string>
+    <string name="cm_source_lens">Caméra du téléphone %1$d · %2$s · %3$s Mpx</string>
+    <string name="cm_source_image">Image : %1$s</string>
+    <string name="cm_source_video">Vidéo : %1$s</string>
+    <string name="cm_source_pattern">Mire de test</string>
+    <string name="cm_source_missing">(manquant)</string>
+    <string name="cm_source_import">Ajouter une image ou une vidéo…</string>
+    <string name="cm_swap">Inverser avant et arrière</string>
+    <string name="cm_reset">Tout réinitialiser</string>
+    <string name="cm_fit">Placement</string>
+    <string name="cm_fit_fill">Remplir (recadrer)</string>
+    <string name="cm_fit_fit">Ajuster (bandes noires)</string>
+    <string name="cm_rotation">Pivoter l\'image</string>
+    <string name="cm_mirror">Miroir gauche-droite</string>
+    <string name="cm_perm_note">Une caméra du téléphone nécessite l\'autorisation caméra.</string>
+    <string name="cm_grant">Accorder</string>
+    <string name="cm_swapped_note">Les photos prises depuis une autre caméra du téléphone ou une caméra en miroir ont la taille de l\'image d\'aperçu.</string>
+    <string name="cm_add_media">Ajouter une image ou une vidéo</string>
+    <string name="cm_media_note">Les images et vidéos sont copiées dans l\'appli. Une vidéo est lue en boucle sans son ; une image reste fixe.</string>
+    <string name="cm_empty_media">Aucune image ni vidéo pour l\'instant. Ajoutez-en une, puis choisissez-la pour une caméra dans l\'onglet Caméras.</string>
+    <string name="cm_import_busy">Ajout…</string>
+    <string name="cm_import_fail">Impossible d\'ajouter le fichier : %1$s</string>
+    <string name="cm_kind_image">Image</string>
+    <string name="cm_kind_video">Vidéo</string>
+    <string name="cm_used_by">Utilisé par la caméra %1$s</string>
+    <string name="cm_delete">Supprimer</string>
+    <string name="cm_clear">Effacer</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_skin">画面スキン</string>
+    <string name="vs_skin_default">デフォルトのスキン: %1$s</string>
+    <string name="vs_skin_size">デフォルトのゲスト画面: %1$d×%2$d</string>
+    <string name="vs_resolution_skin_size">スキンの解像度（%1$d×%2$d）</string>
+    <string name="vs_resolution_skin_none">スキンの解像度（このスキンには指定なし）</string>
+    <string name="th_vm_title">このマシンのスキン</string>
+    <string name="th_vm_sub">このマシン専用のデバイススキンを選ぶか、デフォルトのスキンを使わせます。スキンはゲスト画面を、それが表すスマホやタブレットの解像度に設定します。</string>
+    <string name="th_vm_default">デフォルトのスキン</string>
+    <string name="th_vm_default_sub">現在: %1$s（アプリの設定で選択）</string>
+    <string name="th_default_hint">これはすべてのマシンのデフォルトのスキンです。マシンごとの設定で独自のスキンを使うこともできます。各スキンには、表している実機のゲスト画面サイズが記載されています。</string>
+</resources>

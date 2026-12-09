@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vm_root_method">Metoda root</string>
+    <string name="vm_root_none">Asnjë</string>
+    <string name="vm_root_none_sub">Nuk është zgjedhur asnjë ofrues root.</string>
+    <string name="vm_root_magisk">Magisk</string>
+    <string name="vm_root_supersu">SuperSU</string>
+    <string name="vm_root_chainsdd">ChainsDD Superuser</string>
+    <string name="vm_root_restart">Ruani dhe rinisni plotësisht VM-në për të ndryshuar metodën e saj root.</string>
+    <string name="vm_root_magisk_sub">Përdorni një APK të plotë Magisk ose një fork të pajtueshëm.</string>
+    <string name="vm_root_supersu_sub">Përdorni një ZIP instalimi SuperSU me binarët për këtë mysafir dhe APK-në e menaxherit.</string>
+    <string name="vm_root_chainsdd_sub">Përdorni një ZIP instalimi ChainsDD Superuser me binarin su përkatës dhe APK-në e menaxherit.</string>
+    <string name="vm_root_magisk_unavailable">Magisk kërkon një mysafir Android ARM64 në motorin natyral.</string>
+    <string name="vm_root_supersu_unavailable">SuperSU kërkon Android 4.3–4.4 në motorin universal ose Android 5.0–7.1 në motorin natyral.</string>
+    <string name="vm_root_chainsdd_unavailable">ChainsDD Superuser është i disponueshëm për Android 1.5–4.2 në motorin universal me përkthimin të ndezur.</string>
+    <string name="vm_root_legacy_runner">Ky ofrues kërkon një runner të përditësuar (%1$s).</string>
+    <string name="vm_root_legacy_imported_blocked">Paketa u importua. Aktivizimi dhe instalimi i menaxherit kërkojnë një runner të përditësuar (%1$s).</string>
+    <string name="vm_root_legacy_pending">Paketa u importua. Ruani këtë metodë dhe rinisni plotësisht VM-në për të instaluar menaxherin e saj.</string>
+    <string name="vm_root_legacy_waiting">Po pritet që Android të instalojë menaxherin root.</string>
+    <string name="vm_root_legacy_manager_installed">Menaxheri u instalua në VM. Ekzekutoni su -c id në guaskën e VM-së për të verifikuar root.</string>
+    <string name="vm_root_legacy_setup_failed">Konfigurimi root dështoi: %1$s</string>
+    <string name="vm_root_pick_apk">Zgjidh APK root</string>
+    <string name="vm_root_replace_apk">Zëvendëso APK root</string>
+    <string name="vm_root_pick_zip">Zgjidh ZIP instalimi</string>
+    <string name="vm_root_replace_zip">Zëvendëso ZIP instalimi</string>
+    <string name="vm_root_remove_package">Hiq paketën root</string>
+    <string name="vm_root_importing">Po importohet paketa root… Ndaloni fillimisht të gjitha VM-të.</string>
+    <string name="vm_root_imported">Paketa root është gati. Ruani këtë metodë, pastaj nisni VM-në.</string>
+    <string name="vm_root_shell_hint">Shkruani një komandë për t’u ekzekutuar në VM.</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">Implicit</string>
+    <string name="vs_battery_spoof">Baterie</string>
+    <string name="vs_battery_spoof_sub">Ce i se spune invitatului despre celula bateriei sale. Nivelul și starea de încărcare continuă să urmeze telefonul. Gol = implicit. Se aplică după o repornire completă a VM-ului.</string>
+    <string name="vs_battery_tech">Tehnologie</string>
+    <string name="vs_battery_capacity">Capacitate</string>
+    <string name="vs_battery_voltage">Tensiune</string>
+    <string name="vs_battery_temp">Temperatură</string>
+    <string name="vs_battery_cycles">Cicluri de încărcare</string>
+    <string name="vs_battery_spoof_note">Capacitatea ajunge în fișierele sysfs ale bateriei (charge_full_design și altele). Aplicațiile care citesc în schimb profilul de energie al framework-ului vor afișa în continuare cifra proprie a firmware-ului.</string>
+    <string name="vs_screen_size">Dimensiune ecran (diagonală)</string>
+    <string name="vs_screen_size_sub">Setează pixelii pe inch raportați de afișaj, pornind de la rezoluție. Nu modifică rezoluția sau setarea Densitate. Necesită biblioteca de afișare reconstruită a motorului. Se aplică după o repornire completă a VM-ului.</string>
+    <string name="vs_hdr">Suport HDR</string>
+    <string name="vs_hdr_none">Niciunul</string>
+    <string name="vs_hdr_sub">Tipurile HDR pe care afișajul pretinde că le susține. Doar declarația: nu se face tone mapping. Necesită biblioteca de afișare reconstruită a motorului.</string>
+    <string name="vs_hdr_old">HDR este raportat începând cu Android 7.0.</string>
+    <string name="vs_spoof_treble">Simulează Project Treble</string>
+    <string name="vs_spoof_treble_sub">Aplicațiile văd un dispozitiv Treble cu o versiune VNDK. Se aplică după pornire; nimic nu este de fapt separat într-o partiție vendor.</string>
+    <string name="vs_spoof_sar">Simulează system-as-root</string>
+    <string name="vs_spoof_sar_sub">Aplicațiile văd o structură system-as-root. Nimic nu este remontat.</string>
+</resources>

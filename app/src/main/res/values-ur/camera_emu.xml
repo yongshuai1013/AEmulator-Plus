@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_camera_manager">کیمرا مینیجر</string>
+    <string name="cm_title">کیمرا مینیجر</string>
+    <string name="cm_tab_cameras">کیمرے</string>
+    <string name="cm_tab_media">میڈیا</string>
+    <string name="cm_tab_log">لاگ</string>
+    <string name="cm_close">بند کریں</string>
+    <string name="cm_note">منتخب کریں کہ مہمان سسٹم کا ہر کیمرا کیا دکھائے۔ کیمرا بالکل وہی خصوصیات بتاتا رہتا ہے (تصویر اور پیش منظر کے سائز، فریم ریٹ، زوم، رخ)؛ صرف تصویر کہیں اور سے آتی ہے اور مہمان کے مانگے ہوئے سائز میں ڈھال دی جاتی ہے۔ تبدیلیاں فوراً لاگو ہوتی ہیں، کیمرا ایپ کھلی ہونے پر بھی۔</string>
+    <string name="cm_no_cameras">اس مہمان سسٹم کے پاس ابھی کوئی قابلِ انتظام کیمرا نہیں۔ کیمرا ترتیب آن کر کے اسے شروع کریں اور فون میں کیمرا ہونا چاہیے۔</string>
+    <string name="cm_camera_title">کیمرا %1$d · %2$s</string>
+    <string name="cm_rear">پچھلا</string>
+    <string name="cm_front">اگلا</string>
+    <string name="cm_reports">بتاتا ہے: %1$s تصاویر، %2$s پیش منظر، %3$d fps، سینسر %4$d° گھوما ہوا</string>
+    <string name="cm_streaming">اس وقت مہمان سسٹم کے استعمال میں</string>
+    <string name="cm_source">تصویر کا ماخذ</string>
+    <string name="cm_source_own">فون کا اپنا متعلقہ کیمرا</string>
+    <string name="cm_source_lens">فون کیمرا %1$d · %2$s · %3$s MP</string>
+    <string name="cm_source_image">تصویر: %1$s</string>
+    <string name="cm_source_video">ویڈیو: %1$s</string>
+    <string name="cm_source_pattern">آزمائشی نمونہ</string>
+    <string name="cm_source_missing">(غائب)</string>
+    <string name="cm_source_import">تصویر یا ویڈیو شامل کریں…</string>
+    <string name="cm_swap">اگلا اور پچھلا کیمرا آپس میں بدلیں</string>
+    <string name="cm_reset">سب ری سیٹ کریں</string>
+    <string name="cm_fit">جگہ بندی</string>
+    <string name="cm_fit_fill">بھریں (کراپ)</string>
+    <string name="cm_fit_fit">فٹ کریں (کالی پٹیاں)</string>
+    <string name="cm_rotation">تصویر گھمائیں</string>
+    <string name="cm_mirror">دائیں بائیں عکس</string>
+    <string name="cm_perm_note">فون کے کیمرے کے لیے کیمرے کی اجازت درکار ہے۔</string>
+    <string name="cm_grant">اجازت دیں</string>
+    <string name="cm_swapped_note">فون کے کسی دوسرے یا عکس کیے گئے کیمرے سے لی گئی تصاویر کا سائز پیش منظر کی تصویر جتنا ہوتا ہے۔</string>
+    <string name="cm_add_media">تصویر یا ویڈیو شامل کریں</string>
+    <string name="cm_media_note">تصاویر اور ویڈیوز ایپ میں کاپی کی جاتی ہیں۔ ویڈیو بغیر آواز کے بار بار چلتی ہے؛ تصویر ساکن رہتی ہے۔</string>
+    <string name="cm_empty_media">ابھی کوئی تصویر یا ویڈیو نہیں۔ ایک شامل کریں، پھر کیمرے ٹیب پر اسے کسی کیمرے کے لیے منتخب کریں۔</string>
+    <string name="cm_import_busy">شامل کیا جا رہا ہے…</string>
+    <string name="cm_import_fail">فائل شامل نہیں ہو سکی: %1$s</string>
+    <string name="cm_kind_image">تصویر</string>
+    <string name="cm_kind_video">ویڈیو</string>
+    <string name="cm_used_by">کیمرا %1$s استعمال کر رہا ہے</string>
+    <string name="cm_delete">حذف کریں</string>
+    <string name="cm_clear">صاف کریں</string>
+</resources>

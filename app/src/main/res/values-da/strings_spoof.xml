@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">Standard</string>
+    <string name="vs_battery_spoof">Batteri</string>
+    <string name="vs_battery_spoof_sub">Hvad gæsten får at vide om sin battericelle. Niveau og opladningsstatus følger stadig telefonen. Tom = standard. Træder i kraft efter en fuld genstart af VM\'en.</string>
+    <string name="vs_battery_tech">Teknologi</string>
+    <string name="vs_battery_capacity">Kapacitet</string>
+    <string name="vs_battery_voltage">Spænding</string>
+    <string name="vs_battery_temp">Temperatur</string>
+    <string name="vs_battery_cycles">Opladningscyklusser</string>
+    <string name="vs_battery_spoof_note">Kapaciteten skrives til batteriets sysfs-filer (charge_full_design og lignende). Apps, der i stedet læser frameworkets strømprofil, viser stadig firmwarens eget tal.</string>
+    <string name="vs_screen_size">Skærmstørrelse (diagonal)</string>
+    <string name="vs_screen_size_sub">Angiver de pixels pr. tomme, som skærmen rapporterer, ud fra opløsningen. Ændrer ikke opløsningen eller tæthedsindstillingen. Kræver motorens genopbyggede skærmbibliotek. Træder i kraft efter en fuld genstart af VM\'en.</string>
+    <string name="vs_hdr">HDR-understøttelse</string>
+    <string name="vs_hdr_none">Ingen</string>
+    <string name="vs_hdr_sub">De HDR-typer, skærmen påstår at understøtte. Kun påstanden: intet tonemappes. Kræver motorens genopbyggede skærmbibliotek.</string>
+    <string name="vs_hdr_old">HDR rapporteres fra Android 7.0.</string>
+    <string name="vs_spoof_treble">Forfalsk Project Treble</string>
+    <string name="vs_spoof_treble_sub">Apps ser en Treble-enhed med en VNDK-version. Anvendes efter opstart; intet opdeles reelt i en vendor-partition.</string>
+    <string name="vs_spoof_sar">Forfalsk system-as-root</string>
+    <string name="vs_spoof_sar_sub">Apps ser et system-as-root-layout. Intet monteres igen.</string>
+</resources>

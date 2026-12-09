@@ -1,0 +1,7 @@
+19 <- android-4.4.4_r2
+21 <- android-5.1.1_r38
+24 <- android-7.1.2_r39
+26 <- android-8.1.0_r81
+29 <- android-10.0.0_r47
+31 <- android-12.1.0_r27
+33 <- android-13.0.0_r83

@@ -79,9 +79,10 @@ class GuestArchTest {
     }
 
     @Test fun translators() {
-        assertEquals("libqemu_kk.so", GuestArch.ARM.translator(Engine.KK))
-        assertEquals("libqemu_kk_xperiaplay.so", GuestArch.ARM.translator(Engine.KK, true))
-        assertEquals("libqemu_kk_i386.so", GuestArch.X86.translator(Engine.KK))
+        assertEquals("libqemu_aemuplus_arm.so", GuestArch.ARM.translator(Engine.KK))
+        assertEquals("libqemu_aemuplus_arm.so", GuestArch.ARM.translator(Engine.KK, true))
+        assertEquals("libqemu_aemuplus_arm.so", GuestArch.ARM.translator(Engine.GB))
+        assertEquals("libqemu_aemuplus_x86.so", GuestArch.X86.translator(Engine.KK))
     }
 
     /** the translators the native engine's runner is given (AEMU64_QEMU / AEMU64_QEMU64), in analogy to libqemu_arm.so */

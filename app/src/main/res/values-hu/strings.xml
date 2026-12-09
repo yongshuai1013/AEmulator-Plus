@@ -143,7 +143,7 @@
     <string name="vs_strace">Szolgáltatások rendszerhívásainak nyomon követése</string>
     <string name="vs_strace_sub">Szolgáltatásnevek vesszővel elválasztva, pl. mediaserver,zygote. Lelassítja ezeket a szolgáltatásokat, és a nyomot a naplóikba írja. A következő indításkor lép érvénybe.</string>
     <string name="vs_wifi">Wi-Fi hálózat</string>
-    <string name="vs_wifi_sub">A gazdagép internetét csatlakoztatott Wi-Fi hálózatként mutatja a VM-nek Ethernet helyett. Android 2.3, 4.0–17 (8–17: kísérleti). A következő indításkor lép érvénybe.</string>
+    <string name="vs_wifi_sub">A gazdagép internetét csatlakoztatott Wi-Fi hálózatként mutatja a VM-nek Ethernet helyett. Android 1.0–17 (8–17: kísérleti). A következő indításkor lép érvénybe.</string>
     <string name="vs_wifi_ssid">Hálózat neve (SSID)</string>
     <string name="vs_wifi_ssid_sub">Legfeljebb 32 bájt</string>
     <string name="vs_wifi_ssid_error">A hálózat neve nem lehet üres</string>
@@ -563,7 +563,7 @@
     <string name="vs_soc">A vendégnek jelentett lapka (SoC)</string>
     <string name="vs_soc_sub">A /proc/cpuinfo és a /sys/devices/soc0 fájlba, valamint a ro.board.platform (mindegyik Android-verzió) és a ro.soc.model / ro.soc.manufacturer (Android 12+) attribútumba íródik. A magok száma és a CPU-frekvenciák ehhez igazodnak. A virtuális gép teljes újraindítása után lép életbe.</string>
     <string name="vs_soc_default">Alapértelmezett (%1$s)</string>
-    <string name="vs_soc_host">Ezen eszköz (ez a telefon)</string>
+    <string name="vs_soc_host">Alapértelmezett</string>
     <string name="vs_soc_custom">Egyéni</string>
     <string name="vs_soc_preset">Kész készlet</string>
     <string name="vs_soc_preset_title">Válassz lapkát</string>
@@ -623,7 +623,7 @@
     <string name="sk_dpi_auto">Üres = automatikus (ehez a mérethez %1$d dpi).</string>
     <string name="sk_cutout">Kamera-kivágás</string>
     <string name="sk_cutout_none">Nincs</string>
-    <string name="sk_cutout_notch">Notch (iPhone X)</string>
+    <string name="sk_cutout_notch">Képernyőbevágás (iPhone X)</string>
     <string name="sk_cutout_punch_center">Lyuk középen (Galaxy S20)</string>
     <string name="sk_cutout_punch_left">Lyuk balra (Galaxy S10)</string>
     <string name="sk_cutout_drop">Csepp notch</string>
@@ -659,51 +659,51 @@
 
     <string name="setting_btn_browse">Tallózás…</string>
 
-    <string name="setting_btn_reset">Alaphelyzetbe állítás…</string>
+    <string name="setting_btn_reset">Visszaállítás…</string>
 
-    <string name="vm_export_sub">Mentheted ezt a VM-et ‎.aessvm‎ fájlként, amelyet biztonsági mentésként megőrizhet vagy átvihet más eszközre. Te döntöd el, hogy a rendszer, a VM beállításai és a felhasználói adatok is belekerüljenek-e.</string>
+    <string name="vm_export_sub">Mentsd el ezt a virtuális gépet .aessvm fájlként, amelyet biztonsági másolatként tarthatsz meg, vagy áthelyezhetsz másik eszközre. Te döntöd el, hogy a rendszer, a virtuális gép beállításai és a felhasználói adatok szerepeljenek-e benne.</string>
 
-    <string name="vm_import_settings_sub">Töltsd be a VM beállításait egy ‎.aessvm‎ fájlból ebbe a VM-be. A VM firmware-je és adatai nem változnak.</string>
+    <string name="vm_import_settings_sub">Töltsd be a virtuális gép beállításait egy .aessvm fájlból ebbe a virtuális gépbe. Ennek a virtuális gépnek a firmware-e és adatai nem változnak.</string>
 
-    <string name="vmf_browse_sub">Nézd át ennek a VM-nek a fájljait. Másold át az eszközödre, adj hozzá fájlokat az eszközről, és létrehozz, nevezz át vagy törölj fájlokat és mappákat.</string>
+    <string name="vmf_browse_sub">Böngészd a virtuális gépen belüli fájlokat. Másold őket az eszközödre, adj hozzá fájlokat az eszközről, és hozz létre, nevezz át vagy törölj fájlokat és mappákat.</string>
 
-    <string name="vm_reset_sub">Véglegesen törli a vendég appokat, fiókokat, beállításokat és belső adatokat (‎/data‎ és ‎/cache‎). A firmware, a VM beállításai és a megosztott SD-kártyamappa megmarad. Előbb kapcsold ki a VM-et.</string>
+    <string name="vm_reset_sub">Véglegesen törli a vendég alkalmazásait, fiókjait, beállításait és belső adatait (/data és /cache). A firmware, a virtuális gép beállításai és a megosztott SD-kártya mappa megmarad. Először állítsd le a virtuális gépet.</string>
 
     <string name="vmf_import_host">Fájlok importálása az eszközről</string>
 
     <string name="vmf_importing">Fájlok importálása…</string>
 
-    <string name="vmf_import_destination">A fájlok a VM ‎/data/local/tmp‎ helyére másolódnak. Előbb állítsd le az összes futó VM-et.</string>
+    <string name="vmf_import_destination">A fájlok a virtuális gépbe másolódnak a /data/local/tmp helyre. Először állítsd le az összes futó virtuális gépet.</string>
 
     <string name="vmf_import_done">%1$d fájl importálva.</string>
 
-    <string name="vs_skin">Képernyő‑kinézet</string>
+    <string name="vs_skin">Képernyő skinje</string>
 
-    <string name="vs_skin_default">Alapértelmezett kinézet: %1$s</string>
+    <string name="vs_skin_default">Alapértelmezett skin: %1$s</string>
 
     <string name="vs_skin_size">Alapértelmezett vendégképernyő: %1$d×%2$d</string>
 
-    <string name="vs_resolution_skin_size">A kinézet felbontása (%1$d×%2$d)</string>
+    <string name="vs_resolution_skin_size">A skin felbontása (%1$d×%2$d)</string>
 
-    <string name="vs_resolution_skin_none">A kinézet felbontása (ez a kinézet nem ad meg egyet sem)</string>
+    <string name="vs_resolution_skin_none">A skin felbontása (ez a skin nem ad meg ilyet)</string>
 
-    <string name="th_vm_title">Kinézet ehhez a VM-hez</string>
+    <string name="th_vm_title">Skin ehhez a géphez</string>
 
-    <string name="th_vm_sub">Válassz eszközknézetet csak ehhez a VM-hez, vagy hagyd meg az alapértelmezettet. A kinézet a vendégképernyőt az általa megjelenített telefon vagy táblagép felbontására állítja.</string>
+    <string name="th_vm_sub">Válassz eszközskint csak ehhez a géphez, vagy hagyd, hogy az alapértelmezett skint viselje. A skin a vendégképernyőt az általa ábrázolt telefon vagy táblagép felbontására állítja.</string>
 
-    <string name="th_vm_default">Alapértelmezett kinézet</string>
+    <string name="th_vm_default">Alapértelmezett skin</string>
 
-    <string name="th_vm_default_sub">Most: %1$s (az alkalmazás beállításaiban választva)</string>
+    <string name="th_vm_default_sub">Jelenleg: %1$s (az alkalmazásbeállításokban kiválasztva)</string>
 
-    <string name="th_default_hint">Ez minden VM alapértelmezett kinézete; egy VM a saját beállításaiban saját kinézetet viselhet. Minden kinézet megadja az általa megjelenített valódi eszköz vendégképernyő‑méretét.</string>
+    <string name="th_default_hint">Ez minden gép alapértelmezett skinje; egy gép a saját beállításaiban viselhet saját skint. Minden skin megadja az általa ábrázolt valódi eszköz vendégképernyő-méretét.</string>
 
     <string name="vi_mouse">Egér</string>
 
-    <string name="vi_mouse_sub">Az emulált touchpad helyettesíti az érintőképernyőt: a képernyő egérpad lesz. A következő teljes indításkor lép életbe.</string>
+    <string name="vi_mouse_sub">Egy emulált érintőpad váltja fel az érintőképernyőt: a képernyő egérpaddá válik. A következő teljes indításkor lép érvénybe.</string>
 
-    <string name="vi_keyboard_sub">Emulált hardveres billentyűzet és egy billentyűzetgomb (vagy a kinézet által rajzolt billentyűk). Az érintés és az egér marad. A következő teljes indításkor lép életbe.</string>
+    <string name="vi_keyboard_sub">Emulált hardveres billentyűzet és billentyűzetgomb (vagy a skin által rajzolt gombok). Az érintés és az egér változatlan marad. A következő teljes indításkor lép érvénybe.</string>
 
-    <string name="sk_key_mode">Képernyőmód váltása</string>
+    <string name="sk_key_mode">Megjelenítési mód váltása</string>
 
     <string name="sk_key_mode_short">Mód</string>
 
@@ -715,21 +715,21 @@
 
     <string name="sk_key_spen_button_short">Tollgomb</string>
 
-    <string name="sk_keys_keyboard">Billentyűzet billentyűi</string>
+    <string name="sk_keys_keyboard">Billentyűzetgombok</string>
 
-    <string name="sk_keys_keypad">Számbillentyűk</string>
+    <string name="sk_keys_keypad">Számbillentyűzet-gombok</string>
 
-    <string name="sk_keys_gamepad">Gamepad-gombok (Xperia Play)</string>
+    <string name="sk_keys_gamepad">Játékvezérlő-gombok (Xperia Play)</string>
 
     <string name="sk_keys_back">Vissza</string>
 
     <string name="sk_mode_n">Mód %1$d</string>
 
-    <string name="sk_mode_add">Második képernyőmód hozzáadása</string>
+    <string name="sk_mode_add">Második megjelenítési mód hozzáadása</string>
 
-    <string name="sk_mode_remove">Második képernyőmód eltávolítása</string>
+    <string name="sk_mode_remove">Második megjelenítési mód eltávolítása</string>
 
-    <string name="sk_pad_sub">Válassz egy gombot, majd húzd rá a sárga keretet a képen. Addig működik, amíg az a beviteli mód be van kapcsolva a gép beállításaiban; lebegő ablaka nem nyílik meg.</string>
+    <string name="sk_pad_sub">Válassz egy gombot, majd húzd rá a sárga dobozt a képen. Akkor működik, ha az adott beviteli mód be van kapcsolva a gép beállításaiban; az ablaka nem nyílik meg.</string>
 
     <string name="sk_help">Segítség</string>
 
@@ -741,9 +741,9 @@
 
     <string name="sk_help_page">%1$d / %2$d</string>
 
-    <string name="sk_help_1_t">1. Tedd hozzá a telefon képét</string>
+    <string name="sk_help_1_t">1. Add hozzá a telefon képét</string>
 
-    <string name="sk_help_2_t">2. Illeszd a képernyőt</string>
+    <string name="sk_help_2_t">2. Igazítsd a képernyőt</string>
 
     <string name="sk_help_3_t">3. Felbontás és sűrűség</string>
 
@@ -751,23 +751,23 @@
 
     <string name="sk_help_5_t">5. LED, kivágás és stílus</string>
 
-    <string name="sk_help_6_t">6. Második képernyőmód (nem kötelező)</string>
+    <string name="sk_help_6_t">6. Második megjelenítési mód (opcionális)</string>
 
-    <string name="sk_help_1">Koppints a „Új PNG hozzáadása” (jobbra lent) gombra, és válassz telefonképet. Az átlátszó képernyős PNG a legjobb. Az app maga próbálja megtalálni a képernyőt.</string>
+    <string name="sk_help_1">Koppints az „Új PNG hozzáadása” gombra (jobbra lent), és válassz egy telefonképet. Az átlátszó képernyős PNG működik a legjobban. Az alkalmazás megpróbálja magától megtalálni a képernyőt.</string>
 
-    <string name="sk_help_2">A kék terület mutatja a vendégképernyőt. Húzd el a mozgatáshoz, húzd a sarok fehér pontját az átméretezéshez. A ⋮ menü „Képernyő automatikus keresése” újra próbálkozik.</string>
+    <string name="sk_help_2">A kék terület az, ahol a vendég képernyője megjelenik. Húzd az áthelyezéshez, húzz egy fehér sarokpontot az átméretezéshez. A ⋮ menü „Képernyő automatikus keresése” funkciója újra próbálkozik.</string>
 
-    <string name="sk_help_3">Koppints a „Felbontás kiválasztása” (balra lent) gombra, és állítsd be a képen látható telefon képernyőméretét és dpi-jét. A kék terület megtartja ezt a formát az átméretezéskor. Az automatikus értékhez hagyd üresen a dpi-t.</string>
+    <string name="sk_help_3">Koppints a „Felbontás kiválasztása” gombra (balra lent), hogy beállítsd a képen látható telefon képernyőméretét és dpi-jét. A kék terület átméretezés közben megtartja ezt az alakot. Hagyd üresen a dpi-t az automatikus értékhez.</string>
 
     <string name="fb_title_save">Mentés mappába</string>
 
     <string name="fb_file_name">Fájlnév</string>
 
-    <string name="fb_replace_title">Lecseréli a fájlt?</string>
+    <string name="fb_replace_title">Felülírod a fájlt?</string>
 
-    <string name="fb_replace_text">%1$s már létezik ebben a mappában. Lecseréli?</string>
+    <string name="fb_replace_text">A(z) %1$s már létezik ebben a mappában. Felülírod?</string>
 
-    <string name="fb_replace">Lecserélés</string>
+    <string name="fb_replace">Felülírás</string>
 
     <string name="fb_not_writable">Ebbe a mappába nem lehet írni. Válassz másikat.</string>
 
@@ -775,7 +775,7 @@
 
     <string name="m_install_app">Alkalmazás telepítése a telefonról…</string>
 
-    <string name="m_install_app_sub">Másolja be a rendszerbe egy ezen a telefonon már telepített alkalmazás APK-ját, és telepítse.</string>
+    <string name="m_install_app_sub">Másold át a telefonra már telepített alkalmazás APK-ját a rendszerbe, és telepítsd.</string>
 
     <string name="m_install_app_title">Válassz alkalmazást erről a telefonról</string>
 
@@ -787,15 +787,15 @@
 
     <string name="m_install_app_start">%1$s telepítése…</string>
 
-    <string name="m_install_app_no_apk">Ennek az alkalmazásnak az APK-ja nem olvasható</string>
+    <string name="m_install_app_no_apk">Az alkalmazás APK-ja nem olvasható</string>
 
     <string name="m_install_obb">Játékadatok másolása…</string>
 
-    <string name="m_install_bundle_empty">Ebben a fájlban nincs telepíthető APK</string>
+    <string name="m_install_bundle_empty">Ebben a fájlban nem található telepíthető APK</string>
 
-    <string name="m_install_bundle_needs_api21">Ez a fájl több APK-ra van bontva, és Android 5.0 vagy újabb kell hozzá</string>
+    <string name="m_install_bundle_needs_api21">Ez a fájl több APK-ra van osztva, amelyekhez Android 5.0 vagy újabb szükséges</string>
 
-    <string name="m_install_abi_hint">Az alkalmazás natív kódtárai (%1$s) nem illeszkednek ehhez a rendszerhez, ezért lehet, hogy nem indul el.</string>
+    <string name="m_install_abi_hint">Az alkalmazás natív könyvtárai (%1$s) nem egyeznek ezzel a rendszerrel, ezért előfordulhat, hogy nem fut.</string>
 
     <string name="catalog_search">ROM-ok keresése</string>
 
@@ -809,11 +809,11 @@
 
     <string name="vmf_add_from_device">Fájl hozzáadása az eszközről</string>
 
-    <string name="vmf_replace_from_device">Cseréld az eszközről</string>
+    <string name="vmf_replace_from_device">Csere az eszközről</string>
 
-    <string name="vmf_replace_confirm_title">Lecseréli a fájlt?</string>
+    <string name="vmf_replace_confirm_title">Felülírod a fájlt?</string>
 
-    <string name="vmf_replace_confirm">Lecseréli a VM-ben a „%1$s” fájlt az eszközről származó „%2$s”-re? A régi tartalom elveszik.</string>
+    <string name="vmf_replace_confirm">Lecseréled a virtuális gépben lévő „%1$s” fájlt az eszközről származó „%2$s” fájllal? A régi tartalom elvész.</string>
 
     <string name="vmf_result_added">Hozzáadva: %1$d. A foglalt név számot kapott.</string>
 
@@ -821,26 +821,26 @@
 
     <string name="vmf_working_add">Hozzáadás…</string>
 
-    <string name="vmf_working_replace">Lecserélés…</string>
+    <string name="vmf_working_replace">Csere…</string>
 
-    <string name="sk_help_6">A ⋮ menü „Második képernyőmód hozzáadása” más külsőt ad a kinézetnek, például kihúzott billentyűzetet vagy nyitott behajtható eszközt. A chipekkel válts 1. és 2. mód között, hogy mindegyiket szerkeszthesd, és adj mindegyikhez egy „Képernyőmód váltása” gombot, hogy a VM váltani tudjon. Végül koppints a Mentésre. Ez a segítség mindig a fenti ? mögött van.</string>
+    <string name="sk_help_6">A ⋮ menü › „Második megjelenítési mód hozzáadása” másik megjelenést ad a skinnek, például kihúzott billentyűzetet vagy kinyitott összehajtható telefont. A csipekkel válts az 1. és a 2. mód között a szerkesztéshez, és adj mindkettőhöz „Megjelenítési mód váltása” gombot, hogy a VM válthasson közöttük. Koppints a Mentésre, ha kész vagy. Ez a súgó mindig a felül lévő ? mögött található.</string>
 
-    <string name="vmf_replace_not_file">Csak normál fájl cserélhető le.</string>
+    <string name="vmf_replace_not_file">Csak szabályos fájl cserélhető.</string>
 
-    <string name="vi_xperia_play_sub">Regisztrálja az Xperia Play csúszka-kapcsolóját a vendégben, és gombot tesz a navigációs sávba, amely ki- és behúzza a számbillentyűzetet. Amíg kint van, egy lebegő gamepad küldi gombjait a vendégnek, és a firmware nyitottnak látja a csúszkát (a zár megkerülve). Az analóg touchpadok nincsenek emulálva. Csak R800-hoz; teljes VM-újraindítás kell.</string>
+    <string name="vi_xperia_play_sub">Regisztrálja az Xperia Play csúszókapcsolóját a vendégben, és gombot ad a navigációs sávhoz, amely kihúzza és visszahúzza a számbillentyűzetet. Amíg kint van, egy lebegő játékvezérlő (D-pad, Kereszt, Kör, Négyzet, Háromszög, L, R, Start, Select, Menu, Play) elküldi a gombjait a vendégnek, a firmware pedig nyitott csúszkát lát (a képernyőzár kimarad). Az analóg érintőpadok nincsenek emulálva. Csak R800 gépekhez (R800i, R800a, R800at, R800x); a virtuális gép teljes újraindítása szükséges.</string>
 
     <plurals name="catalog_search_results">
-        <item quantity="one">%d eredmény</item>
-        <item quantity="other">%d eredmény</item>
+        <item quantity="one">%d találat</item>
+        <item quantity="other">%d találat</item>
     </plurals>
 
-    <string name="sk_help_4">A ⋮ menüből válaszd a „Hardveres gomb hozzáadása” lehetőséget: Back, Home, billentyűzet, számbillentyűzet, gamepad vagy S-Pen kapcsoló. A képernyő alatt sárga keret jelenik meg: húzd rá a képen lévő gombra, és méretezd át. Ha a VM-ben megérinted azt a pontot, a gomb lenyomódik, és lebegő ablaka nem jelenik meg. Koppints a keretre a kiválasztáshoz, majd „Kiválasztott gomb eltávolítása”.</string>
+    <string name="sk_help_4">⋮ menü › „Hardvergomb hozzáadása”: válaszd a Vissza, Kezdőlap, billentyűzet-, számbillentyűzet- vagy játékvezérlő-gombot, vagy az S-Pen kapcsolót. A képernyő alatt sárga doboz jelenik meg: húzd a képen látható gombra, és méretezd át. A VM-ben az adott pont megérintése megnyomja a gombot, és annak lebegő ablaka többé nem jelenik meg. Koppints egy dobozra a kijelöléshez, majd a „Kijelölt gomb eltávolítása” paranccsal töröld.</string>
 
-    <string name="sk_help_5">Húzd a piros LED-pontot ott, ahol a telefon értesítési fénye van. A csúszkák ikonja (jobbra lent) színeket, képernyősarkokat, a kamerakivágást és egy fedőképet nyit.</string>
+    <string name="sk_help_5">Húzd a piros LED-pontot oda, ahol a telefon értesítési fénye van. A csúszkák ikon (jobbra lent) a színeket, a képernyősarkokat, a kamerakivágást és egy rávetített képet nyit meg.</string>
 
-    <string name="vi_xperia_play">Xperia Play csúszka és gamepad</string>
+    <string name="vi_xperia_play">Xperia Play csúszka és játékvezérlő</string>
 
-    <string name="vi_xperia_play_toggle">Húzd ki az Xperia Play gamepadet</string>
+    <string name="vi_xperia_play_toggle">Xperia Play játékvezérlő kihúzása</string>
 
     <string name="vi_xperia_play_title">Xperia Play</string>
     <string name="vs_vulkan">Vulkan megjelenítő</string>
@@ -848,4 +848,180 @@
     <string name="vs_wifi_emulated_ssid_sub">Legfeljebb 32 UTF-16 egység, vagy egyes Unicode-nevek esetén 96 UTF-8 bájt</string>
     <string name="m_sms_sender_hint">Adjon meg telefonszámot vagy feladónevet. A modem korlátait meghaladó nevek közvetlenül a vendég beérkező üzenetei közé kerülnek.</string>
     <string name="m_sms_inbox_saved">SMS hozzáadva a vendég beérkező üzenetei közé</string>
+    <string name="vs_sd">SD-kártya</string>
+    <string name="vs_sd_off">Ki (csak megosztott mappa)</string>
+    <string name="vs_sd_dir">Gazdagép mappája</string>
+    <string name="vs_sd_img">Lemezkép (.img)</string>
+    <string name="vs_sd_sub">A választott méretű memóriakártya, amelyet a telefonon lévő mappa támogat (alapértelmezés szerint AEmuPlus-SD a telefon tárhelyén). A szabad hely sosem több, mint amennyi a telefonnak valóban van, a használt = méret − szabad: ha a telefon 256 GB-ból 254 GB-ig tele van, egy 16 GB-os kártya 16-ból 14 GB használtat mutat. A virtuális gép teljes újraindítása után lép érvénybe.</string>
+    <string name="vs_sd_dir_label">Mappa a telefonon</string>
+    <string name="vs_sd_size">Kártyaméret</string>
+    <string name="vs_sd_custom">Egyéni</string>
+    <string name="vs_sd_custom_hint">Egyéni méret (GB)</string>
+    <string name="vs_sd_brand">Kártyamárka</string>
+    <string name="vs_sd_brand_sub">A kártya által jelentett gyártó (gyártóazonosító, OEM-azonosító és terméknév a /sys alatt).</string>
+    <string name="vs_sd_kind">Kártyatípus</string>
+    <string name="vs_sd_kind_auto">Méret szerint</string>
+    <string name="vs_sd_kind_sub">SD, SDHC vagy SDXC. Méret szerint: SD 2 GB-ig, SDHC 32 GB-ig, SDXC felette.</string>
+    <string name="vs_camera_custom">Egyéni kameraadatok</string>
+    <string name="vs_camera_custom_sub">Ki: a telefon kamerái által kínált minden átadásra kerül. Be: állítsd be alább az egyes kamerákat. A telefonénál alacsonyabb érték jelentésre kerül és kevesebbet ad; a magasabb érték a beállítottként kerül jelentésre, és a telefon által elérhető maximumot adja. Üres = a telefon saját értéke.</string>
+    <string name="vs_camera_none">Nem található gazdagép-kamera (vagy a kameraengedély még nincs megadva)</string>
+    <string name="vs_camera_rear">Hátsó</string>
+    <string name="vs_camera_front">Előlapi</string>
+    <string name="vs_camera_summary">Fotók legfeljebb %1$s MP (%2$s), előnézet %3$s, videó %4$s, %5$d fps, zoom legfeljebb %6$.1f×</string>
+    <string name="vs_camera_photo">Fotóméret (legfeljebb)</string>
+    <string name="vs_camera_preview">Előnézet mérete</string>
+    <string name="vs_camera_video">Videóméret</string>
+    <string name="vs_camera_fps">Képkockasebesség (legfeljebb)</string>
+    <string name="vs_camera_zoom">Zoom (legfeljebb)</string>
+    <string name="vs_camera_host_auto">Gazdagép (auto)</string>
+    <string name="vs_camera_same_preview">Mint az előnézet</string>
+    <string name="vs_camera_host_value">Gazdagép: %1$s</string>
+    <string name="vs_camera_modules">Kameramodulok</string>
+    <string name="vs_camera_lens">%1$d. kamera · %2$s (gazdagép lencséje: %3$s)</string>
+    <string name="vs_camera_gives">(a telefon ezt adja: %1$s)</string>
+    <string name="vs_camera_custom_value">Egyéni</string>
+    <string name="vs_camera_host_details">A telefon kamerája</string>
+    <string name="vs_camera_d_res">Felbontás %1$s MP · max. felbontás %2$s MP</string>
+    <string name="vs_camera_d_aperture">Rekesz f/%1$s</string>
+    <string name="vs_camera_d_focal">Gyújtótávolság %1$s mm (35 mm-es egyenérték: %2$s mm)</string>
+    <string name="vs_camera_d_sensor">Érzékelő %1$s × %2$s mm, átló %3$s mm, képpont ~%4$s µm</string>
+    <string name="vs_camera_d_view">Látószög %1$s° (átlós), %2$s° (vízsz.) · cropfaktor %3$s×</string>
+    <string name="vs_camera_d_focus">Fókuszmódok: %1$s</string>
+    <string name="vs_camera_d_zoom">Zoom legfeljebb %1$s×</string>
+    <string name="vs_camera_d_iso">ISO %1$d–%2$d</string>
+    <string name="vs_camera_d_misc">Színszűrő %1$s · tájolás %2$d° · vaku %3$s</string>
+    <string name="vs_camera_d_video">Videó legfeljebb %1$s</string>
+    <string name="vs_camera_d_level">Camera2 szint: %1$s</string>
+    <string name="vs_camera_d_formats">Átadva a vendégnek: %1$s</string>
+    <string name="vs_camera_d_formats_host">Csak a telefonon (még nincs átadva): %1$s</string>
+    <string name="vs_camera_yes">igen</string>
+    <string name="vs_camera_no">nem</string>
+    <string name="vs_camera_aperture">Rekesz (f-szám)</string>
+    <string name="vs_camera_focal">Gyújtótávolság (mm)</string>
+    <string name="vs_camera_sensor_w">Érzékelő szélessége (mm)</string>
+    <string name="vs_camera_iso_min">ISO, legalacsonyabb</string>
+    <string name="vs_camera_iso_max">ISO, legmagasabb</string>
+    <string name="vs_camera_cfa">Színszűrő</string>
+    <string name="vs_camera_orientation">Érzékelő tájolása</string>
+    <string name="vs_camera_flash">Vaku</string>
+    <string name="vs_camera_level">Jelentett Camera2 hardverszint</string>
+    <string name="vs_camera_level_auto">Amit ez a kamera támogat (korlátozott)</string>
+    <string name="vs_camera_focus_modes">Fókuszmódok</string>
+    <string name="vs_fingerprint">Ujjlenyomat-érzékelő</string>
+    <string name="vs_fingerprint_sub">Ujjlenyomat-érzékelőt emulál a vendégben a BiometricPromptot és a FingerprintManagert használó alkalmazásokhoz.</string>
+    <string name="m_fingerprint">Ujjlenyomat-érzékelő</string>
+    <string name="m_fingerprint_hint">Az ujjlenyomat-érzékelő megérintésének szimulálása a vendég alkalmazásaiban végzett biometrikus hitelesítéshez.</string>
+    <string name="m_fingerprint_id">Ujj azonosítója</string>
+    <string name="m_fingerprint_match">Érintés (egyezik)</string>
+    <string name="m_fingerprint_reject">Érintés (elutasítva)</string>
+    <string name="m_fingerprint_enroll">Ujj regisztrálása</string>
+    <string name="m_fingerprint_remove">Ujjlenyomatok törlése</string>
+    <string name="m_fingerprint_match_sent">Egyező érintés elküldve a(z) %1$d. ujjhoz</string>
+    <string name="m_fingerprint_reject_sent">Fel nem ismert érintési esemény elküldve</string>
+    <string name="m_fingerprint_enrolled">%1$d. ujj regisztrálva</string>
+    <string name="m_fingerprint_removed">%1$d. ujj törölve</string>
+    <string name="vs_scale_1x">1×-es képpontskálázás</string>
+    <string name="vs_scale_1x_sub">A virtuális gépet a beállított képpontméretben (1:1 fizikai képpontok) jeleníti meg nyújtás nélkül, csak akkor kicsinyít, ha az ablak kisebb. Figyelmen kívül marad, amíg eszközskin aktív.</string>
+    <string name="m_fold_screen">Összehajtható képernyő</string>
+    <string name="m_fold_title">Az összehajtható képernyő helyzete</string>
+    <string name="m_fold_unfolded">Kihajtva (sík)</string>
+    <string name="m_fold_half">Félig nyitva (Flex)</string>
+    <string name="m_fold_closed">Összehajtva (zárva)</string>
+    <string name="m_fold_simulated">Összehajtható eszköz helyzete: %1$s</string>
+    <string name="sk_hide_led">LED elrejtése</string>
+    <string name="sk_show_led">LED megjelenítése</string>
+    <string name="vs_sec_all">Mind</string>
+    <string name="vs_expand">Menü kibontása</string>
+    <string name="vs_contract">Menü összecsukása</string>
+    <string name="vs_resize">Húzd az ablak átméretezéséhez</string>
+    <string name="vs_columns">Oszlopok</string>
+    <string name="vs_col_auto">Auto</string>
+    <string name="vs_col_n">%1$d oszlop</string>
+    <string name="m_gps">GPS-kezelő</string>
+    <string name="vs_gps">Emulált GPS</string>
+    <string name="vs_gps_sub">GPS-vevőt ad a vendégnek, és GPS-kezelőt ad a ⋮ menühöz: írj be koordinátákat, válassz pontot a térképen, vagy mozgasd a pozíciót, miközben a virtuális gép fut. Az alkalmazások valódi GPS-helymeghatározást kapnak műholdakkal és NMEA-val, nem álhelyet. Ha azt jelzik, hogy nincs GPS, kapcsold be a Helyet a vendégben. Android 1.0–17.</string>
+    <string name="gps_guest_linked">A vendég GPS-vevője csatlakoztatva.</string>
+    <string name="gps_guest_waiting">Várakozás a vendég GPS-vevőjére (a vendég elindulása után csatlakozik).</string>
+    <string name="gps_now">A vendég itt van: %1$s</string>
+    <string name="gps_lat">Szélesség</string>
+    <string name="gps_lon">Hosszúság</string>
+    <string name="gps_alt">Magasság (m)</string>
+    <string name="gps_acc">Pontosság (m)</string>
+    <string name="gps_apply">Pozíció beállítása</string>
+    <string name="gps_map">Kiválasztás a térképen</string>
+    <string name="gps_paste">Beillesztés</string>
+    <string name="gps_paste_bad">A vágólapon nincsenek koordináták. Használd a „szélesség, hosszúság” formát, fok-perc-másodpercet vagy térképhivatkozást.</string>
+    <string name="gps_places">Helyek</string>
+    <string name="gps_signal">GPS-jel</string>
+    <string name="gps_signal_sub">Ki: a vendég nem kap helymeghatározást, mint egy alagútban vagy pincében.</string>
+    <string name="gps_move">Mozgás</string>
+    <string name="gps_heading">Irány (°, 0 = észak)</string>
+    <string name="gps_start">Indítás</string>
+    <string name="gps_stop">Leállítás</string>
+    <string name="gps_moving">Mozgásban: irány %1$d°, %2$s km/h</string>
+    <string name="gps_pace_walk">Séta</string>
+    <string name="gps_pace_run">Futás</string>
+    <string name="gps_pace_bike">Kerékpár</string>
+    <string name="gps_pace_city">Város</string>
+    <string name="gps_pace_highway">Autópálya</string>
+    <string name="gps_pace_train">Vonat</string>
+    <string name="gps_err_range">A szélességnek −90…90, a hosszúságnak −180…180, a pontosságnak 0…5000 m között kell lennie, a magasság pedig szám vagy üres.</string>
+    <string name="gps_err_heading">Az irány 0 és 360 közötti szám.</string>
+    <string name="gps_log">Tevékenység</string>
+    <string name="gps_log_empty">Még nincs semmi.</string>
+    <string name="gps_copy">Másolás</string>
+    <string name="gps_clear">Törlés</string>
+    <string name="gps_log_typed">pozíció beírva</string>
+    <string name="gps_log_map">kiválasztva a térképen</string>
+    <string name="gps_map_title">Hely kiválasztása</string>
+    <string name="gps_map_hint">Koppints a térképre egy tű lerakásához. Kék: ahol a vendég van.</string>
+    <string name="gps_map_picked">Tű itt: %1$s</string>
+    <string name="gps_map_use">Ennek a helynek a használata</string>
+    <string name="gps_map_online">Utcatérkép</string>
+    <string name="gps_map_attr_online">© az OpenStreetMap közreműködői. A csempék a telefonon gyorsítótárazódnak; a körvonalak offline is működnek.</string>
+    <string name="gps_map_attr_offline">Offline körvonalak: Natural Earth (közkincs). A részletekhez kapcsold be az utcatérképet.</string>
+    <string name="m_nfc">NFC-kezelő</string>
+    <string name="vs_nfc">Emulált NFC</string>
+    <string name="vs_nfc_sub">NFC-adaptert ad a vendégnek, és NFC-kezelőt ad a ⋮ menühöz: virtuális címkéket vagy a telefon saját olvasóját táplálhatod be. Android 4.4–13. A következő teljes indításkor lép érvénybe.</string>
+    <string name="nfc_mode_emulated">Emulált</string>
+    <string name="nfc_mode_host">Telefon NFC-je</string>
+    <string name="nfc_mode_emulated_hint">Állíts össze egy virtuális címkét, tartsd a vendég elé, és figyeld, mit tesz vele a vendég.</string>
+    <string name="nfc_mode_host_hint">Tarts egy valódi címkét a telefon hátuljához; a vendég olvassa, írja és kommunikál azzal a címkével.</string>
+    <string name="nfc_guest_linked">A vendég NFC-szolgáltatása csatlakoztatva.</string>
+    <string name="nfc_guest_waiting">Várakozás a vendég NFC-szolgáltatására (a rendszerrel indul).</string>
+    <string name="nfc_guest_adapter">NFC bekapcsolva a vendégben</string>
+    <string name="nfc_host_none">Ennek a telefonnak nincs NFC-olvasója.</string>
+    <string name="nfc_host_off">Az NFC ki van kapcsolva a telefonon.</string>
+    <string name="nfc_host_on">A telefon NFC-je be van kapcsolva: a címkék olvasása addig történik, amíg ez az ablak nyitva van.</string>
+    <string name="nfc_open_settings">NFC-beállítások megnyitása</string>
+    <string name="nfc_allow_writes">A vendég írhasson a telefon címkéire</string>
+    <string name="nfc_allow_writes_sub">Alapból ki: egy vendég alkalmazás felülírhat egy valódi kártyát. Egy címke csak olvashatóvá tétele soha nem engedélyezett.</string>
+    <string name="nfc_tag_type">Címke</string>
+    <string name="nfc_kind_ntag">NTAG215 (2-es típus)</string>
+    <string name="nfc_kind_type4">4-es típus</string>
+    <string name="nfc_kind_isodep">ISO-DEP kártya</string>
+    <string name="nfc_kind_blank">Üres</string>
+    <string name="nfc_c_text">Szöveg</string>
+    <string name="nfc_c_url">URL</string>
+    <string name="nfc_c_mime">MIME-típus</string>
+    <string name="nfc_c_payload">Adat</string>
+    <string name="nfc_c_hex">Nyers NDEF (hex)</string>
+    <string name="nfc_aar">Android alkalmazásrekord (csomag)</string>
+    <string name="nfc_aar_hint">Opcionális: az Android megnyitja ezt az alkalmazást, amikor a címkét beolvassák</string>
+    <string name="nfc_script">APDU-szkript</string>
+    <string name="nfc_script_hint">parancselőtag = válasz, hex, soronként egy; * minden másra válaszol</string>
+    <string name="nfc_uid">UID (hex)</string>
+    <string name="nfc_uid_hint">Hagyd üresen véletlenszerűhöz</string>
+    <string name="nfc_err_hex">A hex nem érvényes NDEF-üzenet.</string>
+    <string name="nfc_err_uid">Az UID-nek %1$d bájt hexnek kell lennie.</string>
+    <string name="nfc_tap">Érintés</string>
+    <string name="nfc_hold">Tartás</string>
+    <string name="nfc_remove">Címke eltávolítása</string>
+    <string name="nfc_beam_out">Beam: a vendég küldésre kérése</string>
+    <string name="nfc_beam_in">Beam: küldés a vendégnek</string>
+    <string name="nfc_in_range">Hatókörben: %1$s, UID %2$s</string>
+    <string name="nfc_log">Tevékenység</string>
+    <string name="nfc_log_empty">Még nincs semmi. A vendég kimenete (amit a címkére ír, küld vagy kérdez) itt jelenik meg.</string>
+    <string name="nfc_copy">Másolás</string>
+    <string name="nfc_clear">Törlés</string>
 </resources>

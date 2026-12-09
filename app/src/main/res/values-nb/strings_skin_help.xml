@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_help">Hjelp</string>
+    <string name="sk_help_next">Neste</string>
+    <string name="sk_help_done">Ferdig</string>
+    <string name="sk_help_skip">Hopp over</string>
+    <string name="sk_help_page">%1$d av %2$d</string>
+    <string name="sk_help_1_t">1. Legg til telefonbildet</string>
+    <string name="sk_help_1">Trykk på «Legg til ny PNG» (nede til høyre) og velg et bilde av en telefon. En PNG med gjennomsiktig skjerm fungerer best. Appen prøver å finne skjermen selv.</string>
+    <string name="sk_help_2_t">2. Tilpass skjermen</string>
+    <string name="sk_help_2">Det blå området er der gjestens skjerm vises. Dra det for å flytte det, og dra et hvitt hjørnepunkt for å endre størrelsen. «Finn skjermen automatisk» i ⋮-menyen prøver igjen.</string>
+    <string name="sk_help_3_t">3. Oppløsning og tetthet</string>
+    <string name="sk_help_3">Trykk på «Velg oppløsning» (nede til venstre) for å angi skjermstørrelsen og dpi som telefonen på bildet hadde. Det blå området beholder den formen mens du endrer størrelsen. La dpi stå tom for en automatisk verdi.</string>
+    <string name="sk_help_4_t">4. Taster på bildet</string>
+    <string name="sk_help_4">⋮-menyen › «Legg til en maskinvaretast»: velg Tilbake, Hjem, en tastatur-, tastatursett- eller spillkontrolltast eller S-Pen-bryteren. En gul boks vises under skjermen: dra den over knappen på bildet og endre størrelsen. Når du berører det stedet i VM-en, trykkes tasten, og det flytende vinduet for den vises ikke lenger. Trykk på en boks for å velge den, og bruk deretter «Fjern valgt tast» for å slette den.</string>
+    <string name="sk_help_5_t">5. LED, utskjæring og stil</string>
+    <string name="sk_help_5">Dra den røde LED-prikken dit telefonens varsellampe er. Glidebryterikonet (nede til høyre) åpner farger, skjermhjørner, kamerautskjæringen og et overleggsbilde.</string>
+    <string name="sk_help_6_t">6. Andre visningsmodus (valgfritt)</string>
+    <string name="sk_help_6">⋮-menyen › «Legg til en andre visningsmodus» gir skallet et annet utseende, for eksempel med et utskyvbart tastatur åpent eller en brettbar utbrettet. Bytt mellom Modus 1 og Modus 2 med brikkene for å redigere hver av dem, og legg til en «Bytt visningsmodus»-tast i hver slik at VM-en kan veksle mellom dem. Trykk på Lagre når du er ferdig. Denne hjelpen finnes alltid bak ? øverst.</string>
+</resources>

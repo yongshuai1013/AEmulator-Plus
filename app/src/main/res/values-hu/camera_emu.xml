@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_camera_manager">Kamerakezelő</string>
+    <string name="cm_title">Kamerakezelő</string>
+    <string name="cm_tab_cameras">Kamerák</string>
+    <string name="cm_tab_media">Média</string>
+    <string name="cm_tab_log">Napló</string>
+    <string name="cm_close">Bezárás</string>
+    <string name="cm_note">Válaszd ki, mit mutasson a vendég egyes kamerái. A kamera továbbra is pontosan ugyanazokat az adatokat jelenti (fotó- és előnézeti méretek, képkockasebesség, zoom, tájolás); csak a kép érkezik máshonnan, a vendég által kért méretre skálázva. A módosítások azonnal érvénybe lépnek, akkor is, ha egy kameraalkalmazás nyitva van.</string>
+    <string name="cm_no_cameras">Ennek a vendégnek még nincs kezelhető kamerája. Indítsd el bekapcsolt kamerabeállítással és a telefonon lévő kamerával.</string>
+    <string name="cm_camera_title">%1$d. kamera · %2$s</string>
+    <string name="cm_rear">Hátsó</string>
+    <string name="cm_front">Előlapi</string>
+    <string name="cm_reports">Jelentés: fotók %1$s, előnézet %2$s, %3$d fps, érzékelő elforgatva %4$d°</string>
+    <string name="cm_streaming">A vendég jelenleg használja</string>
+    <string name="cm_source">Kép forrása</string>
+    <string name="cm_source_own">Saját telefonkamerája</string>
+    <string name="cm_source_lens">%1$d. telefonkamera · %2$s · %3$s MP</string>
+    <string name="cm_source_image">Kép: %1$s</string>
+    <string name="cm_source_video">Videó: %1$s</string>
+    <string name="cm_source_pattern">Tesztminta</string>
+    <string name="cm_source_missing">(hiányzik)</string>
+    <string name="cm_source_import">Kép vagy videó hozzáadása…</string>
+    <string name="cm_swap">Elő- és hátlapi csere</string>
+    <string name="cm_reset">Összes visszaállítása</string>
+    <string name="cm_fit">Elhelyezés</string>
+    <string name="cm_fit_fill">Kitöltés (vágás)</string>
+    <string name="cm_fit_fit">Illesztés (fekete sávok)</string>
+    <string name="cm_rotation">Kép elforgatása</string>
+    <string name="cm_mirror">Tükrözés balról jobbra</string>
+    <string name="cm_perm_note">A telefon kamerájához kameraengedély szükséges.</string>
+    <string name="cm_grant">Megadás</string>
+    <string name="cm_swapped_note">Egy másik telefonkamerával vagy tükrözött kamerával készült fotók az előnézeti kép méretűek.</string>
+    <string name="cm_add_media">Kép vagy videó hozzáadása</string>
+    <string name="cm_media_note">A képek és videók az alkalmazásba másolódnak. A videó hang nélkül, ismétlődve játszódik le; a kép állva marad.</string>
+    <string name="cm_empty_media">Még nincs kép vagy videó. Adj hozzá egyet, majd válaszd ki egy kamerához a Kamerák lapon.</string>
+    <string name="cm_import_busy">Hozzáadás…</string>
+    <string name="cm_import_fail">A fájl nem adható hozzá: %1$s</string>
+    <string name="cm_kind_image">Kép</string>
+    <string name="cm_kind_video">Videó</string>
+    <string name="cm_used_by">Használja: %1$s. kamera</string>
+    <string name="cm_delete">Törlés</string>
+    <string name="cm_clear">Törlés</string>
+</resources>

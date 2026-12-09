@@ -49,4 +49,6 @@
     <string name="vi_spen_button">Nút S-Pen (Air Command)</string>
     <string name="vi_spen_sub">Đăng ký trong khách một bộ số hóa S-Pen (sec_e-pen) bên cạnh màn hình cảm ứng và thêm hai nút vào thanh điều hướng. Chế độ S-Pen: khi bật, mọi lần chạm trên màn hình đến khách dưới dạng S-Pen (loại công cụ bút, áp lực, rê ngay trước và sau khi chạm; một điểm chạm mỗi lần, không đa chạm), và bút của máy chủ cũng rê được và nút bên của nó hoạt động. Nút S-Pen: một lần chạm sẽ nhấn và nhả nút bên của bút khi đang rê, mở Air Command trên firmware Samsung có tính năng này. Cần Android 4.0 trở lên và khởi động lại đầy đủ máy ảo.</string>
     <string name="vi_spen_toggle">Chế độ S-Pen</string>
+    <string name="m_scale_1x_on">Dùng kích thước điểm ảnh 1×</string>
+    <string name="m_scale_1x_off">Vừa màn hình với cửa sổ</string>
 </resources>

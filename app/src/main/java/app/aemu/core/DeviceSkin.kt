@@ -122,6 +122,8 @@ data class SkinMode(
     val skinRound: Boolean = false,
     /** how far the guest's display is turned on the picture, clockwise degrees: 0, 90, 180 or 270. Only a drawing, the guest never knows. */
     val skinRotation: Int = 0,
+    /** the look shows no LED */
+    val skinLedHidden: Boolean = false,
 ) {
     val isSkin get() = frameImage != null && skinScreen != null
     /** [skinRotation] in quarter turns, 0..3 */
@@ -130,7 +132,7 @@ data class SkinMode(
     /** [t] wearing this look. */
     fun applyTo(t: VmTheme): VmTheme = t.copy(frameImage = frameImage, skinScreen = skinScreen, skinWidth = skinWidth, skinHeight = skinHeight,
         skinKeys = skinKeys, skinLed = skinLed ?: skinScreen?.let(SkinPoint::aboveScreen), skinCutout = skinCutout, skinOverlay = skinOverlay,
-        skinRound = skinRound, skinRotation = skinRotation)
+        skinRound = skinRound, skinRotation = skinRotation, skinLedHidden = skinLedHidden)
 
     fun toJson(): JSONObject = JSONObject().put("frameImage", frameImage ?: JSONObject.NULL)
         .put("skinScreen", skinScreen?.toJson() ?: JSONObject.NULL).put("skinWidth", skinWidth).put("skinHeight", skinHeight)
@@ -138,6 +140,7 @@ data class SkinMode(
         .apply {
             if (skinCutout != SkinCutout.NONE) put("skinCutout", skinCutout.name)
             if (skinOverlay != null) put("skinOverlay", skinOverlay)
+            if (skinLedHidden) put("skinLedHidden", true)
             if (skinRound) put("skinRound", true)
             if (skinRotation != 0) put("skinRotation", skinRotation)
         }
@@ -153,6 +156,7 @@ data class SkinMode(
             skinOverlay = if (o.isNull("skinOverlay")) null else o.optString("skinOverlay").takeIf { VmTheme.safeFileName(it) },
             skinRound = o.optBoolean("skinRound"),
             skinRotation = SkinTurns.degrees(o.optInt("skinRotation")),
+            skinLedHidden = o.optBoolean("skinLedHidden"),
         )
     }
 }

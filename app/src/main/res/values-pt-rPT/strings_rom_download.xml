@@ -10,4 +10,14 @@
     <string name="rom_dl_hide">Ocultar</string>
     <string name="rom_dl_page">Ligação de transferência</string>
     <string name="rom_dl_page_text">Esta ligação é uma página web: ao tocar, abre no navegador.</string>
+    <string name="catalog_search">Pesquisar ROMs</string>
+    <string name="catalog_search_hint">Nome, versão, autor, descrição</string>
+    <string name="catalog_search_close">Fechar pesquisa</string>
+    <string name="catalog_search_clear">Limpar pesquisa</string>
+    <string name="catalog_search_empty">Nenhuma ROM corresponde à sua pesquisa.</string>
+    <plurals name="catalog_search_results">
+        <item quantity="one">%d resultado</item>
+        <item quantity="many">%d resultados</item>
+        <item quantity="other">%d resultados</item>
+    </plurals>
 </resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">Standaard</string>
+    <string name="vs_battery_spoof">Batterij</string>
+    <string name="vs_battery_spoof_sub">Wat de gast te horen krijgt over zijn batterijcel. Het niveau en de laadstatus volgen nog steeds de telefoon. Leeg = de standaard. Werkt na een volledige herstart van de VM.</string>
+    <string name="vs_battery_tech">Technologie</string>
+    <string name="vs_battery_capacity">Capaciteit</string>
+    <string name="vs_battery_voltage">Spanning</string>
+    <string name="vs_battery_temp">Temperatuur</string>
+    <string name="vs_battery_cycles">Laadcycli</string>
+    <string name="vs_battery_spoof_note">De capaciteit gaat naar de sysfs-bestanden van de batterij (charge_full_design en dergelijke). Apps die in plaats daarvan het energieprofiel van het framework lezen, tonen nog steeds het eigen getal van de firmware.</string>
+    <string name="vs_screen_size">Schermgrootte (diagonaal)</string>
+    <string name="vs_screen_size_sub">Stelt de pixels per inch in die het scherm meldt, op basis van de resolutie. Wijzigt de resolutie en de dichtheidsinstelling niet. Vereist de opnieuw gebouwde displaybibliotheek van de engine. Werkt na een volledige herstart van de VM.</string>
+    <string name="vs_hdr">HDR-ondersteuning</string>
+    <string name="vs_hdr_none">Geen</string>
+    <string name="vs_hdr_sub">De HDR-typen die het scherm claimt. Alleen de claim: er wordt niets tone-mapped. Vereist de opnieuw gebouwde displaybibliotheek van de engine.</string>
+    <string name="vs_hdr_old">HDR wordt gemeld vanaf Android 7.0.</string>
+    <string name="vs_spoof_treble">Project Treble nabootsen</string>
+    <string name="vs_spoof_treble_sub">Apps zien een Treble-apparaat met een VNDK-versie. Toegepast na het opstarten; er wordt niets echt naar een vendor-partitie gesplitst.</string>
+    <string name="vs_spoof_sar">System-as-root nabootsen</string>
+    <string name="vs_spoof_sar_sub">Apps zien een system-as-root-indeling. Er wordt niets opnieuw gekoppeld.</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">Әдепкі</string>
+    <string name="vs_battery_spoof">Батарея</string>
+    <string name="vs_battery_spoof_sub">Қонаққа оның батарея ұяшығы туралы не айтылады. Деңгей мен зарядтау күйі бұрынғыдай телефонға сәйкес болады. Бос = әдепкі. VM толық қайта іске қосылғаннан кейін күшіне енеді.</string>
+    <string name="vs_battery_tech">Технология</string>
+    <string name="vs_battery_capacity">Сыйымдылық</string>
+    <string name="vs_battery_voltage">Кернеу</string>
+    <string name="vs_battery_temp">Температура</string>
+    <string name="vs_battery_cycles">Зарядтау циклдері</string>
+    <string name="vs_battery_spoof_note">Сыйымдылық батареяның sysfs файлдарына жазылады (charge_full_design және соған ұқсастар). Оның орнына framework қуат профилін оқитын қолданбалар микробағдарламаның өз мәнін көрсете береді.</string>
+    <string name="vs_screen_size">Экран өлшемі (диагональ)</string>
+    <string name="vs_screen_size_sub">Экран хабарлайтын дюймдегі пиксель санын ажыратымдылықтан орнатады. Ажыратымдылықты немесе «Тығыздық» параметрін өзгертпейді. Қозғалтқыштың қайта жасалған дисплей кітапханасы қажет. VM толық қайта іске қосылғаннан кейін күшіне енеді.</string>
+    <string name="vs_hdr">HDR қолдауы</string>
+    <string name="vs_hdr_none">Жоқ</string>
+    <string name="vs_hdr_sub">Дисплей мәлімдейтін HDR түрлері. Тек мәлімдеме: тондық бейнелеу жасалмайды. Қозғалтқыштың қайта жасалған дисплей кітапханасы қажет.</string>
+    <string name="vs_hdr_old">HDR Android 7.0-ден бастап хабарланады.</string>
+    <string name="vs_spoof_treble">Project Treble жалғандау</string>
+    <string name="vs_spoof_treble_sub">Қолданбалар VNDK нұсқасы бар Treble құрылғысын көреді. Жүктелгеннен кейін қолданылады; шын мәнінде ештеңе vendor бөліміне бөлінбейді.</string>
+    <string name="vs_spoof_sar">system-as-root жалғандау</string>
+    <string name="vs_spoof_sar_sub">Қолданбалар system-as-root орналасуын көреді. Ештеңе қайта тіркелмейді.</string>
+</resources>

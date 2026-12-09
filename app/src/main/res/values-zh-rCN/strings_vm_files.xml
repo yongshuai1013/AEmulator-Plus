@@ -31,4 +31,13 @@
     <string name="vmf_bad_name">不允许使用该名称。</string>
     <string name="vmf_exists">已存在同名项目。</string>
     <string name="vmf_no_space">可用空间不足。</string>
+    <string name="vmf_add_from_device">从设备添加文件</string>
+    <string name="vmf_replace_from_device">用设备中的文件替换</string>
+    <string name="vmf_replace_confirm_title">要替换文件吗？</string>
+    <string name="vmf_replace_confirm">要用设备中的“%2$s”替换虚拟机中的“%1$s”吗？旧内容将会丢失。</string>
+    <string name="vmf_working_add">正在添加…</string>
+    <string name="vmf_working_replace">正在替换…</string>
+    <string name="vmf_result_added">已添加：%1$d。已被占用的名称已加上编号。</string>
+    <string name="vmf_result_replaced">已替换“%1$s”。</string>
+    <string name="vmf_replace_not_file">只能替换普通文件。</string>
 </resources>

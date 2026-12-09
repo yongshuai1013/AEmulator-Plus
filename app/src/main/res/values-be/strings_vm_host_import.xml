@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vmf_import_host">Імпарт файлаў з прылады</string>
+    <string name="vmf_importing">Імпарт файлаў…</string>
+    <string name="vmf_import_destination">Файлы капіруюцца ў ВМ у ‎/data/local/tmp‎. Спачатку спыніце ўсе запушчаныя ВМ.</string>
+    <string name="vmf_import_done">Імпартавана файлаў: %1$d.</string>
+</resources>

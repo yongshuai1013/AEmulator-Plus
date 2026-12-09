@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_skin">Скин экрана</string>
+    <string name="vs_skin_default">Скин по умолчанию: %1$s</string>
+    <string name="vs_skin_size">Экран системы по умолчанию: %1$d×%2$d</string>
+    <string name="vs_resolution_skin_size">Разрешение скина (%1$d×%2$d)</string>
+    <string name="vs_resolution_skin_none">Разрешение скина (этот скин его не указывает)</string>
+    <string name="th_vm_title">Скин для этой машины</string>
+    <string name="th_vm_sub">Выберите скин устройства только для этой машины или оставьте ей скин по умолчанию. Скин задаёт экрану системы разрешение телефона или планшета, который он изображает.</string>
+    <string name="th_vm_default">Скин по умолчанию</string>
+    <string name="th_vm_default_sub">Сейчас: %1$s (выбран в настройках приложения)</string>
+    <string name="th_default_hint">Это скин по умолчанию для всех машин; машина может носить собственный скин в своих настройках. У каждого скина указан размер экрана реального устройства, которое он изображает.</string>
+</resources>

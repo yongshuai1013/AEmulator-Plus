@@ -319,6 +319,8 @@ private fun startDir(ctx: Context): File? {
  * [onSystemPicker]: the way out to the system's document picker (cloud providers, and no-access situations).
  * [saveName] non-null: save mode (Modified for AEmulator Plus). Pick a folder, type or tap a file name and press Save; the one file
  * returned is a file: URI of a file that does not exist yet or that the person agreed to replace.
+ * [folders] (with [multiple]): press and hold on a folder selects it too, and the folder is handed over as a file: URI of a directory.
+ * A tap on a folder still opens it.
  */
 @Composable
 internal fun FileBrowserDialog(
@@ -327,6 +329,7 @@ internal fun FileBrowserDialog(
     onPicked: (List<Uri>) -> Unit,
     onSystemPicker: () -> Unit,
     saveName: String? = null,
+    folders: Boolean = false,
 ) {
     val saving = saveName != null
     var fileName by remember { mutableStateOf(saveName.orEmpty()) }
@@ -446,7 +449,7 @@ internal fun FileBrowserDialog(
 
                     Box(Modifier.weight(1f).fillMaxWidth()) {
                         if (dir == null) PlacesList(places, placesLoaded) { go(it) }
-                        else FolderList(dir, multiple, sortKey, asc, hidden, query, selected,
+                        else FolderList(dir, multiple, folders && !saving, sortKey, asc, hidden, query, selected,
                             onOpen = { go(it) },
                             // like a file manager: a tap imports at once, unless files are being selected; press and hold starts selecting
                             // (save mode: a tap on a file takes its name, to be replaced)
@@ -538,7 +541,7 @@ internal fun PlacesList(places: List<Place>, loaded: Boolean, onOpen: (File) -> 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun FolderList(
-    dir: File, multiple: Boolean, key: SortKey, asc: Boolean, showHidden: Boolean, query: String,
+    dir: File, multiple: Boolean, folders: Boolean, key: SortKey, asc: Boolean, showHidden: Boolean, query: String,
     selected: List<Entry>, onOpen: (File) -> Unit, onFile: (Entry) -> Unit, onHold: (Entry) -> Unit,
 ) {
     val haptic = LocalHapticFeedback.current
@@ -566,11 +569,11 @@ private fun FolderList(
                 if (found.done) Centered { Message(stringResource(R.string.fb_no_matches)) } else Box(Modifier.weight(1f))
             } else LazyColumn(Modifier.weight(1f).fillMaxWidth(), state = state) {
                 items(shown, key = { it.path }) { e ->
-                    val checked = !e.isDir && selected.any { it.path == e.path }
+                    val checked = (!e.isDir || folders) && selected.any { it.path == e.path }
                     ListItem(
                         modifier = Modifier.combinedClickable(
                             onClick = { if (e.isDir) onOpen(e.file) else onFile(e) },
-                            onLongClick = if (e.isDir) null else ({ haptic.performHapticFeedback(HapticFeedbackType.LongPress); onHold(e) }),
+                            onLongClick = if (e.isDir && !folders) null else ({ haptic.performHapticFeedback(HapticFeedbackType.LongPress); onHold(e) }),
                         ),
                         leadingContent = { Icon(if (e.isDir) Icons.Rounded.Folder else Icons.Rounded.Description, null) },
                         headlineContent = { Text(e.name, maxLines = 2, overflow = TextOverflow.Ellipsis) },
@@ -583,7 +586,7 @@ private fun FolderList(
                                 Text(if (e.isDir) when_ else Formatter.formatFileSize(ctx, e.size) + "  ·  " + when_)
                             }
                         },
-                        trailingContent = if (multiple && selected.isNotEmpty() && !e.isDir) ({ Checkbox(checked = checked, onCheckedChange = null) }) else null,
+                        trailingContent = if (multiple && selected.isNotEmpty() && (!e.isDir || folders)) ({ Checkbox(checked = checked, onCheckedChange = null) }) else null,
                         colors = ListItemDefaults.colors(containerColor = if (checked) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent),
                     )
                 }
@@ -608,11 +611,11 @@ private fun FolderList(
             if (shown.isEmpty()) Centered { Message(stringResource(R.string.fb_empty)) }
             else LazyColumn(Modifier.fillMaxSize(), state = state) {
                 items(shown, key = { it.path }) { e ->
-                    val checked = !e.isDir && selected.any { it.path == e.path }
+                    val checked = (!e.isDir || folders) && selected.any { it.path == e.path }
                     ListItem(
                         modifier = Modifier.combinedClickable(
                             onClick = { if (e.isDir) onOpen(e.file) else onFile(e) },
-                            onLongClick = if (e.isDir) null else ({ haptic.performHapticFeedback(HapticFeedbackType.LongPress); onHold(e) }),
+                            onLongClick = if (e.isDir && !folders) null else ({ haptic.performHapticFeedback(HapticFeedbackType.LongPress); onHold(e) }),
                         ),
                         leadingContent = { Icon(if (e.isDir) Icons.Rounded.Folder else Icons.Rounded.Description, null) },
                         headlineContent = { Text(e.name, maxLines = 2, overflow = TextOverflow.Ellipsis) },
@@ -620,7 +623,7 @@ private fun FolderList(
                             val when_ = date.format(Date(e.modified))
                             Text(if (e.isDir) when_ else Formatter.formatFileSize(ctx, e.size) + "  ·  " + when_)
                         },
-                        trailingContent = if (multiple && selected.isNotEmpty() && !e.isDir) ({ Checkbox(checked = checked, onCheckedChange = null) }) else null,
+                        trailingContent = if (multiple && selected.isNotEmpty() && (!e.isDir || folders)) ({ Checkbox(checked = checked, onCheckedChange = null) }) else null,
                         colors = ListItemDefaults.colors(containerColor = if (checked) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent),
                     )
                 }
@@ -673,9 +676,10 @@ class FilePicker internal constructor(private val open: () -> Unit) {
  * A file picker for importing: the built-in browser (default) or, if the user turned that off in the app settings, the
  * system's document picker. [onResult] gets the chosen files, or an empty list when the picker was dismissed.
  * [multiple]: several files at once (the system picker then also allows several).
+ * [folders]: the built-in browser also lets the person select whole folders (press and hold); the system picker cannot, so it only gives files.
  */
 @Composable
-fun rememberFilePicker(multiple: Boolean = false, onResult: (List<Uri>) -> Unit): FilePicker {
+fun rememberFilePicker(multiple: Boolean = false, folders: Boolean = false, onResult: (List<Uri>) -> Unit): FilePicker {
     val ctx = LocalContext.current
     val result by rememberUpdatedState(onResult)
     var browser by remember { mutableStateOf(false) }
@@ -688,6 +692,7 @@ fun rememberFilePicker(multiple: Boolean = false, onResult: (List<Uri>) -> Unit)
         onDismiss = { browser = false; result(emptyList()) },
         onPicked = { browser = false; result(it) },
         onSystemPicker = { browser = false; system() },
+        folders = folders,
     )
     return remember(multiple) { FilePicker { if (AppPrefs.builtinBrowser(ctx)) browser = true else system() } }
 }

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_install_app">スマホからアプリをインストール…</string>
+    <string name="m_install_app_title">このスマホのアプリを選択</string>
+    <string name="m_install_app_sub">このスマホに既にインストールされているアプリの APK をシステムにコピーしてインストールします。</string>
+    <string name="m_install_app_search">アプリを検索</string>
+    <string name="m_install_app_empty">アプリが見つかりません</string>
+    <string name="m_install_app_start">%1$s をインストール中…</string>
+    <string name="m_install_app_done">%1$s をインストールしました</string>
+    <string name="m_install_app_no_apk">このアプリの APK を読み取れません</string>
+    <string name="m_install_obb">ゲームデータをコピー中…</string>
+    <string name="m_install_bundle_empty">このファイルにインストール可能な APK が見つかりません</string>
+    <string name="m_install_bundle_needs_api21">このファイルは複数の APK に分割されており、Android 5.0 以降が必要です</string>
+    <string name="m_install_abi_hint">アプリのネイティブライブラリ（%1$s）がこのシステムと一致しないため、動作しない可能性があります。</string>
+</resources>

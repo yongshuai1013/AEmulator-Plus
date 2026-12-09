@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vm_root_method">Усули root</string>
+    <string name="vm_root_none">Не</string>
+    <string name="vm_root_none_sub">Таъминкунандаи root интихоб нашудааст.</string>
+    <string name="vm_root_magisk">Magisk</string>
+    <string name="vm_root_supersu">SuperSU</string>
+    <string name="vm_root_chainsdd">ChainsDD Superuser</string>
+    <string name="vm_root_restart">Барои тағйири усули root-и VM онро захира кунед ва пурра аз нав оғоз кунед.</string>
+    <string name="vm_root_magisk_sub">APK-и пурраи Magisk ё fork-и мувофиқро истифода баред.</string>
+    <string name="vm_root_supersu_sub">ZIP-и насбкунандаи SuperSU-ро бо файлҳои дуӣ барои ин меҳмон ва APK-и мудир истифода баред.</string>
+    <string name="vm_root_chainsdd_sub">ZIP-и насбкунандаи ChainsDD Superuser-ро бо файли дуии su-и мувофиқ ва APK-и мудир истифода баред.</string>
+    <string name="vm_root_magisk_unavailable">Magisk меҳмони ARM64 Android-ро дар муҳаррики бумӣ талаб мекунад.</string>
+    <string name="vm_root_supersu_unavailable">SuperSU Android 4.3–4.4-ро дар муҳаррики универсалӣ ё Android 5.0–7.1-ро дар муҳаррики бумӣ талаб мекунад.</string>
+    <string name="vm_root_chainsdd_unavailable">ChainsDD Superuser барои Android 1.5–4.2 дар муҳаррики универсалӣ бо тарҷумаи фаъол дастрас аст.</string>
+    <string name="vm_root_legacy_runner">Ин таъминкунанда runner-и навшударо талаб мекунад (%1$s).</string>
+    <string name="vm_root_legacy_imported_blocked">Баста воридшуд. Фаъолсозӣ ва насби мудир runner-и навшударо талаб мекунад (%1$s).</string>
+    <string name="vm_root_legacy_pending">Баста воридшуд. Ин усулро захира кунед ва VM-ро пурра аз нав оғоз кунед, то мудири он насб шавад.</string>
+    <string name="vm_root_legacy_waiting">Интизори насби мудири root аз ҷониби Android.</string>
+    <string name="vm_root_legacy_manager_installed">Мудир дар VM насб шуд. Барои санҷиши root фармони su -c id-ро дар қабати VM иҷро кунед.</string>
+    <string name="vm_root_legacy_setup_failed">Танзими root ноком шуд: %1$s</string>
+    <string name="vm_root_pick_apk">Интихоби APK-и root</string>
+    <string name="vm_root_replace_apk">Ҷойгузини APK-и root</string>
+    <string name="vm_root_pick_zip">Интихоби ZIP-и насбкунанда</string>
+    <string name="vm_root_replace_zip">Ҷойгузини ZIP-и насбкунанда</string>
+    <string name="vm_root_remove_package">Хориҷ кардани бастаи root</string>
+    <string name="vm_root_importing">Бастаи root ворид карда мешавад… Аввал ҳамаи VM-ҳоро қатъ кунед.</string>
+    <string name="vm_root_imported">Бастаи root тайёр аст. Ин усулро захира кунед, сипас VM-ро оғоз кунед.</string>
+    <string name="vm_root_shell_hint">Фармонеро, ки бояд дар VM иҷро шавад, ворид кунед.</string>
+</resources>

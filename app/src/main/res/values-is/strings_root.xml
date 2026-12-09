@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vm_root_method">Root-aðferð</string>
+    <string name="vm_root_none">Ekkert</string>
+    <string name="vm_root_none_sub">Enginn root-veitandi valinn.</string>
+    <string name="vm_root_magisk">Magisk</string>
+    <string name="vm_root_supersu">SuperSU</string>
+    <string name="vm_root_chainsdd">ChainsDD Superuser</string>
+    <string name="vm_root_restart">Vistaðu og endurræstu sýndarvélina að fullu til að breyta root-aðferð hennar.</string>
+    <string name="vm_root_magisk_sub">Notaðu fullan Magisk APK eða samhæft afbrigði (fork).</string>
+    <string name="vm_root_supersu_sub">Notaðu SuperSU uppsetningar-ZIP með tvíundaskrám fyrir þennan gest og APK stjórnandans.</string>
+    <string name="vm_root_chainsdd_sub">Notaðu ChainsDD Superuser uppsetningar-ZIP með samsvarandi su-tvíundaskrá og APK stjórnandans.</string>
+    <string name="vm_root_magisk_unavailable">Magisk krefst ARM64 Android-gests á upprunalegu vélinni.</string>
+    <string name="vm_root_supersu_unavailable">SuperSU krefst Android 4.3–4.4 á almennu vélinni eða Android 5.0–7.1 á upprunalegu vélinni.</string>
+    <string name="vm_root_chainsdd_unavailable">ChainsDD Superuser er í boði fyrir Android 1.5–4.2 á almennu vélinni með þýðingu virka.</string>
+    <string name="vm_root_legacy_runner">Þessi veitandi krefst uppfærðs runner (%1$s).</string>
+    <string name="vm_root_legacy_imported_blocked">Pakki fluttur inn. Virkjun og uppsetning stjórnanda krefjast uppfærðs runner (%1$s).</string>
+    <string name="vm_root_legacy_pending">Pakki fluttur inn. Vistaðu þessa aðferð og endurræstu sýndarvélina að fullu til að setja upp stjórnandann.</string>
+    <string name="vm_root_legacy_waiting">Bíð eftir að Android setji upp root-stjórnandann.</string>
+    <string name="vm_root_legacy_manager_installed">Stjórnandi settur upp í sýndarvélinni. Keyrðu su -c id í skel sýndarvélarinnar til að staðfesta root.</string>
+    <string name="vm_root_legacy_setup_failed">Root-uppsetning mistókst: %1$s</string>
+    <string name="vm_root_pick_apk">Velja root-APK</string>
+    <string name="vm_root_replace_apk">Skipta um root-APK</string>
+    <string name="vm_root_pick_zip">Velja uppsetningar-ZIP</string>
+    <string name="vm_root_replace_zip">Skipta um uppsetningar-ZIP</string>
+    <string name="vm_root_remove_package">Fjarlægja root-pakka</string>
+    <string name="vm_root_importing">Flyt inn root-pakka… Stöðvaðu allar sýndarvélar fyrst.</string>
+    <string name="vm_root_imported">Root-pakki tilbúinn. Vistaðu þessa aðferð og ræstu síðan sýndarvélina.</string>
+    <string name="vm_root_shell_hint">Sláðu inn skipun til að keyra í sýndarvélinni.</string>
+</resources>

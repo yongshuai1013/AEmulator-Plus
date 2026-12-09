@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_camera_manager">相機管理員</string>
+    <string name="cm_title">相機管理員</string>
+    <string name="cm_tab_cameras">相機</string>
+    <string name="cm_tab_media">媒體</string>
+    <string name="cm_tab_log">記錄</string>
+    <string name="cm_close">關閉</string>
+    <string name="cm_note">選擇每個客體相機顯示的內容。相機仍回報完全相同的規格（相片與預覽尺寸、影格速率、縮放、方向）；只有畫面來自其他來源，並縮放至客體要求的尺寸。變更會立即套用，即使相機應用程式正在開啟也一樣。</string>
+    <string name="cm_no_cameras">此客體尚無可管理的相機。請在開啟相機設定且手機有相機的情況下啟動它。</string>
+    <string name="cm_camera_title">相機 %1$d · %2$s</string>
+    <string name="cm_rear">後置</string>
+    <string name="cm_front">前置</string>
+    <string name="cm_reports">回報：相片 %1$s，預覽 %2$s，%3$d fps，感光元件旋轉 %4$d°</string>
+    <string name="cm_streaming">客體正在使用</string>
+    <string name="cm_source">畫面來源</string>
+    <string name="cm_source_own">對應的手機相機</string>
+    <string name="cm_source_lens">手機相機 %1$d · %2$s · %3$s MP</string>
+    <string name="cm_source_image">圖片：%1$s</string>
+    <string name="cm_source_video">影片：%1$s</string>
+    <string name="cm_source_pattern">測試圖案</string>
+    <string name="cm_source_missing">（遺失）</string>
+    <string name="cm_source_import">新增圖片或影片…</string>
+    <string name="cm_swap">交換前後置</string>
+    <string name="cm_reset">全部重設</string>
+    <string name="cm_fit">畫面配置</string>
+    <string name="cm_fit_fill">填滿（裁切）</string>
+    <string name="cm_fit_fit">符合（黑邊）</string>
+    <string name="cm_rotation">旋轉畫面</string>
+    <string name="cm_mirror">左右鏡像</string>
+    <string name="cm_perm_note">使用手機相機需要相機權限。</string>
+    <string name="cm_grant">授予</string>
+    <string name="cm_swapped_note">使用其他手機相機或鏡像相機拍攝的相片尺寸與預覽畫面相同。</string>
+    <string name="cm_add_media">新增圖片或影片</string>
+    <string name="cm_media_note">圖片和影片會複製到應用程式中。影片無聲循環播放；圖片保持靜止。</string>
+    <string name="cm_empty_media">尚無圖片或影片。新增一個，然後在「相機」分頁中為相機選擇它。</string>
+    <string name="cm_import_busy">正在新增…</string>
+    <string name="cm_import_fail">無法新增檔案：%1$s</string>
+    <string name="cm_kind_image">圖片</string>
+    <string name="cm_kind_video">影片</string>
+    <string name="cm_used_by">由相機 %1$s 使用</string>
+    <string name="cm_delete">刪除</string>
+    <string name="cm_clear">清除</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">ნაგულისხმევი</string>
+    <string name="vs_battery_spoof">ბატარეა</string>
+    <string name="vs_battery_spoof_sub">რას ეუბნებიან სტუმარს მისი ბატარეის უჯრედის შესახებ. დონე და დატენვის მდგომარეობა კვლავ ტელეფონს მისდევს. ცარიელი = ნაგულისხმევი. ძალაში შედის VM-ის სრული გადატვირთვის შემდეგ.</string>
+    <string name="vs_battery_tech">ტექნოლოგია</string>
+    <string name="vs_battery_capacity">ტევადობა</string>
+    <string name="vs_battery_voltage">ძაბვა</string>
+    <string name="vs_battery_temp">ტემპერატურა</string>
+    <string name="vs_battery_cycles">დატენვის ციკლები</string>
+    <string name="vs_battery_spoof_note">ტევადობა იწერება ბატარეის sysfs ფაილებში (charge_full_design და მსგავსები). აპები, რომლებიც ამის ნაცვლად framework-ის ენერგიის პროფილს კითხულობენ, მაინც აჩვენებენ ფირმვერის საკუთარ მაჩვენებელს.</string>
+    <string name="vs_screen_size">ეკრანის ზომა (დიაგონალი)</string>
+    <string name="vs_screen_size_sub">ადგენს პიქსელების რაოდენობას დიუმზე, რასაც ეკრანი აცხადებს, რეზოლუციიდან გამომდინარე. არ ცვლის რეზოლუციას ან „სიმჭიდროვის“ პარამეტრს. საჭიროა ძრავის გადაკეთებული ეკრანის ბიბლიოთეკა. ძალაში შედის VM-ის სრული გადატვირთვის შემდეგ.</string>
+    <string name="vs_hdr">HDR მხარდაჭერა</string>
+    <string name="vs_hdr_none">არცერთი</string>
+    <string name="vs_hdr_sub">HDR ტიპები, რომლებსაც ეკრანი აცხადებს. მხოლოდ განცხადებაა: ტონების რუკაზე გადატანა არ ხდება. საჭიროა ძრავის გადაკეთებული ეკრანის ბიბლიოთეკა.</string>
+    <string name="vs_hdr_old">HDR გამოცხადებულია Android 7.0-დან.</string>
+    <string name="vs_spoof_treble">Project Treble-ის გაყალბება</string>
+    <string name="vs_spoof_treble_sub">აპები ხედავენ Treble მოწყობილობას VNDK ვერსიით. გამოიყენება ჩატვირთვის შემდეგ; რეალურად არაფერი იყოფა vendor დანაყოფად.</string>
+    <string name="vs_spoof_sar">system-as-root-ის გაყალბება</string>
+    <string name="vs_spoof_sar_sub">აპები ხედავენ system-as-root განლაგებას. არაფერი მონტირდება თავიდან.</string>
+</resources>

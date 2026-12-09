@@ -136,11 +136,33 @@ static int w_lock(const struct gralloc_module *m, const void *hnd, int usage, in
     if (!e && vaddr && *vaddr) { struct meta_note *n = meta_note_at(hnd); if (n && n->magic == META_NOTE && n->pad[1]) gpu_fetch(n, *vaddr); }
     /* a count of the times the buffer was opened for writing: the GLES bridge (native/glbridge) sends the pixels to
      * the host only when it moved */
-    if (!e && (usage & 0xf0)) { struct meta_note *n = meta_note_at(hnd); if (n && n->magic == META_NOTE) n->pad[0]++; }
+    if (!e && (usage & 0xf0)) {
+        struct meta_note *n = meta_note_at(hnd);
+        if (n && n->magic == META_NOTE) {
+            /* the count moves here (a writer is about to draw) and again at unlock (it has drawn): a reader that takes the pixels in between
+             * (a Vulkan submit that lands inside the writer's frame) sees a count that moves once more when the frame is finished. NOTE_LOCKED
+             * marks the open write lock, so that unlocking a read lock moves nothing. (atomic: the Vulkan driver also adds to this count) */
+            __atomic_fetch_add(&n->pad[0], 1, __ATOMIC_SEQ_CST);
+            __atomic_fetch_or(&n->pad[0], NOTE_LOCKED, __ATOMIC_SEQ_CST);
+        }
+    }
 #endif
     return e;
 }
-static int w_unlock(const struct gralloc_module *m, const void *h) { (void)m; return real ? real->unlock(real, h) : -22; }
+static int w_unlock(const struct gralloc_module *m, const void *h) {
+    (void)m;
+    int e = real ? real->unlock(real, h) : -22;
+#ifdef AEMU_META
+    if (!e) {
+        struct meta_note *n = meta_note_at(h);
+        if (n && n->magic == META_NOTE && (__atomic_load_n(&n->pad[0], __ATOMIC_SEQ_CST) & NOTE_LOCKED)) {
+            __atomic_fetch_and(&n->pad[0], ~NOTE_LOCKED, __ATOMIC_SEQ_CST);
+            __atomic_fetch_add(&n->pad[0], 1, __ATOMIC_SEQ_CST);        /* the frame is finished: the count moves again */
+        }
+    }
+#endif
+    return e;
+}
 
 /* A camera's YUV buffer is NV21 in one block (Y, then V and U interleaved, no row padding); its size and format go
  * into the last bytes of the block, which is how lock_ycbcr below knows the planes: the default gralloc's handle

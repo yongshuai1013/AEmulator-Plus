@@ -39,7 +39,13 @@ class Analyzer(private val ctx: Context, private val paths: VmPaths, private val
         // (8.0+ system-as-root and system-only images keep the ramdisk's default.prop as /system/etc/prop.default)
         val deflt = listOf("default.prop", "etc/default.prop", "system/etc/prop.default").map { File(root, it) }.firstOrNull { it.isFile }
             ?.let { PropArea.parseProps(it.readText()) } ?: LinkedHashMap()
-        val all = LinkedHashMap<String, String>().apply { putAll(deflt); build.forEach { (k, v) -> if (!(k.startsWith("ro.") && containsKey(k))) put(k, v) } }
+        // Modified for AEmulator Plus (2026-12-05): on Android 10+ init loads prop.default first and system/build.prop after it, and a
+        // later file overrides an earlier ro.* value (init: "Overriding previous property"). Only before that (set-once ro.* props,
+        // default.prop read first) does the default.prop win. A MIUI 14 (Android 13) system on a rosemary boot ramdisk of the
+        // Android 12 days had sdk 31 / SP1A in the ramdisk prop.default and 33 / TP1A in system/build.prop: the old rule gave the
+        // ramdisk values, the image was taken for Android 12 (engine 31, sdk 31) and zygote died on the missing 33-level boot jars.
+        val buildWins = buildWinsOverDefault(build)
+        val all = LinkedHashMap<String, String>().apply { putAll(deflt); build.forEach { (k, v) -> if (buildWins || !(k.startsWith("ro.") && containsKey(k))) put(k, v) } }
 
         val api = effectiveApi(all["ro.build.version.sdk"]?.toIntOrNull(), all["ro.build.version.codename"], all["ro.build.version.release"])
         val release = all["ro.build.version.release"] ?: "?"
@@ -110,7 +116,7 @@ class Analyzer(private val ctx: Context, private val paths: VmPaths, private val
         val warnings = ArrayList<String>()
         if (noBuildProp) warnings += ImportWarnings.NO_BUILD_PROP
         if (rcFiles.isEmpty() && dhdBcp == null && !legacy) warnings += ImportWarnings.NO_BOOT_IMG
-        // x86-32 (libqemu_kk_i386.so, 8.0+: libqemu_i386.so) and x86-64 (libqemu_x86_64.so) run; MIPS and anything else the translators cannot run still gets the warning
+        // x86-32 (libqemu_aemuplus_x86.so, 8.0+: libqemu_i386.so) and x86-64 (libqemu_x86_64.so) run; MIPS and anything else the translators cannot run still gets the warning
         if (GuestArch.isUnsupported(root, abi)) warnings += ImportWarnings.notArm(abi)
         if (api >= 21) warnings += ImportWarnings.experimental(release)
 
@@ -138,7 +144,7 @@ class Analyzer(private val ctx: Context, private val paths: VmPaths, private val
         // guest taskbar/navigation bar: yes after import for Android desktop builds, no for everything else (the person can change it)
         val settings = bannerSettings.copy(guestNavBar = skin == "Desktop")
 
-        writePropsTemplate(deflt, build, api, engine, rc.setprops, arch)
+        writePropsTemplate(deflt, build, api, engine, rc.setprops, arch, buildWins)
 
         return GuestImage(
             id = id,
@@ -172,7 +178,7 @@ class Analyzer(private val ctx: Context, private val paths: VmPaths, private val
     }
 
     companion object {
-        const val VERSION = 23   // 23: the storage list is read from every res/xml*/storage_list.xml of framework-res.apk (a Rockchip tablet image was stored with sdcardPath /mnt/sdcard and no volumes, MountService then died on the unknown path), images imported earlier are re-analysed once; 22: the property area follows the x86 guest libc's legacy record layout (LibcPropLayout), images imported earlier are re-analysed once; 21: a firmware of release 12+ whose sdk is one level behind (ColorOS 11.3 / Android 12 with sdk 30) is re-analysed as the release says; 20: an x86-64 firmware is recognised (GuestArch.X86_64, translated on the native engine), images imported earlier as "ARM" are re-analysed once; 19: "Desktop" tag from ro.product.system.device=desktop; 18: ICS developer builds (sdk 13, codename IceCreamSandwich) are API 14; 17: guest architecture (GuestArch) detected from the ELF files
+        const val VERSION = 25   // 25: buildWinsOverDefault also reads the partition sdk props (HyperOS image taken for Android 11 from the ramdisk sdk 30), images imported earlier are re-analysed once; 24: on Android 10+ system/build.prop overrides the ramdisk prop.default (an Android 13 system on an older boot ramdisk was taken for Android 12), images imported earlier are re-analysed once; 23: the storage list is read from every res/xml*/storage_list.xml of framework-res.apk (a Rockchip tablet image was stored with sdcardPath /mnt/sdcard and no volumes, MountService then died on the unknown path), images imported earlier are re-analysed once; 22: the property area follows the x86 guest libc's legacy record layout (LibcPropLayout), images imported earlier are re-analysed once; 21: a firmware of release 12+ whose sdk is one level behind (ColorOS 11.3 / Android 12 with sdk 30) is re-analysed as the release says; 20: an x86-64 firmware is recognised (GuestArch.X86_64, translated on the native engine), images imported earlier as "ARM" are re-analysed once; 19: "Desktop" tag from ro.product.system.device=desktop; 18: ICS developer builds (sdk 13, codename IceCreamSandwich) are API 14; 17: guest architecture (GuestArch) detected from the ELF files
 
         /**
          * Form-factor tag from ro.build.characteristics: if the line contains "tv" it is Google TV below API 18 and
@@ -259,6 +265,14 @@ class Analyzer(private val ctx: Context, private val paths: VmPaths, private val
             val byRelease = guessApi(release)
             return if (plain && byRelease >= 31 && byRelease == sdk + 1) byRelease else sdk
         }
+
+        /** Android 10+ (the build.prop own sdk says so): system/build.prop overrides the ramdisk prop.default; before that, default.prop wins. */
+        fun buildWinsOverDefault(build: Map<String, String>): Boolean =
+            // Modified for AEmulator Plus (2026-12-06): a generic system image (HyperOS "missi") may carry only ro.system.build.version.sdk /
+            // ro.product.build.version.sdk in its partition props; without ro.build.version.sdk the old ramdisk prop.default (sdk 30) won
+            // and the image was shown and run as Android 11. Any of the partition's own sdk values proves Android 10+.
+            listOf("ro.build.version.sdk", "ro.system.build.version.sdk", "ro.product.build.version.sdk", "ro.system_ext.build.version.sdk")
+                .maxOf { build[it]?.toIntOrNull() ?: 0 } >= 29
 
         fun guessApi(rel: String?): Int = when {
             rel == null -> 19
@@ -413,7 +427,7 @@ class Analyzer(private val ctx: Context, private val paths: VmPaths, private val
     }
 
     /** Шаблон области свойств: default.prop → build.prop → наши умолчания (ro.* — «первый побеждает»). */
-    private fun writePropsTemplate(deflt: Map<String, String>, build: Map<String, String>, api: Int, engine: Engine, rcProps: Map<String, String>, arch: GuestArch = GuestArch.ARM) {
+    private fun writePropsTemplate(deflt: Map<String, String>, build: Map<String, String>, api: Int, engine: Engine, rcProps: Map<String, String>, arch: GuestArch = GuestArch.ARM, buildWins: Boolean = false) {
         val base = LinkedHashMap<String, String>()
         fun add(k: String, v: String) { if (!(k.startsWith("ro.") && base.containsKey(k))) base[k] = v }
         // то, что обычно выставляет init из командной строки ядра
@@ -433,8 +447,8 @@ class Analyzer(private val ctx: Context, private val paths: VmPaths, private val
         add("keyguard.no_require_sim", "1")
         add("ro.radio.noril", "false")
         add("dalvik.vm.stack-trace-file", "/data/anr/traces.txt")
-        for ((k, v) in deflt) add(k, v)
-        for ((k, v) in build) add(k, v)
+        if (buildWins) { for ((k, v) in build) add(k, v); for ((k, v) in deflt) add(k, v) }   // see buildWinsOverDefault
+        else { for ((k, v) in deflt) add(k, v); for ((k, v) in build) add(k, v) }
         for ((k, v) in rcProps) add(k, v)
         // то, что init.rc 2.x–4.0 выставляет для ActivityManager и сети: без этого system_server падает
         if (api <= 15) for ((k, v) in LMK_DEFAULTS) add(k, v)

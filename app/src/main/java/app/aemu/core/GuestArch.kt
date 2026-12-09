@@ -6,7 +6,7 @@ import java.io.RandomAccessFile
 /**
  * Which instruction set the firmware's own programs are built for. It is NOT a new engine: the universal engine (KK)
  * is a runner and a set of daemons, and the translator it starts is the only architecture-specific host binary. An
- * x86-32 firmware runs on the same engine with libqemu_kk_i386.so instead of libqemu_kk.so.
+ * x86-32 firmware runs on the same engine with libqemu_aemuplus_x86.so instead of libqemu_kk.so.
  *
  * Added for AEmulator Plus (2026-11-04): the native arm64 engine ([Engine.N64], Android 8.0+ for x86, 5.0+ for x86-64) has
  * its own translators in analogy to libqemu_arm.so: the runner (libaemu64_<api>.so) starts [n64Lib32] for the firmware's
@@ -34,9 +34,9 @@ enum class GuestArch(
     val n64MinApi: Int = -1,
 ) {
     ARM("arm", "", 40, "", n64Lib32 = "libqemu_arm.so"),
-    // x86-32 on the universal engine (libqemu_kk_i386.so, patched, up to 7.x) and, from Android 8.0 (the binder of the universal engine
+    // x86-32 on the universal engine (libqemu_aemuplus_x86.so, patched, up to 7.x) and, from Android 8.0 (the binder of the universal engine
     // cannot serve 8.0+), on the native engine with the stock qemu-i386
-    X86("x86", "libqemu_kk_i386.so", 3, "-x86", n64Lib32 = "libqemu_i386.so", n64MinApi = 26),
+    X86("x86", "libqemu_aemuplus_x86.so", 3, "-x86", n64Lib32 = "libqemu_i386.so", n64MinApi = 26),
     // x86-64 (Lollipop+): every program is translated, so the native engine only; the 32-bit side of a dual firmware goes to qemu-i386
     X86_64("x86_64", "libqemu_x86_64.so", 62, "-x86_64", elfClass = 2, n64Lib32 = "libqemu_i386.so", n64Lib64 = "libqemu_x86_64.so", n64MinApi = 21);
 

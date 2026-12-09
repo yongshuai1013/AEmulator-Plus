@@ -31,4 +31,13 @@
     <string name="vmf_bad_name">То име није дозвољено.</string>
     <string name="vmf_exists">Ставка с тим називом већ постоји.</string>
     <string name="vmf_no_space">Нема довољно слободног простора.</string>
+    <string name="vmf_add_from_device">Додај датотеку са уређаја</string>
+    <string name="vmf_replace_from_device">Замени са уређаја</string>
+    <string name="vmf_replace_confirm_title">Заменити датотеку?</string>
+    <string name="vmf_replace_confirm">Заменити «%1$s» у VM-у са «%2$s» са уређаја? Стари садржај се губи.</string>
+    <string name="vmf_working_add">Додавање…</string>
+    <string name="vmf_working_replace">Замењује се…</string>
+    <string name="vmf_result_added">Додато: %1$d. Заузето име је добило број.</string>
+    <string name="vmf_result_replaced">Замењено: «%1$s».</string>
+    <string name="vmf_replace_not_file">Заменити се може само обична датотека.</string>
 </resources>

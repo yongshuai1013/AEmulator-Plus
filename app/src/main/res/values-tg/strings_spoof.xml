@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">Пешфарз</string>
+    <string name="vs_battery_spoof">Батарея</string>
+    <string name="vs_battery_spoof_sub">Ба меҳмон дар бораи ячейкаи батареяаш чӣ гуфта мешавад. Сатҳ ва ҳолати пуркунӣ ҳамоно аз телефон пайравӣ мекунанд. Холӣ = пешфарз. Пас аз бозоғози пурраи VM эътибор пайдо мекунад.</string>
+    <string name="vs_battery_tech">Технология</string>
+    <string name="vs_battery_capacity">Иқтидор</string>
+    <string name="vs_battery_voltage">Шиддат</string>
+    <string name="vs_battery_temp">Ҳарорат</string>
+    <string name="vs_battery_cycles">Давраҳои пуркунӣ</string>
+    <string name="vs_battery_spoof_note">Иқтидор ба файлҳои sysfs-и батарея (charge_full_design ва монанди он) фиристода мешавад. Барномаҳое, ки ба ҷои он профили қуввати фреймворкро мехонанд, ҳамоно рақами худи сахтафзорро нишон медиҳанд.</string>
+    <string name="vs_screen_size">Андозаи экран (диагонал)</string>
+    <string name="vs_screen_size_sub">Пикселҳо ба як дюймро, ки нишондиҳанда хабар медиҳад, аз рӯи возеҳӣ танзим мекунад. Возеҳӣ ё танзими Зичиро тағйир намедиҳад. Китобхонаи аз нав сохташудаи намоиши муҳаррикро талаб мекунад. Пас аз бозоғози пурраи VM эътибор пайдо мекунад.</string>
+    <string name="vs_hdr">Дастгирии HDR</string>
+    <string name="vs_hdr_none">Не</string>
+    <string name="vs_hdr_sub">Навъҳои HDR, ки намоишгар даъво дорад. Танҳо даъво: tone mapping иҷро намешавад. Китобхонаи аз нав сохташудаи намоиши муҳаррикро талаб мекунад.</string>
+    <string name="vs_hdr_old">HDR аз Android 7.0 хабар дода мешавад.</string>
+    <string name="vs_spoof_treble">Тақлиди Project Treble</string>
+    <string name="vs_spoof_treble_sub">Барномаҳо дастгоҳи Treble-ро бо версияи VNDK мебинанд. Пас аз боркунӣ татбиқ мешавад; воқеан чизе ба қисмати vendor ҷудо намешавад.</string>
+    <string name="vs_spoof_sar">Тақлиди system-as-root</string>
+    <string name="vs_spoof_sar_sub">Барномаҳо тарҳи system-as-root-ро мебинанд. Чизе аз нав васл намешавад.</string>
+</resources>

@@ -10,4 +10,14 @@
     <string name="rom_dl_hide">Nascondi</string>
     <string name="rom_dl_page">Link di download</string>
     <string name="rom_dl_page_text">Questo link è una pagina web. Tocca per aprirla nel browser.</string>
+    <string name="catalog_search">Cerca ROM</string>
+    <string name="catalog_search_hint">Nome, versione, autore, descrizione</string>
+    <string name="catalog_search_close">Chiudi ricerca</string>
+    <string name="catalog_search_clear">Cancella ricerca</string>
+    <string name="catalog_search_empty">Nessuna ROM corrisponde alla ricerca.</string>
+    <plurals name="catalog_search_results">
+        <item quantity="one">%d risultato</item>
+        <item quantity="many">%d risultati</item>
+        <item quantity="other">%d risultati</item>
+    </plurals>
 </resources>

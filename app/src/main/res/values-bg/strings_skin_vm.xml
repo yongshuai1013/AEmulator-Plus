@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_skin">Кожа на екрана</string>
+    <string name="vs_skin_default">Кожа по подразбиране: %1$s</string>
+    <string name="vs_skin_size">Екран на госта по подразбиране: %1$d×%2$d</string>
+    <string name="vs_resolution_skin_size">Резолюция на кожата (%1$d×%2$d)</string>
+    <string name="vs_resolution_skin_none">Резолюция на кожата (тази кожа не задава такава)</string>
+    <string name="th_vm_title">Кожа за тази ВМ</string>
+    <string name="th_vm_sub">Изберете кожа на устройство само за тази ВМ или оставете тази по подразбиране. Кожата настройва екрана на госта към резолюцията на телефона или таблета, който показва.</string>
+    <string name="th_vm_default">Кожа по подразбиране</string>
+    <string name="th_vm_default_sub">Сега: %1$s (избрано в настройките на приложението)</string>
+    <string name="th_default_hint">Това е кожата по подразбиране за всяка ВМ; ВМ може да носи своя кожа в настройките си. Всяка кожа посочва размера на екрана на госта на реалното устройство, което показва.</string>
+</resources>

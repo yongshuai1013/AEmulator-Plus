@@ -24,7 +24,9 @@ static inline const struct rgb_note *rgb_note_of(const void *handle) {
 /* What the engine's stable-C mapper (native/gralloc5, Android 17) answers about a buffer: kept in front of the 32
  * bytes of the notes above, in a gralloc built with AEMU_META. Shared by every process that maps the buffer, so a
  * dataspace set in one is read in another. */
-/* (pad[0]: how many times the buffer was locked for writing) */
+/* (pad[0]: the count of writes: +1 when the buffer is locked for writing and +1 again when that lock is released; NOTE_LOCKED (bit 63)
+ * is set while a write lock is open. Readers only compare it with the value they saw before.) */
+#define NOTE_LOCKED (1ull << 63)
 struct meta_note { uint32_t magic; int32_t w, h, format, stride, layers, dataspace, blend; uint64_t usage, id; char name[64]; uint64_t pad[2]; };
 #define META_NOTE 0x4d454541u
 #define META_ROOM (32 + sizeof(struct meta_note))

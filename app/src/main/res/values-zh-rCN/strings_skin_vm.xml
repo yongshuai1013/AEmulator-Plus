@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_skin">屏幕皮肤</string>
+    <string name="vs_skin_default">默认皮肤：%1$s</string>
+    <string name="vs_skin_size">默认客户机屏幕：%1$d×%2$d</string>
+    <string name="vs_resolution_skin_size">皮肤的分辨率（%1$d×%2$d）</string>
+    <string name="vs_resolution_skin_none">皮肤的分辨率（此皮肤未指定）</string>
+    <string name="th_vm_title">此机器的皮肤</string>
+    <string name="th_vm_sub">为此机器单独选择设备皮肤，或让它使用默认皮肤。皮肤会把客户机屏幕设为其所展示手机或平板的分辨率。</string>
+    <string name="th_vm_default">默认皮肤</string>
+    <string name="th_vm_default_sub">当前：%1$s（在应用设置中选择）</string>
+    <string name="th_default_hint">这是所有机器的默认皮肤；机器可以在自己的设置中使用专属皮肤。每个皮肤都会列出所展示真实设备的客户机屏幕尺寸。</string>
+</resources>

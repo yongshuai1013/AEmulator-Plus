@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vm_root_method">วิธี root</string>
+    <string name="vm_root_none">ไม่มี</string>
+    <string name="vm_root_none_sub">ไม่ได้เลือกผู้ให้บริการ root</string>
+    <string name="vm_root_magisk">Magisk</string>
+    <string name="vm_root_supersu">SuperSU</string>
+    <string name="vm_root_chainsdd">ChainsDD Superuser</string>
+    <string name="vm_root_restart">บันทึกและรีสตาร์ต VM ทั้งหมดเพื่อเปลี่ยนวิธี root</string>
+    <string name="vm_root_magisk_sub">ใช้ APK Magisk ฉบับเต็มหรือฟอร์กที่เข้ากันได้</string>
+    <string name="vm_root_supersu_sub">ใช้ ZIP ตัวติดตั้ง SuperSU ที่มีไบนารีสำหรับเกสต์นี้และ APK ตัวจัดการ</string>
+    <string name="vm_root_chainsdd_sub">ใช้ ZIP ตัวติดตั้ง ChainsDD Superuser ที่มีไบนารี su ที่ตรงกันและ APK ตัวจัดการ</string>
+    <string name="vm_root_magisk_unavailable">Magisk ต้องใช้เกสต์ Android ARM64 บนเอนจินเนทีฟ</string>
+    <string name="vm_root_supersu_unavailable">SuperSU ต้องใช้ Android 4.3–4.4 บนเอนจินยูนิเวอร์ซัล หรือ Android 5.0–7.1 บนเอนจินเนทีฟ</string>
+    <string name="vm_root_chainsdd_unavailable">ChainsDD Superuser ใช้ได้กับ Android 1.5–4.2 บนเอนจินยูนิเวอร์ซัลที่เปิดการแปลไว้</string>
+    <string name="vm_root_legacy_runner">ผู้ให้บริการนี้ต้องใช้ runner เวอร์ชันที่อัปเดตแล้ว (%1$s)</string>
+    <string name="vm_root_legacy_imported_blocked">นำเข้าแพ็กเกจแล้ว การเปิดใช้งานและการติดตั้งตัวจัดการต้องใช้ runner เวอร์ชันที่อัปเดตแล้ว (%1$s)</string>
+    <string name="vm_root_legacy_pending">นำเข้าแพ็กเกจแล้ว บันทึกวิธีนี้และรีสตาร์ต VM ทั้งหมดเพื่อติดตั้งตัวจัดการ</string>
+    <string name="vm_root_legacy_waiting">กำลังรอให้ Android ติดตั้งตัวจัดการ root</string>
+    <string name="vm_root_legacy_manager_installed">ติดตั้งตัวจัดการใน VM แล้ว รัน su -c id ในเชลล์ของ VM เพื่อตรวจสอบ root</string>
+    <string name="vm_root_legacy_setup_failed">ตั้งค่า root ไม่สำเร็จ: %1$s</string>
+    <string name="vm_root_pick_apk">เลือก APK root</string>
+    <string name="vm_root_replace_apk">แทนที่ APK root</string>
+    <string name="vm_root_pick_zip">เลือก ZIP ตัวติดตั้ง</string>
+    <string name="vm_root_replace_zip">แทนที่ ZIP ตัวติดตั้ง</string>
+    <string name="vm_root_remove_package">ลบแพ็กเกจ root</string>
+    <string name="vm_root_importing">กำลังนำเข้าแพ็กเกจ root… หยุด VM ทั้งหมดก่อน</string>
+    <string name="vm_root_imported">แพ็กเกจ root พร้อมแล้ว บันทึกวิธีนี้ แล้วเริ่ม VM</string>
+    <string name="vm_root_shell_hint">พิมพ์คำสั่งเพื่อรันใน VM</string>
+</resources>

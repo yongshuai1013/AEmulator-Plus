@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">Predefinição</string>
+    <string name="vs_battery_spoof">Bateria</string>
+    <string name="vs_battery_spoof_sub">O que é dito ao convidado sobre a célula da bateria. O nível e o estado de carregamento continuam a seguir o telemóvel. Vazio = a predefinição. Tem efeito após um reinício completo da VM.</string>
+    <string name="vs_battery_tech">Tecnologia</string>
+    <string name="vs_battery_capacity">Capacidade</string>
+    <string name="vs_battery_voltage">Tensão</string>
+    <string name="vs_battery_temp">Temperatura</string>
+    <string name="vs_battery_cycles">Ciclos de carga</string>
+    <string name="vs_battery_spoof_note">A capacidade vai para os ficheiros sysfs da bateria (charge_full_design e semelhantes). As aplicações que leem o perfil de energia da framework continuam a mostrar o valor do próprio firmware.</string>
+    <string name="vs_screen_size">Tamanho do ecrã (diagonal)</string>
+    <string name="vs_screen_size_sub">Define os píxeis por polegada que o ecrã reporta, a partir da resolução. Não altera a resolução nem a definição de Densidade. Requer a biblioteca de ecrã recompilada do motor. Tem efeito após um reinício completo da VM.</string>
+    <string name="vs_hdr">Suporte HDR</string>
+    <string name="vs_hdr_none">Nenhum</string>
+    <string name="vs_hdr_sub">Os tipos de HDR que o ecrã declara. Só a declaração: nada é mapeado em tons. Requer a biblioteca de ecrã recompilada do motor.</string>
+    <string name="vs_hdr_old">O HDR é reportado a partir do Android 7.0.</string>
+    <string name="vs_spoof_treble">Simular Project Treble</string>
+    <string name="vs_spoof_treble_sub">As aplicações veem um dispositivo Treble com uma versão VNDK. Aplicado após o arranque; nada é realmente dividido numa partição vendor.</string>
+    <string name="vs_spoof_sar">Simular system-as-root</string>
+    <string name="vs_spoof_sar_sub">As aplicações veem uma estrutura system-as-root. Nada é remontado.</string>
+</resources>

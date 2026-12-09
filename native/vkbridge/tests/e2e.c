@@ -26,6 +26,9 @@ static uint32_t want_minor(void) { const char *e = getenv("VKB_TEST_SDK"); retur
 #include <string.h>
 #include <unistd.h>
 #include <sys/mman.h>
+#include <sys/socket.h>
+#include <sys/un.h>
+#include <time.h>
 #include <vulkan/vulkan.h>
 #include "../../grallocwrap/note.h"       /* (the engine gralloc's handle: what the driver writes frames into) */
 
@@ -1099,6 +1102,57 @@ static void fake_ahb_make(FakeAhb *a, uint32_t w, uint32_t h, uint32_t stride, u
     a->desc.width = w; a->desc.height = h; a->desc.layers = 1; a->desc.format = 1; a->desc.usage = usage; a->desc.stride = stride;
     a->gh.version = 12; a->gh.num_fds = 1; a->gh.num_ints = 8; a->gh.fd = fd; a->gh.magic = 0x3141592; a->gh.size = (int)a->size;
 }
+
+/* ---- a stand-in for the GL bridge's host (native/glbridge/host.c): answers OP_BUF_READ (0x4014: u64 id, u64 frame, u32 w, u32 h -> u32 1 and w*h*4 RGBA bytes) the way the phone's
+ * host does for a buffer whose frame is newer than the guest's memory: pixel (x, y) of frame f is { x + f, y + f, 99, 255 }. `delay_ms` makes it slow to answer (a GPU readback
+ * that takes its time); `requests` counts what it was asked. The driver reaches it through AEMU_GL_SOCKET (run-desktop.sh builds the driver with <out dir>/aemu_gl). ---- */
+static struct { int fd; volatile int delay_ms; volatile int requests; volatile int stop; } g_glh = { -1 };
+static void glh_pixel(uint8_t *p, uint32_t x, uint32_t y, uint64_t f) { p[0] = (uint8_t)(x + f); p[1] = (uint8_t)(y + f); p[2] = 99; p[3] = 255; }
+static void *glh_conn(void *arg) {
+    int c = (int)(intptr_t)arg;
+    for (;;) {
+        struct { uint32_t op, len; uint64_t id, frame; uint32_t w, h; } __attribute__((packed)) q;
+        size_t got = 0;
+        while (got < sizeof q) { ssize_t k = read(c, (char *)&q + got, sizeof q - got); if (k <= 0) { close(c); return 0; } got += (size_t)k; }
+        __atomic_fetch_add(&g_glh.requests, 1, __ATOMIC_SEQ_CST);
+        if (g_glh.delay_ms) usleep((useconds_t)g_glh.delay_ms * 1000);
+        size_t n = (size_t)q.w * q.h * 4;
+        uint8_t *buf = (uint8_t *)malloc(4 + n);
+        uint32_t ok = 1; memcpy(buf, &ok, 4);
+        for (uint32_t y = 0; y < q.h; y++) for (uint32_t x = 0; x < q.w; x++) glh_pixel(buf + 4 + ((size_t)y * q.w + x) * 4, x, y, q.frame);
+        size_t off = 0; int bad = 0;
+        while (off < 4 + n && !bad) { ssize_t k = write(c, buf + off, 4 + n - off); if (k <= 0) bad = 1; else off += (size_t)k; }
+        free(buf);
+        if (bad) { close(c); return 0; }
+    }
+}
+static void *glh_accept(void *arg) {
+    (void)arg;
+    while (!g_glh.stop) {
+        int c = accept(g_glh.fd, 0, 0);
+        if (c < 0) break;
+        pthread_t t; pthread_create(&t, 0, glh_conn, (void *)(intptr_t)c); pthread_detach(t);
+    }
+    return 0;
+}
+static int glh_start(const char *dir) {
+    struct sockaddr_un a; memset(&a, 0, sizeof a); a.sun_family = AF_UNIX;
+    snprintf(a.sun_path, sizeof a.sun_path, "%s/aemu_gl", dir);
+    unlink(a.sun_path);
+    g_glh.fd = socket(AF_UNIX, SOCK_STREAM, 0);
+    if (g_glh.fd < 0 || bind(g_glh.fd, (struct sockaddr *)&a, sizeof a) < 0 || listen(g_glh.fd, 8) < 0) return -1;
+    pthread_t t; pthread_create(&t, 0, glh_accept, 0); pthread_detach(t);
+    return 0;
+}
+static uint64_t mono_ms(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t); return (uint64_t)t.tv_sec * 1000 + (uint64_t)t.tv_nsec / 1000000; }
+typedef struct { Dev *d; VkCommandBuffer cb; volatile int done; volatile uint64_t ms; } SubmitJob;
+static void *submit_thread(void *arg) {
+    SubmitJob *j = (SubmitJob *)arg; uint64_t t0 = mono_ms();
+    VkSubmitInfo si = { VK_STRUCTURE_TYPE_SUBMIT_INFO, 0, 0, 0, 0, 1, &j->cb };
+    VKOK(vkQueueSubmit(j->d->q, 1, &si, 0));
+    j->ms = mono_ms() - t0; __atomic_store_n(&j->done, 1, __ATOMIC_SEQ_CST);
+    return 0;
+}
 static void sync_fd_case(Dev *d) {
     if (want_minor() < 1) return;                                       /* (offered with Vulkan 1.1 shown) */
     PFN_vkGetPhysicalDeviceExternalSemaphoreProperties ges = (PFN_vkGetPhysicalDeviceExternalSemaphoreProperties)g_gipa(g_inst, "vkGetPhysicalDeviceExternalSemaphoreProperties");
@@ -1319,6 +1373,173 @@ static void ahb_case(Dev *d) {
       for (uint32_t y = 0; y < H_; y++) for (uint32_t x = 0; x < W_; x++) { const uint8_t *p = (const uint8_t *)out.ptr + ((size_t)y * W_ + x) * 4; if (p[0] != (uint8_t)(x + 1) || p[1] != (uint8_t)(y + 2) || p[2] != 99 || p[3] != 255) bad++; }
       CHECK(!bad, "texture written after the bind: %d pixels of %u are not the new ones (the image kept the pixels of the bind)", bad, W_ * H_);
       free_buf(d, &out); vkFreeCommandBuffers(d->dev, d->pool, 1, &cb); vkDestroyImage(d->dev, im, 0); vkFreeMemory(d->dev, mem, 0); }
+    /* ---- a texture whose writer LOCKED it (the count moved) before the pixels did: a submit in the middle of the writer's frame fills the image with the old pixels and notes the
+     * new count; the finished frame moves no count any more. The next submit must still bring the new pixels (the flicker between old and new frames of an animation) ---- */
+    { FakeAhb a; fake_ahb_make(&a, W_, H_, STRIDE, 0x100 | 0x33);
+      struct meta_note *mn = (struct meta_note *)(a.map + a.size - META_ROOM); memset(mn, 0, sizeof *mn); mn->magic = META_NOTE; mn->pad[0] = 1;
+      for (uint32_t y = 0; y < H_; y++) for (uint32_t x = 0; x < W_; x++) { uint8_t *p = a.map + ((size_t)y * STRIDE + x) * 4; p[0] = 10; p[1] = 20; p[2] = 30; p[3] = 255; }
+      AhbFmtProps fp = { 1000129002 }; AhbProps pr = { 1000129001, &fp };
+      VKOK(ahbprops(d->dev, &a, &pr));
+      VkExternalMemoryImageCreateInfo emi = { VK_STRUCTURE_TYPE_EXTERNAL_MEMORY_IMAGE_CREATE_INFO, 0, 0x400 };
+      VkImageCreateInfo ci = { VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO, &emi, 0, VK_IMAGE_TYPE_2D, VK_FORMAT_R8G8B8A8_UNORM, { W_, H_, 1 }, 1, 1, VK_SAMPLE_COUNT_1_BIT, VK_IMAGE_TILING_OPTIMAL,
+          VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT, VK_SHARING_MODE_EXCLUSIVE, 0, 0, VK_IMAGE_LAYOUT_UNDEFINED };
+      VkImage im; VKOK(vkCreateImage(d->dev, &ci, 0, &im));
+      int t = 0; while (!(pr.memoryTypeBits & (1u << t))) t++;
+      AhbImport imp = { 1000129003, 0, &a };
+      VkMemoryDedicatedAllocateInfo ded = { VK_STRUCTURE_TYPE_MEMORY_DEDICATED_ALLOCATE_INFO, &imp, im, 0 };
+      VkMemoryAllocateInfo mai = { VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO, &ded, pr.allocationSize, (uint32_t)t };
+      VkDeviceMemory mem; VKOK(vkAllocateMemory(d->dev, &mai, 0, &mem));
+      VKOK(vkBindImageMemory(d->dev, im, mem, 0));                        /* (filled with the pixels above, count 1) */
+      Buf out = make_buf(d, (VkDeviceSize)W_ * H_ * 4, VK_BUFFER_USAGE_TRANSFER_DST_BIT, VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT, 0);
+      for (int phase = 0; phase < 2; phase++) {
+          if (phase == 0) __atomic_fetch_add(&mn->pad[0], 1, __ATOMIC_SEQ_CST);   /* the writer locks the buffer: count 2, the pixels are still the old ones */
+          else for (uint32_t y = 0; y < H_; y++) for (uint32_t x = 0; x < W_; x++) { uint8_t *p = a.map + ((size_t)y * STRIDE + x) * 4; p[0] = (uint8_t)(x + 3); p[1] = (uint8_t)(y + 4); p[2] = 77; p[3] = 255; }   /* it has drawn its frame and unlocked: the count stays 2 */
+          memset(out.ptr, 0, (size_t)out.size);
+          VkCommandBuffer cb = new_cb(d); VkCommandBufferBeginInfo bgi = { VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO };
+          VKOK(vkBeginCommandBuffer(cb, &bgi));
+          VkImageMemoryBarrier b1 = img_barrier(im, phase ? VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL : VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, VK_QUEUE_FAMILY_IGNORED, VK_QUEUE_FAMILY_IGNORED, 0, VK_ACCESS_TRANSFER_READ_BIT);
+          vkCmdPipelineBarrier(cb, VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, VK_PIPELINE_STAGE_TRANSFER_BIT, 0, 0, 0, 0, 0, 1, &b1);
+          VkBufferImageCopy cp = { 0, 0, 0, { VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1 }, { 0, 0, 0 }, { W_, H_, 1 } };
+          vkCmdCopyImageToBuffer(cb, im, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, out.buf, 1, &cp);
+          barrier(cb, VK_PIPELINE_STAGE_TRANSFER_BIT, VK_PIPELINE_STAGE_HOST_BIT, VK_ACCESS_TRANSFER_WRITE_BIT, VK_ACCESS_HOST_READ_BIT);
+          VKOK(vkEndCommandBuffer(cb));
+          submit_wait(d, cb, 0);
+          invalidate(d, &out, 1);
+          int bad = 0;
+          for (uint32_t y = 0; y < H_; y++) for (uint32_t x = 0; x < W_; x++) {
+              const uint8_t *p = (const uint8_t *)out.ptr + ((size_t)y * W_ + x) * 4;
+              int ok = phase == 0 ? (p[0] == 10 && p[1] == 20 && p[2] == 30 && p[3] == 255) : (p[0] == (uint8_t)(x + 3) && p[1] == (uint8_t)(y + 4) && p[2] == 77 && p[3] == 255);
+              if (!ok) bad++;
+          }
+          CHECK(!bad, phase == 0 ? "texture, writer has locked it but not drawn: %d pixels of %u differ from the old picture" : "texture, writer drew after the fill without moving the count: %d pixels of %u are not the new ones (the image kept the pixels of the premature fill)", bad, W_ * H_);
+          vkFreeCommandBuffers(d->dev, d->pool, 1, &cb);
+      }
+      free_buf(d, &out); vkDestroyImage(d->dev, im, 0); vkFreeMemory(d->dev, mem, 0); }
+    /* ---- a texture whose buffer the program drew through the GL bridge: the frame is on the GL host, not in the buffer's memory (pad[1] is its number). The submit must fetch it,
+     * put it into the memory and fill the image from it - ONCE per frame - and must not hold the driver's lock while the host takes its time to answer (SurfaceFlinger over Vulkan
+     * did this for every layer of every frame with the lock held: submits stalled, black screen, ANR) ---- */
+    if (g_glh.fd >= 0) {
+      FakeAhb a; fake_ahb_make(&a, W_, H_, STRIDE, 0x100 | 0x33);
+      struct meta_note *mn = (struct meta_note *)(a.map + a.size - META_ROOM); memset(mn, 0, sizeof *mn); mn->magic = META_NOTE; mn->id = 0xabc; mn->w = (int)W_; mn->h = (int)H_; mn->pad[0] = 1;
+      for (uint32_t y = 0; y < H_; y++) for (uint32_t x = 0; x < W_; x++) { uint8_t *p = a.map + ((size_t)y * STRIDE + x) * 4; p[0] = 10; p[1] = 20; p[2] = 30; p[3] = 255; }
+      AhbFmtProps fp = { 1000129002 }; AhbProps pr = { 1000129001, &fp };
+      VKOK(ahbprops(d->dev, &a, &pr));
+      VkExternalMemoryImageCreateInfo emi = { VK_STRUCTURE_TYPE_EXTERNAL_MEMORY_IMAGE_CREATE_INFO, 0, 0x400 };
+      VkImageCreateInfo ci = { VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO, &emi, 0, VK_IMAGE_TYPE_2D, VK_FORMAT_R8G8B8A8_UNORM, { W_, H_, 1 }, 1, 1, VK_SAMPLE_COUNT_1_BIT, VK_IMAGE_TILING_OPTIMAL,
+          VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT, VK_SHARING_MODE_EXCLUSIVE, 0, 0, VK_IMAGE_LAYOUT_UNDEFINED };
+      VkImage im; VKOK(vkCreateImage(d->dev, &ci, 0, &im));
+      int t = 0; while (!(pr.memoryTypeBits & (1u << t))) t++;
+      AhbImport imp = { 1000129003, 0, &a };
+      VkMemoryDedicatedAllocateInfo ded = { VK_STRUCTURE_TYPE_MEMORY_DEDICATED_ALLOCATE_INFO, &imp, im, 0 };
+      VkMemoryAllocateInfo mai = { VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO, &ded, pr.allocationSize, (uint32_t)t };
+      VkDeviceMemory mem; VKOK(vkAllocateMemory(d->dev, &mai, 0, &mem));
+      VKOK(vkBindImageMemory(d->dev, im, mem, 0));                        /* (frame number 0: nothing to fetch at the bind; filled with the 10/20/30 pixels) */
+      Buf out = make_buf(d, (VkDeviceSize)W_ * H_ * 4, VK_BUFFER_USAGE_TRANSFER_DST_BIT, VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT, 0);
+      VkImageLayout old = VK_IMAGE_LAYOUT_UNDEFINED;
+      uint64_t frame = 0; int req0 = g_glh.requests;
+      for (int step = 0; step < 4; step++) {
+          /* step 0: the program swaps frame 5 (the number goes up, the memory is untouched) -> fetched, filled
+           * step 1: nothing new -> no request, the picture stays frame 5
+           * step 2: frame 6, and the GL host is slow (250 ms): another thread must get through the driver while the submit waits for it
+           * step 3: frame 7, the GL host does not answer in time (700 ms): the submit gives up after a bounded wait, the picture stays frame 6, the next one is fetched later */
+          int expect_requests = 0;
+          if (step == 0) { frame = 5; __atomic_store_n(&mn->pad[1], frame, __ATOMIC_SEQ_CST); expect_requests = 1; }
+          if (step == 2) { frame = 6; g_glh.delay_ms = 250; __atomic_store_n(&mn->pad[1], frame, __ATOMIC_SEQ_CST); expect_requests = 1; }
+          if (step == 3) { usleep(300 * 1000);                                         /* (step 2's slow fetch keeps this texture from being fetched for as long as it took) */
+                           g_glh.delay_ms = 700; __atomic_store_n(&mn->pad[1], 7, __ATOMIC_SEQ_CST); expect_requests = 1; }
+          memset(out.ptr, 0, (size_t)out.size);
+          VkCommandBuffer cb = new_cb(d); VkCommandBufferBeginInfo bgi = { VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO };
+          VKOK(vkBeginCommandBuffer(cb, &bgi));
+          VkImageMemoryBarrier b1 = img_barrier(im, old, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, VK_QUEUE_FAMILY_IGNORED, VK_QUEUE_FAMILY_IGNORED, 0, VK_ACCESS_TRANSFER_READ_BIT);
+          vkCmdPipelineBarrier(cb, VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, VK_PIPELINE_STAGE_TRANSFER_BIT, 0, 0, 0, 0, 0, 1, &b1);
+          VkBufferImageCopy cp = { 0, 0, 0, { VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1 }, { 0, 0, 0 }, { W_, H_, 1 } };
+          vkCmdCopyImageToBuffer(cb, im, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, out.buf, 1, &cp);
+          barrier(cb, VK_PIPELINE_STAGE_TRANSFER_BIT, VK_PIPELINE_STAGE_HOST_BIT, VK_ACCESS_TRANSFER_WRITE_BIT, VK_ACCESS_HOST_READ_BIT);
+          VKOK(vkEndCommandBuffer(cb));
+          if (step >= 2) {
+              SubmitJob job = { d, cb, 0, 0 }; pthread_t th;
+              int before = g_glh.requests;
+              pthread_create(&th, 0, submit_thread, &job);
+              while (g_glh.requests == before && !job.done) usleep(1000);            /* (the submit is now waiting for the GL host) */
+              uint64_t t0 = mono_ms();
+              VkFenceCreateInfo fi = { VK_STRUCTURE_TYPE_FENCE_CREATE_INFO }; VkFence f; VKOK(vkCreateFence(d->dev, &fi, 0, &f));
+              VkResult fr = vkGetFenceStatus(d->dev, f);
+              vkDestroyFence(d->dev, f, 0);
+              uint64_t took = mono_ms() - t0;
+              CHECK(fr == VK_NOT_READY, "step %d: a fresh fence is %d", step, (int)fr);
+              CHECK(!job.done && took < 120, "step %d: another thread's driver calls took %llu ms while a submit waited for the GL host (submit %s): the driver's lock is held across the host round trip", step, (unsigned long long)took, job.done ? "already done" : "still waiting");
+              pthread_join(th, 0);
+              CHECK(job.ms < 1000, "step %d: the submit took %llu ms (the wait for the GL host must be bounded)", step, (unsigned long long)job.ms);
+              VKOK(vkQueueWaitIdle(d->q));
+          } else submit_wait(d, cb, 0);
+          invalidate(d, &out, 1);
+          uint64_t want_f = step == 3 ? 6 : frame;                                  /* (step 3's answer came too late: the image still holds frame 6) */
+          int bad = 0;
+          for (uint32_t y = 0; y < H_; y++) for (uint32_t x = 0; x < W_; x++) {
+              uint8_t w[4]; glh_pixel(w, x, y, want_f);
+              if (memcmp((const uint8_t *)out.ptr + ((size_t)y * W_ + x) * 4, w, 4)) bad++;
+          }
+          CHECK(!bad, "GL-frame step %d: %d pixels of %u are not those of frame %llu", step, bad, W_ * H_, (unsigned long long)want_f);
+          if (step == 3) CHECK(g_glh.requests - req0 == 3, "step 3: the GL host was asked %d times in all, want 3", g_glh.requests - req0);
+          else CHECK(g_glh.requests - req0 == (step == 0 ? 1 : step == 1 ? 1 : 2), "GL-frame step %d: the GL host was asked %d times in all (frame already seen: no new request)", step, g_glh.requests - req0);
+          (void)expect_requests;
+          old = VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL;
+          vkFreeCommandBuffers(d->dev, d->pool, 1, &cb);
+      }
+      g_glh.delay_ms = 0;
+      free_buf(d, &out); vkDestroyImage(d->dev, im, 0); vkFreeMemory(d->dev, mem, 0); }
+    /* ---- the layout a refill leaves a texture in is the one the SUBMITTED work left it in, not the recorded one (a frame recorded ahead moves the recorded layout early) ---- */
+    { int (*lay)(uint64_t, uint32_t *, uint32_t *, uint32_t *) = (int (*)(uint64_t, uint32_t *, uint32_t *, uint32_t *))dlsym(g_lib, "aemu_vk_test_ahb_layouts");
+      CHECK(lay != 0, "the driver has no aemu_vk_test_ahb_layouts"); if (!lay) die();
+      FakeAhb a; fake_ahb_make(&a, W_, H_, STRIDE, 0x100 | 0x33);
+      struct meta_note *mn = (struct meta_note *)(a.map + a.size - META_ROOM); memset(mn, 0, sizeof *mn); mn->magic = META_NOTE; mn->pad[0] = 1;
+      AhbFmtProps fp = { 1000129002 }; AhbProps pr = { 1000129001, &fp };
+      VKOK(ahbprops(d->dev, &a, &pr));
+      VkExternalMemoryImageCreateInfo emi = { VK_STRUCTURE_TYPE_EXTERNAL_MEMORY_IMAGE_CREATE_INFO, 0, 0x400 };
+      VkImageCreateInfo ci = { VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO, &emi, 0, VK_IMAGE_TYPE_2D, VK_FORMAT_R8G8B8A8_UNORM, { W_, H_, 1 }, 1, 1, VK_SAMPLE_COUNT_1_BIT, VK_IMAGE_TILING_OPTIMAL,
+          VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT, VK_SHARING_MODE_EXCLUSIVE, 0, 0, VK_IMAGE_LAYOUT_UNDEFINED };
+      VkImage im; VKOK(vkCreateImage(d->dev, &ci, 0, &im));
+      int t = 0; while (!(pr.memoryTypeBits & (1u << t))) t++;
+      AhbImport imp = { 1000129003, 0, &a };
+      VkMemoryDedicatedAllocateInfo ded = { VK_STRUCTURE_TYPE_MEMORY_DEDICATED_ALLOCATE_INFO, &imp, im, 0 };
+      VkMemoryAllocateInfo mai = { VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO, &ded, pr.allocationSize, (uint32_t)t };
+      VkDeviceMemory mem; VKOK(vkAllocateMemory(d->dev, &mai, 0, &mem));
+      VKOK(vkBindImageMemory(d->dev, im, mem, 0));
+      uint32_t rl = 0, sl = 0, fl = 0;
+      CHECK(lay((uint64_t)im, &rl, &sl, &fl), "the driver keeps no record of the texture image");
+      CHECK(rl == VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL && sl == VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, "after the bind: recorded layout %u, submitted layout %u (want %d, %d)", rl, sl, (int)VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, (int)VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL);
+      /* a frame recorded ahead: SHADER_READ_ONLY -> TRANSFER_SRC, not submitted yet */
+      VkCommandBuffer cb1 = new_cb(d); VkCommandBufferBeginInfo bgi = { VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO };
+      VKOK(vkBeginCommandBuffer(cb1, &bgi));
+      VkImageMemoryBarrier b1 = img_barrier(im, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, VK_QUEUE_FAMILY_IGNORED, VK_QUEUE_FAMILY_IGNORED, VK_ACCESS_SHADER_READ_BIT, VK_ACCESS_TRANSFER_READ_BIT);
+      vkCmdPipelineBarrier(cb1, VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, VK_PIPELINE_STAGE_TRANSFER_BIT, 0, 0, 0, 0, 0, 1, &b1);
+      VKOK(vkEndCommandBuffer(cb1));
+      CHECK(lay((uint64_t)im, &rl, &sl, &fl) && rl == VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL && sl == VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,
+            "frame recorded, not submitted: recorded layout %u (want %d), submitted layout %u (want %d: nothing has run)", rl, (int)VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, sl, (int)VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL);
+      /* somebody writes the buffer; an unrelated submit refills the texture: it must leave the image where the submitted work left it (SHADER_READ_ONLY), not in the recorded layout */
+      __atomic_fetch_add(&mn->pad[0], 1, __ATOMIC_SEQ_CST);
+      { VkCommandBuffer c0 = new_cb(d); VKOK(vkBeginCommandBuffer(c0, &bgi)); VKOK(vkEndCommandBuffer(c0)); submit_wait(d, c0, 0); vkFreeCommandBuffers(d->dev, d->pool, 1, &c0); }
+      CHECK(lay((uint64_t)im, &rl, &sl, &fl) && fl == VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, "refill while the next frame is only recorded: left in layout %u (want %d)", fl, (int)VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL);
+      /* the frame is submitted: the submitted layout follows */
+      submit_wait(d, cb1, 0);
+      CHECK(lay((uint64_t)im, &rl, &sl, &fl) && sl == VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, "after the submit: submitted layout %u (want %d)", sl, (int)VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL);
+      /* another write; the next submit refills with the image in TRANSFER_SRC: the refill must leave it there (the program's next barrier says so), and the pixels must be the new ones */
+      for (uint32_t y = 0; y < H_; y++) for (uint32_t x = 0; x < W_; x++) { uint8_t *p = a.map + ((size_t)y * STRIDE + x) * 4; p[0] = (uint8_t)(x + 3); p[1] = (uint8_t)(y + 4); p[2] = 77; p[3] = 255; }
+      __atomic_fetch_add(&mn->pad[0], 1, __ATOMIC_SEQ_CST);
+      Buf out = make_buf(d, (VkDeviceSize)W_ * H_ * 4, VK_BUFFER_USAGE_TRANSFER_DST_BIT, VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT, 0);
+      memset(out.ptr, 0, (size_t)out.size);
+      VkCommandBuffer cb2 = new_cb(d); VKOK(vkBeginCommandBuffer(cb2, &bgi));
+      VkBufferImageCopy cp = { 0, 0, 0, { VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1 }, { 0, 0, 0 }, { W_, H_, 1 } };
+      vkCmdCopyImageToBuffer(cb2, im, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, out.buf, 1, &cp);
+      barrier(cb2, VK_PIPELINE_STAGE_TRANSFER_BIT, VK_PIPELINE_STAGE_HOST_BIT, VK_ACCESS_TRANSFER_WRITE_BIT, VK_ACCESS_HOST_READ_BIT);
+      VKOK(vkEndCommandBuffer(cb2));
+      submit_wait(d, cb2, 0);
+      invalidate(d, &out, 1);
+      CHECK(lay((uint64_t)im, &rl, &sl, &fl) && fl == VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, "refill with the image in TRANSFER_SRC: left in layout %u (want %d)", fl, (int)VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL);
+      int bad = 0;
+      for (uint32_t y = 0; y < H_; y++) for (uint32_t x = 0; x < W_; x++) { const uint8_t *p = (const uint8_t *)out.ptr + ((size_t)y * W_ + x) * 4; if (p[0] != (uint8_t)(x + 3) || p[1] != (uint8_t)(y + 4) || p[2] != 77 || p[3] != 255) bad++; }
+      CHECK(!bad, "texture refilled in TRANSFER_SRC: %d pixels of %u are not the new ones", bad, W_ * H_);
+      free_buf(d, &out); vkFreeCommandBuffers(d->dev, d->pool, 1, &cb1); vkFreeCommandBuffers(d->dev, d->pool, 1, &cb2); vkDestroyImage(d->dev, im, 0); vkFreeMemory(d->dev, mem, 0); }
     /* an import that does not match the image is refused */
     { FakeAhb a; fake_ahb_make(&a, W_ / 2, H_, STRIDE, 0x100 | 0x33);
       VkExternalMemoryImageCreateInfo emi = { VK_STRUCTURE_TYPE_EXTERNAL_MEMORY_IMAGE_CREATE_INFO, 0, 0x400 };
@@ -1334,10 +1555,204 @@ static void ahb_case(Dev *d) {
     VKOK(vkDeviceWaitIdle(d->dev));
 }
 
+/* Skia's Graphite does not put a barrier around every use of an imported window buffer: the buffer stays in one layout between frames and is drawn into by a clear / copy / blit or a
+ * render pass whose initial and final layouts carry the transition. The driver used to learn "the GPU wrote this buffer" from barriers only, so such a frame was never copied back
+ * into the gralloc buffer and the compositor showed the frame before (old and new pictures alternating). */
+static void ahb_nobarrier_case(Dev *d) {
+    if (want_minor() < 1) return;
+    typedef VkResult (VKAPI_PTR *PFN_ahbprops)(VkDevice, const void *, AhbProps *);
+    typedef VkResult (VKAPI_PTR *PFN_getfd)(VkDevice, const VkSemaphoreGetFdInfoKHR *, int *);
+    typedef void (VKAPI_PTR *PFN_clear)(VkCommandBuffer, VkImage, VkImageLayout, const VkClearColorValue *, uint32_t, const VkImageSubresourceRange *);
+    typedef void (VKAPI_PTR *PFN_copyimg)(VkCommandBuffer, VkImage, VkImageLayout, VkImage, VkImageLayout, uint32_t, const VkImageCopy *);
+    PFN_ahbprops ahbprops = (PFN_ahbprops)g_gipa(g_inst, "vkGetAndroidHardwareBufferPropertiesANDROID"); PFN_getfd getfd = (PFN_getfd)g_gipa(g_inst, "vkGetSemaphoreFdKHR");
+    PFN_clear clearc = (PFN_clear)g_gipa(g_inst, "vkCmdClearColorImage"); PFN_copyimg copyimg = (PFN_copyimg)g_gipa(g_inst, "vkCmdCopyImage");
+    CHECK(ahbprops && getfd && clearc && copyimg, "missing entry points"); if (!(ahbprops && getfd && clearc && copyimg)) die();
+    const uint32_t W_ = 64, H_ = 48, STRIDE = W_ + 16;
+    FakeAhb a; fake_ahb_make(&a, W_, H_, STRIDE, 0x100 | 0x200 | 0x33);
+    AhbFmtProps fp = { 1000129002 }; AhbProps pr = { 1000129001, &fp };
+    VKOK(ahbprops(d->dev, &a, &pr));
+    VkExternalMemoryImageCreateInfo emi = { VK_STRUCTURE_TYPE_EXTERNAL_MEMORY_IMAGE_CREATE_INFO, 0, 0x400 };
+    VkImageCreateInfo ci = { VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO, &emi, 0, VK_IMAGE_TYPE_2D, VK_FORMAT_R8G8B8A8_UNORM, { W_, H_, 1 }, 1, 1, VK_SAMPLE_COUNT_1_BIT, VK_IMAGE_TILING_OPTIMAL,
+        VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT, VK_SHARING_MODE_EXCLUSIVE, 0, 0, VK_IMAGE_LAYOUT_UNDEFINED };
+    VkImage im; VKOK(vkCreateImage(d->dev, &ci, 0, &im));
+    int t = 0; while (!(pr.memoryTypeBits & (1u << t))) t++;
+    AhbImport imp = { 1000129003, 0, &a };
+    VkMemoryDedicatedAllocateInfo ded = { VK_STRUCTURE_TYPE_MEMORY_DEDICATED_ALLOCATE_INFO, &imp, im, 0 };
+    VkMemoryAllocateInfo mai = { VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO, &ded, pr.allocationSize, (uint32_t)t };
+    VkDeviceMemory mem; VKOK(vkAllocateMemory(d->dev, &mai, 0, &mem));
+    VKOK(vkBindImageMemory(d->dev, im, mem, 0));
+    /* a second image (not a hardware buffer) to copy from */
+    VkImageCreateInfo ci2 = { VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO, 0, 0, VK_IMAGE_TYPE_2D, VK_FORMAT_R8G8B8A8_UNORM, { W_, H_, 1 }, 1, 1, VK_SAMPLE_COUNT_1_BIT, VK_IMAGE_TILING_OPTIMAL,
+        VK_IMAGE_USAGE_TRANSFER_SRC_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT, VK_SHARING_MODE_EXCLUSIVE, 0, 0, VK_IMAGE_LAYOUT_UNDEFINED };
+    VkImage src; VKOK(vkCreateImage(d->dev, &ci2, 0, &src));
+    VkMemoryRequirements mr; vkGetImageMemoryRequirements(d->dev, src, &mr);
+    VkPhysicalDeviceMemoryProperties mp; vkGetPhysicalDeviceMemoryProperties(g_pd, &mp);
+    uint32_t st = 0; while (!(mr.memoryTypeBits & (1u << st))) st++;
+    VkMemoryAllocateInfo m2 = { VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO, 0, mr.size, st }; VkDeviceMemory smem; VKOK(vkAllocateMemory(d->dev, &m2, 0, &smem)); VKOK(vkBindImageMemory(d->dev, src, smem, 0));
+    /* render pass + framebuffer over the buffer's image: initial and final layout GENERAL, no barrier anywhere */
+    VkImageViewCreateInfo vi = { VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO, 0, 0, im, VK_IMAGE_VIEW_TYPE_2D, VK_FORMAT_R8G8B8A8_UNORM, { 0, 0, 0, 0 }, { VK_IMAGE_ASPECT_COLOR_BIT, 0, 1, 0, 1 } };
+    VkImageView view; VKOK(vkCreateImageView(d->dev, &vi, 0, &view));
+    VkAttachmentDescription ad = { 0, VK_FORMAT_R8G8B8A8_UNORM, VK_SAMPLE_COUNT_1_BIT, VK_ATTACHMENT_LOAD_OP_CLEAR, VK_ATTACHMENT_STORE_OP_STORE, VK_ATTACHMENT_LOAD_OP_DONT_CARE, VK_ATTACHMENT_STORE_OP_DONT_CARE,
+        VK_IMAGE_LAYOUT_GENERAL, VK_IMAGE_LAYOUT_GENERAL };
+    VkAttachmentReference ar = { 0, VK_IMAGE_LAYOUT_GENERAL };
+    VkSubpassDescription sp; memset(&sp, 0, sizeof sp); sp.pipelineBindPoint = VK_PIPELINE_BIND_POINT_GRAPHICS; sp.colorAttachmentCount = 1; sp.pColorAttachments = &ar;
+    VkRenderPassCreateInfo rpi = { VK_STRUCTURE_TYPE_RENDER_PASS_CREATE_INFO, 0, 0, 1, &ad, 1, &sp, 0, 0 };
+    VkRenderPass rp; VKOK(vkCreateRenderPass(d->dev, &rpi, 0, &rp));
+    VkFramebufferCreateInfo fbi = { VK_STRUCTURE_TYPE_FRAMEBUFFER_CREATE_INFO, 0, 0, rp, 1, &view, W_, H_, 1 };
+    VkFramebuffer fb; VKOK(vkCreateFramebuffer(d->dev, &fbi, 0, &fb));
+    VkSemaphore sem; VKOK(vkCreateSemaphore(d->dev, &(VkSemaphoreCreateInfo){ VK_STRUCTURE_TYPE_SEMAPHORE_CREATE_INFO }, 0, &sem));
+    VkCommandBuffer cb = new_cb(d);
+    static const char *how[] = { "barrier + clear (the old way)", "clear, no barrier", "render pass, no barrier", "copy, no barrier", "a recording that was abandoned, then a clear" };
+    for (int frame = 0; frame < 5; frame++) {
+        VkClearColorValue cc; cc.float32[0] = (frame % 3) == 0; cc.float32[1] = (frame % 3) == 1; cc.float32[2] = (frame % 3) == 2; cc.float32[3] = 1.0f;
+        if (frame == 4) { cc.float32[0] = cc.float32[1] = 0.0f; cc.float32[2] = 1.0f; cc.float32[3] = 1.0f; }
+        VkImageSubresourceRange rg = { VK_IMAGE_ASPECT_COLOR_BIT, 0, 1, 0, 1 };
+        VkCommandBufferBeginInfo bgi = { VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO };
+        VKOK(vkResetCommandBuffer(cb, 0)); VKOK(vkBeginCommandBuffer(cb, &bgi));
+        if (frame == 0) {
+            VkImageMemoryBarrier b1 = img_barrier(im, VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_GENERAL, VK_QUEUE_FAMILY_FOREIGN_EXT, g_qf, 0, VK_ACCESS_TRANSFER_WRITE_BIT);
+            vkCmdPipelineBarrier(cb, VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, VK_PIPELINE_STAGE_TRANSFER_BIT, 0, 0, 0, 0, 0, 1, &b1);
+            clearc(cb, im, VK_IMAGE_LAYOUT_GENERAL, &cc, 1, &rg);
+        } else if (frame == 1 || frame == 4) {
+            if (frame == 4) {   /* a recording that touches the image and is never submitted: begun again below, it must not mark the image of the next recording */
+                VKOK(vkEndCommandBuffer(cb)); VKOK(vkResetCommandBuffer(cb, 0)); VKOK(vkBeginCommandBuffer(cb, &bgi));
+            }
+            clearc(cb, im, VK_IMAGE_LAYOUT_GENERAL, &cc, 1, &rg);
+        } else if (frame == 2) {
+            VkClearValue cv; memset(&cv, 0, sizeof cv); cv.color = cc;
+            VkRenderPassBeginInfo rbi = { VK_STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO, 0, rp, fb, { { 0, 0 }, { W_, H_ } }, 1, &cv };
+            vkCmdBeginRenderPass(cb, &rbi, VK_SUBPASS_CONTENTS_INLINE); vkCmdEndRenderPass(cb);
+        } else {
+            /* the colour comes from another image, by a copy */
+            VkImageMemoryBarrier b0 = img_barrier(src, VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_GENERAL, VK_QUEUE_FAMILY_IGNORED, VK_QUEUE_FAMILY_IGNORED, 0, VK_ACCESS_TRANSFER_WRITE_BIT);
+            vkCmdPipelineBarrier(cb, VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, VK_PIPELINE_STAGE_TRANSFER_BIT, 0, 0, 0, 0, 0, 1, &b0);
+            clearc(cb, src, VK_IMAGE_LAYOUT_GENERAL, &cc, 1, &rg);
+            VkMemoryBarrier mb = { VK_STRUCTURE_TYPE_MEMORY_BARRIER, 0, VK_ACCESS_TRANSFER_WRITE_BIT, VK_ACCESS_TRANSFER_READ_BIT };
+            vkCmdPipelineBarrier(cb, VK_PIPELINE_STAGE_TRANSFER_BIT, VK_PIPELINE_STAGE_TRANSFER_BIT, 0, 1, &mb, 0, 0, 0, 0);
+            VkImageCopy rc = { { VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1 }, { 0, 0, 0 }, { VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1 }, { 0, 0, 0 }, { W_, H_, 1 } };
+            copyimg(cb, src, VK_IMAGE_LAYOUT_GENERAL, im, VK_IMAGE_LAYOUT_GENERAL, 1, &rc);
+        }
+        VKOK(vkEndCommandBuffer(cb));
+        VkSubmitInfo sub = { VK_STRUCTURE_TYPE_SUBMIT_INFO, 0, 0, 0, 0, 1, &cb, 1, &sem };
+        VKOK(vkQueueSubmit(d->q, 1, &sub, 0));
+        VkSemaphoreGetFdInfoKHR gi = { VK_STRUCTURE_TYPE_SEMAPHORE_GET_FD_INFO_KHR, 0, sem, VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_SYNC_FD_BIT };
+        int fd = 99; VKOK(getfd(d->dev, &gi, &fd));
+        uint8_t want[4] = { (uint8_t)(cc.float32[0] > 0.5f ? 255 : 0), (uint8_t)(cc.float32[1] > 0.5f ? 255 : 0), (uint8_t)(cc.float32[2] > 0.5f ? 255 : 0), 255 };
+        int bad = 0;
+        for (uint32_t y = 0; y < H_; y++) for (uint32_t x = 0; x < W_; x++) if (memcmp(a.map + ((size_t)y * STRIDE + x) * 4, want, 4)) bad++;
+        CHECK(!bad, "window buffer drawn by %s: %d pixels of %u kept the frame before (the buffer was not copied back)", how[frame], bad, W_ * H_);
+        memset(a.map, 0x77, a.size);                                  /* (the next frame must bring its own pixels) */
+    }
+    VKOK(vkDeviceWaitIdle(d->dev));
+    vkDestroyFramebuffer(d->dev, fb, 0); vkDestroyRenderPass(d->dev, rp, 0); vkDestroyImageView(d->dev, view, 0);
+    vkDestroySemaphore(d->dev, sem, 0); vkDestroyImage(d->dev, im, 0); vkFreeMemory(d->dev, mem, 0); vkDestroyImage(d->dev, src, 0); vkFreeMemory(d->dev, smem, 0);
+    vkFreeCommandBuffers(d->dev, d->pool, 1, &cb);
+}
+/* A consumer's import of a window buffer (SurfaceFlinger sampling an application's frame; Graphite makes that image renderable, so the driver counts it a window buffer): another program writes
+ * the buffer's memory, the consumer only SAMPLES the image (acquire barrier from the foreign queue, no write access). Its stale pixels must not be copied back over the new frame - they were
+ * (every barrier on a window buffer marked it written), and one picture in five on screen was the old one. A barrier that does claim a write (source access mask) but is followed by no change
+ * of the pixels must not copy back either. */
+static void ahb_consumer_case(Dev *d) {
+    if (want_minor() < 1) return;
+    typedef VkResult (VKAPI_PTR *PFN_ahbprops)(VkDevice, const void *, AhbProps *);
+    typedef VkResult (VKAPI_PTR *PFN_getfd)(VkDevice, const VkSemaphoreGetFdInfoKHR *, int *);
+    PFN_ahbprops ahbprops = (PFN_ahbprops)g_gipa(g_inst, "vkGetAndroidHardwareBufferPropertiesANDROID"); PFN_getfd getfd = (PFN_getfd)g_gipa(g_inst, "vkGetSemaphoreFdKHR");
+    CHECK(ahbprops && getfd, "missing entry points"); if (!(ahbprops && getfd)) die();
+    const uint32_t W_ = 64, H_ = 48, STRIDE = W_ + 16;
+    FakeAhb a; fake_ahb_make(&a, W_, H_, STRIDE, 0x100 | 0x200 | 0x33);
+    for (uint32_t y = 0; y < H_; y++) memset(a.map + (size_t)y * STRIDE * 4, 0xAA, (size_t)W_ * 4);          /* what the buffer holds when the consumer imports it */
+    AhbFmtProps fp = { 1000129002 }; AhbProps pr = { 1000129001, &fp };
+    VKOK(ahbprops(d->dev, &a, &pr));
+    VkExternalMemoryImageCreateInfo emi = { VK_STRUCTURE_TYPE_EXTERNAL_MEMORY_IMAGE_CREATE_INFO, 0, 0x400 };
+    VkImageCreateInfo ci = { VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO, &emi, 0, VK_IMAGE_TYPE_2D, VK_FORMAT_R8G8B8A8_UNORM, { W_, H_, 1 }, 1, 1, VK_SAMPLE_COUNT_1_BIT, VK_IMAGE_TILING_OPTIMAL,
+        VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT, VK_SHARING_MODE_EXCLUSIVE, 0, 0, VK_IMAGE_LAYOUT_UNDEFINED };
+    VkImage im; VKOK(vkCreateImage(d->dev, &ci, 0, &im));
+    int t = 0; while (!(pr.memoryTypeBits & (1u << t))) t++;
+    AhbImport imp = { 1000129003, 0, &a };
+    VkMemoryDedicatedAllocateInfo ded = { VK_STRUCTURE_TYPE_MEMORY_DEDICATED_ALLOCATE_INFO, &imp, im, 0 };
+    VkMemoryAllocateInfo mai = { VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO, &ded, pr.allocationSize, (uint32_t)t };
+    VkDeviceMemory mem; VKOK(vkAllocateMemory(d->dev, &mai, 0, &mem));
+    VKOK(vkBindImageMemory(d->dev, im, mem, 0));                                                                /* (the fill: the image now holds 0xAA) */
+    VkSemaphore sem; VKOK(vkCreateSemaphore(d->dev, &(VkSemaphoreCreateInfo){ VK_STRUCTURE_TYPE_SEMAPHORE_CREATE_INFO }, 0, &sem));
+    VkCommandBuffer cb = new_cb(d);
+    static const char *how[] = { "an acquire barrier that only samples", "a barrier with a write access and no change of the pixels" };
+    for (int step = 0; step < 2; step++) {
+        for (uint32_t y = 0; y < H_; y++) memset(a.map + (size_t)y * STRIDE * 4, 0x30 + step, (size_t)W_ * 4);   /* the producer's new frame, written by another program */
+        VkCommandBufferBeginInfo bgi = { VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO };
+        VKOK(vkResetCommandBuffer(cb, 0)); VKOK(vkBeginCommandBuffer(cb, &bgi));
+        VkImageMemoryBarrier b = step == 0
+            ? img_barrier(im, VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, VK_QUEUE_FAMILY_FOREIGN_EXT, g_qf, 0, VK_ACCESS_SHADER_READ_BIT)
+            : img_barrier(im, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, VK_QUEUE_FAMILY_IGNORED, VK_QUEUE_FAMILY_IGNORED, VK_ACCESS_MEMORY_WRITE_BIT, VK_ACCESS_SHADER_READ_BIT);
+        vkCmdPipelineBarrier(cb, VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT, 0, 0, 0, 0, 0, 1, &b);
+        VKOK(vkEndCommandBuffer(cb));
+        VkSubmitInfo sub = { VK_STRUCTURE_TYPE_SUBMIT_INFO, 0, 0, 0, 0, 1, &cb, 1, &sem };
+        VKOK(vkQueueSubmit(d->q, 1, &sub, 0));
+        VkSemaphoreGetFdInfoKHR gi = { VK_STRUCTURE_TYPE_SEMAPHORE_GET_FD_INFO_KHR, 0, sem, VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_SYNC_FD_BIT };
+        int fd = 99; VKOK(getfd(d->dev, &gi, &fd));
+        int bad = 0;
+        for (uint32_t y = 0; y < H_; y++) for (uint32_t x = 0; x < W_ * 4; x++) if (a.map[(size_t)y * STRIDE * 4 + x] != 0x30 + step) bad++;
+        CHECK(!bad, "consumer's import with %s: the producer's frame was overwritten in %d bytes of %u (stale pixels copied back)", how[step], bad, W_ * H_ * 4);
+    }
+    VKOK(vkDeviceWaitIdle(d->dev));
+    vkDestroySemaphore(d->dev, sem, 0); vkDestroyImage(d->dev, im, 0); vkFreeMemory(d->dev, mem, 0);
+    vkFreeCommandBuffers(d->dev, d->pool, 1, &cb);
+}
+/* SurfaceFlinger (Graphite) imports an application's window buffer, usage with GPU_COLOR_OUTPUT and an image with COLOR_ATTACHMENT, only to SAMPLE it. The driver took every such import for a
+ * window the program draws (a "producer"), and a producer is never filled again from the buffer: the compositor kept sampling the picture the buffer held when it was imported, whatever the
+ * application drew after - five ring slots, five stale pictures shown over and over ("stuck", then flickering). Only an image the GPU is seen to write is a producer. */
+static void ahb_consumer_refresh_case(Dev *d) {
+    if (want_minor() < 1) return;
+    typedef VkResult (VKAPI_PTR *PFN_ahbprops)(VkDevice, const void *, AhbProps *);
+    PFN_ahbprops ahbprops = (PFN_ahbprops)g_gipa(g_inst, "vkGetAndroidHardwareBufferPropertiesANDROID");
+    CHECK(ahbprops != 0, "missing entry point"); if (!ahbprops) die();
+    const uint32_t W_ = 64, H_ = 48, STRIDE = W_ + 16;
+    FakeAhb a; fake_ahb_make(&a, W_, H_, STRIDE, 0x100 | 0x200 | 0x33);
+    struct meta_note *mn = (struct meta_note *)(a.map + a.size - META_ROOM); memset(mn, 0, sizeof *mn); mn->magic = META_NOTE; mn->pad[0] = 1;
+    for (uint32_t y = 0; y < H_; y++) for (uint32_t x = 0; x < W_; x++) { uint8_t *p = a.map + ((size_t)y * STRIDE + x) * 4; p[0] = 10; p[1] = 20; p[2] = 30; p[3] = 255; }
+    AhbFmtProps fp = { 1000129002 }; AhbProps pr = { 1000129001, &fp };
+    VKOK(ahbprops(d->dev, &a, &pr));
+    VkExternalMemoryImageCreateInfo emi = { VK_STRUCTURE_TYPE_EXTERNAL_MEMORY_IMAGE_CREATE_INFO, 0, 0x400 };
+    VkImageCreateInfo ci = { VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO, &emi, 0, VK_IMAGE_TYPE_2D, VK_FORMAT_R8G8B8A8_UNORM, { W_, H_, 1 }, 1, 1, VK_SAMPLE_COUNT_1_BIT, VK_IMAGE_TILING_OPTIMAL,
+        VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT, VK_SHARING_MODE_EXCLUSIVE, 0, 0, VK_IMAGE_LAYOUT_UNDEFINED };
+    VkImage im; VKOK(vkCreateImage(d->dev, &ci, 0, &im));
+    int t = 0; while (!(pr.memoryTypeBits & (1u << t))) t++;
+    AhbImport imp = { 1000129003, 0, &a };
+    VkMemoryDedicatedAllocateInfo ded = { VK_STRUCTURE_TYPE_MEMORY_DEDICATED_ALLOCATE_INFO, &imp, im, 0 };
+    VkMemoryAllocateInfo mai = { VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO, &ded, pr.allocationSize, (uint32_t)t };
+    VkDeviceMemory mem; VKOK(vkAllocateMemory(d->dev, &mai, 0, &mem));
+    VKOK(vkBindImageMemory(d->dev, im, mem, 0));                                                        /* (filled: the old picture, count 1) */
+    Buf out = make_buf(d, (VkDeviceSize)W_ * H_ * 4, VK_BUFFER_USAGE_TRANSFER_DST_BIT, VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT, 0);
+    for (int frame = 0; frame < 3; frame++) {
+        /* the application draws its next frame into the buffer (its own copy-back: pixels, then one more write counted) */
+        for (uint32_t y = 0; y < H_; y++) for (uint32_t x = 0; x < W_; x++) { uint8_t *p = a.map + ((size_t)y * STRIDE + x) * 4; p[0] = (uint8_t)(x + frame); p[1] = (uint8_t)(y + 2 * frame); p[2] = (uint8_t)(90 + frame); p[3] = 255; }
+        __atomic_fetch_add(&mn->pad[0], 1, __ATOMIC_SEQ_CST);
+        memset(out.ptr, 0, (size_t)out.size);
+        VkCommandBuffer cb = new_cb(d); VkCommandBufferBeginInfo bgi = { VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO };
+        VKOK(vkBeginCommandBuffer(cb, &bgi));
+        VkImageMemoryBarrier b1 = img_barrier(im, frame ? VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL : VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, VK_QUEUE_FAMILY_IGNORED, VK_QUEUE_FAMILY_IGNORED, 0, VK_ACCESS_TRANSFER_READ_BIT);
+        vkCmdPipelineBarrier(cb, VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, VK_PIPELINE_STAGE_TRANSFER_BIT, 0, 0, 0, 0, 0, 1, &b1);
+        VkBufferImageCopy cp = { 0, 0, 0, { VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1 }, { 0, 0, 0 }, { W_, H_, 1 } };
+        vkCmdCopyImageToBuffer(cb, im, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, out.buf, 1, &cp);
+        barrier(cb, VK_PIPELINE_STAGE_TRANSFER_BIT, VK_PIPELINE_STAGE_HOST_BIT, VK_ACCESS_TRANSFER_WRITE_BIT, VK_ACCESS_HOST_READ_BIT);
+        VKOK(vkEndCommandBuffer(cb));
+        submit_wait(d, cb, 0);
+        invalidate(d, &out, 1);
+        int bad = 0;
+        for (uint32_t y = 0; y < H_; y++) for (uint32_t x = 0; x < W_; x++) {
+            const uint8_t *p = (const uint8_t *)out.ptr + ((size_t)y * W_ + x) * 4;
+            if (!(p[0] == (uint8_t)(x + frame) && p[1] == (uint8_t)(y + 2 * frame) && p[2] == (uint8_t)(90 + frame) && p[3] == 255)) bad++;
+        }
+        CHECK(!bad, "consumer's import of a window buffer, application's frame %d: %d pixels of %u are not the new ones (the image kept the picture it was filled with)", frame, bad, W_ * H_);
+        vkFreeCommandBuffers(d->dev, d->pool, 1, &cb);
+    }
+    VKOK(vkDeviceWaitIdle(d->dev));
+    vkDestroyImage(d->dev, im, 0); vkFreeMemory(d->dev, mem, 0);
+}
 int main(int argc, char **argv) {
     g_expect_ycbcr = getenv("AEMU_VK_NOYCBCR") ? 0 : 1;
     if (argc < 3) { fprintf(stderr, "usage: e2e <libvulkan_aemu.so> <spv dir> [--threads N] [--abandon]\n"); return 2; }
     g_dir = argv[2];
+    if (glh_start(g_dir) < 0) fprintf(stderr, "e2e: no GL host stand-in (%s): the GL-frame case is skipped\n", strerror(errno));
     int threads = 0, abandon = 0;
     for (int i = 3; i < argc; i++) { if (!strcmp(argv[i], "--threads") && i + 1 < argc) threads = atoi(argv[++i]); else if (!strcmp(argv[i], "--abandon")) abandon = 1;
         else if (!strcmp(argv[i], "--identity") && i + 1 < argc) {
@@ -1388,6 +1803,9 @@ int main(int argc, char **argv) {
     wsi_case(&d, VK_FORMAT_B8G8R8A8_UNORM);
     sync_fd_case(&d);
     ahb_case(&d);
+    ahb_nobarrier_case(&d);
+    ahb_consumer_case(&d);
+    ahb_consumer_refresh_case(&d);
     pool_reset_case(&d);
     error_case(&d);
     VKOK(vkDeviceWaitIdle(d.dev));

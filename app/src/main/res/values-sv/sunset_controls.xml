@@ -49,4 +49,10 @@
     <string name="vi_spen_button">S-Pen-knapp (Air Command)</string>
     <string name="vi_spen_sub">Registrerar en S-Pen-digitaliserare (sec_e-pen) i gästen vid sidan av pekskärmen och lägger till två knappar i navigeringsfältet. S-Pen-läge: medan det är på når varje beröring av skärmen gästen som S-Pen (verktygstyp penna, tryck, hover strax före och efter kontakt; en kontakt i taget, ingen multi-touch), och en värdpenna svävar också och dess sidoknapp fungerar. S-Pen-knapp: en tryckning trycker ned och släpper pennans sidoknapp medan den svävar, vilket öppnar Air Command på Samsung-firmware som har det. Kräver Android 4.0 eller nyare och en full omstart av VM:en.</string>
     <string name="vi_spen_toggle">S-Pen-läge</string>
+    <string name="vi_xperia_play">Xperia Play-skjutreglage och handkontroll</string>
+    <string name="vi_xperia_play_sub">Registrerar Xperia Plays skjutbrytare i gästen och lägger till en knapp i navigeringsfältet som skjuter ut och in knappsatsen. Medan den är utskjuten skickar en flytande handkontroll (styrkors, Kryss, Cirkel, Fyrkant, Triangel, L, R, Start, Select, Menu, Play) sina knappar till gästen, och firmwaren ser reglaget som öppet (knapplåset förbigås). De analoga pekplattorna emuleras inte. Bara för en R800-maskin (R800i, R800a, R800at, R800x); kräver en fullständig omstart av VM:en.</string>
+    <string name="vi_xperia_play_toggle">Skjut ut Xperia Play-handkontrollen</string>
+    <string name="vi_xperia_play_title">Xperia Play</string>
+    <string name="m_scale_1x_on">Använd 1× pixelstorlek</string>
+    <string name="m_scale_1x_off">Anpassa skärmen till fönstret</string>
 </resources>

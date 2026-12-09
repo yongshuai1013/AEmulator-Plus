@@ -18,8 +18,8 @@
     <string name="nav_left">D-pad ဘယ်</string>
     <string name="nav_right">D-pad ညာ</string>
     <string name="nav_center">D-pad အလယ်</string>
-    <string name="nav_call">Call</string>
-    <string name="nav_end_call">End call</string>
+    <string name="nav_call">ခေါ်ဆိုရန်</string>
+    <string name="nav_end_call">ဖုန်းချရန်</string>
     <string name="nav_trackball">ထရက်ခ်ဘောလ်</string>
     <string name="nav_trackball_sub">လှိမ့်ရန် လမ်းညွှန်ဘားအပေါ်ရှိ စက်ဝိုင်းကို ပွတ်ဆွဲပါ၊ ရွေးရန် နှိပ်ပါ။</string>
     <string name="nav_dpad_mode">မြားခလုတ်မုဒ်</string>
@@ -49,4 +49,6 @@
     <string name="vi_spen_button">S-Pen ခလုတ် (Air Command)</string>
     <string name="vi_spen_sub">ဧည့်သည်ထဲတွင် S-Pen ဒစ်ဂျစ်တိုက်ဇာ (sec_e-pen) ကို ထိတွေ့မျက်နှာပြင်နှင့်အတူ မှတ်ပုံတင်ပြီး လမ်းညွှန်ဘားသို့ ခလုတ်နှစ်ခု ထည့်သည်။ S-Pen မုဒ်: ဖွင့်ထားစဉ် မျက်နှာပြင်ပေါ် ထိတွေ့မှုတိုင်းသည် S-Pen အဖြစ် ဧည့်သည်ထံ ရောက်သည် (စတိုင်လပ်စ် ကိရိယာအမျိုးအစား၊ ဖိအား၊ ထိတွေ့မှုမတိုင်မီနှင့် ပြီးနောက် လွင့်နေမှု၊ တစ်ကြိမ်လျှင် ထိတွေ့မှုတစ်ခု၊ များစွာထိတွေ့မှု မရ)၊ ဧည့်ခံစတိုင်လပ်စ်သည်လည်း လွင့်နိုင်ပြီး ၎င်း၏ ဘေးခလုတ် အလုပ်လုပ်သည်။ S-Pen ခလုတ်: လွင့်နေစဉ် နှိပ်လိုက်ခြင်းက ဖောင်ဒါ၏ ဘေးခလုတ်ကို နှိပ်ပြီး လွှတ်သည်၊ ထိုအရာက ထိုအင်္ဂါရပ်ရှိ Samsung ဖာမ်ဝဲယားတွင် Air Command ကို ဖွင့်သည်။ Android 4.0 သို့မဟုတ် အထက်နှင့် VM ကို အပြည့်အဝ ပြန်စတင်ရန် လိုသည်။</string>
     <string name="vi_spen_toggle">S-Pen မုဒ်</string>
+    <string name="m_scale_1x_on">1× ပစ်ဇယ်အရွယ် သုံးရန်</string>
+    <string name="m_scale_1x_off">စခရင်ကို ဝင်းဒိုးနှင့် ကိုက်ညီစေရန်</string>
 </resources>

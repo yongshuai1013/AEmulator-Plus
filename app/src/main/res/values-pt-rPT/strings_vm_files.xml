@@ -31,4 +31,13 @@
     <string name="vmf_bad_name">Esse nome não é permitido.</string>
     <string name="vmf_exists">Já existe um item com esse nome.</string>
     <string name="vmf_no_space">Não há espaço livre suficiente.</string>
+    <string name="vmf_add_from_device">Adicionar ficheiro do dispositivo</string>
+    <string name="vmf_replace_from_device">Substituir a partir do dispositivo</string>
+    <string name="vmf_replace_confirm_title">Substituir ficheiro?</string>
+    <string name="vmf_replace_confirm">Substituir \"%1$s\" na VM por \"%2$s\" do dispositivo? O conteúdo antigo perde-se.</string>
+    <string name="vmf_working_add">A adicionar…</string>
+    <string name="vmf_working_replace">A substituir…</string>
+    <string name="vmf_result_added">Adicionados: %1$d. Um nome já usado recebeu um número.</string>
+    <string name="vmf_result_replaced">\"%1$s\" substituído.</string>
+    <string name="vmf_replace_not_file">Só é possível substituir um ficheiro normal.</string>
 </resources>

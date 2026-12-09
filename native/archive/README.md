@@ -6,7 +6,7 @@ They are several times slower than C on a phone. `libaemuarc.so` replaces all of
 | Java (`app.aemu.archive`) | Formats |
 |---|---|
 | `ArcStreams.gzip/zlib/xz/lzma/bzip2/lz4/lz4Legacy/lz4Any/zstd/brotli(InputStream)`, `decodeAll`, `lz4Block`, `byName` | gzip (concatenated members), zlib, raw deflate, xz (concatenated, padding, all filters, CRC32/64/SHA-256), lzma-alone, bzip2 (concatenated), LZ4 frame (concatenated, skippable), LZ4 legacy (`lz4 -l`, see below), Zstandard, Brotli, raw LZ4 block |
-| `SevenZReaders.open(FileChannel)` | 7z: LZMA, LZMA2, PPMd, BZip2, Deflate, Copy, BCJ/ARM/ARM64/ARMT/PPC/SPARC/IA64/RISC-V/Delta filters, **streamed** (a multi-GB solid archive is never held in memory); BCJ2 folders are unpacked in memory up to 512 MiB |
+| `SevenZReaders.open(FileChannel)` | 7z: LZMA, LZMA2, PPMd, BZip2, Deflate, Copy, BCJ/ARM/ARM64/ARMT/PPC/SPARC/IA64/RISC-V/Delta filters, **streamed** (a multi-GB solid archive is never held in memory), BCJ2 folders included (7-Zip's layout: main / call / jump streams in Copy, LZMA, LZMA2 or PPMd, stored range coder stream) |
 
 | `RarReaders.open(FileChannel)` | RAR: 3.x / 4.x (LZ, PPMd var.H, the standard VM filters E8 / E8E9 / Delta / RGB / Audio / Itanium), 5.x / 7.x (LZ, E8 / E8E9 / ARM / Delta filters), stored entries of every version, SFX stubs, solid archives, streamed in one forward pass |
 

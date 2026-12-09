@@ -18,8 +18,8 @@
     <string name="nav_left">D-pad kairėn</string>
     <string name="nav_right">D-pad dešinėn</string>
     <string name="nav_center">D-pad centras</string>
-    <string name="nav_call">Call</string>
-    <string name="nav_end_call">End call</string>
+    <string name="nav_call">Skambinti</string>
+    <string name="nav_end_call">Baigti skambutį</string>
     <string name="nav_trackball">Rutulys</string>
     <string name="nav_trackball_sub">Braukite apskritimą virš naršymo juostos, kad riedėtų; palieskite, kad pasirinktumėte.</string>
     <string name="nav_dpad_mode">Rodyklių klavišų režimas</string>
@@ -49,4 +49,6 @@
     <string name="vi_spen_button">S-Pen mygtukas (Air Command)</string>
     <string name="vi_spen_sub">Registruoja svečio sistemoje S-Pen digitalizatorių (sec_e-pen) šalia jutiklinio ekrano ir prideda du mygtukus į navigacijos juostą. S-Pen režimas: kol jis įjungtas, kiekvienas ekrano prisilietimas pasiekia svečią kaip S-Pen (įrankio tipas plunksna, slėgis, pakibimas prieš ir po prisilietimo; vienas kontaktas vienu metu, be kelių prisilietimų), o prieglobos plunksna taip pat pakimba ir jos šoninis mygtukas veikia. S-Pen mygtukas: palietus pakibimo metu paspaudžiamas ir atleidžiamas plunksnos šoninis mygtukas, kas atidaro Air Command Samsung programinėje įrangoje, kuri ją turi. Reikia Android 4.0 ar naujesnės ir visiško VM paleidimo iš naujo.</string>
     <string name="vi_spen_toggle">S-Pen režimas</string>
+    <string name="m_scale_1x_on">Naudoti 1× pikselio dydį</string>
+    <string name="m_scale_1x_off">Pritaikyti ekraną prie lango</string>
 </resources>

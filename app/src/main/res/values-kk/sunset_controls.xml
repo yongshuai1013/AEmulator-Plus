@@ -18,8 +18,8 @@
     <string name="nav_left">D-pad солға</string>
     <string name="nav_right">D-pad оңға</string>
     <string name="nav_center">D-pad ортасы</string>
-    <string name="nav_call">Call</string>
-    <string name="nav_end_call">End call</string>
+    <string name="nav_call">Қоңырау</string>
+    <string name="nav_end_call">Қоңырауды аяқтау</string>
     <string name="nav_trackball">Трекбол</string>
     <string name="nav_trackball_sub">Домалату үшін навигация тақтасының үстіндегі шеңберді сырғытыңыз; таңдау үшін түртіңіз.</string>
     <string name="nav_dpad_mode">Көрсеткі пернелер режимі</string>
@@ -49,4 +49,6 @@
     <string name="vi_spen_button">S-Pen түймесі (Air Command)</string>
     <string name="vi_spen_sub">Қонақта сенсорлық экранмен қатар S-Pen цифрлағышын (sec_e-pen) тіркейді және навигация жолағына екі түйме қосады. S-Pen режимі: қосулы тұрғанда экрандағы әрбір тию қонаққа S-Pen ретінде жетеді (стилус құрал түрі, қысым, тию алдында және кейін қалқу; бір уақытта бір тию, мультитач жоқ), хост стилусы да қалқиды және оның бүйір түймесі жұмыс істейді. S-Pen түймесі: қалқып тұрғанда басу қаламның бүйір түймесін басып жібереді, бұл осы функциясы бар Samsung firmware-де Air Command ашады. Android 4.0 немесе одан жаңа және VM-ді толық қайта қосу қажет.</string>
     <string name="vi_spen_toggle">S-Pen режимі</string>
+    <string name="m_scale_1x_on">1× пиксель өлшемін пайдалану</string>
+    <string name="m_scale_1x_off">Экранды терезеге сыйғызу</string>
 </resources>

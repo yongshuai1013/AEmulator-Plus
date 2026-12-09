@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_help">Hjälp</string>
+    <string name="sk_help_next">Nästa</string>
+    <string name="sk_help_done">Klar</string>
+    <string name="sk_help_skip">Hoppa över</string>
+    <string name="sk_help_page">%1$d av %2$d</string>
+    <string name="sk_help_1_t">1. Lägg till telefonbilden</string>
+    <string name="sk_help_1">Tryck på \"Lägg till ny PNG\" (nere till höger) och välj en bild på en telefon. En PNG med genomskinlig skärm fungerar bäst. Appen försöker hitta skärmen själv.</string>
+    <string name="sk_help_2_t">2. Anpassa skärmen</string>
+    <string name="sk_help_2">Det blå området är där gästens skärm visas. Dra det för att flytta det och dra en vit hörnpunkt för att ändra storlek. \"Hitta skärmen automatiskt\" i ⋮-menyn försöker igen.</string>
+    <string name="sk_help_3_t">3. Upplösning och densitet</string>
+    <string name="sk_help_3">Tryck på \"Välj upplösning\" (nere till vänster) för att ange skärmstorleken och dpi som telefonen på bilden hade. Det blå området behåller den formen medan du ändrar storlek. Lämna dpi tomt för ett automatiskt värde.</string>
+    <string name="sk_help_4_t">4. Knappar på bilden</string>
+    <string name="sk_help_4">⋮-menyn › \"Lägg till en hårdvaruknapp\": välj Tillbaka, Hem, en tangentbords-, knappsats- eller handkontrollsknapp eller S-Pen-omkopplaren. En gul ruta visas under skärmen: dra den över knappen på bilden och ändra storlek. När du rör den platsen i VM:en trycks knappen, och dess flytande fönster visas inte längre. Tryck på en ruta för att markera den och använd sedan \"Ta bort markerad knapp\" för att radera den.</string>
+    <string name="sk_help_5_t">5. LED, urtag och stil</string>
+    <string name="sk_help_5">Dra den röda LED-punkten dit telefonens aviseringslampa sitter. Reglageikonen (nere till höger) öppnar färger, skärmhörn, kamerans urtag och en överläggsbild.</string>
+    <string name="sk_help_6_t">6. Andra visningsläge (valfritt)</string>
+    <string name="sk_help_6">⋮-menyn › \"Lägg till ett andra visningsläge\" ger skalet ett annat utseende, till exempel med utskjutet tangentbord eller en vikbar telefon uppvikt. Växla mellan Läge 1 och Läge 2 med chippen för att redigera vart och ett, och lägg till en \"Byt visningsläge\"-knapp i båda så att VM:en kan växla mellan dem. Tryck på Spara när du är klar. Den här hjälpen finns alltid bakom ? högst upp.</string>
+</resources>

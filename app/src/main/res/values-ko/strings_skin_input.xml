@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vi_mouse">마우스</string>
+    <string name="vi_mouse_sub">에뮬레이션된 터치패드가 터치스크린을 대신합니다. 화면이 마우스 패드가 됩니다. 다음 완전 부팅 시 적용됩니다.</string>
+    <string name="vi_keyboard_sub">에뮬레이션된 하드웨어 키보드와 키보드 버튼(또는 스킨이 그리는 키). 터치와 마우스는 그대로입니다. 다음 완전 부팅 시 적용됩니다.</string>
+    <string name="sk_mode_n">모드 %1$d</string>
+    <string name="sk_mode_add">두 번째 디스플레이 모드 추가</string>
+    <string name="sk_mode_remove">두 번째 디스플레이 모드 제거</string>
+    <string name="sk_key_mode">디스플레이 모드 전환</string>
+    <string name="sk_key_mode_short">모드</string>
+    <string name="sk_key_spen">S펜 스위치</string>
+    <string name="sk_key_spen_short">S펜</string>
+    <string name="sk_key_spen_button">S펜 측면 버튼</string>
+    <string name="sk_key_spen_button_short">펜 버튼</string>
+    <string name="sk_keys_keyboard">키보드 키</string>
+    <string name="sk_keys_keypad">키패드 키</string>
+    <string name="sk_keys_gamepad">게임패드 키(Xperia Play)</string>
+    <string name="sk_keys_back">뒤로</string>
+    <string name="sk_pad_sub">키를 고른 다음 노란 상자를 이미지 속 그 키 위로 끌어다 놓으세요. 머신 설정에서 해당 입력 방식이 켜져 있는 동안 작동하며, 해당 창은 열리지 않습니다.</string>
+</resources>

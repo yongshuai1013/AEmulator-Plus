@@ -49,4 +49,10 @@
     <string name="vi_spen_button">S-Pen 按鍵（Air Command）</string>
     <string name="vi_spen_sub">在客體機中註冊 S-Pen 數位化儀（sec_e-pen），與觸控螢幕並存，並在導覽列新增兩個按鈕。S-Pen 模式：開啟後，螢幕上的每次觸碰都以 S-Pen 形式送達客體機（觸控筆工具類型、壓力、接觸前後的懸停；一次只支援一個觸點，不支援多點觸控），主機觸控筆也能懸停且側鍵可用。S-Pen 按鍵：懸停狀態下點按一次會按下並放開筆的側鍵，在具備該功能的 Samsung 韌體上會開啟 Air Command。需要 Android 4.0 或更新版本，並完全重新啟動虛擬機。</string>
     <string name="vi_spen_toggle">S-Pen 模式</string>
+    <string name="m_scale_1x_on">使用 1× 像素尺寸</string>
+    <string name="m_scale_1x_off">螢幕符合視窗</string>
+    <string name="vi_xperia_play">Xperia Play 滑蓋與遊戲手把</string>
+    <string name="vi_xperia_play_sub">在客體中註冊 Xperia Play 的滑蓋開關，並在導覽列加入一個可滑出、收回小鍵盤的按鈕。滑出時，浮動遊戲手把（方向鍵、叉、圓、方、三角、L、R、Start、Select、Menu、Play）會將按鍵送至客體，韌體會認為滑蓋已打開（略過鍵盤鎖）。不模擬類比觸控板。僅適用於 R800 機器（R800i、R800a、R800at、R800x）；需要完全重新啟動虛擬機器。</string>
+    <string name="vi_xperia_play_toggle">滑出 Xperia Play 遊戲手把</string>
+    <string name="vi_xperia_play_title">Xperia Play</string>
 </resources>

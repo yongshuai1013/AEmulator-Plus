@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_install_app">Installer app fra telefonen…</string>
+    <string name="m_install_app_title">Velg en app fra denne telefonen</string>
+    <string name="m_install_app_sub">Kopier APK-en til en app som allerede er installert på denne telefonen, inn i systemet og installer den.</string>
+    <string name="m_install_app_search">Søk i apper</string>
+    <string name="m_install_app_empty">Fant ingen apper</string>
+    <string name="m_install_app_start">Installerer %1$s…</string>
+    <string name="m_install_app_done">%1$s er installert</string>
+    <string name="m_install_app_no_apk">Kan ikke lese APK-en til denne appen</string>
+    <string name="m_install_obb">Kopierer spilldata…</string>
+    <string name="m_install_bundle_empty">Fant ingen installerbar APK i denne filen</string>
+    <string name="m_install_bundle_needs_api21">Denne filen er delt i flere APK-er, som krever Android 5.0 eller nyere</string>
+    <string name="m_install_abi_hint">Appens native biblioteker (%1$s) passer ikke til dette systemet, så den kjører kanskje ikke.</string>
+</resources>

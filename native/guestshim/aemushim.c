@@ -667,6 +667,7 @@ static unsigned long long env_u64(const char *key) {
     return 0;
 }
 static int storage_starts(const char *s, const char *p) { while (*p) if (*s++ != *p++) return 0; return 1; }
+static int storage_starts_n(const char *s, const char *p, int n) { while (n-- > 0) if (*s++ != *p++) return 0; return 1; }
 static int storage_path_ok(const char *s) {
     return s && (storage_starts(s, "/data") || storage_starts(s, "/storage") || storage_starts(s, "/sdcard") || storage_starts(s, "/mnt/"));
 }
@@ -677,14 +678,15 @@ static void *storage_real(const char *name) {
     if (!libc) libc = dlopen("libc.so", 2 /* RTLD_NOW */);
     return libc ? dlsym(libc, name) : 0;
 }
-static void storage_patch(unsigned *w) {
-    unsigned long long want = g_storage_bytes;
+/* free_override: bytes free to report instead of the host's own number (the SD card image's free space); ~0 = use the host's */
+static void storage_patch(unsigned *w, unsigned long long want, unsigned long long free_override) {
     unsigned unit = w[1];
     if (!want || !unit || !w[2]) return;
     int wide = w[3] == 0 && w[5] == 0 && w[7] == 0 && w[6] <= w[4] && w[4] <= w[2];
     int narrow = !wide && w[4] <= w[3] && w[3] <= w[2];
     if (!wide && !narrow) return;
     unsigned long long avail = (unsigned long long)(wide ? w[6] : w[4]) * unit;
+    if (free_override != ~0ULL && free_override < avail) avail = free_override;   /* never more than the phone really has */
     if (avail > want) avail = want;
     unsigned long long blocks = udiv64(want, unit), fb = udiv64(avail, unit);
     if (narrow) {
@@ -696,13 +698,64 @@ static void storage_patch(unsigned *w) {
         w[6] = (unsigned)fb;     w[7] = (unsigned)(fb >> 32);
     }
 }
+/*
+ * Added for AEmulator Plus (2026-12-07): the SD card has a size of its own (AEMU_SD_BYTES), apart from the data disk's.
+ * AEMU_SD_PATHS lists the guest paths that are the card (':' separated). A statfs under one of them reports the card's
+ * size; the free space is the phone's own free space of the card's folder (never more than the card), or, when
+ * AEMU_SD_FREE names a file, the number in that file (the free space inside a card image) capped the same way.
+ */
+static const char *env_str(const char *key) {
+    for (char **e = environ; e && *e; e++) {
+        const char *v = *e;
+        int i = 0;
+        while (key[i] && v[i] == key[i]) i++;
+        if (key[i] || v[i] != '=') continue;
+        return v + i + 1;
+    }
+    return 0;
+}
+static unsigned long long g_sd_bytes;
+static const char *g_sd_paths, *g_sd_free;
+static int g_sd_init;
+static int sd_path(const char *s) {
+    const char *p = g_sd_paths;
+    if (!s || !p) return 0;
+    while (*p) {
+        const char *q = p;
+        int n = 0;
+        while (q[n] && q[n] != ':') n++;
+        if (n > 1 && storage_starts_n(s, q, n) && (s[n] == 0 || s[n] == '/')) return 1;
+        p = q + n;
+        if (*p == ':') p++;
+    }
+    return 0;
+}
+static unsigned long long sd_free_file(void) {
+    char d[24];
+    if (!g_sd_free) return ~0ULL;
+    long fd = sys3(SYS_open, (long)g_sd_free, 0400000, 0);
+    if (fd < 0) return ~0ULL;
+    long n = sys3(SYS_read, fd, (long)d, (long)sizeof d - 1);
+    sys3(SYS_close, fd, 0, 0);
+    if (n <= 0) return ~0ULL;
+    unsigned long long x = 0;
+    for (long i = 0; i < n && d[i] >= '0' && d[i] <= '9'; i++) x = x * 10 + (unsigned long long)(d[i] - '0');
+    return x;
+}
 static int storage_hook(const char *name, const char *path, void *buf) {
     int (*real)(const char *, void *) = (int (*)(const char *, void *))storage_real(name);
     if (!real) return fail(-38 /* ENOSYS */);
     int r = real(path, buf);
     if (r == 0 && buf) {
         if (!g_storage_init) { g_storage_bytes = env_u64("AEMU_STORAGE_BYTES"); g_storage_init = 1; }
-        if (g_storage_bytes && storage_path_ok(path)) storage_patch((unsigned *)buf);
+        if (!g_sd_init) {
+            g_sd_bytes = env_u64("AEMU_SD_BYTES");
+            g_sd_paths = env_str("AEMU_SD_PATHS");
+            g_sd_free = env_str("AEMU_SD_FREE");
+            g_sd_init = 1;
+        }
+        if (g_sd_bytes && sd_path(path)) storage_patch((unsigned *)buf, g_sd_bytes, sd_free_file());
+        else if (g_storage_bytes && storage_path_ok(path)) storage_patch((unsigned *)buf, g_storage_bytes, ~0ULL);
     }
     return r;
 }

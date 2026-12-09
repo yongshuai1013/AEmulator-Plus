@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">Výchozí</string>
+    <string name="vs_battery_spoof">Baterie</string>
+    <string name="vs_battery_spoof_sub">Co se hostovanému systému sdělí o článku baterie. Úroveň a stav nabíjení se nadále řídí telefonem. Prázdné = výchozí. Projeví se po úplném restartu VM.</string>
+    <string name="vs_battery_tech">Technologie</string>
+    <string name="vs_battery_capacity">Kapacita</string>
+    <string name="vs_battery_voltage">Napětí</string>
+    <string name="vs_battery_temp">Teplota</string>
+    <string name="vs_battery_cycles">Nabíjecí cykly</string>
+    <string name="vs_battery_spoof_note">Kapacita se zapíše do souborů sysfs baterie (charge_full_design apod.). Aplikace, které místo toho čtou energetický profil frameworku, stále ukazují vlastní hodnotu firmwaru.</string>
+    <string name="vs_screen_size">Velikost obrazovky (úhlopříčka)</string>
+    <string name="vs_screen_size_sub">Nastaví počet pixelů na palec, který displej hlásí, z rozlišení. Nemění rozlišení ani nastavení hustoty. Vyžaduje přestavěnou knihovnu displeje enginu. Projeví se po úplném restartu VM.</string>
+    <string name="vs_hdr">Podpora HDR</string>
+    <string name="vs_hdr_none">Žádná</string>
+    <string name="vs_hdr_sub">Typy HDR, které displej uvádí. Jen tvrzení: nic se netónuje. Vyžaduje přestavěnou knihovnu displeje enginu.</string>
+    <string name="vs_hdr_old">HDR se hlásí od Androidu 7.0.</string>
+    <string name="vs_spoof_treble">Předstírat Project Treble</string>
+    <string name="vs_spoof_treble_sub">Aplikace vidí zařízení Treble s verzí VNDK. Použije se po startu; nic se ve skutečnosti nedělí na oddíl vendor.</string>
+    <string name="vs_spoof_sar">Předstírat system-as-root</string>
+    <string name="vs_spoof_sar_sub">Aplikace vidí rozložení system-as-root. Nic se znovu nepřipojuje.</string>
+</resources>

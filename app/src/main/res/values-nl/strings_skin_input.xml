@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vi_mouse">Muis</string>
+    <string name="vi_mouse_sub">Een geëmuleerde touchpad vervangt het touchscreen: het scherm wordt de muismat. Geldt bij de volgende volledige opstart.</string>
+    <string name="vi_keyboard_sub">Een geëmuleerd hardwaretoetsenbord en een toetsenbordknop (of de toetsen die een skin tekent). Aanraken en muis blijven zoals ze zijn. Geldt bij de volgende volledige opstart.</string>
+    <string name="sk_mode_n">Modus %1$d</string>
+    <string name="sk_mode_add">Tweede weergavemodus toevoegen</string>
+    <string name="sk_mode_remove">Tweede weergavemodus verwijderen</string>
+    <string name="sk_key_mode">Weergavemodus wisselen</string>
+    <string name="sk_key_mode_short">Modus</string>
+    <string name="sk_key_spen">S-Pen-schakelaar</string>
+    <string name="sk_key_spen_short">S-Pen</string>
+    <string name="sk_key_spen_button">Zijknop van S-Pen</string>
+    <string name="sk_key_spen_button_short">Penknop</string>
+    <string name="sk_keys_keyboard">Toetsenbordtoetsen</string>
+    <string name="sk_keys_keypad">Keypadtoetsen</string>
+    <string name="sk_keys_gamepad">Gamepadtoetsen (Xperia Play)</string>
+    <string name="sk_keys_back">Terug</string>
+    <string name="sk_pad_sub">Kies een toets en sleep dan het gele vak erop in de afbeelding. Hij werkt zolang die invoermethode aan staat in de instellingen van de machine; het venster ervan opent niet.</string>
+</resources>

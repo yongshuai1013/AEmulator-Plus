@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_camera_manager">مدير الكاميرا</string>
+    <string name="cm_title">مدير الكاميرا</string>
+    <string name="cm_tab_cameras">الكاميرات</string>
+    <string name="cm_tab_media">الوسائط</string>
+    <string name="cm_tab_log">السجل</string>
+    <string name="cm_close">إغلاق</string>
+    <string name="cm_note">اختر ما تعرضه كل كاميرا في الضيف. تواصل الكاميرا الإبلاغ عن المواصفات نفسها تمامًا (أحجام الصور والمعاينة ومعدلات الإطارات والتكبير والاتجاه)؛ أما الصورة فتأتي من مصدر آخر، مع تغيير حجمها إلى ما يطلبه الضيف. تُطبَّق التغييرات فورًا، حتى أثناء فتح تطبيق الكاميرا.</string>
+    <string name="cm_no_cameras">لا توجد كاميرا لإدارتها في هذا الضيف بعد. شغّله مع تفعيل إعداد الكاميرا ووجود كاميرا في الهاتف.</string>
+    <string name="cm_camera_title">الكاميرا %1$d · %2$s</string>
+    <string name="cm_rear">خلفية</string>
+    <string name="cm_front">أمامية</string>
+    <string name="cm_reports">تُبلغ عن: %1$s للصور، %2$s للمعاينة، %3$d إطارًا/ث، المستشعر مُدار بمقدار %4$d°</string>
+    <string name="cm_streaming">يستخدمها الضيف الآن</string>
+    <string name="cm_source">الصورة من</string>
+    <string name="cm_source_own">كاميرا هاتفها الخاصة</string>
+    <string name="cm_source_lens">كاميرا الهاتف %1$d · %2$s · %3$s ميغابكسل</string>
+    <string name="cm_source_image">صورة: %1$s</string>
+    <string name="cm_source_video">فيديو: %1$s</string>
+    <string name="cm_source_pattern">نمط اختبار</string>
+    <string name="cm_source_missing">(مفقود)</string>
+    <string name="cm_source_import">إضافة صورة أو فيديو…</string>
+    <string name="cm_swap">تبديل الأمامية والخلفية</string>
+    <string name="cm_reset">إعادة ضبط الكل</string>
+    <string name="cm_fit">الموضع</string>
+    <string name="cm_fit_fill">ملء (اقتصاص)</string>
+    <string name="cm_fit_fit">احتواء (أشرطة سوداء)</string>
+    <string name="cm_rotation">تدوير الصورة</string>
+    <string name="cm_mirror">قلب من اليسار إلى اليمين</string>
+    <string name="cm_perm_note">تحتاج كاميرا الهاتف إلى إذن الكاميرا.</string>
+    <string name="cm_grant">منح</string>
+    <string name="cm_swapped_note">الصور الملتقطة من كاميرا هاتف أخرى أو كاميرا معكوسة تكون بحجم صورة المعاينة.</string>
+    <string name="cm_add_media">إضافة صورة أو فيديو</string>
+    <string name="cm_media_note">تُنسخ الصور ومقاطع الفيديو إلى التطبيق. يُشغَّل الفيديو في حلقة دون صوت؛ أما الصورة فتبقى ثابتة.</string>
+    <string name="cm_empty_media">لا توجد صور أو مقاطع فيديو بعد. أضف واحدًا، ثم اختره لكاميرا من تبويب الكاميرات.</string>
+    <string name="cm_import_busy">جارٍ الإضافة…</string>
+    <string name="cm_import_fail">تعذّرت إضافة الملف: %1$s</string>
+    <string name="cm_kind_image">صورة</string>
+    <string name="cm_kind_video">فيديو</string>
+    <string name="cm_used_by">تستخدمه الكاميرا %1$s</string>
+    <string name="cm_delete">حذف</string>
+    <string name="cm_clear">مسح</string>
+</resources>

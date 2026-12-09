@@ -52,10 +52,13 @@ object StorageSpoof {
     }
 
     /** Properties that tell the guest which storage it has (the bootdevice name is what most "UFS or eMMC?" checks read). */
-    fun props(type: StorageType?): Map<String, String> = if (type == null) emptyMap() else linkedMapOf(
+    fun props(type: StorageType?, gb: Int = 0): Map<String, String> = if (type == null) emptyMap() else linkedMapOf(
         "ro.boot.bootdevice" to type.bootDevice,
         "ro.boot.storage_type" to if (type.ufs) "ufs" else "emmc",
-    )
+    ).also {
+        // Added 2026-12-06: ro.boot.hardware.ufs is "<size>,<maker>" on phones with UFS (Inware and similar apps show "<maker> <size>")
+        if (type.ufs && sanitizeGb(gb) > 0) it["ro.boot.hardware.ufs"] = "${text(gb).replace(" ", "")},SAMSUNG"
+    }
 
     /** The sysfs files of the disk the guest sees: path under the tree root -> text. */
     fun sysfs(type: StorageType?, gb: Int): Map<String, String> {

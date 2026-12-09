@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_camera_manager">कैमरा मैनेजर</string>
+    <string name="cm_title">कैमरा मैनेजर</string>
+    <string name="cm_tab_cameras">कैमरे</string>
+    <string name="cm_tab_media">मीडिया</string>
+    <string name="cm_tab_log">लॉग</string>
+    <string name="cm_close">बंद करें</string>
+    <string name="cm_note">चुनें कि गेस्ट का हर कैमरा क्या दिखाए। कैमरा बिल्कुल वही स्पेसिफ़िकेशन बताता रहता है (फ़ोटो और प्रीव्यू साइज़, फ़्रेम रेट, ज़ूम, ओरिएंटेशन); केवल तस्वीर कहीं और से आती है और गेस्ट के माँगे साइज़ में स्केल की जाती है। बदलाव तुरंत लागू होते हैं, कैमरा ऐप खुला होने पर भी।</string>
+    <string name="cm_no_cameras">इस गेस्ट में अभी प्रबंधित करने के लिए कोई कैमरा नहीं है। इसे कैमरा सेटिंग चालू करके और फ़ोन पर कैमरा होने पर शुरू करें।</string>
+    <string name="cm_camera_title">कैमरा %1$d · %2$s</string>
+    <string name="cm_rear">पीछे का</string>
+    <string name="cm_front">आगे का</string>
+    <string name="cm_reports">बताता है: %1$s फ़ोटो, %2$s प्रीव्यू, %3$d fps, सेंसर %4$d° घुमाया हुआ</string>
+    <string name="cm_streaming">अभी गेस्ट द्वारा उपयोग में</string>
+    <string name="cm_source">तस्वीर का स्रोत</string>
+    <string name="cm_source_own">अपना फ़ोन कैमरा</string>
+    <string name="cm_source_lens">फ़ोन कैमरा %1$d · %2$s · %3$s MP</string>
+    <string name="cm_source_image">इमेज: %1$s</string>
+    <string name="cm_source_video">वीडियो: %1$s</string>
+    <string name="cm_source_pattern">टेस्ट पैटर्न</string>
+    <string name="cm_source_missing">(गायब)</string>
+    <string name="cm_source_import">तस्वीर या वीडियो जोड़ें…</string>
+    <string name="cm_swap">आगे और पीछे का कैमरा आपस में बदलें</string>
+    <string name="cm_reset">सभी रीसेट करें</string>
+    <string name="cm_fit">प्लेसमेंट</string>
+    <string name="cm_fit_fill">भरें (क्रॉप)</string>
+    <string name="cm_fit_fit">फ़िट करें (काली पट्टियाँ)</string>
+    <string name="cm_rotation">तस्वीर घुमाएँ</string>
+    <string name="cm_mirror">बाएँ से दाएँ मिरर करें</string>
+    <string name="cm_perm_note">फ़ोन कैमरे के लिए कैमरा अनुमति ज़रूरी है।</string>
+    <string name="cm_grant">अनुमति दें</string>
+    <string name="cm_swapped_note">किसी दूसरे फ़ोन कैमरे या मिरर किए गए कैमरे से ली गई फ़ोटो प्रीव्यू तस्वीर के साइज़ की होती हैं।</string>
+    <string name="cm_add_media">तस्वीर या वीडियो जोड़ें</string>
+    <string name="cm_media_note">तस्वीरें और वीडियो ऐप में कॉपी किए जाते हैं। वीडियो बिना आवाज़ के लूप में चलता है; तस्वीर स्थिर रहती है।</string>
+    <string name="cm_empty_media">अभी कोई तस्वीर या वीडियो नहीं है। एक जोड़ें, फिर कैमरे टैब में किसी कैमरे के लिए उसे चुनें।</string>
+    <string name="cm_import_busy">जोड़ा जा रहा है…</string>
+    <string name="cm_import_fail">फ़ाइल नहीं जोड़ी जा सकी: %1$s</string>
+    <string name="cm_kind_image">इमेज</string>
+    <string name="cm_kind_video">वीडियो</string>
+    <string name="cm_used_by">कैमरा %1$s द्वारा उपयोग में</string>
+    <string name="cm_delete">हटाएँ</string>
+    <string name="cm_clear">साफ़ करें</string>
+</resources>

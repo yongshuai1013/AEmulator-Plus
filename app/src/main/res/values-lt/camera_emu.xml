@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_camera_manager">Kamerų tvarkytuvė</string>
+    <string name="cm_title">Kamerų tvarkytuvė</string>
+    <string name="cm_tab_cameras">Kameros</string>
+    <string name="cm_tab_media">Medija</string>
+    <string name="cm_tab_log">Žurnalas</string>
+    <string name="cm_close">Uždaryti</string>
+    <string name="cm_note">Pasirinkite, ką rodo kiekviena svečio kamera. Kamera ir toliau praneša lygiai tas pačias specifikacijas (nuotraukų ir peržiūros dydžius, kadrų dažnį, priartinimą, orientaciją); tik vaizdas gaunamas iš kitur ir pakeičiamas į svečio prašomą dydį. Pakeitimai taikomi iš karto, taip pat ir kai kameros programa atidaryta.</string>
+    <string name="cm_no_cameras">Šis svečias dar neturi kameros, kurią būtų galima valdyti. Paleiskite jį įjungę kameros nustatymą ir turėdami telefono kamerą.</string>
+    <string name="cm_camera_title">Kamera %1$d · %2$s</string>
+    <string name="cm_rear">Galinė</string>
+    <string name="cm_front">Priekinė</string>
+    <string name="cm_reports">Praneša: nuotraukos %1$s, peržiūra %2$s, %3$d k/s, jutiklis pasuktas %4$d°</string>
+    <string name="cm_streaming">Šiuo metu naudoja svečias</string>
+    <string name="cm_source">Vaizdo šaltinis</string>
+    <string name="cm_source_own">Jos pačios telefono kamera</string>
+    <string name="cm_source_lens">Telefono kamera %1$d · %2$s · %3$s MP</string>
+    <string name="cm_source_image">Paveikslėlis: %1$s</string>
+    <string name="cm_source_video">Vaizdo įrašas: %1$s</string>
+    <string name="cm_source_pattern">Bandomasis vaizdas</string>
+    <string name="cm_source_missing">(trūksta)</string>
+    <string name="cm_source_import">Pridėti paveikslėlį ar vaizdo įrašą…</string>
+    <string name="cm_swap">Sukeisti priekinę ir galinę</string>
+    <string name="cm_reset">Atkurti viską</string>
+    <string name="cm_fit">Išdėstymas</string>
+    <string name="cm_fit_fill">Užpildyti (apkarpyti)</string>
+    <string name="cm_fit_fit">Sutalpinti (juodi kraštai)</string>
+    <string name="cm_rotation">Pasukti vaizdą</string>
+    <string name="cm_mirror">Veidrodis iš kairės į dešinę</string>
+    <string name="cm_perm_note">Telefono kamerai reikia kameros leidimo.</string>
+    <string name="cm_grant">Suteikti</string>
+    <string name="cm_swapped_note">Nuotraukos, padarytos kita telefono kamera arba veidrodine, yra tokio dydžio kaip peržiūros vaizdas.</string>
+    <string name="cm_add_media">Pridėti paveikslėlį ar vaizdo įrašą</string>
+    <string name="cm_media_note">Paveikslėliai ir vaizdo įrašai nukopijuojami į programą. Vaizdo įrašas rodomas ciklu be garso; paveikslėlis lieka nejudantis.</string>
+    <string name="cm_empty_media">Paveikslėlių ar vaizdo įrašų dar nėra. Pridėkite vieną, tada pasirinkite jį kamerai skirtuke „Kameros“.</string>
+    <string name="cm_import_busy">Pridedama…</string>
+    <string name="cm_import_fail">Nepavyko pridėti failo: %1$s</string>
+    <string name="cm_kind_image">Paveikslėlis</string>
+    <string name="cm_kind_video">Vaizdo įrašas</string>
+    <string name="cm_used_by">Naudoja kamera %1$s</string>
+    <string name="cm_delete">Ištrinti</string>
+    <string name="cm_clear">Išvalyti</string>
+</resources>

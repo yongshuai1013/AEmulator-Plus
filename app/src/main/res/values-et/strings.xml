@@ -153,7 +153,7 @@
     <string name="vs_strace">Jälgi teenuste süsteemikutseid</string>
     <string name="vs_strace_sub">Komadega eraldatud teenuste nimed, nt mediaserver,zygote. Aeglustab neid teenuseid ja kirjutab jälje nende logidesse. Rakendub järgmisel käivitusel.</string>
     <string name="vs_wifi">Wi-Fi võrk</string>
-    <string name="vs_wifi_sub">Näitab hosti internetti virtuaalmasinale ühendatud Wi-Fi võrguna Etherneti asemel. Android 2.3, 4.0–17 (8–17: katseline). Rakendub järgmisel käivitusel.</string>
+    <string name="vs_wifi_sub">Näitab hosti internetti virtuaalmasinale ühendatud Wi-Fi võrguna Etherneti asemel. Android 1.0–17 (8–17: katseline). Rakendub järgmisel käivitusel.</string>
     <string name="vs_wifi_ssid">Võrgu nimi (SSID)</string>
     <string name="vs_wifi_ssid_sub">Kuni 32 baiti</string>
     <string name="vs_wifi_ssid_error">Võrgu nimi ei tohi olla tühi</string>
@@ -562,7 +562,7 @@
     <string name="vs_soc">Külalisele teatatav kiip (SoC)</string>
     <string name="vs_soc_sub">Kirjutatakse faili /proc/cpuinfo ja /sys/devices/soc0 ning atribuutidesse ro.board.platform (kõik Androidi versioonid) ja ro.soc.model / ro.soc.manufacturer (Android 12+). Tuumade arv ja CPU sagedused järgivad seda. Mõjub pärast virtuaalmasina täisrestarti.</string>
     <string name="vs_soc_default">Vaikimisi (%1$s)</string>
-    <string name="vs_soc_host">See seade (see telefon)</string>
+    <string name="vs_soc_host">Vaikimisi</string>
     <string name="vs_soc_custom">Oma</string>
     <string name="vs_soc_preset">Valmis komplekt</string>
     <string name="vs_soc_preset_title">Vali kiip</string>
@@ -660,47 +660,47 @@
 
     <string name="setting_btn_reset">Lähtesta…</string>
 
-    <string name="vm_export_sub">Salvesta see VM ‎.aessvm‎-failina, mida saad varundada või teise seadmesse viia. Sina otsustad, kas lisada süsteem, VM-i seaded ja kasutajaandmed.</string>
+    <string name="vm_export_sub">Salvesta see virtuaalmasin .aessvm-failina, mida saad varundada või teisele seadmele üle viia. Sina otsustad, kas lisada süsteem, virtuaalmasina sätted ja kasutajaandmed.</string>
 
-    <string name="vm_import_settings_sub">Laadi VM-i seaded ‎.aessvm‎-failist sellesse VM-i. Selle VM-i püsivara ja andmed ei muutu.</string>
+    <string name="vm_import_settings_sub">Laadi virtuaalmasina sätted .aessvm-failist sellesse virtuaalmasinasse. Selle virtuaalmasina püsivara ja andmeid ei muudeta.</string>
 
-    <string name="vmf_browse_sub">Sirvi selle VM-i faile. Kopeeri need oma seadmesse, lisa faile seadmest ning loo, nimeta ümber või kustuta faile ja kaustu.</string>
+    <string name="vmf_browse_sub">Sirvi selle virtuaalmasina sees olevaid faile. Kopeeri neid oma seadmesse, lisa sellest faile ning loo, nimeta ümber või kustuta faile ja kaustu.</string>
 
-    <string name="vm_reset_sub">Kustutab jäädavalt külalisrakendused, kontod, seaded ja sisemised andmed (‎/data‎ ja ‎/cache‎). Püsivara, VM-i seaded ja jagatud SD-kaardi kaust jäävad alles. Lülita enne VM välja.</string>
+    <string name="vm_reset_sub">Kustutab jäädavalt külalise rakendused, kontod, sätted ja sisemised andmed (/data ja /cache). Püsivara, virtuaalmasina sätted ja jagatud SD-kaardi kaust säilivad. Lülita virtuaalmasin kõigepealt välja.</string>
 
     <string name="vmf_import_host">Impordi failid seadmest</string>
 
     <string name="vmf_importing">Failide importimine…</string>
 
-    <string name="vmf_import_destination">Failid kopeeritakse VM-i asukohta ‎/data/local/tmp‎. Peatage kõigepealt kõik töötavad VM-id.</string>
+    <string name="vmf_import_destination">Failid kopeeritakse virtuaalmasinasse asukohta /data/local/tmp. Peata kõigepealt kõik töötavad virtuaalmasinad.</string>
 
     <string name="vmf_import_done">Imporditud faile: %1$d.</string>
 
-    <string name="vs_skin">Ekraaniskin</string>
+    <string name="vs_skin">Ekraani nahk</string>
 
-    <string name="vs_skin_default">Vaikimisi skin: %1$s</string>
+    <string name="vs_skin_default">Vaikenahk: %1$s</string>
 
-    <string name="vs_skin_size">Külalisekraani vaikimisi suurus: %1$d×%2$d</string>
+    <string name="vs_skin_size">Külalise vaikeekraan: %1$d×%2$d</string>
 
-    <string name="vs_resolution_skin_size">Skini eraldusvõime (%1$d×%2$d)</string>
+    <string name="vs_resolution_skin_size">Naha eraldusvõime (%1$d×%2$d)</string>
 
-    <string name="vs_resolution_skin_none">Skini eraldusvõime (see skin ei määra)</string>
+    <string name="vs_resolution_skin_none">Naha eraldusvõime (sellel nahal pole seda määratud)</string>
 
-    <string name="th_vm_title">Selle VM-i skin</string>
+    <string name="th_vm_title">Selle masina nahk</string>
 
-    <string name="th_vm_sub">Vali seadme skin ainult sellele VM-ile või jäta vaikimisi skin. Skin seab külalisekraani selle kujutatava telefoni või tahvelarvuti eraldusvõimele.</string>
+    <string name="th_vm_sub">Vali seadmenahk ainult sellele masinale või lase sel kanda vaikenahka. Nahk seab külalise ekraani selle telefoni või tahvelarvuti eraldusvõimele, mida see kujutab.</string>
 
-    <string name="th_vm_default">Vaikimisi skin</string>
+    <string name="th_vm_default">Vaikenahk</string>
 
-    <string name="th_vm_default_sub">Praegu: %1$s (valitud rakenduse seadetes)</string>
+    <string name="th_vm_default_sub">Praegu: %1$s (valitud rakenduse sätetes)</string>
 
-    <string name="th_default_hint">See on iga VM-i vaikimisi skin; VM võib oma seadetes kanda oma skin\'i. Iga skin märgib selle kujutatava päris seadme külalisekraani suuruse.</string>
+    <string name="th_default_hint">See on iga masina vaikenahk; masin võib oma sätetes kanda omaenda nahka. Iga nahk loetleb kujutatava päris seadme külalise ekraani suuruse.</string>
 
     <string name="vi_mouse">Hiir</string>
 
-    <string name="vi_mouse_sub">Emuleeritud puuteplaat asendab puuteekraani: ekraanist saab hiirematt. Mõjub järgmisel täielikul käivitusel.</string>
+    <string name="vi_mouse_sub">Emuleeritud puuteplaat asendab puuteekraani: ekraanist saab hiirealus. Rakendub järgmisel täielikul käivitamisel.</string>
 
-    <string name="vi_keyboard_sub">Emuleeritud riistvaraline klaviatuur ja klaviatuurinupp (või klahvid, mida skin joonistab). Puude ja hiir jäävad endiseks. Mõjub järgmisel täielikul käivitusel.</string>
+    <string name="vi_keyboard_sub">Emuleeritud riistvaraline klaviatuur ja klaviatuurinupp (või klahvid, mida nahk joonistab). Puute ja hiir jäävad nagu on. Rakendub järgmisel täielikul käivitamisel.</string>
 
     <string name="sk_key_mode">Vaheta kuvarežiimi</string>
 
@@ -710,13 +710,13 @@
 
     <string name="sk_key_spen_short">S-Pen</string>
 
-    <string name="sk_key_spen_button">S-Pen külgklahv</string>
+    <string name="sk_key_spen_button">S-Peni külgnupp</string>
 
-    <string name="sk_key_spen_button_short">Pliiatsi klahv</string>
+    <string name="sk_key_spen_button_short">Pliiatsi nupp</string>
 
     <string name="sk_keys_keyboard">Klaviatuuriklahvid</string>
 
-    <string name="sk_keys_keypad">Numbriklahvid</string>
+    <string name="sk_keys_keypad">Numbriklaviatuuri klahvid</string>
 
     <string name="sk_keys_gamepad">Mängupuldi klahvid (Xperia Play)</string>
 
@@ -728,7 +728,7 @@
 
     <string name="sk_mode_remove">Eemalda teine kuvarežiim</string>
 
-    <string name="sk_pad_sub">Vali klahv ja lohista kollane kast pildil selle peale. See töötab, kuni see sisestusviis on masina seadetes sees; selle hõljuvaken ei avane.</string>
+    <string name="sk_pad_sub">Vali klahv ja lohista seejärel pildil kollane kast selle peale. Töötab siis, kui see sisestusviis on masina sätetes sisse lülitatud; selle aken ei avane.</string>
 
     <string name="sk_help">Abi</string>
 
@@ -742,59 +742,59 @@
 
     <string name="sk_help_1_t">1. Lisa telefoni pilt</string>
 
-    <string name="sk_help_2_t">2. Sobita ekraani</string>
+    <string name="sk_help_2_t">2. Sobita ekraan</string>
 
     <string name="sk_help_3_t">3. Eraldusvõime ja tihedus</string>
 
-    <string name="sk_help_4_t">4. Klahvid pildil</string>
+    <string name="sk_help_4_t">4. Pildil olevad klahvid</string>
 
     <string name="sk_help_5_t">5. LED, väljalõige ja stiil</string>
 
     <string name="sk_help_6_t">6. Teine kuvarežiim (valikuline)</string>
 
-    <string name="sk_help_1">Puuduta "Lisa uus PNG" (all paremal) ja vali telefoni pilt. Läbipaistva ekraaniga PNG töötab kõige paremini. Rakendus proovib ekraani ise leida.</string>
+    <string name="sk_help_1">Puuduta nuppu „Lisa uus PNG“ (all paremal) ja vali telefoni pilt. Kõige paremini sobib PNG läbipaistva ekraaniga. Rakendus püüab ekraani ise leida.</string>
 
-    <string name="sk_help_2">Sinine ala on koht, kus külalise ekraan kuvatakse. Lohista seda liigutamiseks, suuruse muutmiseks lohista nurgas olevat valget punkti. ⋮ menüü "Leia ekraan automaatselt" proovib uuesti.</string>
+    <string name="sk_help_2">Sinine ala on koht, kus külalise ekraani näidatakse. Lohista seda liigutamiseks, lohista valget nurgapunkti suuruse muutmiseks. Menüüs ⋮ olev „Leia ekraan automaatselt“ proovib uuesti.</string>
 
-    <string name="sk_help_3">Puuduta "Vali eraldusvõime" (all vasakul) ja määra ekraani suurus ja dpi, mis pildil oleval telefonil oli. Sinine ala hoiab seda kuju suuruse muutmisel. Automaatse väärtuse jaoks jäta dpi tühjaks.</string>
+    <string name="sk_help_3">Puuduta „Vali eraldusvõime“ (all vasakul), et määrata pildil oleva telefoni ekraani suurus ja dpi. Sinine ala säilitab selle kuju, kui muudad selle suurust. Automaatse väärtuse jaoks jäta dpi tühjaks.</string>
 
     <string name="fb_title_save">Salvesta kausta</string>
 
     <string name="fb_file_name">Faili nimi</string>
 
-    <string name="fb_replace_title">Kas fail asendada?</string>
+    <string name="fb_replace_title">Kas asendada fail?</string>
 
-    <string name="fb_replace_text">%1$s on selles kaustas juba olemas. Asendada?</string>
+    <string name="fb_replace_text">%1$s on selles kaustas juba olemas. Kas asendada see?</string>
 
     <string name="fb_replace">Asenda</string>
 
-    <string name="fb_not_writable">Sellesse kausta ei saa kirjutada. Vali teine.</string>
+    <string name="fb_not_writable">Sellesse kausta ei saa kirjutada. Vali mõni muu.</string>
 
-    <string name="fb_search_truncated">Kuvatakse esimesed %1$d vastet. Täpsusta otsingut, kirjutades nime rohkem.</string>
+    <string name="fb_search_truncated">Näitan esimest %1$d vastet. Otsingu kitsendamiseks sisesta nimest rohkem.</string>
 
     <string name="m_install_app">Paigalda rakendus telefonist…</string>
 
-    <string name="m_install_app_sub">Kopeeri sellesse telefoni juba paigaldatud rakenduse APK süsteemi ja paigalda see.</string>
+    <string name="m_install_app_sub">Kopeeri selles telefonis juba paigaldatud rakenduse APK süsteemi ja paigalda see.</string>
 
-    <string name="m_install_app_title">Vali rakendus sellest telefonist</string>
+    <string name="m_install_app_title">Vali sellest telefonist rakendus</string>
 
     <string name="m_install_app_search">Otsi rakendusi</string>
 
     <string name="m_install_app_empty">Rakendusi ei leitud</string>
 
-    <string name="m_install_app_done">%1$s paigaldatud</string>
+    <string name="m_install_app_done">%1$s on paigaldatud</string>
 
-    <string name="m_install_app_start">%1$s paigaldamine…</string>
+    <string name="m_install_app_start">Paigaldan: %1$s…</string>
 
     <string name="m_install_app_no_apk">Selle rakenduse APK-d ei saa lugeda</string>
 
-    <string name="m_install_obb">Mänguandmete kopeerimine…</string>
+    <string name="m_install_obb">Mängu andmete kopeerimine…</string>
 
-    <string name="m_install_bundle_empty">Selles failis pole paigaldatavat APK-d</string>
+    <string name="m_install_bundle_empty">Selles failis ei leitud paigaldatavat APK-d</string>
 
-    <string name="m_install_bundle_needs_api21">See fail on jagatud mitmeks APK-ks ja nõuab Android 5.0 või uuemat</string>
+    <string name="m_install_bundle_needs_api21">See fail on jaotatud mitmeks APK-ks, mis vajavad Android 5.0 või uuemat</string>
 
-    <string name="m_install_abi_hint">Rakenduse natiivteegid (%1$s) ei sobi selle süsteemiga, seega ei pruugi see töötada.</string>
+    <string name="m_install_abi_hint">Rakenduse natiivsed teegid (%1$s) ei sobi selle süsteemiga, seega ei pruugi see töötada.</string>
 
     <string name="catalog_search">Otsi ROM-e</string>
 
@@ -804,38 +804,38 @@
 
     <string name="catalog_search_clear">Tühjenda otsing</string>
 
-    <string name="catalog_search_empty">Ükski ROM ei vasta otsingule.</string>
+    <string name="catalog_search_empty">Ükski ROM ei vasta sinu otsingule.</string>
 
     <string name="vmf_add_from_device">Lisa fail seadmest</string>
 
     <string name="vmf_replace_from_device">Asenda seadmest</string>
 
-    <string name="vmf_replace_confirm_title">Kas fail asendada?</string>
+    <string name="vmf_replace_confirm_title">Kas asendada fail?</string>
 
-    <string name="vmf_replace_confirm">Kas asendada VM-is «%1$s» seadmes oleva «%2$s»-ga? Vana sisu läheb kaotsi.</string>
+    <string name="vmf_replace_confirm">Kas asendada virtuaalmasinas „%1$s“ seadme failiga „%2$s“? Vana sisu läheb kaotsi.</string>
 
     <string name="vmf_result_added">Lisatud: %1$d. Hõivatud nimi sai numbri.</string>
 
-    <string name="vmf_result_replaced">Asendatud: «%1$s».</string>
+    <string name="vmf_result_replaced">Asendatud: „%1$s“.</string>
 
     <string name="vmf_working_add">Lisamine…</string>
 
     <string name="vmf_working_replace">Asendamine…</string>
 
-    <string name="sk_help_6">⋮ menüü „Lisa teine kuvarežiim“ annab skinile teise ilme, näiteks välja lükatud klaviatuuri või lahtise kokkupandava seadme. Režiimide 1 ja 2 vahel saab kiipidega vahetada, et mõlemat muuta, ja lisage kummalegi klahv „Vaheta kuvarežiimi“, et VM saaks neid vahetada. Lõpuks puudutage Salvesta. See abi on alati ülaosas ? taga.</string>
+    <string name="sk_help_6">Menüü ⋮ › „Lisa teine kuvarežiim“ annab nahale teise ilme, näiteks avatud väljatõmmatava klaviatuuri või lahtivolditud volditava telefoni. Lülitu kiipide abil Režiimi 1 ja Režiimi 2 vahel, et neid kumbagi muuta, ning lisa mõlemale klahv „Vaheta kuvarežiimi“, et virtuaalmasin saaks neid ümber lülitada. Kui oled valmis, puuduta Salvesta. See abi on alati ülal oleva ? taga.</string>
 
     <string name="vmf_replace_not_file">Asendada saab ainult tavalist faili.</string>
 
-    <string name="vi_xperia_play_sub">Registreerib Xperia Play liuguri lüliti külalises ja lisab navigatsiooniribale nupu, mis lükkab numbriklaviatuuri välja ja sisse. Välja lükatud olekus saadab hõljuv mängupult oma klahvid külalisele ja püsivara näeb liugurit avatuna (lukustus jäetakse vahele). Analoog puuteplaate ei emuleerita. Ainult R800; nõuab VM-i täielikku taaskäivitust.</string>
+    <string name="vi_xperia_play_sub">Registreerib külalises Xperia Play liuglüliti ja lisab navigeerimisribale nupu, mis lükkab klahvistiku välja ja sisse. Kui see on väljas, saadab ujuv mängupult (D-pad, Rist, Ring, Ruut, Kolmnurk, L, R, Start, Select, Menu, Play) oma klahvid külalisele ning püsivara näeb liuguri avatuna (ekraanilukk jäetakse vahele). Analoogpuuteplaate ei emuleerita. Ainult R800 masinale (R800i, R800a, R800at, R800x); vajab virtuaalmasina täielikku taaskäivitamist.</string>
 
     <plurals name="catalog_search_results">
         <item quantity="one">%d tulemus</item>
         <item quantity="other">%d tulemust</item>
     </plurals>
 
-    <string name="sk_help_4">Vali ⋮ menüüst "Lisa riistvaraline klahv": Back, Home, klaviatuur, numbriklaviatuur, mängupult või S-Pen lüliti. Ekraani alla ilmub kollane kast: lohista see pildil olevale nupule ja muuda suurust. Selle koha puudutamine VM-is vajutab klahvi ja selle hõljuvaken ei kuvata. Puuduta kasti valimiseks, seejärel "Eemalda valitud klahv".</string>
+    <string name="sk_help_4">Menüü ⋮ › „Lisa riistvaraklahv“: vali Tagasi, Avaleht, klaviatuuri, numbriklaviatuuri või mängupuldi klahv või S-Peni lüliti. Ekraani alla ilmub kollane kast: lohista see pildil olevale nupule ja muuda selle suurust. Selle koha puudutamine virtuaalmasinas vajutab klahvi ning selle ujuvat akent enam ei kuvata. Kasti valimiseks puuduta seda, kustutamiseks kasuta „Eemalda valitud klahv“.</string>
 
-    <string name="sk_help_5">Lohista punane LED-täpp sinna, kus on telefoni märguandetuli. Liugurite ikoon (all paremal) avab värvid, ekraani nurgad, kaamera väljalõike ja ülekattet pildi.</string>
+    <string name="sk_help_5">Lohista punane LED-punkt sinna, kus on telefoni teavitustuli. Liugurite ikoon (all paremal) avab värvid, ekraani nurgad, kaamera väljalõike ja kattepildi.</string>
 
     <string name="vi_xperia_play">Xperia Play liugur ja mängupult</string>
 
@@ -847,4 +847,180 @@
     <string name="vs_wifi_emulated_ssid_sub">Kuni 32 UTF-16 ühikut või 96 UTF-8 baiti mõne Unicode\'i nime puhul</string>
     <string name="m_sms_sender_hint">Sisestage telefoninumber või saatja nimi. Modemi piire ületavad nimed lähevad otse külalise postkasti.</string>
     <string name="m_sms_inbox_saved">SMS lisati külalise postkasti</string>
+    <string name="vs_sd">SD-kaart</string>
+    <string name="vs_sd_off">Väljas (ainult jagatud kaust)</string>
+    <string name="vs_sd_dir">Hosti kaust</string>
+    <string name="vs_sd_img">Kettapilt (.img)</string>
+    <string name="vs_sd_sub">Sinu valitud suurusega mälukaart, mida toetab telefonis olev kaust (vaikimisi AEmuPlus-SD telefoni mälus). Vaba ruum pole kunagi suurem kui telefonil tegelikult on ning kasutatud = suurus − vaba: kui telefon on 254 GB-st 256 GB täis, näitab 16 GB kaart kasutatuna 14 GB 16-st. Jõustub virtuaalmasina täieliku taaskäivitamise järel.</string>
+    <string name="vs_sd_dir_label">Kaust telefonis</string>
+    <string name="vs_sd_size">Kaardi suurus</string>
+    <string name="vs_sd_custom">Kohandatud</string>
+    <string name="vs_sd_custom_hint">Kohandatud suurus (GB)</string>
+    <string name="vs_sd_brand">Kaardi mark</string>
+    <string name="vs_sd_brand_sub">Tootja, mida kaart teatab (tootja ID, OEM ID ja tootenimi asukohas /sys).</string>
+    <string name="vs_sd_kind">Kaardi tüüp</string>
+    <string name="vs_sd_kind_auto">Suuruse järgi</string>
+    <string name="vs_sd_kind_sub">SD, SDHC või SDXC. Suuruse järgi: SD kuni 2 GB, SDHC kuni 32 GB, SDXC sellest suurem.</string>
+    <string name="vs_camera_custom">Kohandatud kaamera andmed</string>
+    <string name="vs_camera_custom_sub">Väljas: kõik, mida telefoni kaamerad pakuvad, antakse edasi. Sees: seadista allpool iga kaamera. Telefoni väärtusest madalam väärtus teatatakse ja annab vähem; kõrgem väärtus teatatakse nii nagu seatud ja annab maksimumi, mida telefon suudab. Tühi = telefoni enda väärtus.</string>
+    <string name="vs_camera_none">Hosti kaamerat ei leitud (või kaamera luba pole veel antud)</string>
+    <string name="vs_camera_rear">Tagumine</string>
+    <string name="vs_camera_front">Esiküljel</string>
+    <string name="vs_camera_summary">Fotod kuni %1$s MP (%2$s), eelvaade %3$s, video %4$s, %5$d kaadrit/s, suum kuni %6$.1f×</string>
+    <string name="vs_camera_photo">Foto suurus (kuni)</string>
+    <string name="vs_camera_preview">Eelvaate suurus</string>
+    <string name="vs_camera_video">Video suurus</string>
+    <string name="vs_camera_fps">Kaadrisagedus (kuni)</string>
+    <string name="vs_camera_zoom">Suum (kuni)</string>
+    <string name="vs_camera_host_auto">Host (automaatne)</string>
+    <string name="vs_camera_same_preview">Nagu eelvaade</string>
+    <string name="vs_camera_host_value">Host: %1$s</string>
+    <string name="vs_camera_modules">Kaamera moodulid</string>
+    <string name="vs_camera_lens">Kaamera %1$d · %2$s (hosti objektiiv %3$s)</string>
+    <string name="vs_camera_gives">(telefon annab %1$s)</string>
+    <string name="vs_camera_custom_value">Kohandatud</string>
+    <string name="vs_camera_host_details">Telefoni kaamera</string>
+    <string name="vs_camera_d_res">Eraldusvõime %1$s MP · maks eraldusvõime %2$s MP</string>
+    <string name="vs_camera_d_aperture">Ava f/%1$s</string>
+    <string name="vs_camera_d_focal">Fookuskaugus %1$s mm (35 mm ekvivalent %2$s mm)</string>
+    <string name="vs_camera_d_sensor">Andur %1$s × %2$s mm, diagonaal %3$s mm, piksel ~%4$s µm</string>
+    <string name="vs_camera_d_view">Vaatenurk %1$s° (D), %2$s° (H) · kärpetegur %3$s×</string>
+    <string name="vs_camera_d_focus">Fookusrežiimid: %1$s</string>
+    <string name="vs_camera_d_zoom">Suum kuni %1$s×</string>
+    <string name="vs_camera_d_iso">ISO %1$d–%2$d</string>
+    <string name="vs_camera_d_misc">Värvifilter %1$s · orientatsioon %2$d° · välk %3$s</string>
+    <string name="vs_camera_d_video">Video kuni %1$s</string>
+    <string name="vs_camera_d_level">Camera2 tase: %1$s</string>
+    <string name="vs_camera_d_formats">Külalisele edastatakse: %1$s</string>
+    <string name="vs_camera_d_formats_host">Ainult telefonis (veel ei edastata): %1$s</string>
+    <string name="vs_camera_yes">jah</string>
+    <string name="vs_camera_no">ei</string>
+    <string name="vs_camera_aperture">Ava (f-arv)</string>
+    <string name="vs_camera_focal">Fookuskaugus (mm)</string>
+    <string name="vs_camera_sensor_w">Anduri laius (mm)</string>
+    <string name="vs_camera_iso_min">ISO, madalaim</string>
+    <string name="vs_camera_iso_max">ISO, kõrgeim</string>
+    <string name="vs_camera_cfa">Värvifilter</string>
+    <string name="vs_camera_orientation">Anduri orientatsioon</string>
+    <string name="vs_camera_flash">Välk</string>
+    <string name="vs_camera_level">Teatatud Camera2 riistvaratase</string>
+    <string name="vs_camera_level_auto">Mida see kaamera toetab (piiratud)</string>
+    <string name="vs_camera_focus_modes">Fookusrežiimid</string>
+    <string name="vs_fingerprint">Sõrmejäljeandur</string>
+    <string name="vs_fingerprint_sub">Emuleerib külalises sõrmejäljeandurit BiometricPrompti ja FingerprintManageri rakenduste jaoks.</string>
+    <string name="m_fingerprint">Sõrmejäljeandur</string>
+    <string name="m_fingerprint_hint">Simuleeri sõrmejäljeanduri puudutamist biomeetriliseks autentimiseks külalise rakendustes.</string>
+    <string name="m_fingerprint_id">Sõrme ID</string>
+    <string name="m_fingerprint_match">Puudutus (sobib)</string>
+    <string name="m_fingerprint_reject">Puudutus (lükatakse tagasi)</string>
+    <string name="m_fingerprint_enroll">Registreeri sõrm</string>
+    <string name="m_fingerprint_remove">Tühjenda sõrmejäljed</string>
+    <string name="m_fingerprint_match_sent">Saadetud sobiv puudutus sõrme %1$d jaoks</string>
+    <string name="m_fingerprint_reject_sent">Saadetud tundmatu puudutuse sündmus</string>
+    <string name="m_fingerprint_enrolled">Sõrm %1$d registreeritud</string>
+    <string name="m_fingerprint_removed">Sõrm %1$d tühjendatud</string>
+    <string name="vs_scale_1x">1× pikslite skaleerimine</string>
+    <string name="vs_scale_1x_sub">Näitab virtuaalmasinat selle seadistatud pikslisuuruses (1:1 füüsilised pikslid) ilma venitamata, kahandades ainult siis, kui aken on väiksem. Ignoreeritakse seadmenaha aktiivsuse ajal.</string>
+    <string name="m_fold_screen">Volditav ekraan</string>
+    <string name="m_fold_title">Volditava ekraani asend</string>
+    <string name="m_fold_unfolded">Lahti volditud (lame)</string>
+    <string name="m_fold_half">Pooleldi avatud (Flex)</string>
+    <string name="m_fold_closed">Kokku volditud (suletud)</string>
+    <string name="m_fold_simulated">Volditava seadme asend: %1$s</string>
+    <string name="sk_hide_led">Peida LED</string>
+    <string name="sk_show_led">Näita LED-i</string>
+    <string name="vs_sec_all">Kõik</string>
+    <string name="vs_expand">Laienda menüü</string>
+    <string name="vs_contract">Ahenda menüü</string>
+    <string name="vs_resize">Akna suuruse muutmiseks lohista</string>
+    <string name="vs_columns">Veerud</string>
+    <string name="vs_col_auto">Automaatne</string>
+    <string name="vs_col_n">%1$d veergu</string>
+    <string name="m_gps">GPS-haldur</string>
+    <string name="vs_gps">Emuleeritud GPS</string>
+    <string name="vs_gps_sub">Annab külalisele GPS-vastuvõtja ja lisab menüüsse ⋮ GPS-halduri: sisesta koordinaadid, vali punkt kaardil või lase asukohal liikuda, kui virtuaalmasin töötab. Rakendused saavad tõelise GPS-fiksi koos satelliitide ja NMEA-ga, mitte võltsasukoha. Kui nad teatavad, et GPS puudub, lülita külalises Asukoht sisse. Android 1.0–17.</string>
+    <string name="gps_guest_linked">Külalise GPS-vastuvõtja on ühendatud.</string>
+    <string name="gps_guest_waiting">Ootan külalise GPS-vastuvõtjat (see ühendub pärast külalise käivitumist).</string>
+    <string name="gps_now">Külaline asub: %1$s</string>
+    <string name="gps_lat">Laiuskraad</string>
+    <string name="gps_lon">Pikkuskraad</string>
+    <string name="gps_alt">Kõrgus (m)</string>
+    <string name="gps_acc">Täpsus (m)</string>
+    <string name="gps_apply">Määra asukoht</string>
+    <string name="gps_map">Vali kaardil</string>
+    <string name="gps_paste">Kleebi</string>
+    <string name="gps_paste_bad">Lõikelauas pole koordinaate. Kasuta kujul „laius, pikkus“, kraadid-minutid-sekundid või kaardilinki.</string>
+    <string name="gps_places">Kohad</string>
+    <string name="gps_signal">GPS-signaal</string>
+    <string name="gps_signal_sub">Väljas: külaline ei saa asukohta, nagu tunnelis või keldris.</string>
+    <string name="gps_move">Liikumine</string>
+    <string name="gps_heading">Suund (°, 0 = põhi)</string>
+    <string name="gps_start">Alusta</string>
+    <string name="gps_stop">Peata</string>
+    <string name="gps_moving">Liigub: suund %1$d°, %2$s km/h</string>
+    <string name="gps_pace_walk">Kõnd</string>
+    <string name="gps_pace_run">Jooks</string>
+    <string name="gps_pace_bike">Jalgratas</string>
+    <string name="gps_pace_city">Linn</string>
+    <string name="gps_pace_highway">Kiirtee</string>
+    <string name="gps_pace_train">Rong</string>
+    <string name="gps_err_range">Laiuskraad peab olema −90…90, pikkuskraad −180…180, täpsus 0…5000 m, kõrgus arv või tühi.</string>
+    <string name="gps_err_heading">Suund on arv vahemikus 0 kuni 360.</string>
+    <string name="gps_log">Tegevus</string>
+    <string name="gps_log_empty">Veel midagi pole.</string>
+    <string name="gps_copy">Kopeeri</string>
+    <string name="gps_clear">Tühjenda</string>
+    <string name="gps_log_typed">asukoht sisestatud</string>
+    <string name="gps_log_map">valitud kaardil</string>
+    <string name="gps_map_title">Vali asukoht</string>
+    <string name="gps_map_hint">Nööpnõela panemiseks puuduta kaarti. Sinine: kus külaline asub.</string>
+    <string name="gps_map_picked">Nööpnõel kohas %1$s</string>
+    <string name="gps_map_use">Kasuta seda asukohta</string>
+    <string name="gps_map_online">Tänavakaart</string>
+    <string name="gps_map_attr_online">© OpenStreetMapi kaastöölised. Kaardiruudud salvestatakse telefoni vahemällu; kontuurid töötavad võrguühenduseta.</string>
+    <string name="gps_map_attr_offline">Võrguühenduseta kontuurid: Natural Earth (avalik omand). Üksikasjade jaoks lülita tänavakaart sisse.</string>
+    <string name="m_nfc">NFC-haldur</string>
+    <string name="vs_nfc">Emuleeritud NFC</string>
+    <string name="vs_nfc_sub">Annab külalisele NFC-adapteri ja lisab menüüsse ⋮ NFC-halduri: söödab sellele virtuaalseid silte või telefoni enda lugejat. Android 4.4–13. Rakendub järgmisel täielikul käivitamisel.</string>
+    <string name="nfc_mode_emulated">Emuleeritud</string>
+    <string name="nfc_mode_host">Telefoni NFC</string>
+    <string name="nfc_mode_emulated_hint">Koosta virtuaalne silt, hoia see külalise ette ja jälgi, mida külaline sellega teeb.</string>
+    <string name="nfc_mode_host_hint">Hoia päris silt telefoni tagaküljele; külaline loeb seda silti, kirjutab sellele ja suhtleb sellega.</string>
+    <string name="nfc_guest_linked">Külalise NFC-teenus on ühendatud.</string>
+    <string name="nfc_guest_waiting">Ootan külalise NFC-teenust (see käivitub süsteemiga).</string>
+    <string name="nfc_guest_adapter">NFC külalises sees</string>
+    <string name="nfc_host_none">Sellel telefonil pole NFC-lugejat.</string>
+    <string name="nfc_host_off">NFC on telefonis välja lülitatud.</string>
+    <string name="nfc_host_on">Telefoni NFC on sees: sildid loetakse, kuni see aken on avatud.</string>
+    <string name="nfc_open_settings">Ava NFC-sätted</string>
+    <string name="nfc_allow_writes">Luba külalisel telefoni siltidele kirjutada</string>
+    <string name="nfc_allow_writes_sub">Vaikimisi väljas: külalise rakendus võiks päris kaardi üle kirjutada. Sildi kirjutuskaitsega muutmine pole kunagi lubatud.</string>
+    <string name="nfc_tag_type">Silt</string>
+    <string name="nfc_kind_ntag">NTAG215 (2. tüüp)</string>
+    <string name="nfc_kind_type4">4. tüüp</string>
+    <string name="nfc_kind_isodep">ISO-DEP-kaart</string>
+    <string name="nfc_kind_blank">Tühi</string>
+    <string name="nfc_c_text">Tekst</string>
+    <string name="nfc_c_url">URL</string>
+    <string name="nfc_c_mime">MIME-tüüp</string>
+    <string name="nfc_c_payload">Andmed</string>
+    <string name="nfc_c_hex">Töötlemata NDEF (hex)</string>
+    <string name="nfc_aar">Androidi rakenduse kirje (pakett)</string>
+    <string name="nfc_aar_hint">Valikuline: Android avab selle rakenduse, kui silt loetakse</string>
+    <string name="nfc_script">APDU skript</string>
+    <string name="nfc_script_hint">käsu prefiks = vastus, hex, üks rea kohta; * vastab kõigele muule</string>
+    <string name="nfc_uid">UID (hex)</string>
+    <string name="nfc_uid_hint">Juhusliku jaoks jäta tühjaks</string>
+    <string name="nfc_err_hex">Hex ei ole kehtiv NDEF-sõnum.</string>
+    <string name="nfc_err_uid">UID peab olema %1$d baiti hexi.</string>
+    <string name="nfc_tap">Puuduta</string>
+    <string name="nfc_hold">Hoia</string>
+    <string name="nfc_remove">Eemalda silt</string>
+    <string name="nfc_beam_out">Beam: palu külalisel saata</string>
+    <string name="nfc_beam_in">Beam: saada külalisele</string>
+    <string name="nfc_in_range">Leviulatuses: %1$s, UID %2$s</string>
+    <string name="nfc_log">Tegevus</string>
+    <string name="nfc_log_empty">Veel midagi pole. Siia ilmub külalise väljund (mida ta sildile kirjutab, saadab või küsib).</string>
+    <string name="nfc_copy">Kopeeri</string>
+    <string name="nfc_clear">Tühjenda</string>
 </resources>

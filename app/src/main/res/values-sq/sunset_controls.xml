@@ -18,8 +18,8 @@
     <string name="nav_left">D-pad majtas</string>
     <string name="nav_right">D-pad djathtas</string>
     <string name="nav_center">D-pad qendër</string>
-    <string name="nav_call">Call</string>
-    <string name="nav_end_call">End call</string>
+    <string name="nav_call">Thirrje</string>
+    <string name="nav_end_call">Mbyll thirrjen</string>
     <string name="nav_trackball">Trackball</string>
     <string name="nav_trackball_sub">Rrëshqitni gishtin mbi rrethin sipër shiritit të navigimit për ta rrotulluar; trokitni për të zgjedhur.</string>
     <string name="nav_dpad_mode">Modaliteti i shigjetave</string>
@@ -49,4 +49,6 @@
     <string name="vi_spen_button">Butoni S-Pen (Air Command)</string>
     <string name="vi_spen_sub">Regjistron te mysafiri një digitalizues S-Pen (sec_e-pen) krahas ekranit me prekje dhe shton dy butona në shiritin e navigimit. Modaliteti S-Pen: sa kohë është i ndezur, çdo prekje e ekranit arrin te mysafiri si S-Pen (lloj mjeti stilolaps, presion, rëndim pak para dhe pas kontaktit; një kontakt në njëherë, pa multitouch), dhe një stilolaps i hostit gjithashtu rëndon dhe butoni i tij anësor punon. Butoni S-Pen: një prekje shtyp dhe lëshon butonin anësor të stilolapsit gjatë rëndimit, gjë që hap Air Command në firmware Samsung që e ka. Kërkon Android 4.0 ose më të ri dhe rinisje të plotë të makinës virtuale.</string>
     <string name="vi_spen_toggle">Modaliteti S-Pen</string>
+    <string name="m_scale_1x_on">Përdor madhësinë e pikselit 1×</string>
+    <string name="m_scale_1x_off">Përshtat ekranin me dritaren</string>
 </resources>

@@ -47,6 +47,12 @@ final class BtSpp {
             os = o;
         }
         static Object os() throws Exception { init(); return os; }
+        /** Closes only this process's descriptor. shutdown() acts on the socket itself, so after the app's end has been
+         *  dup'ed into the reply it would also cut the app's end (write -> EPIPE, read -> EOF). */
+        static void closeOnly(FileDescriptor fd) {
+            try { init(); } catch (Exception e) { return; }
+            try { close.invoke(null, fd); } catch (Throwable ignored) { }
+        }
         static void close(FileDescriptor fd) {
             try { init(); } catch (Exception e) { return; }
             try { shutdown.invoke(os, fd, 2 /* SHUT_RDWR */); } catch (Throwable ignored) { }
@@ -69,7 +75,7 @@ final class BtSpp {
         final FileDescriptor mine = pair[0];
         final FileDescriptor theirs = pair[1];
         ParcelFileDescriptor pfd = ParcelFileDescriptor.dup(theirs);
-        Fd.close(theirs);                                     // our copy of the app's end
+        Fd.closeOnly(theirs);                                 // our copy of the app's end
 
         final Chan pending = new Chan(-1, mine);
         synchronized (lock) { opening.add(pending); }
@@ -107,15 +113,39 @@ final class BtSpp {
 
     private final Map<Integer, Server> servers = new HashMap<Integer, Server>();
 
-    ParcelFileDescriptor listen(String name, UUID uuid, boolean secure) throws Exception {
+    /**
+     * Answers the binder call at once. The guest Bluetooth service has a single binder thread, so a call that waits for the host
+     * (up to 15 s) there stalls every other Bluetooth call - including system_server's main thread (AudioService ->
+     * BluetoothHeadset -> registerStateChangeCallback) and the setup wizard's BluetoothAdapter.enable(), which freezes the
+     * whole OS. The host handshake therefore runs on its own thread; bindListen() on the app side just waits on the control
+     * socket for the channel number, and sees the socket close if the host refuses.
+     */
+    ParcelFileDescriptor listen(final String name, final UUID uuid, final boolean secure) throws Exception {
         FileDescriptor[] pair = pair();
         final FileDescriptor mine = pair[0];
         final FileDescriptor theirs = pair[1];
+        final ParcelFileDescriptor pfd;
+        try {
+            pfd = ParcelFileDescriptor.dup(theirs);
+        } catch (Throwable e) {
+            Fd.close(mine); Fd.close(theirs);
+            throw e instanceof Exception ? (Exception) e : new RuntimeException(e);
+        }
+        Fd.closeOnly(theirs);                                 // our copy of the app's end; the dup in the reply keeps it alive
+        Thread t = new Thread("aemu-bt-spp-listen") {
+            @Override public void run() { serve(mine, name, uuid, secure); }
+        };
+        t.setDaemon(true);
+        t.start();
+        return pfd;
+    }
+
+    private void serve(FileDescriptor mine, String name, UUID uuid, boolean secure) {
         BtHost.Result res = host.request(BtHost.OP_SPP_LISTEN,
                 new BtHost.Wr().string(name == null ? "" : name).uuid(uuid).u8(secure ? 1 : 0).build(), 15000);
         if (!res.ok() || res.data.length < 4) {
-            Fd.close(mine); Fd.close(theirs);
-            return null;
+            Fd.close(mine);                                   // the app's bindListen() sees the end of the stream and fails
+            return;
         }
         int id = BtHost.get32(res.data, 0);
         final Server s;
@@ -125,22 +155,14 @@ final class BtSpp {
             sock.getOutputStream().write(le32(id));            // the "channel" bindListen() waits for
             sock.getOutputStream().flush();
             synchronized (lock) { servers.put(id, s); }
-            ParcelFileDescriptor pfd = ParcelFileDescriptor.dup(theirs);
-            Fd.close(theirs);
-            Thread t = new Thread("aemu-bt-spp-listen") {
-                @Override public void run() {
-                    try { new FileInputStream(mine).read(); } catch (Throwable ignored) { }   // returns when the app closes its end
-                    closeServer(s, true);
-                }
-            };
-            t.setDaemon(true);
-            t.start();
-            return pfd;
         } catch (Throwable e) {
+            BtLog.w("listen: handing the channel to the app failed", e);
             host.request(BtHost.OP_SPP_UNLISTEN, new BtHost.Wr().u32(id).build());
-            Fd.close(mine); Fd.close(theirs);
-            throw e instanceof Exception ? (Exception) e : new RuntimeException(e);
+            Fd.close(mine);
+            return;
         }
+        try { new FileInputStream(mine).read(); } catch (Throwable ignored) { }   // returns when the app closes its end
+        closeServer(s, true);
     }
 
     private void closeServer(Server s, boolean tellHost) {
@@ -160,19 +182,32 @@ final class BtSpp {
         List<byte[]> backlog;
         synchronized (lock) { chans.put(channel, c); backlog = early.remove(channel); }
         if (backlog != null) c.toApp.addAll(backlog);
-        startPumps(c);
+        boolean handed = false;
         try {
             synchronized (s) {
                 s.sock.setFileDescriptorsForSend(new FileDescriptor[]{pair[1]});
                 s.sock.getOutputStream().write(signal(address, channel));
                 s.sock.getOutputStream().flush();
             }
+            handed = true;
         } catch (Throwable e) {
-            BtLog.w("accept: handing the connection to the app failed", e);
+            BtLog.w("accept: handing the connection to the app failed (listener " + listener + ", server fd " + fdInt(s.fd)
+                    + ", channel fds " + fdInt(pair[0]) + "/" + fdInt(pair[1]) + ")", e);
             drop(c, true);
         } finally {
-            Fd.close(pair[1]);                                // the app now owns its own copy
+            // only our copy: shutdown() would also cut the app's end, which is the same socket
+            Fd.closeOnly(pair[1]);
         }
+        // the pumps start once the app has its end, as open() does; a pump that sees the channel end first closes it
+        if (handed) startPumps(c);
+    }
+
+    private static String fdInt(FileDescriptor fd) {
+        try {
+            Method m = FileDescriptor.class.getDeclaredMethod("getInt$");
+            m.setAccessible(true);
+            return String.valueOf(m.invoke(fd));
+        } catch (Throwable e) { return "?"; }
     }
 
     private void open(Chan c, String address, UUID uuid, boolean secure) {

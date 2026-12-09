@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">Privzeto</string>
+    <string name="vs_battery_spoof">Baterija</string>
+    <string name="vs_battery_spoof_sub">Kaj se gostu sporoči o njegovi bateriji. Raven in stanje polnjenja še vedno sledita telefonu. Prazno = privzeto. Velja po popolnem ponovnem zagonu navideznega stroja.</string>
+    <string name="vs_battery_tech">Tehnologija</string>
+    <string name="vs_battery_capacity">Zmogljivost</string>
+    <string name="vs_battery_voltage">Napetost</string>
+    <string name="vs_battery_temp">Temperatura</string>
+    <string name="vs_battery_cycles">Cikli polnjenja</string>
+    <string name="vs_battery_spoof_note">Zmogljivost se pošlje v datoteke sysfs baterije (charge_full_design in podobne). Aplikacije, ki berejo energijski profil ogrodja, še vedno prikažejo številko vdelane programske opreme.</string>
+    <string name="vs_screen_size">Velikost zaslona (diagonala)</string>
+    <string name="vs_screen_size_sub">Iz ločljivosti nastavi število pik na palec, ki ga sporoča zaslon. Ne spremeni ločljivosti ali nastavitve gostote. Zahteva znova zgrajeno knjižnico zaslona pogona. Velja po popolnem ponovnem zagonu navideznega stroja.</string>
+    <string name="vs_hdr">Podpora za HDR</string>
+    <string name="vs_hdr_none">Brez</string>
+    <string name="vs_hdr_sub">Vrste HDR, za katere zaslon trdi, da jih podpira. Samo trditev: tonsko preslikavanje se ne izvaja. Zahteva znova zgrajeno knjižnico zaslona pogona.</string>
+    <string name="vs_hdr_old">HDR se sporoča od Androida 7.0 naprej.</string>
+    <string name="vs_spoof_treble">Posnemaj Project Treble</string>
+    <string name="vs_spoof_treble_sub">Aplikacije vidijo napravo Treble z različico VNDK. Uporabi se po zagonu; nič se dejansko ne razdeli na particijo vendor.</string>
+    <string name="vs_spoof_sar">Posnemaj system-as-root</string>
+    <string name="vs_spoof_sar_sub">Aplikacije vidijo postavitev system-as-root. Nič se ne priklopi znova.</string>
+</resources>

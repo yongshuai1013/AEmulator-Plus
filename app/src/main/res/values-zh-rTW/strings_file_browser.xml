@@ -30,4 +30,11 @@
     <string name="fb_search">搜尋</string>
     <string name="fb_search_hint">在此資料夾中搜尋</string>
     <string name="fb_no_matches">沒有相符的檔案或資料夾</string>
+    <string name="fb_search_truncated">顯示前 %1$d 個符合項目。輸入更多名稱以縮小搜尋範圍。</string>
+    <string name="fb_title_save">儲存至資料夾</string>
+    <string name="fb_file_name">檔案名稱</string>
+    <string name="fb_replace_title">要取代檔案嗎？</string>
+    <string name="fb_replace_text">此資料夾中已有 %1$s。要取代嗎？</string>
+    <string name="fb_replace">取代</string>
+    <string name="fb_not_writable">無法寫入此資料夾。請選擇其他資料夾。</string>
 </resources>

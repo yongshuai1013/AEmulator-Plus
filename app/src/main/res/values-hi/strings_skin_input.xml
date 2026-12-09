@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vi_mouse">माउस</string>
+    <string name="vi_mouse_sub">एम्युलेटेड टचपैड टच स्क्रीन की जगह लेता है: स्क्रीन माउस पैड बन जाती है। अगले पूर्ण बूट पर लागू होगा।</string>
+    <string name="vi_keyboard_sub">एम्युलेटेड हार्डवेयर कीबोर्ड और एक कीबोर्ड बटन (या स्किन जो कुंजियाँ बनाता है)। टच और माउस जैसे हैं वैसे रहते हैं। अगले पूर्ण बूट पर लागू होगा।</string>
+    <string name="sk_mode_n">मोड %1$d</string>
+    <string name="sk_mode_add">दूसरा डिस्प्ले मोड जोड़ें</string>
+    <string name="sk_mode_remove">दूसरा डिस्प्ले मोड हटाएँ</string>
+    <string name="sk_key_mode">डिस्प्ले मोड बदलें</string>
+    <string name="sk_key_mode_short">मोड</string>
+    <string name="sk_key_spen">S-Pen स्विच</string>
+    <string name="sk_key_spen_short">S-Pen</string>
+    <string name="sk_key_spen_button">S-Pen साइड बटन</string>
+    <string name="sk_key_spen_button_short">पेन बटन</string>
+    <string name="sk_keys_keyboard">कीबोर्ड कुंजियाँ</string>
+    <string name="sk_keys_keypad">न्यूमेरिक कीपैड कुंजियाँ</string>
+    <string name="sk_keys_gamepad">गेमपैड कुंजियाँ (Xperia Play)</string>
+    <string name="sk_keys_back">वापस</string>
+    <string name="sk_pad_sub">एक कुंजी चुनें, फिर पीले बॉक्स को तस्वीर में उस पर खींचें। यह तब काम करता है जब मशीन की सेटिंग्स में वह इनपुट तरीका चालू हो; इसकी फ़्लोटिंग विंडो नहीं खुलती।</string>
+</resources>

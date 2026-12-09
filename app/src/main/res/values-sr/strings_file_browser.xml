@@ -30,4 +30,11 @@
     <string name="fb_search">Претражи</string>
     <string name="fb_search_hint">Претражи у овој фасцикли</string>
     <string name="fb_no_matches">Нема подударних датотека или фасцикли</string>
+    <string name="fb_search_truncated">Приказано је првих %1$d подударања. Унеси више назива да сузиш претрагу.</string>
+    <string name="fb_title_save">Сачувај у фасциклу</string>
+    <string name="fb_file_name">Назив датотеке</string>
+    <string name="fb_replace_title">Заменити датотеку?</string>
+    <string name="fb_replace_text">%1$s већ постоји у овој фасцикли. Заменити?</string>
+    <string name="fb_replace">Замени</string>
+    <string name="fb_not_writable">У ову фасциклу није могуће писати. Изабери другу.</string>
 </resources>

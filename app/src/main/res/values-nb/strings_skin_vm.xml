@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_skin">Skjermskall</string>
+    <string name="vs_skin_default">Standardskall: %1$s</string>
+    <string name="vs_skin_size">Standard gjesteskjerm: %1$d×%2$d</string>
+    <string name="vs_resolution_skin_size">Skallets oppløsning (%1$d×%2$d)</string>
+    <string name="vs_resolution_skin_none">Skallets oppløsning (dette skallet angir ingen)</string>
+    <string name="th_vm_title">Skall for denne maskinen</string>
+    <string name="th_vm_sub">Velg et enhetsskall bare for denne maskinen, eller la den bruke standardskallet. Et skall setter gjesteskjermen til oppløsningen til telefonen eller nettbrettet det viser.</string>
+    <string name="th_vm_default">Standardskall</string>
+    <string name="th_vm_default_sub">Nå: %1$s (valgt i appinnstillingene)</string>
+    <string name="th_default_hint">Dette er standardskallet for alle maskiner; en maskin kan bruke sitt eget skall i innstillingene sine. Hvert skall oppgir gjesteskjermstørrelsen til den ekte enheten det viser.</string>
+</resources>

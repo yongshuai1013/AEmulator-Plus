@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setting_btn_export">Извези…</string>
+    <string name="setting_btn_import">Увези…</string>
+    <string name="setting_btn_browse">Прегледај…</string>
+    <string name="setting_btn_reset">Ресетуј…</string>
+    <string name="vm_export_sub">Сачувај овај VM као ‎.aessvm‎ датотеку коју можеш сачувати као резервну копију или преместити на други уређај. Ти одлучујеш да ли ћеш укључити систем, подешавања VM-а и корисничке податке.</string>
+    <string name="vm_import_settings_sub">Учитај подешавања VM-а из ‎.aessvm‎ датотеке у овај VM. Фирмвер и подаци овог VM-а се не мењају.</string>
+    <string name="vmf_browse_sub">Прегледај датотеке унутар овог VM-а. Копирај их на свој уређај, додај датотеке са уређаја и стварај, преименуј или бриши датотеке и фасцикле.</string>
+    <string name="vm_reset_sub">Трајно брише апликације госта, налоге, подешавања и интерне податке (‎/data‎ и ‎/cache‎). Фирмвер, подешавања VM-а и дељена фасцикла SD картице остају. Прво искључи VM.</string>
+</resources>

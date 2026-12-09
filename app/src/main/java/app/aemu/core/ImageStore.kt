@@ -107,6 +107,7 @@ object ImageStore {
     /** Удаляет каталог образа, не проходя по символьным ссылкам наружу. */
     fun delete(ctx: Context, id: String) {
         wipe(VmPaths(ctx, id).dir)
+        CameraEmuStore.deleteFiles(ctx.filesDir, id)   // the camera manager's routes and imported pictures and videos
     }
 
     /**

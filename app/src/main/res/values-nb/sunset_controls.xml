@@ -49,4 +49,10 @@
     <string name="vi_spen_button">S-Pen-knapp (Air Command)</string>
     <string name="vi_spen_sub">Registrerer en S-Pen-digitaliserer (sec_e-pen) i gjesten ved siden av berøringsskjermen og legger til to knapper i navigasjonslinjen. S-Pen-modus: mens den er på, når hver berøring på skjermen gjesten som S-Pen (verktøytypen stylus, trykk, hover rett før og etter kontakt; én kontakt om gangen, ingen multi-touch), og en vertsstylus svever også og sideknappen virker. S-Pen-knapp: et trykk trykker og slipper pennens sideknapp mens den svever, noe som åpner Air Command på Samsung-fastvare som har det. Krever Android 4.0 eller nyere og full omstart av VM-en.</string>
     <string name="vi_spen_toggle">S-Pen-modus</string>
+    <string name="vi_xperia_play">Xperia Play-skyver og spillkontroll</string>
+    <string name="vi_xperia_play_sub">Registrerer Xperia Plays skyvebryter i gjesten og legger til en knapp i navigasjonsfeltet som skyver tastatursettet ut og inn. Mens det er ute, sender en flytende spillkontroll (styrekors, Kryss, Sirkel, Firkant, Trekant, L, R, Start, Select, Menu, Play) tastene sine til gjesten, og fastvaren ser skyveren som åpen (tastelåsen omgås). De analoge styreplatene emuleres ikke. Bare for en R800-maskin (R800i, R800a, R800at, R800x); krever full omstart av VM-en.</string>
+    <string name="vi_xperia_play_toggle">Skyv ut Xperia Play-spillkontrollen</string>
+    <string name="vi_xperia_play_title">Xperia Play</string>
+    <string name="m_scale_1x_on">Bruk 1× pikselstørrelse</string>
+    <string name="m_scale_1x_off">Tilpass skjermen til vinduet</string>
 </resources>

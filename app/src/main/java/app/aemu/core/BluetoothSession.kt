@@ -1,3 +1,4 @@
+/* Modified for AEmulator Plus, 2026-12-05: BtBackend.attachEvents/visible for the emulated adapter. GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.core
 
 import java.util.UUID
@@ -76,8 +77,22 @@ interface BtBackend {
      * [BluetoothSession.bondState]. Returns [P.OK] when pairing started.
      */
     fun createBond(address: String): Int = P.ENODEV
+    /** True for a backend that owns its pairings (the emulated adapter); the phone's own are never removed from the guest. */
+    val removeBondSupported: Boolean get() = false
+    /** Remove the pairing with [address]; [P.ENOENT] when there is none. Progress comes back through [BtEvents.bondChanged]. */
+    fun removeBond(address: String): Int = P.ENODEV
     /** Start listening for RFCOMM connections to [uuid] (the SDP service record is published as [name]). Null on failure. */
     fun listenSpp(name: String, uuid: UUID, secure: Boolean, listener: BtAcceptListener): BtListenLink? = null
+    /** Added for AEmulator Plus (2026-12-05): where a backend that makes its own bond/adapter changes reports them; null detaches. */
+    fun attachEvents(sink: BtEvents?) {}
+    /** Added for AEmulator Plus (2026-12-05): false for a host device the guest was not given, so its bond changes are not forwarded. */
+    fun visible(address: String): Boolean = true
+}
+
+/** Changes a backend reports on its own (the emulated adapter has no Android broadcast to forward). */
+interface BtEvents {
+    fun bondChanged(address: String, state: Int, previous: Int)
+    fun adapterChanged(enabled: Boolean)
 }
 
 /**
@@ -94,7 +109,7 @@ class BluetoothSession(
     companion object {
         const val MAX_SPP = 4
         const val MAX_GATT = 7
-        const val MAX_LISTEN = 2
+        const val MAX_LISTEN = 6      // Wear play-services keeps several server sockets open
         const val SCAN_REPEAT_MS = 1_000L
         const val MAX_SCAN_TRACKED = 512
     }
@@ -161,7 +176,7 @@ class BluetoothSession(
                 if (String(r.bytes(4), Charsets.US_ASCII) != "BTP1" || r.u8() != P.VERSION) return reply(f.id, P.EPROTO)
                 greeted = true
                 reply(f.id, P.OK, BtWriter()
-                    .u32(P.capabilities(backend.classicSupported, backend.leSupported).toLong())
+                    .u32(P.capabilities(backend.classicSupported, backend.leSupported, backend.removeBondSupported).toLong())
                     .u8(if (backend.enabled()) 1 else 0).string(backend.adapterName()).build())
             }
             P.OP_ADAPTER_INFO -> reply(f.id, P.OK, BtWriter()
@@ -179,6 +194,11 @@ class BluetoothSession(
                 val address = P.normalizeAddress(r.string()) ?: return reply(f.id, P.EINVAL)
                 if (!backend.enabled()) return reply(f.id, P.ENODEV)
                 reply(f.id, backend.createBond(address))
+            }
+            P.OP_BOND_REMOVE -> {
+                val address = P.normalizeAddress(r.string()) ?: return reply(f.id, P.EINVAL)
+                if (!backend.enabled()) return reply(f.id, P.ENODEV)
+                reply(f.id, backend.removeBond(address))
             }
             P.OP_SPP_OPEN -> sppOpen(f.id, r)
             P.OP_SPP_WRITE -> {

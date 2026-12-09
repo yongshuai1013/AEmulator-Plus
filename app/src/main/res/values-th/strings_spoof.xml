@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">ค่าเริ่มต้น</string>
+    <string name="vs_battery_spoof">แบตเตอรี่</string>
+    <string name="vs_battery_spoof_sub">สิ่งที่บอกเกสต์เกี่ยวกับเซลล์แบตเตอรี่ของมัน ระดับและสถานะการชาร์จยังคงตามโทรศัพท์ ว่าง = ค่าเริ่มต้น มีผลหลังรีสตาร์ต VM ทั้งหมด</string>
+    <string name="vs_battery_tech">เทคโนโลยี</string>
+    <string name="vs_battery_capacity">ความจุ</string>
+    <string name="vs_battery_voltage">แรงดันไฟฟ้า</string>
+    <string name="vs_battery_temp">อุณหภูมิ</string>
+    <string name="vs_battery_cycles">รอบการชาร์จ</string>
+    <string name="vs_battery_spoof_note">ความจุจะส่งไปยังไฟล์ sysfs ของแบตเตอรี่ (charge_full_design และอื่น ๆ) แอปที่อ่านโปรไฟล์พลังงานของเฟรมเวิร์กแทนจะยังแสดงตัวเลขของเฟิร์มแวร์เอง</string>
+    <string name="vs_screen_size">ขนาดหน้าจอ (แนวทแยง)</string>
+    <string name="vs_screen_size_sub">ตั้งค่าพิกเซลต่อนิ้วที่จอแสดงผลรายงาน จากความละเอียด ไม่เปลี่ยนความละเอียดหรือการตั้งค่าความหนาแน่น ต้องใช้ไลบรารีจอแสดงผลของเอนจินที่สร้างใหม่ มีผลหลังรีสตาร์ต VM ทั้งหมด</string>
+    <string name="vs_hdr">รองรับ HDR</string>
+    <string name="vs_hdr_none">ไม่มี</string>
+    <string name="vs_hdr_sub">ชนิด HDR ที่จอแสดงผลอ้างว่ารองรับ เป็นเพียงการอ้างเท่านั้น ไม่มีการทำ tone mapping ต้องใช้ไลบรารีจอแสดงผลของเอนจินที่สร้างใหม่</string>
+    <string name="vs_hdr_old">รายงาน HDR ตั้งแต่ Android 7.0</string>
+    <string name="vs_spoof_treble">จำลอง Project Treble</string>
+    <string name="vs_spoof_treble_sub">แอปจะเห็นอุปกรณ์ Treble ที่มีเวอร์ชัน VNDK มีผลหลังบูต ไม่ได้แยกพาร์ทิชัน vendor จริง</string>
+    <string name="vs_spoof_sar">จำลอง system-as-root</string>
+    <string name="vs_spoof_sar_sub">แอปจะเห็นโครงสร้างแบบ system-as-root ไม่มีการเมานต์ใหม่</string>
+</resources>

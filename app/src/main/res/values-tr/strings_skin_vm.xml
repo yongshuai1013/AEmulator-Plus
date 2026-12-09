@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_skin">Ekran görünümü</string>
+    <string name="vs_skin_default">Varsayılan görünüm: %1$s</string>
+    <string name="vs_skin_size">Varsayılan misafir ekranı: %1$d×%2$d</string>
+    <string name="vs_resolution_skin_size">Görünüm çözünürlüğü (%1$d×%2$d)</string>
+    <string name="vs_resolution_skin_none">Görünüm çözünürlüğü (bu görünüm belirtmiyor)</string>
+    <string name="th_vm_title">Bu VM için görünüm</string>
+    <string name="th_vm_sub">Yalnız bu VM için bir cihaz görünümü seçin veya varsayılanı bırakın. Görünüm, misafir ekranını gösterdiği telefonun ya da tabletin çözünürlüğüne ayarlar.</string>
+    <string name="th_vm_default">Varsayılan görünüm</string>
+    <string name="th_vm_default_sub">Şu an: %1$s (uygulama ayarlarında seçili)</string>
+    <string name="th_default_hint">Bu, her VM\'in varsayılan görünümüdür; bir VM kendi ayarlarında kendi görünümünü kullanabilir. Her görünüm, gösterdiği gerçek cihazın misafir ekran boyutunu belirtir.</string>
+</resources>

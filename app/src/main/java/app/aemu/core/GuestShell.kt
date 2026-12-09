@@ -14,14 +14,17 @@ class GuestShell(private val vm: GuestVm, private val onOutput: (String) -> Unit
     val alive: Boolean get() = proc?.isAlive == true
 
     @Synchronized fun start(): Boolean {
-        if (alive) return true
         val r = vm.guestRunner
-        if (!r.qemu.canExecute()) { onOutput("[no qemu]\n"); return false }
         val pb = ProcessBuilder(r.cmdline(listOf("/system/bin/sh"))).directory(vm.paths.bin).redirectErrorStream(true)
+        val p: Process
+
+        if (!vm.adbAvailable) return false
+        if (alive) return true
+        if (!r.qemu.canExecute()) { onOutput("[no qemu]\n"); return false }
         pb.environment().clear()
-        pb.environment().putAll(r.env(mapOf("HOME" to "/data/local/tmp", "TERM" to "dumb")))
+        pb.environment().putAll(r.shellEnv())
         pb.environment()["PATH"] = GuestRunner.shellPath(pb.environment()["PATH"])
-        val p = runCatching { pb.start() }.getOrElse { onOutput("[${it.message}]\n"); return false }
+        p = runCatching { pb.start() }.getOrElse { onOutput("[${it.message}]\n"); return false }
         proc = p; stdin = p.outputStream
         thread(name = "guest-shell-out", isDaemon = true) {
             runCatching {

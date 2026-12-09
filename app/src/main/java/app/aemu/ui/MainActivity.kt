@@ -414,6 +414,7 @@ fun Library(model: LibraryModel) {
                         onSettings = { settingsFor = it },
                         onRename = { renameFor = it },
                         onDelete = { deleteFor = it },
+                        onMoveToFolder = { moveFor = it },
                     )
                 } else {
                     val listState = rememberLazyListState()
@@ -563,7 +564,7 @@ fun Library(model: LibraryModel) {
         onImport = { addMenu = false; pick.launch(arrayOf("*/*")) },
         onCatalog = { addMenu = false; ctx.startActivity(Intent(ctx, RomCatalogActivity::class.java)) },
         onContainer = { addMenu = false; containerFrom = it },
-        onNewFolder = if (view3d) null else ({ addMenu = false; openNewFolder() }))
+        onNewFolder = { addMenu = false; openNewFolder() })
     if (newHome && library) LibrarySheet(images.filter { it.baseId.isEmpty() }, onDismiss = { library = false },
         onImportFile = { library = false; pick.launch(arrayOf("*/*")) },
         onImportFolder = { f -> library = false; model.import(android.net.Uri.fromFile(f)) },

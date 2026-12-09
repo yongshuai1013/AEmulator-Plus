@@ -19,8 +19,13 @@ class QemuFallbackTest {
         assertFalse(QemuFallback.isLinkFailure(QemuFallback.lastRun(log, "keystore")))
         assertTrue(QemuFallback.isLinkFailure(QemuFallback.lastRun("=== keystore 1 ===\nok\n=== keystore 2 ===\n$err", "keystore")))
     }
+    @Test fun playModeMovesTheBaseOffTheLinkersAddress() {
+        assertEquals(0x20000000L, QemuFallback.MMAP_BASE.removePrefix("0x").toLong(16))
+    }
     @Test fun engineNames() {
-        assertEquals("libqemu_kk_xperiaplay.so", Engine.KK.qemuXperiaPlay)
-        assertEquals("libqemu_gb_xperiaplay.so", Engine.GB.qemuXperiaPlay)
+        // one ARM translator for every release; the Xperia Play variant is a mode of it (GUEST_MMAP_BASE)
+        assertEquals(ARM_TRANSLATOR, Engine.KK.qemu); assertEquals(ARM_TRANSLATOR, Engine.KK.qemuXperiaPlay)
+        assertEquals(ARM_TRANSLATOR, Engine.GB.qemu); assertEquals(ARM_TRANSLATOR, Engine.GB.qemuXperiaPlay)
+        assertEquals(ARM_TRANSLATOR, LegacyFirmware.PRE_RELEASE_TRANSLATOR); assertEquals(ARM_TRANSLATOR, LegacyFirmware.API1_TRANSLATOR)
     }
 }

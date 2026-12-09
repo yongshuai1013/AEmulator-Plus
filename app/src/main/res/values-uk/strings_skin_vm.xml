@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_skin">Оформлення екрана</string>
+    <string name="vs_skin_default">Оформлення за замовчуванням: %1$s</string>
+    <string name="vs_skin_size">Екран гостья за замовчуванням: %1$d×%2$d</string>
+    <string name="vs_resolution_skin_size">Роздільність оформлення (%1$d×%2$d)</string>
+    <string name="vs_resolution_skin_none">Роздільність оформлення (це оформлення не задає її)</string>
+    <string name="th_vm_title">Оформлення для цієї VM</string>
+    <string name="th_vm_sub">Виберіть оформлення пристрою лише для цієї VM або залиште типове. Оформлення задає екран гостья за роздільністю телефона чи планшета, який воно показує.</string>
+    <string name="th_vm_default">Оформлення за замовчуванням</string>
+    <string name="th_vm_default_sub">Зараз: %1$s (вибрано в налаштуваннях застосунку)</string>
+    <string name="th_default_hint">Це оформлення за замовчуванням для кожної VM; VM може мати власне оформлення у своїх налаштуваннях. Кожне оформлення вказує розмір екрана гостья реального пристрою, який воно показує.</string>
+</resources>

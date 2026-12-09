@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_skin">螢幕外觀</string>
+    <string name="vs_skin_default">預設外觀：%1$s</string>
+    <string name="vs_skin_size">預設客體螢幕：%1$d×%2$d</string>
+    <string name="vs_resolution_skin_size">外觀的解析度（%1$d×%2$d）</string>
+    <string name="vs_resolution_skin_none">外觀的解析度（此外觀未指定）</string>
+    <string name="th_vm_title">此機器的外觀</string>
+    <string name="th_vm_sub">為此機器單獨選擇裝置外觀，或讓它使用預設外觀。外觀會將客體螢幕設為其所呈現手機或平板的解析度。</string>
+    <string name="th_vm_default">預設外觀</string>
+    <string name="th_vm_default_sub">目前：%1$s（於應用程式設定中選擇）</string>
+    <string name="th_default_hint">這是所有機器的預設外觀；機器可以在自己的設定中使用專屬外觀。每個外觀都會列出所呈現實際裝置的客體螢幕尺寸。</string>
+</resources>

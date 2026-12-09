@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vm_root_method">Metodo di root</string>
+    <string name="vm_root_none">Nessuno</string>
+    <string name="vm_root_none_sub">Nessun provider di root selezionato.</string>
+    <string name="vm_root_magisk">Magisk</string>
+    <string name="vm_root_supersu">SuperSU</string>
+    <string name="vm_root_chainsdd">ChainsDD Superuser</string>
+    <string name="vm_root_restart">Salva e riavvia completamente la VM per cambiarne il metodo di root.</string>
+    <string name="vm_root_magisk_sub">Usa un APK Magisk completo o un fork compatibile.</string>
+    <string name="vm_root_supersu_sub">Usa uno ZIP di installazione SuperSU con i binari per questo guest e l\'APK del gestore.</string>
+    <string name="vm_root_chainsdd_sub">Usa uno ZIP di installazione ChainsDD Superuser con il binario su corrispondente e l\'APK del gestore.</string>
+    <string name="vm_root_magisk_unavailable">Magisk richiede un guest Android ARM64 sul motore nativo.</string>
+    <string name="vm_root_supersu_unavailable">SuperSU richiede Android 4.3–4.4 sul motore universale o Android 5.0–7.1 sul motore nativo.</string>
+    <string name="vm_root_chainsdd_unavailable">ChainsDD Superuser è disponibile per Android 1.5–4.2 sul motore universale con la traduzione attiva.</string>
+    <string name="vm_root_legacy_runner">Questo provider richiede un runner aggiornato (%1$s).</string>
+    <string name="vm_root_legacy_imported_blocked">Pacchetto importato. L\'attivazione e l\'installazione del gestore richiedono un runner aggiornato (%1$s).</string>
+    <string name="vm_root_legacy_pending">Pacchetto importato. Salva questo metodo e riavvia completamente la VM per installarne il gestore.</string>
+    <string name="vm_root_legacy_waiting">In attesa che Android installi il gestore root.</string>
+    <string name="vm_root_legacy_manager_installed">Gestore installato nella VM. Esegui su -c id nella shell della VM per verificare il root.</string>
+    <string name="vm_root_legacy_setup_failed">Configurazione root non riuscita: %1$s</string>
+    <string name="vm_root_pick_apk">Scegli APK di root</string>
+    <string name="vm_root_replace_apk">Sostituisci APK di root</string>
+    <string name="vm_root_pick_zip">Scegli ZIP di installazione</string>
+    <string name="vm_root_replace_zip">Sostituisci ZIP di installazione</string>
+    <string name="vm_root_remove_package">Rimuovi pacchetto root</string>
+    <string name="vm_root_importing">Importazione del pacchetto root… Arresta prima tutte le VM.</string>
+    <string name="vm_root_imported">Pacchetto root pronto. Salva questo metodo, poi avvia la VM.</string>
+    <string name="vm_root_shell_hint">Digita un comando da eseguire nella VM.</string>
+</resources>

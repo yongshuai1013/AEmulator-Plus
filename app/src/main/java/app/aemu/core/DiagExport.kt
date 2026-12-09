@@ -126,7 +126,7 @@ object DiagExport {
                 vm.paths.bin.listFiles()?.filter { it.isFile }?.sortedBy { it.name }?.forEach { f -> addFile(zip, "run/${f.name}", f) }
                 // fatal-signal reports of the native runner (pc, lr, fault address, registers): where a native service died;
                 // aemu-xattr.log is the runner's debug trace (failing /proc/self path calls, "proc-trace nr=N path ret=-errno")
-                listOf("dev/aemu_crash.log", "dev/.aemu_crash.log", "dev/.aemu-trace.log", "dev/aemu-xattr.log", "dev/aemu-enobufs.log").forEach { rel ->
+                listOf("dev/aemu_crash.log", "dev/.aemu_crash.log", "dev/.aemu-trace.log", "dev/aemu-xattr.log", "dev/aemu-enobufs.log", "dev/aemu-isa.log").forEach { rel ->
                     val f = File(vm.paths.root, rel)
                     // Modified for AEmulator Plus (2026-11-11): the syscall trace goes in whole up to 50 MiB (addFile would cut out
                     // the middle, which is where hyos_spawner's lines are); bigger than that it is cut like any big file
@@ -219,7 +219,7 @@ object DiagExport {
             // secondary zygote only and a system_server hung in StartFontManagerService left no stack at all. Match it by name.
             val systemServer = cmd.substringBefore('\u0000') == "system_server"
             if (!systemServer && (!(cmd.contains(marker) || native) || !cmd.contains("/system/bin/app_process") || cmd.contains("aemu-stubs.jar") ||
-                cmd.contains("aemu-bt.jar") || cmd.contains(WifiEmu.JAR_NAME) || cmd.contains("aemu-sensorhub.jar"))) return@forEach
+                cmd.contains("aemu-bt.jar") || cmd.contains(WifiEmu.JAR_NAME) || cmd.contains(NfcEmu.JAR_NAME) || cmd.contains("aemu-sensorhub.jar"))) return@forEach
             val comm = runCatching { File(d, "comm").readText().trim() }.getOrDefault("?")
             val threads = runCatching {
                 File(d, "task").listFiles()?.sortedBy { it.name.toIntOrNull() ?: 0 }?.joinToString(" ") { t ->
@@ -386,6 +386,11 @@ object DiagExport {
         appendLine("app: " + runCatching { ctx.packageManager.getPackageInfo(ctx.packageName, 0).let { "${it.versionName} (code ${it.longVersionCode}), updated ${java.util.Date(it.lastUpdateTime)}" } }.getOrDefault("unknown"))
         appendLine("time: ${java.util.Date()}")
         appendLine("device: ${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}), abi ${Build.SUPPORTED_ABIS.joinToString()}")
+        appendLine("host kernel: ${HostKernel.version() ?: "unknown"}")
+        // Added for AEmulator Plus (2026-12-07): what the runner found out by trying (native/guest64/kfeat.h); 1 = the kernel does it itself
+        appendLine("host kernel capabilities: " + (runCatching { File(p.root, "dev/.aemu-kfeat").readLines().drop(2).filter { it.isNotBlank() }.joinToString(", ") { it.replace(' ', '=') } }
+            .getOrNull()?.ifEmpty { null } ?: "not probed (Android 11 or older engine, or not started yet)"))
+        appendLine("host CPU: ${CpuInfo.isaSummary() ?: "features unknown"}, features line: ${CpuInfo.hostFeatures?.joinToString(" ") ?: "unreadable"}")   // 2026-12-04: ARMv8.2-built guests need lse + lrcpc (else the runner emulates them)
         appendLine("image: ${vm.img.name} (id ${vm.img.id}), api ${vm.img.api}")
         appendLine("state: ${vm.state}, nativeBoot=${vm.nativeBoot}, nativeUi=${vm.nativeUi}, recovery=${vm.recoveryMode}")
         val s = vm.settings
@@ -614,6 +619,9 @@ object DiagExport {
         runCatching { PreloadLinks.scan(p.root) }
             .onSuccess { r -> appendLine("links into /preload: ${r.total}, dangling: ${r.dangling}" + (if (r.sample.isEmpty()) "" else " (e.g. ${r.sample.joinToString()})")); PreloadLinks.describe(r)?.let { appendLine("PROBLEM: $it") } }
             .onFailure { appendLine("[failed: $it]") }
+        appendLine()
+        appendLine("-- privapp allowlists: which packages each file covers --")
+        runCatching { append(PrivappCoverage.report(p.root)) }.onFailure { appendLine("[failed: $it]") }
         appendLine()
         appendLine("-- run dir --")
         p.bin.listFiles()?.sortedBy { it.name }?.forEach { appendLine("${it.name}: ${kind(it)} ${it.length()} bytes, ${java.util.Date(it.lastModified())}") }

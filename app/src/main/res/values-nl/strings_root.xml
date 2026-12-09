@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vm_root_method">Rootmethode</string>
+    <string name="vm_root_none">Geen</string>
+    <string name="vm_root_none_sub">Geen rootprovider geselecteerd.</string>
+    <string name="vm_root_magisk">Magisk</string>
+    <string name="vm_root_supersu">SuperSU</string>
+    <string name="vm_root_chainsdd">ChainsDD Superuser</string>
+    <string name="vm_root_restart">Sla op en herstart de VM volledig om de rootmethode te wijzigen.</string>
+    <string name="vm_root_magisk_sub">Gebruik een volledige Magisk-APK of een compatibele fork.</string>
+    <string name="vm_root_supersu_sub">Gebruik een SuperSU-installatie-ZIP met binaries voor deze gast en de beheer-APK.</string>
+    <string name="vm_root_chainsdd_sub">Gebruik een ChainsDD Superuser-installatie-ZIP met de bijpassende su-binary en beheer-APK.</string>
+    <string name="vm_root_magisk_unavailable">Magisk vereist een ARM64-Android-gast op de native engine.</string>
+    <string name="vm_root_supersu_unavailable">SuperSU vereist Android 4.3–4.4 op de universele engine of Android 5.0–7.1 op de native engine.</string>
+    <string name="vm_root_chainsdd_unavailable">ChainsDD Superuser is beschikbaar voor Android 1.5–4.2 op de universele engine met vertaling ingeschakeld.</string>
+    <string name="vm_root_legacy_runner">Deze provider vereist een bijgewerkte runner (%1$s).</string>
+    <string name="vm_root_legacy_imported_blocked">Pakket geïmporteerd. Activering en installatie van de beheerder vereisen een bijgewerkte runner (%1$s).</string>
+    <string name="vm_root_legacy_pending">Pakket geïmporteerd. Sla deze methode op en herstart de VM volledig om de beheerder te installeren.</string>
+    <string name="vm_root_legacy_waiting">Wachten tot Android de rootbeheerder installeert.</string>
+    <string name="vm_root_legacy_manager_installed">Beheerder geïnstalleerd in de VM. Voer su -c id uit in de VM-shell om root te controleren.</string>
+    <string name="vm_root_legacy_setup_failed">Root instellen mislukt: %1$s</string>
+    <string name="vm_root_pick_apk">Root-APK kiezen</string>
+    <string name="vm_root_replace_apk">Root-APK vervangen</string>
+    <string name="vm_root_pick_zip">Installatie-ZIP kiezen</string>
+    <string name="vm_root_replace_zip">Installatie-ZIP vervangen</string>
+    <string name="vm_root_remove_package">Rootpakket verwijderen</string>
+    <string name="vm_root_importing">Rootpakket importeren… Stop eerst alle VM\'s.</string>
+    <string name="vm_root_imported">Rootpakket klaar. Sla deze methode op en start dan de VM.</string>
+    <string name="vm_root_shell_hint">Typ een opdracht om in de VM uit te voeren.</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_help">Pomoc</string>
+    <string name="sk_help_next">Ďalej</string>
+    <string name="sk_help_done">Hotovo</string>
+    <string name="sk_help_skip">Preskočiť</string>
+    <string name="sk_help_page">%1$d z %2$d</string>
+    <string name="sk_help_1_t">1. Pridajte obrázok telefónu</string>
+    <string name="sk_help_1">Klepnite na „Pridať nový PNG“ (vpravo dole) a vyberte obrázok telefónu. Najlepšie funguje PNG s priehľadnou obrazovkou. App sa obrazovku snaží nájsť sám.</string>
+    <string name="sk_help_2_t">2. Upravte obrazovku</string>
+    <string name="sk_help_2">Modrá oblasť je miesto, kde sa zobrazuje obrazovka hosťa. Potiahnutím ju posuniete, potiahnutím bieleho bodu v rohu zmeníte veľkosť. „Nájsť obrazovku automaticky“ v ponuke ⋮ to skúsi znova.</string>
+    <string name="sk_help_3_t">3. Rozlíšenie a hustota</string>
+    <string name="sk_help_3">Klepnite na „Vybrať rozlíšenie“ (vľavo dole) a nastavte veľkosť obrazovky a dpi, aké mal telefón na obrázku. Modrá oblasť si tento tvar pri zmene veľkosti drží. Pre automatickú hodnotu nechajte dpi prázdne.</string>
+    <string name="sk_help_4_t">4. Klávesy na obrázku</string>
+    <string name="sk_help_4">V ponuke ⋮ zvoľte „Pridať hardvérovú klávesu“: Back, Home, klávesnicu, numerickú klávesnicu, gamepad alebo prepínač S-Pen. Pod obrazovkou sa objaví žltý rámik: pretiahnite ho na tlačidlo v obrázku a zmeňte veľkosť. Dotyk tohto miesta vo VM stlačí klávesu a jej plávajúce okno sa nezobrazí. Klepnutím rámik vyberte, potom „Odstrániť vybranú klávesu“.</string>
+    <string name="sk_help_5_t">5. LED, výrez a štýl</string>
+    <string name="sk_help_5">Potiahnite červenú LED bodku tam, kde je kontrolka oznámení telefónu. Ikona posúvačov (vpravo dole) otvorí farby, rohy obrazovky, výrez fotoaparátu a obrázok prekrytia.</string>
+    <string name="sk_help_6_t">6. Druhý režim zobrazenia (voliteľné)</string>
+    <string name="sk_help_6">„Pridať druhý režim zobrazenia“ v ponuke ⋮ dá vzhľadu iný vzhľad, napríklad vysunutú klávesnicu alebo otvorený skladací prístroj. Prepínajte medzi Režimom 1 a Režimom 2 pomocou štítkov, aby ste upravili každý, a pridajte každému klávesu „Prepnúť režim zobrazenia“, aby VM mohol prepínať. Po dokončení klepnite na Uložiť. Táto pomoc je vždy za ? hore.</string>
+</resources>

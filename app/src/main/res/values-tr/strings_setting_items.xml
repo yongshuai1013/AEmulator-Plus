@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setting_btn_export">Dışa aktar…</string>
+    <string name="setting_btn_import">İçe aktar…</string>
+    <string name="setting_btn_browse">Gözat…</string>
+    <string name="setting_btn_reset">Sıfırla…</string>
+    <string name="vm_export_sub">Bu VM\'i yedekleyebileceğiniz veya başka bir cihaza taşıyabileceğiniz bir ‎.aessvm‎ dosyası olarak kaydedin. Sistemin, VM ayarlarının ve kullanıcı verilerinin dahil edilip edilmeyeceğine siz karar verirsiniz.</string>
+    <string name="vm_import_settings_sub">Bu VM\'in ayarlarını bir ‎.aessvm‎ dosyasından bu VM\'e yükleyin. Bu VM\'in yazılımı ve verileri değişmez.</string>
+    <string name="vmf_browse_sub">Bu VM\'in içindeki dosyalara göz atın. Bunları cihazınıza kopyalayın, cihazdan dosya ekleyin; dosya ve klasör oluşturun, yeniden adlandırın veya silin.</string>
+    <string name="vm_reset_sub">Misafir uygulamalarını, hesapları, ayarları ve dahili verileri (‎/data‎ ve ‎/cache‎) kalıcı olarak siler. Yazılım, VM ayarları ve paylaşılan SD kart klasörü korunur. Önce VM\'i kapatın.</string>
+</resources>

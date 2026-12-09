@@ -1,7 +1,7 @@
 # x86-32 guest firmware
 
 AEmulator Plus runs an x86-32 Android firmware on the **same universal engine** as ARM firmware. The only
-architecture-specific host binary is the translator: `libqemu_kk_i386.so` (QEMU 8.2.4 `i386-linux-user` with the SENSES
+architecture-specific host binary is the translator: `libqemu_aemuplus_x86.so` (QEMU 8.2.4 `i386-linux-user` with the SENSES
 patches) instead of `libqemu_kk.so`. x86-64 and the native engine are not covered.
 
 ## Importing Android-x86 ISO files
@@ -18,7 +18,7 @@ below), so everything in this document applies to it. Android-x86 5.1 (API 22) i
 | Detection from the ELF machine type (`EM_386` = x86-32) of the firmware's own files; `ro.product.cpu.abi` is only the fallback | `GuestArch.detect`, `importer/Analyzer.kt` (profile version 17: older images are re-analysed once) |
 | "Not ARM" import warning dropped for x86-32 (still shown for x86-64, MIPS, ...) | `GuestArch.isUnsupported` |
 | Translator choice, no `native32`, no `DHD_NO_SMC` / `GUEST_NO_SMC`, no preload of libraries of another architecture | `core/GuestRunner.kt` |
-| Translator checks with a clear message when `libqemu_kk_i386.so` is not in the APK | `core/GuestVm.kt` |
+| Translator checks with a clear message when `libqemu_aemuplus_x86.so` is not in the APK | `core/GuestVm.kt` |
 | Engine helper files per architecture, missing files skipped | `core/EngineAssets.kt` (`forArch`), `core/TreeFixer.kt` |
 | GPU/hwui off for an x86 guest until the x86 GL library exists | `core/GuestVm.kt` (`settings`) |
 
@@ -106,12 +106,12 @@ Tested against a QEMU 8.2.4 tree: all patches apply, `i386-linux-user` builds. R
 ## Building and packaging
 
 ```
-sudo ./qemu-senses/qemu/build-android.sh      # on aarch64 Linux
-cp qemu-senses/qemu/build/qemu-i386-android app/src/main/jniLibs/arm64-v8a/libqemu_kk_i386.so
+./qemu-x86/qemu/build-zig.sh          # Zig, any host; INSTALL=1 copies the results into jniLibs
 ```
 
-The ARM binary goes to `libqemu_kk.so` as before. Without `libqemu_kk_i386.so` the app still builds; an x86 image then stops
-at start with "the x86 translator (libqemu_kk_i386.so) is not in this build of the app".
+It writes `libqemu_aemuplus_x86.so` (i386-linux-user, the x86-32 translator) and `libqemu_aemuplus_arm.so` (arm-linux-user, the translator of every ARM
+firmware on the universal and 2.x engines, same sources) into `qemu-x86/qemu/build-zig/out/`. Without `libqemu_aemuplus_x86.so` the app still builds; an x86 image then stops
+at start with "the x86 translator (libqemu_aemuplus_x86.so) is not in this build of the app".
 
 ## Software GL renderer for x86 firmware
 
@@ -183,7 +183,7 @@ process does. The firmware's file is kept in `system/.aemu-parked/`. x86-32 copi
 
 `libqemu_i386.so` and `libqemu_x86_64.so` are now **unpatched QEMU 8.2.7** (`i386-linux-user` / `x86_64-linux-user`), built with Zig as static aarch64
 executables, see `tools/qemu-zig/README.md`. They have no SENSES patches (no `DHD_*` env, no pagelog). The patched x86-32 build for the KK engine is
-`libqemu_kk_i386.so`.
+`libqemu_aemuplus_x86.so`.
 
 ## x86-64 on the native engine: engine files built with zig (2026-11-04)
 
@@ -219,7 +219,7 @@ Boot log of an Android 10 x86-64 image (`Android SDK built for x86_64`) with the
 
 Android on x86 / x86-64 needs `process_vm_readv` to boot (syscall 310 on x86-64, 347 on i386). User-mode QEMU has no case for it, so the
 guest got `-ENOSYS`. `libqemu_x86_64.so` and `libqemu_i386.so` (the translators of the native engine) now forward it to the host
-(aarch64 syscall 270). The ARM translators, `libqemu_kk_i386.so` and with it the Android 1-7 x86 engine are not touched; the ARM
+(aarch64 syscall 270). The ARM translators, `libqemu_aemuplus_x86.so` and with it the Android 1-7 x86 engine are not touched; the ARM
 guests do not make the call. `process_vm_writev` (311 / 348) stays unimplemented.
 
 `tools/patch_x86_translator_process_vm_readv.py` (run from the checkout root, idempotent, addresses are checked first) points the
@@ -268,3 +268,40 @@ abort 134. What changed:
   so the check in `GuestVm` never fired; the `aemu-keystore` stand-in serves `android.security.keystore`.
 
 Not run in a guest: the binaries are compiled, linked and checked (DT_NEEDED, imports, exported `HIDL_FETCH_IComposer`) only.
+
+## One ARM translator (2026-12-03)
+
+`libqemu_kk.so`, `libqemu_kk_xperiaplay.so`, `libqemu_gb.so`, `libqemu_gb_xperiaplay.so`, `libqemu_arm_1.0.so` and
+`libqemu_arm_pre1.0.so` (binary-patched copies of an older build, no source) are replaced by `libqemu_aemuplus_arm.so`
+(`ARM_TRANSLATOR` in `core/Engine.kt`). `GuestRunner.archFixups` mirrors `DHD_<X>` to `GUEST_<X>` for it, as for x86.
+
+Boot logo of Samsung 2.x firmware: `qemu-x86/qemu/src/guest_fb.c` answers `playlogos1` (and only it) with 32 bpp BGRA,
+because libQmageDecoder always writes 32-bit pixels and playlogos1 sizes its buffers from the reported bpp. Every other
+process still gets RGB565. `GuestVm.logoFormat` is 2 (BGRA_8888). `GUEST_FB_LOGO32=0` turns it off.
+
+Where the behaviours of the removed builds live now. Which patch sat in which build was read off the files themselves (the sites of
+the old `tools/patch_*.py` scripts, byte by byte), and the new translator was compared with the old builds by running both on the same
+ARM test programs (tests/qemu/probe.c). Each behaviour is a switch of the one translator, **off unless the app sets it**, and
+`core/TranslatorModes.kt` sets it in exactly the circumstances the old build was chosen in (`GuestRunner.qemu`, in this order:
+pre-1.0 image, then Android 1.x on the universal engine, then the play marker, then the engine's own build):
+
+| switch (qemu-x86) | what it does | old build(s) that had it |
+|---|---|---|
+| `GUEST_PATH_TOPDIRS=1` (patch 0109) | a path below any top-level directory that exists in the tree is guest-rooted, also for files that do not exist yet | kk, kk_xperiaplay, arm_1.0, arm_pre1.0 (not gb) |
+| `GUEST_THUMB_ODD_PC=1` (patch 0108) | a Thumb translation at an odd PC clears bit 0 instead of aborting | kk, kk_xperiaplay only |
+| `GUEST_FB_PAGES=2` (guest_fb.c) | `yres_virtual = 2 * yres`; every other answer of fb0 stays what it was (four-page `smem_len`, `ypanstep` 0, pan accepted as is) | arm_1.0, arm_pre1.0 |
+| `GUEST_FETCH_READ_EXEC=1` (patch 0111) | instruction fetch accepts PAGE_READ or PAGE_EXEC | arm_pre1.0 only |
+| `GUEST_BINDER_WAIT_EINTR=1` (guest_binder.c) | a guest signal ends the binder work wait with BR_NOOP (JamVM suspends threads with SIGUSR1) | arm_pre1.0 only |
+| `GUEST_MMAP_BASE=0x20000000` (patch 0110) | guest stack and mmap base 0x20000000 instead of 0x40000000 (`task_unmapped_base` and `mmap_next_start`) | kk_xperiaplay, gb_xperiaplay |
+
+The gb builds (QEMU 8.2.2) carried none of the patches; the Gingerbread engine therefore gets no switch except the play base.
+The `xperiaplay` mode is still a fallback: the normal start comes first, and only a guest linker error ("no vspace available") writes
+the image's `qemu.xperiaplay` marker and restarts it. (The comment in the old `QemuFallback.kt` said 0x60000000; the old builds
+actually differ from the stock ones by exactly one byte, 0x40000000 -> 0x20000000.)
+
+Differences that remain, and are not caused by a switch: the new translator is the qemu-x86 source, not the old 8.2.4/8.2.2 builds, so
+what its own code answers differs a little (fb0 `id` is "guestfb", GB's pixclock and height; `/sys/...` of a missing file gives ENOENT
+where the old one gave EACCES; `stat` of a renamed file in a guest-rooted directory works). Patch 0091 (odd PC after a signal return) is
+part of the source and always on, so the one case where the 1.0 and pre-1.0 builds aborted on an odd PC after a signal handler no longer does.
+
+`tests/qemu/ported_variants.sh <qemu-arm>` checks every switch both ways (the binder one against a fake daemon).

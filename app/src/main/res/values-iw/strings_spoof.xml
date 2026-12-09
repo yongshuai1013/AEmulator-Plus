@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">ברירת מחדל</string>
+    <string name="vs_battery_spoof">סוללה</string>
+    <string name="vs_battery_spoof_sub">מה שמסופר לאורח על תא הסוללה שלו. הרמה ומצב הטעינה עדיין עוקבים אחרי הטלפון. ריק = ברירת המחדל. נכנס לתוקף לאחר הפעלה מחדש מלאה של המכונה הווירטואלית.</string>
+    <string name="vs_battery_tech">טכנולוגיה</string>
+    <string name="vs_battery_capacity">קיבולת</string>
+    <string name="vs_battery_voltage">מתח</string>
+    <string name="vs_battery_temp">טמפרטורה</string>
+    <string name="vs_battery_cycles">מחזורי טעינה</string>
+    <string name="vs_battery_spoof_note">הקיבולת נכתבת לקובצי ה-sysfs של הסוללה (charge_full_design וכדומה). אפליקציות שקוראות במקום זאת את פרופיל ההספק של ה-framework עדיין יציגו את המספר של הקושחה עצמה.</string>
+    <string name="vs_screen_size">גודל מסך (אלכסון)</string>
+    <string name="vs_screen_size_sub">קובע את מספר הפיקסלים לאינץ\' שהמסך מדווח עליו, מתוך הרזולוציה. אינו משנה את הרזולוציה או את הגדרת הצפיפות. דורש את ספריית התצוגה המשוחזרת של המנוע. נכנס לתוקף לאחר הפעלה מחדש מלאה של המכונה הווירטואלית.</string>
+    <string name="vs_hdr">תמיכה ב-HDR</string>
+    <string name="vs_hdr_none">ללא</string>
+    <string name="vs_hdr_sub">סוגי ה-HDR שהמסך טוען שהוא תומך בהם. רק הטענה: שום דבר אינו עובר מיפוי גוונים. דורש את ספריית התצוגה המשוחזרת של המנוע.</string>
+    <string name="vs_hdr_old">HDR מדווח החל מ-Android 7.0.</string>
+    <string name="vs_spoof_treble">זיוף Project Treble</string>
+    <string name="vs_spoof_treble_sub">אפליקציות רואות מכשיר Treble עם גרסת VNDK. מוחל לאחר האתחול; שום דבר אינו מפוצל באמת למחיצת vendor.</string>
+    <string name="vs_spoof_sar">זיוף system-as-root</string>
+    <string name="vs_spoof_sar_sub">אפליקציות רואות פריסת system-as-root. שום דבר אינו מוּנט מחדש.</string>
+</resources>

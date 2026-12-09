@@ -9,6 +9,24 @@ import java.lang.reflect.Modifier;
 final class Refl {
     private Refl() { }
 
+    /**
+     * Release number (API level). Build.VERSION.SDK_INT only exists from Android 1.6 (API 4); Android 1.5 has the String
+     * Build.VERSION.SDK, so neither is bound at compile time. Added for AEmulator Plus for the Android 1.5 - 2.2 guests.
+     */
+    static final int SDK = sdkInt();
+
+    private static int sdkInt() {
+        try {
+            return Class.forName("android.os.Build$VERSION").getField("SDK_INT").getInt(null);
+        } catch (Throwable t) {
+            try {
+                return Integer.parseInt((String) Class.forName("android.os.Build$VERSION").getField("SDK").get(null));
+            } catch (Throwable t2) {
+                return 3;
+            }
+        }
+    }
+
     static void log(String s) {
         System.out.println("aemu-wifi: " + s);
         System.out.flush();

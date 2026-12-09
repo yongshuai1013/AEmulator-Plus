@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">Predefinito</string>
+    <string name="vs_battery_spoof">Batteria</string>
+    <string name="vs_battery_spoof_sub">Ciò che viene comunicato al guest sulla sua cella della batteria. Livello e stato di carica seguono comunque il telefono. Vuoto = predefinito. Ha effetto dopo un riavvio completo della VM.</string>
+    <string name="vs_battery_tech">Tecnologia</string>
+    <string name="vs_battery_capacity">Capacità</string>
+    <string name="vs_battery_voltage">Tensione</string>
+    <string name="vs_battery_temp">Temperatura</string>
+    <string name="vs_battery_cycles">Cicli di carica</string>
+    <string name="vs_battery_spoof_note">La capacità viene scritta nei file sysfs della batteria (charge_full_design e simili). Le app che leggono invece il profilo energetico del framework mostrano ancora il valore del firmware.</string>
+    <string name="vs_screen_size">Dimensione schermo (diagonale)</string>
+    <string name="vs_screen_size_sub">Imposta i pixel per pollice dichiarati dal display, in base alla risoluzione. Non cambia la risoluzione né l\'impostazione della densità. Richiede la libreria display ricompilata del motore. Ha effetto dopo un riavvio completo della VM.</string>
+    <string name="vs_hdr">Supporto HDR</string>
+    <string name="vs_hdr_none">Nessuno</string>
+    <string name="vs_hdr_sub">I tipi HDR dichiarati dal display. Solo la dichiarazione: non viene eseguito alcun tone mapping. Richiede la libreria display ricompilata del motore.</string>
+    <string name="vs_hdr_old">L\'HDR viene dichiarato da Android 7.0.</string>
+    <string name="vs_spoof_treble">Simula Project Treble</string>
+    <string name="vs_spoof_treble_sub">Le app vedono un dispositivo Treble con una versione VNDK. Applicato dopo l\'avvio; nulla viene davvero separato in una partizione vendor.</string>
+    <string name="vs_spoof_sar">Simula system-as-root</string>
+    <string name="vs_spoof_sar_sub">Le app vedono un layout system-as-root. Nulla viene rimontato.</string>
+</resources>

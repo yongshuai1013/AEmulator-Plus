@@ -35,7 +35,7 @@ $GLSLANG -V --quiet -S frag -o "$OUT/tri.frag.spv" tests/tri.frag
 echo "== build"
 CFLAGS="-std=gnu11 -O1 -g -Wall -Wextra -Wno-unused-function -Wno-unused-parameter -Wno-missing-field-initializers $SAN"
 $CC $CFLAGS -DAEMU_VK_SOCKET="\"$SOCK\"" -o "$OUT/hostmain" tests/hostmain.c -ldl -lpthread
-$CC $M32 $CFLAGS -shared -fPIC -fvisibility=hidden -DAEMU_VK_ENV_SOCKET -DAEMU_VK_SOCKET="\"$SOCK\"" -o "$OUT/libvulkan_aemu.so" guest.c -lpthread
+$CC $M32 $CFLAGS -shared -fPIC -fvisibility=hidden -DAEMU_VK_ENV_SOCKET -DAEMU_VK_SOCKET="\"$SOCK\"" -DAEMU_GL_SOCKET="\"$OUT/aemu_gl\"" -o "$OUT/libvulkan_aemu.so" guest.c -lpthread
 $CC $M32 -std=gnu11 -O1 -g -Wall -Wextra -Wno-missing-field-initializers $SAN -o "$OUT/e2e" tests/e2e.c -ldl -lpthread
 $CC -std=gnu11 -O1 -g -Wall -Wextra -Wno-unused-function -Wno-unused-parameter -Wno-missing-field-initializers $SAN -DAEMU_VK_SOCKET="\"$SOCK\"" -o "$OUT/robust" tests/robust.c
 

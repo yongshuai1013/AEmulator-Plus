@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vm_root_method">روش روت</string>
+    <string name="vm_root_none">هیچ</string>
+    <string name="vm_root_none_sub">هیچ ارائه‌دهنده روتی انتخاب نشده است.</string>
+    <string name="vm_root_magisk">Magisk</string>
+    <string name="vm_root_supersu">SuperSU</string>
+    <string name="vm_root_chainsdd">ChainsDD Superuser</string>
+    <string name="vm_root_restart">برای تغییر روش روت، ذخیره کنید و ماشین مجازی را به‌طور کامل راه‌اندازی مجدد کنید.</string>
+    <string name="vm_root_magisk_sub">از یک APK کامل Magisk یا یک فورک سازگار استفاده کنید.</string>
+    <string name="vm_root_supersu_sub">از یک ZIP نصب‌کننده SuperSU همراه با فایل‌های باینری این مهمان و APK مدیر استفاده کنید.</string>
+    <string name="vm_root_chainsdd_sub">از یک ZIP نصب‌کننده ChainsDD Superuser همراه با باینری su متناظر و APK مدیر استفاده کنید.</string>
+    <string name="vm_root_magisk_unavailable">Magisk به یک مهمان Android با معماری ARM64 روی موتور بومی نیاز دارد.</string>
+    <string name="vm_root_supersu_unavailable">SuperSU به Android 4.3–4.4 روی موتور عمومی یا Android 5.0–7.1 روی موتور بومی نیاز دارد.</string>
+    <string name="vm_root_chainsdd_unavailable">ChainsDD Superuser برای Android 1.5–4.2 روی موتور عمومی با ترجمه فعال در دسترس است.</string>
+    <string name="vm_root_legacy_runner">این ارائه‌دهنده به یک اجراکننده به‌روز نیاز دارد (%1$s).</string>
+    <string name="vm_root_legacy_imported_blocked">بسته درون‌ریزی شد. فعال‌سازی و نصب مدیر به یک اجراکننده به‌روز نیاز دارد (%1$s).</string>
+    <string name="vm_root_legacy_pending">بسته درون‌ریزی شد. این روش را ذخیره کنید و ماشین مجازی را به‌طور کامل راه‌اندازی مجدد کنید تا مدیر آن نصب شود.</string>
+    <string name="vm_root_legacy_waiting">در انتظار نصب مدیر روت توسط Android.</string>
+    <string name="vm_root_legacy_manager_installed">مدیر در ماشین مجازی نصب شد. برای بررسی روت، در شل ماشین مجازی su -c id را اجرا کنید.</string>
+    <string name="vm_root_legacy_setup_failed">راه‌اندازی روت ناموفق بود: %1$s</string>
+    <string name="vm_root_pick_apk">انتخاب APK روت</string>
+    <string name="vm_root_replace_apk">جایگزینی APK روت</string>
+    <string name="vm_root_pick_zip">انتخاب ZIP نصب‌کننده</string>
+    <string name="vm_root_replace_zip">جایگزینی ZIP نصب‌کننده</string>
+    <string name="vm_root_remove_package">حذف بسته روت</string>
+    <string name="vm_root_importing">در حال درون‌ریزی بسته روت… ابتدا همه ماشین‌های مجازی را متوقف کنید.</string>
+    <string name="vm_root_imported">بسته روت آماده است. این روش را ذخیره کنید و سپس ماشین مجازی را راه‌اندازی کنید.</string>
+    <string name="vm_root_shell_hint">یک دستور برای اجرا در ماشین مجازی تایپ کنید.</string>
+</resources>

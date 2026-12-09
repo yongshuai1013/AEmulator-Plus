@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vm_root_method">Root-meetod</string>
+    <string name="vm_root_none">Puudub</string>
+    <string name="vm_root_none_sub">Root-pakkujat pole valitud.</string>
+    <string name="vm_root_magisk">Magisk</string>
+    <string name="vm_root_supersu">SuperSU</string>
+    <string name="vm_root_chainsdd">ChainsDD Superuser</string>
+    <string name="vm_root_restart">Root-meetodi muutmiseks salvesta ja taaskäivita virtuaalmasin täielikult.</string>
+    <string name="vm_root_magisk_sub">Kasuta täielikku Magiski APK-d või ühilduvat forki.</string>
+    <string name="vm_root_supersu_sub">Kasuta SuperSU paigaldus-ZIP-i, milles on selle külalise binaarfailid ja halduri APK.</string>
+    <string name="vm_root_chainsdd_sub">Kasuta ChainsDD Superuseri paigaldus-ZIP-i, milles on sobiv su binaarfail ja halduri APK.</string>
+    <string name="vm_root_magisk_unavailable">Magisk nõuab natiivmootoril ARM64 Androidi külalist.</string>
+    <string name="vm_root_supersu_unavailable">SuperSU nõuab universaalmootoril Android 4.3–4.4 või natiivmootoril Android 5.0–7.1.</string>
+    <string name="vm_root_chainsdd_unavailable">ChainsDD Superuser on saadaval Android 1.5–4.2 jaoks universaalmootoril koos sisselülitatud tõlkega.</string>
+    <string name="vm_root_legacy_runner">See pakkuja nõuab uuendatud käivitajat (%1$s).</string>
+    <string name="vm_root_legacy_imported_blocked">Pakett imporditud. Aktiveerimine ja halduri paigaldamine nõuavad uuendatud käivitajat (%1$s).</string>
+    <string name="vm_root_legacy_pending">Pakett imporditud. Halduri paigaldamiseks salvesta see meetod ja taaskäivita virtuaalmasin täielikult.</string>
+    <string name="vm_root_legacy_waiting">Ootan, kuni Android paigaldab root-halduri.</string>
+    <string name="vm_root_legacy_manager_installed">Haldur paigaldatud virtuaalmasinasse. Root-i kontrollimiseks käivita virtuaalmasina kestas su -c id.</string>
+    <string name="vm_root_legacy_setup_failed">Root-i seadistamine ebaõnnestus: %1$s</string>
+    <string name="vm_root_pick_apk">Vali root-APK</string>
+    <string name="vm_root_replace_apk">Asenda root-APK</string>
+    <string name="vm_root_pick_zip">Vali paigaldus-ZIP</string>
+    <string name="vm_root_replace_zip">Asenda paigaldus-ZIP</string>
+    <string name="vm_root_remove_package">Eemalda root-pakett</string>
+    <string name="vm_root_importing">Root-paketi importimine… Peata kõigepealt kõik virtuaalmasinad.</string>
+    <string name="vm_root_imported">Root-pakett on valmis. Salvesta see meetod ja käivita siis virtuaalmasin.</string>
+    <string name="vm_root_shell_hint">Sisesta käsk, mida virtuaalmasinas käivitada.</string>
+</resources>

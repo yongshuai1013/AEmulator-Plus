@@ -30,4 +30,11 @@
     <string name="fb_search">Zoeken</string>
     <string name="fb_search_hint">Zoeken in deze map</string>
     <string name="fb_no_matches">Geen bestanden of mappen die passen</string>
+    <string name="fb_search_truncated">De eerste %1$d overeenkomsten worden getoond. Typ meer van de naam om de zoekopdracht te verfijnen.</string>
+    <string name="fb_title_save">Opslaan in een map</string>
+    <string name="fb_file_name">Bestandsnaam</string>
+    <string name="fb_replace_title">Bestand vervangen?</string>
+    <string name="fb_replace_text">%1$s bestaat al in deze map. Vervangen?</string>
+    <string name="fb_replace">Vervangen</string>
+    <string name="fb_not_writable">In deze map kan niet worden geschreven. Kies een andere.</string>
 </resources>

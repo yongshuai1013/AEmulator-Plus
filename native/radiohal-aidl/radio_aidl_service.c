@@ -114,12 +114,16 @@ static void scpy(char *d, size_t cap, const char *s) { size_t i = 0; while (s[i]
 
 /* ---- configuration written by the host ---------------------------------------------------------------------------- */
 #define CONF_PATH "/vendor/etc/aemu-radio.conf"
-#ifdef AEMU_HOST_TEST
+/* Added for AEmulator Plus (2026-12-07): dual SIM. The service runs once per SIM slot: "aemu-radio" (slot1) and "aemu-radio2"
+ * (started with the argument 2: registers the .../slot2 instances, reads aemu-radio2.conf, talks on /dev/socket/aemu-radio2).
+ * IRadioConfig is phone-wide and stays with the first instance, which learns the second card from slots=2, sim2=, ef_iccid2=. */
+#define CONF_PATH_2 "/vendor/etc/aemu-radio2.conf"
 static const char *g_conf_path = CONF_PATH;
+static int g_slot;
+static const char *g_slot_name = "slot1";
+static const char *g_modem_uuid = "com.aemu.modem0";
+static const char *g_sock_path = "/dev/socket/aemu-radio";
 #define CONF_OPEN() open(g_conf_path, O_RDONLY)
-#else
-#define CONF_OPEN() open(CONF_PATH, O_RDONLY)
-#endif
 static char g_cfg[8192];
 static size_t g_cfgl;
 
@@ -364,9 +368,9 @@ static void wr_info(AParcel *p, int modem_info, i32 serial, i32 err) {
     if (modem_info) w_i32(p, 0);
     pc_end(p, pos);
 }
-static void iccid_digits(char *out, size_t cap) {
+static void iccid_digits_of(const char *key, char *out, size_t cap) {
     u8 b[16];
-    int n = hex_to_bytes(cfg("ef_iccid"), b, (int)sizeof b), k = 0;
+    int n = hex_to_bytes(cfg(key), b, (int)sizeof b), k = 0;
     if (n < 0) { out[0] = 0; return; }
     for (int i = 0; i < n && (size_t)k + 2 < cap; i++) {
         int lo = b[i] & 15, hi = b[i] >> 4;
@@ -375,6 +379,7 @@ static void iccid_digits(char *out, size_t cap) {
     }
     out[k] = 0;
 }
+static void iccid_digits(char *out, size_t cap) { iccid_digits_of("ef_iccid", out, cap); }
 static void wr_card(AParcel *p) {
     char iccid[32];
     iccid_digits(iccid, sizeof iccid);
@@ -397,7 +402,7 @@ static void wr_card(AParcel *p) {
         pc_end(p, ap);
     } else w_i32(p, 0);
     w_str(p, ""); w_str(p, g_present ? iccid : ""); w_str(p, "");
-    i32 sp = obj_begin(p); w_i32(p, 0); w_i32(p, 0); pc_end(p, sp);   /* slotMap */
+    i32 sp = obj_begin(p); w_i32(p, g_slot); w_i32(p, 0); pc_end(p, sp);   /* slotMap: physicalSlotId, portId */
     w_i32(p, E_config_MultipleEnabledProfilesMode_NONE);
     pc_end(p, pos);
 }
@@ -496,24 +501,32 @@ static void a_str4(AParcel *p) { for (int i = 0; i < 4; i++) w_str(p, V.s[i]); }
 static void a_card(AParcel *p) { wr_card(p); }
 static void a_signal(AParcel *p) { wr_signal(p); }
 static void a_vreg(AParcel *p) { wr_reg(p); }
+/* number of SIM slots / modems: 2 when the host runs a second modem (slots=2 in the first instance's file) */
+static int slot_count(void) { return cfg_int("slots") >= 2 ? 2 : 1; }
 static void a_cfg_caps(AParcel *p) {
     i32 pos = obj_begin(p);
+    int n = slot_count();
     w_i32(p, 1); w_i32(p, 1); w_i32(p, 0);
-    w_bytes(p, (const u8 *)"\0\0\0\0", 1);
+    w_bytes(p, (const u8 *)"\0\1\0\0", n);     /* logicalModemIds: 0, 1 */
     w_i32(p, -1);                                  /* maxActiveVoice = UNKNOWN */
     pc_end(p, pos);
 }
 static void a_cfg_slots(AParcel *p) {
     load_state();
-    char iccid[32]; iccid_digits(iccid, sizeof iccid);
-    w_i32(p, 1);
-    i32 pos = obj_begin(p);
-    w_i32(p, g_present ? C_sim_CardStatus_STATE_PRESENT : C_sim_CardStatus_STATE_ABSENT);
-    w_str(p, ""); w_str(p, "");
-    w_i32(p, 1);
-    i32 q = obj_begin(p); w_str(p, g_present ? iccid : ""); w_i32(p, 0); w_i32(p, g_present); pc_end(p, q);
-    w_i32(p, E_config_MultipleEnabledProfilesMode_NONE);
-    pc_end(p, pos);
+    int n = slot_count();
+    w_i32(p, n);
+    for (int i = 0; i < n; i++) {
+        char iccid[32];
+        int present = i == 0 ? g_present : cfg_int("sim2") != 0;
+        iccid_digits_of(i == 0 ? "ef_iccid" : "ef_iccid2", iccid, sizeof iccid);
+        i32 pos = obj_begin(p);
+        w_i32(p, present ? C_sim_CardStatus_STATE_PRESENT : C_sim_CardStatus_STATE_ABSENT);
+        w_str(p, ""); w_str(p, "");
+        w_i32(p, 1);
+        i32 q = obj_begin(p); w_str(p, present ? iccid : ""); w_i32(p, i); w_i32(p, present); pc_end(p, q);   /* iccid, logicalSlotId, portActive */
+        w_i32(p, E_config_MultipleEnabledProfilesMode_NONE);
+        pc_end(p, pos);
+    }
 }
 static void a_imei(AParcel *p) {
     i32 pos = obj_begin(p);
@@ -527,7 +540,7 @@ static void a_imei(AParcel *p) {
 static void a_radiocap(AParcel *p) {
     i32 pos = obj_begin(p);
     w_i32(p, 0); w_i32(p, (i32)C_modem_RadioCapability_PHASE_FINISH); w_i32(p, supported_raf());
-    w_str(p, "com.aemu.modem0"); w_i32(p, (i32)C_modem_RadioCapability_STATUS_SUCCESS);
+    w_str(p, g_modem_uuid); w_i32(p, (i32)C_modem_RadioCapability_STATUS_SUCCESS);
     pc_end(p, pos);
 }
 static void a_activity(AParcel *p) {
@@ -599,7 +612,7 @@ static void h_config(u32 code, i32 serial, const AParcel *in) {
     (void)in;
     switch (code) {
     case RQ_CONFIG_getHalDeviceCapabilities: V.i = 1; respond(IF_CONFIG, code, serial, 0, a_i32); break;   /* modemReducedFeatureSet1 */
-    case RQ_CONFIG_getNumOfLiveModems: V.i = 1; respond(IF_CONFIG, code, serial, 0, a_i32); break;
+    case RQ_CONFIG_getNumOfLiveModems: V.i = slot_count(); respond(IF_CONFIG, code, serial, 0, a_i32); break;
     case RQ_CONFIG_getPhoneCapability: respond(IF_CONFIG, code, serial, 0, a_cfg_caps); break;
     case RQ_CONFIG_getSimSlotsStatus: respond(IF_CONFIG, code, serial, 0, a_cfg_slots); break;
     case RQ_CONFIG_getSimTypeInfo: case RQ_CONFIG_setSimType: case RQ_CONFIG_rebootModem: unsupported(IF_CONFIG, code, serial); break;
@@ -819,7 +832,7 @@ static void cs_connect(void) {
     struct { unsigned short family; char path[108]; } sa;
     memset(&sa, 0, sizeof sa);
     sa.family = 1;
-    scpy(sa.path, sizeof sa.path, "/dev/socket/aemu-radio");
+    scpy(sa.path, sizeof sa.path, g_sock_path);
     int fd = socket(1, 1, 0);
     if (fd < 0) return;
     if (connect(fd, &sa, sizeof sa) < 0) { close(fd); return; }
@@ -846,7 +859,7 @@ static void cs_read(void) {
 static void service_name(char *out, size_t cap, int ifc) {
     size_t n = strlen(RIFACE[ifc].desc);
     scpy(out, cap, RIFACE[ifc].desc);
-    scpy(out + n, cap - n, ifc == IF_CONFIG ? "/default" : "/slot1");
+    scpy(out + n, cap - n, ifc == IF_CONFIG ? "/default" : g_slot == 0 ? "/slot1" : "/slot2");
 }
 static void svc_init(void) {
     g_dr = AIBinder_DeathRecipient_new(on_died);
@@ -866,15 +879,20 @@ static int svc_register(int ifc) {
 
 #ifndef AEMU_HOST_TEST
 int main(int argc, char **argv, char **envp) {
-    (void)argc; (void)argv; (void)envp;
+    (void)envp;
     int bfd = -1;
+    if (argc > 1 && argv && argv[1] && argv[1][0] == '2' && !argv[1][1]) {
+        g_slot = 1; g_slot_name = "slot2"; g_modem_uuid = "com.aemu.modem1";
+        g_sock_path = "/dev/socket/aemu-radio2"; g_conf_path = CONF_PATH_2;
+    }
     if (ABinderProcess_setupPolling(&bfd) != 0) { LOG(L_ERR, "binder polling is not available"); return 1; }
     cfg_load();
     svc_init();
     for (int i = 0; i < NIFACE; i++) {
         int ok = 0;
+        if (i == IF_CONFIG && g_slot != 0) continue;   /* the radio config is phone-wide: only the first instance registers it */
         for (int t = 0; t < 240 && !ok; t++) { ok = svc_register(i); if (!ok) usleep(500000); }
-        if (!ok) { LOG(L_ERR, "%s/%s was not accepted by servicemanager (not declared in the VINTF manifest?)", RIFACE[i].desc, i == IF_CONFIG ? "default" : "slot1"); return 1; }
+        if (!ok) { LOG(L_ERR, "%s/%s was not accepted by servicemanager (not declared in the VINTF manifest?)", RIFACE[i].desc, i == IF_CONFIG ? "default" : g_slot_name); return 1; }
         LOG(L_INFO, "registered %s", RIFACE[i].desc);
     }
     for (;;) {

@@ -11,6 +11,6 @@
     <string name="vm_import_partition_have">%1$s (bu VMda allaqachon bor)</string>
     <string name="vm_import_partition_headline">Boʻlim tasvirini ushbu VMga import qilish</string>
     <string name="vm_import_partition_sub">Boot, recovery (asl, TWRP, OrangeFox yoki CWM), OEM, vendor, odm, product yoki system_ext. Turi fayldan oʻqiladi; oʻqib boʻlmasa, sizdan soʻraladi. Faqat recovery mavjudini almashtiradi; VMning qolgan qismi oʻzgarmaydi. ⋮ menyusidan recovery rejimiga qayta yuklang.</string>
-    <string name="vm_import_partition_button">Import…</string>
+    <string name="vm_import_partition_button">Import qilish…</string>
     <string name="vm_import_recovery_done">Recovery import qilindi. Undan foydalanish uchun ⋮ menyusidan recovery rejimiga qayta yuklang.</string>
 </resources>

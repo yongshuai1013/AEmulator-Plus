@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">Defolt</string>
+    <string name="vs_battery_spoof">Batareya</string>
+    <string name="vs_battery_spoof_sub">Qonağa batareya elementi haqqında nə deyilir. Səviyyə və doldurulma vəziyyəti yenə də telefona uyğun olur. Boş = defolt. Virtual maşın tam yenidən başladıqdan sonra qüvvəyə minir.</string>
+    <string name="vs_battery_tech">Texnologiya</string>
+    <string name="vs_battery_capacity">Tutum</string>
+    <string name="vs_battery_voltage">Gərginlik</string>
+    <string name="vs_battery_temp">Temperatur</string>
+    <string name="vs_battery_cycles">Doldurma dövrləri</string>
+    <string name="vs_battery_spoof_note">Tutum batareyanın sysfs fayllarına (charge_full_design və s.) yazılır. Əvəzinə framework-ün enerji profilini oxuyan tətbiqlər hələ də proqram təminatının öz rəqəmini göstərir.</string>
+    <string name="vs_screen_size">Ekran ölçüsü (diaqonal)</string>
+    <string name="vs_screen_size_sub">Ekranın bildirdiyi düym başına piksel sayını ayırdetmədən təyin edir. Ayırdetməni və Sıxlıq parametrini dəyişmir. Mühərrikin yenidən qurulmuş ekran kitabxanası lazımdır. Virtual maşın tam yenidən başladıqdan sonra qüvvəyə minir.</string>
+    <string name="vs_hdr">HDR dəstəyi</string>
+    <string name="vs_hdr_none">Yoxdur</string>
+    <string name="vs_hdr_sub">Ekranın dəstəklədiyini bildirdiyi HDR növləri. Yalnız bəyanat: heç bir ton xəritələməsi aparılmır. Mühərrikin yenidən qurulmuş ekran kitabxanası lazımdır.</string>
+    <string name="vs_hdr_old">HDR Android 7.0-dan bildirilir.</string>
+    <string name="vs_spoof_treble">Project Treble-ı saxtalaşdır</string>
+    <string name="vs_spoof_treble_sub">Tətbiqlər VNDK versiyası olan Treble cihazı görür. Yüklənmədən sonra tətbiq olunur; həqiqətən heç nə vendor bölməsinə ayrılmır.</string>
+    <string name="vs_spoof_sar">System-as-root-u saxtalaşdır</string>
+    <string name="vs_spoof_sar_sub">Tətbiqlər system-as-root quruluşu görür. Heç nə yenidən qoşulmur.</string>
+</resources>

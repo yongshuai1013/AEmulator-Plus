@@ -1,4 +1,5 @@
-/* Modified for AEmulator Sunset, 2026-10-03: persisted motion and host-display options.
+/* Modified for AEmulator Plus, 2026-12-05: emulated Bluetooth setting.
+ * Modified for AEmulator Sunset, 2026-10-03: persisted motion and host-display options.
  * Modified for AEmulator Super Plus, 2026-10-11: fake SIM card slots, Wi-Fi signal and neighbours.
  * Modified for AEmulator Super Plus, 2026-10-23: CDMA modem option.
  * Modified for AEmulator Plus, 2026-10-28: Android 14+ system_server watchdog option.
@@ -78,14 +79,27 @@ data class VmSettings(
     val folderShare: Boolean = false,
     /** Explicit host-camera opt-in; applies at the next full VM boot. */
     val camera: Boolean = false,
+    /** Added for AEmulator Plus, 2026-12-03: host camera passthrough specs, see [CameraSpec.encode]; blank = everything the host offers. */
+    val cameraSpec: String = "",
     /** Explicit host-microphone opt-in (guest app records from the phone microphone); applies at the next full VM boot. */
     val microphone: Boolean = false,
+    /** Fingerprint sensor emulation for BiometricPrompt/FingerprintManager; applies at the next full VM boot. */
+    val fingerprint: Boolean = true,
     /** Experimental host Bluetooth passthrough (scan, RFCOMM, GATT); applies at the next full VM boot. */
     val bluetooth: Boolean = false,
+    /** Added for AEmulator Plus (2026-12-05): emulated Bluetooth with the manager in the ⋮ menu; replaces [bluetooth] (host passthrough moves into the manager); applies at the next full VM boot. */
+    val bluetoothEmulated: Boolean = false,
+    /** Added for AEmulator Plus (2026-12-05): emulated NFC. On = the guest has an NFC adapter and the VM menu gets the NFC manager; applies at the next full VM boot. */
+    val nfc: Boolean = false,
+    /** Where the NFC manager's tags come from: an [NfcMode] id (emulated = virtual tags, host = the phone's reader). Changed from the manager itself. */
+    val nfcMode: String = NfcMode.EMULATED.id,
+    /** Added for AEmulator Plus (2026-12-06): emulated GPS. On = the guest gets a GPS receiver (a HAL) fed from the GPS manager in the ⋮ menu; applies at the next full VM boot. */
+    val gps: Boolean = false,
+    /** The position the GPS manager last set, [GpsFix.encode] form; blank = [GpsFix.DEFAULT]. Changed from the manager itself, while the VM runs. */
+    val gpsFix: String = "",
     /** Debug: let SurfaceFlinger's fatal signals reach the firmware's own crash handler (tombstone in logcat) instead of the runner's short report. */
     val sfTombstone: Boolean = false,
-    /** Magisk root (arm64 guests on the native engine): the host starts the daemon at boot, see [MagiskCore]; applies at the next full VM boot. */
-    val magisk: Boolean = false,
+    val rootMethod: RootMethod = RootMethod.NONE,
     val motionSensors: Boolean = false,
     /** Run the guest without any sensors; null = automatic (on for Nougat+ Wear SDK builds, see [SensorHalApi.crashesWithHostSensors]). */
     val disableSensors: Boolean? = null,
@@ -98,6 +112,8 @@ data class VmSettings(
     val skinId: String? = null,
     /** The guest screen size follows the wearing skin's own resolution (its skinWidth x skinHeight), the way [hostResolution] follows the phone. */
     val skinResolution: Boolean = false,
+    /** Size the VM display at exact 1:1 physical pixels (from width x height) when it fits in the window, shrinking proportionally if smaller space is available. */
+    val scale1x: Boolean = false,
     val skipSetupWizard: Boolean = false,
     val disableGoogleApps: Boolean = false,
     val mtMode: Int = 0,
@@ -109,6 +125,21 @@ data class VmSettings(
     val storageGb: Int = 0,
     /** Flash type the guest reports ([StorageType.id]); blank = the guest's default. */
     val storageType: String = "",
+    /** Added for AEmulator Plus (2026-12-07): the SD card the guest sees ([SdSource.id]; blank = off, the shared folder as before). */
+    val sdSource: String = "",
+    /** Card size in MB, decimal (1 GB = 1000 MB); see [SdCardSpoof]. */
+    val sdSizeMb: Int = SdCardSpoof.DEFAULT_MB,
+    /** Host folder of a folder card; blank = <phone storage>/AEmuPlus-SD. */
+    val sdDir: String = "",
+    /** Host .img file of an image card. */
+    val sdImage: String = "",
+    /** Maker the card reports ([SdBrand.id]); blank = the first one. */
+    val sdBrand: String = "",
+    /** Card class the card reports ([SdKind.id]); blank = by size (SD / SDHC / SDXC). */
+    val sdKind: String = "",
+    /** Added for AEmulator Plus (2026-12-08): report Project Treble support / system-as-root (8.1+), see [TrebleSpoof]. */
+    val spoofTreble: Boolean = false,
+    val spoofSar: Boolean = false,
     /** Added for AEmulator Plus (2026-11-21): memory type the guest reports ([RamType.id]); blank = nothing reported. */
     val ramType: String = "",
     /** emulate the radio (RIL); off = tablet-like firmware without telephony */
@@ -163,7 +194,7 @@ data class VmSettings(
     /**
      * Added for AEmulator Plus (2026-11-19). The chip the guest reports (see [SocProfiles]): in /proc/cpuinfo, in
      * /sys/devices/soc0, ro.board.platform and (Android 12+) ro.soc.model / ro.soc.manufacturer. Blank = the image's default
-     * (Yellowstone on a Project Tango image, the phone's own chip on any other), a preset id, "host" or "custom".
+     * (Yellowstone on a Project Tango image, the phone's own chip on any other), a preset id, "custom"; blank or an old "host" is Default.
      * Applies at the next full VM boot.
      */
     val soc: String = "",
@@ -264,15 +295,21 @@ data class VmSettings(
         .put("hostBattery", hostBattery)
         .put("folderShare", folderShare)
         .put("camera", camera)
+        .put("cameraSpec", CameraSpec.parse(cameraSpec).encode())
         .put("microphone", microphone)
+        .put("fingerprint", fingerprint)
         .put("bluetooth", bluetooth)
+        .put("bluetoothEmulated", bluetoothEmulated)
+        .put("nfc", nfc).put("nfcMode", nfcMode)
+        .put("gps", gps).put("gpsFix", gpsFix)
         .put("sfTombstone", sfTombstone)
-        .put("magisk", magisk)
-        .put("motionSensors", motionSensors).put("disableSensors", disableSensors).put("guestNavBar", guestNavBar).put("gyroLock", gyroLock).put("hostResolution", hostResolution).put("skinResolution", skinResolution)
+        .put("rootMethod", rootMethod.id)
+        .put("motionSensors", motionSensors).put("disableSensors", disableSensors).put("guestNavBar", guestNavBar).put("gyroLock", gyroLock).put("hostResolution", hostResolution).put("skinResolution", skinResolution).put("scale1x", scale1x)
         .apply { if (skinId != null) put("skinId", skinId) }
         .put("skipSetupWizard", skipSetupWizard)
         .put("disableGoogleApps", disableGoogleApps)
-        .put("ramMb", ramMb).put("storageGb", storageGb).put("storageType", storageType).put("ramType", ramType).put("batteryTech", batteryTech).put("batteryTempC10", batteryTempC10).put("batteryMv", batteryMv).put("batteryMah", batteryMah).put("batteryCycles", batteryCycles).put("screenDiagonal10", screenDiagonal10).put("hdr", hdr).put("radio", radio).put("imei", imei).put("serial", serial).put("bootProps", bootProps).put("kernel", kernel).put("kernelBranch", kernelBranch).put("kernelCommit", kernelCommit).put("kernelUser", kernelUser).put("kernelHost", kernelHost).put("kernelCompiler", kernelCompiler).put("kernelBuild", kernelBuild).put("kernelFlags", kernelFlags).put("kernelDate", kernelDate).put("baseband", baseband).put("networkType", networkType).apply { if (cdma != null) put("cdma", cdma) }.put("qemuArgs", qemuArgs).put("straceServices", straceServices)
+        .put("sdSource", sdSource).put("sdSizeMb", sdSizeMb).put("sdDir", sdDir).put("sdImage", sdImage).put("sdBrand", sdBrand).put("sdKind", sdKind)
+        .put("ramMb", ramMb).put("storageGb", storageGb).put("storageType", storageType).put("ramType", ramType).put("spoofTreble", spoofTreble).put("spoofSar", spoofSar).put("batteryTech", batteryTech).put("batteryTempC10", batteryTempC10).put("batteryMv", batteryMv).put("batteryMah", batteryMah).put("batteryCycles", batteryCycles).put("screenDiagonal10", screenDiagonal10).put("hdr", hdr).put("radio", radio).put("imei", imei).put("serial", serial).put("bootProps", bootProps).put("kernel", kernel).put("kernelBranch", kernelBranch).put("kernelCommit", kernelCommit).put("kernelUser", kernelUser).put("kernelHost", kernelHost).put("kernelCompiler", kernelCompiler).put("kernelBuild", kernelBuild).put("kernelFlags", kernelFlags).put("kernelDate", kernelDate).put("baseband", baseband).put("networkType", networkType).apply { if (cdma != null) put("cdma", cdma) }.put("qemuArgs", qemuArgs).put("straceServices", straceServices)
         .put("hardware", hardware)
         .put("soc", soc).apply { if (socCustom != null) put("socCustom", socCustom.toJson()) }
         .put("wifi", wifi).put("wifiSsid", wifiSsid).put("wifiPassword", wifiPassword).put("wifiSecurity", wifiSecurity.id).put("wifiAutoConnect", wifiAutoConnect).put("wifiSpeed", wifiSpeed).put("wifiBand", wifiBand.id).put("wifiStandard", wifiStandard.id)
@@ -456,10 +493,18 @@ data class VmSettings(
                 hostBattery = o.optBoolean("hostBattery", d.hostBattery),
                 folderShare = o.optBoolean("folderShare", d.folderShare),
                 camera = o.optBoolean("camera", d.camera),
+                cameraSpec = CameraSpec.parse(o.optString("cameraSpec", d.cameraSpec)).encode(),
                 microphone = o.optBoolean("microphone", d.microphone),
+                fingerprint = o.optBoolean("fingerprint", d.fingerprint),
                 bluetooth = o.optBoolean("bluetooth", d.bluetooth),
+                bluetoothEmulated = o.optBoolean("bluetoothEmulated", d.bluetoothEmulated),
+                nfc = o.optBoolean("nfc", d.nfc),
+                nfcMode = NfcMode.byId(o.optString("nfcMode", d.nfcMode)).id,
+                gps = o.optBoolean("gps", d.gps),
+                gpsFix = o.optString("gpsFix", d.gpsFix),
                 sfTombstone = o.optBoolean("sfTombstone", d.sfTombstone),
-                magisk = o.optBoolean("magisk", d.magisk),
+                rootMethod = RootMethod.fromId(o.optString("rootMethod",
+                    if (o.optBoolean("magisk")) RootMethod.MAGISK.id else d.rootMethod.id)),
                 motionSensors = o.optBoolean("motionSensors", false),
                 disableSensors = if (o.has("disableSensors")) o.optBoolean("disableSensors") else null,
                 guestNavBar = o.optBoolean("guestNavBar", d.guestNavBar),
@@ -467,13 +512,22 @@ data class VmSettings(
                 hostResolution = o.optBoolean("hostResolution", false),
                 skinId = o.optString("skinId", "").trim().takeIf { it.isNotEmpty() && it.length <= 80 },
                 skinResolution = o.optBoolean("skinResolution", false),
+                scale1x = o.optBoolean("scale1x", false),
                 skipSetupWizard = o.optBoolean("skipSetupWizard", d.skipSetupWizard),
                 disableGoogleApps = o.optBoolean("disableGoogleApps", false),
                 mtMode = o.optInt("mtMode", d.mtMode),
                 legacyEngine = o.optBoolean("legacyEngine", false),
                 ramMb = o.optInt("ramMb", 0),
                 storageGb = StorageSpoof.sanitizeGb(o.optInt("storageGb", 0)),
+                spoofTreble = o.optBoolean("spoofTreble", false),
+                spoofSar = o.optBoolean("spoofSar", false),
                 storageType = StorageType.parse(o.optString("storageType", ""))?.id ?: "",
+                sdSource = SdSource.parse(o.optString("sdSource", ""))?.id ?: "",
+                sdSizeMb = SdCardSpoof.sanitizeMb(o.optInt("sdSizeMb", SdCardSpoof.DEFAULT_MB)),
+                sdDir = o.optString("sdDir", "").trim().take(400),
+                sdImage = o.optString("sdImage", "").trim().take(400),
+                sdBrand = SdBrand.parse(o.optString("sdBrand", ""))?.id ?: "",
+                sdKind = SdKind.parse(o.optString("sdKind", ""))?.id ?: "",
                 ramType = RamType.parse(o.optString("ramType", ""))?.id ?: "",
                 batteryTech = BatteryTech.parse(o.optString("batteryTech", ""))?.id ?: "",
                 batteryTempC10 = BatterySpoof.sanitizeTemp(o.optInt("batteryTempC10", BatterySpoof.AUTO_TEMP)),
@@ -665,7 +719,7 @@ data class GuestImage(
 
     /** Движок с учётом выбора пользователя. */
     fun effective(binder64: Boolean = false): GuestImage = copy(engine = when {
-        // x86-32 up to 7.x: the universal engine has a translator for it (libqemu_kk_i386.so); no 2.x fallback
+        // x86-32 up to 7.x: the universal engine has a translator for it (libqemu_aemuplus_x86.so); no 2.x fallback
         arch == GuestArch.X86 && api < GuestArch.X86.n64MinApi -> Engine.KK
         // Added for AEmulator Plus (2026-11-04): x86-32 from 8.0 and x86-64 (5.0+) run on the native engine, whose runner starts
         // libqemu_i386.so / libqemu_x86_64.so for the firmware's programs the way it starts libqemu_arm.so for a 32-bit ARM one

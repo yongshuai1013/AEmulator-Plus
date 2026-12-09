@@ -12,7 +12,7 @@
     <string name="fb_firmware">aemulator/firmware</string>
     <string name="fb_hidden">ဖျောက်ထားသည်</string>
     <string name="fb_import">ထည့်သွင်းပါ</string>
-    <string name="fb_internal">Internal storage</string>
+    <string name="fb_internal">ပင်မ သိုလှောင်ခန်း</string>
     <string name="fb_no_matches">ကိုက်ညီသော ဖိုင် သို့မဟုတ် ဖိုင်တွဲ မရှိပါ</string>
     <string name="fb_removable">SD ကဒ် / USB %1$d</string>
     <string name="fb_search">ရှာဖွေပါ</string>
@@ -21,7 +21,7 @@
     <string name="fb_sort_date">ရက်စွဲ</string>
     <string name="fb_sort_name">အမည်</string>
     <string name="fb_sort_size">အရွယ်အစား</string>
-    <string name="fb_system_picker">System picker</string>
+    <string name="fb_system_picker">စနစ် ရွေးချယ်သူ</string>
     <string name="fb_title_multi">ဖိုင်များ ရွေးပါ</string>
     <string name="fb_title_single">ဖိုင် တစ်ခု ရွေးပါ</string>
     <string name="fb_unreadable">ဤဖိုင်တွဲကို ဖတ်၍ မရပါ။ Android က ဖိုင်တွဲအချို့ (အခြား app များ၏ data ကဲ့သို့) ကို ချုပ်ထားသည်။</string>

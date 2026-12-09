@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_camera_manager">מנהל מצלמות</string>
+    <string name="cm_title">מנהל מצלמות</string>
+    <string name="cm_tab_cameras">מצלמות</string>
+    <string name="cm_tab_media">מדיה</string>
+    <string name="cm_tab_log">יומן</string>
+    <string name="cm_close">סגירה</string>
+    <string name="cm_note">בחרו מה כל מצלמה של האורח מציגה. המצלמה ממשיכה לדווח בדיוק על אותן מפרטים (גדלי תמונה ותצוגה מקדימה, קצבי פריימים, זום, כיוון); רק התמונה מגיעה ממקור אחר, ומותאמת לגודל שהאורח מבקש. שינויים חלים מיד, גם כשאפליקציית מצלמה פתוחה.</string>
+    <string name="cm_no_cameras">לאורח הזה עדיין אין מצלמה לניהול. הפעילו אותו כשהגדרת המצלמה מופעלת ויש מצלמה בטלפון.</string>
+    <string name="cm_camera_title">מצלמה %1$d · %2$s</string>
+    <string name="cm_rear">אחורית</string>
+    <string name="cm_front">קדמית</string>
+    <string name="cm_reports">מדווחת: תמונות %1$s, תצוגה מקדימה %2$s, %3$d fps, החיישן מסובב ב-%4$d°</string>
+    <string name="cm_streaming">בשימוש האורח כעת</string>
+    <string name="cm_source">התמונה מגיעה מ</string>
+    <string name="cm_source_own">מצלמת הטלפון שלה עצמה</string>
+    <string name="cm_source_lens">מצלמת טלפון %1$d · %2$s · %3$s MP</string>
+    <string name="cm_source_image">תמונה: %1$s</string>
+    <string name="cm_source_video">וידאו: %1$s</string>
+    <string name="cm_source_pattern">תבנית בדיקה</string>
+    <string name="cm_source_missing">(חסר)</string>
+    <string name="cm_source_import">הוספת תמונה או וידאו…</string>
+    <string name="cm_swap">החלפה בין קדמית לאחורית</string>
+    <string name="cm_reset">איפוס הכול</string>
+    <string name="cm_fit">מיקום</string>
+    <string name="cm_fit_fill">מילוי (חיתוך)</string>
+    <string name="cm_fit_fit">התאמה (פסים שחורים)</string>
+    <string name="cm_rotation">סיבוב התמונה</string>
+    <string name="cm_mirror">היפוך שמאל לימין</string>
+    <string name="cm_perm_note">מצלמת טלפון דורשת הרשאת מצלמה.</string>
+    <string name="cm_grant">מתן הרשאה</string>
+    <string name="cm_swapped_note">תמונות שצולמו ממצלמת טלפון אחרת או ממצלמה הפוכה הן בגודל תמונת התצוגה המקדימה.</string>
+    <string name="cm_add_media">הוספת תמונה או וידאו</string>
+    <string name="cm_media_note">תמונות וסרטונים מועתקים לתוך האפליקציה. סרטון מתנגן בלולאה ללא קול; תמונה נשארת נייחת.</string>
+    <string name="cm_empty_media">עדיין אין תמונות או סרטונים. הוסיפו אחד, ואז בחרו בו עבור מצלמה בלשונית מצלמות.</string>
+    <string name="cm_import_busy">מוסיף…</string>
+    <string name="cm_import_fail">לא ניתן להוסיף את הקובץ: %1$s</string>
+    <string name="cm_kind_image">תמונה</string>
+    <string name="cm_kind_video">וידאו</string>
+    <string name="cm_used_by">בשימוש מצלמה %1$s</string>
+    <string name="cm_delete">מחיקה</string>
+    <string name="cm_clear">ניקוי</string>
+</resources>

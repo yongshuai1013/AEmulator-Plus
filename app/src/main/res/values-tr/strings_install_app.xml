@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_install_app">Telefondan uygulama yükle…</string>
+    <string name="m_install_app_title">Bu telefondan bir uygulama seç</string>
+    <string name="m_install_app_sub">Bu telefonda zaten yüklü bir uygulamanın APK\'sını sisteme kopyalayıp yükleyin.</string>
+    <string name="m_install_app_search">Uygulama ara</string>
+    <string name="m_install_app_empty">Uygulama bulunamadı</string>
+    <string name="m_install_app_start">%1$s yükleniyor…</string>
+    <string name="m_install_app_done">%1$s yüklendi</string>
+    <string name="m_install_app_no_apk">Bu uygulamanın APK\'sı okunamıyor</string>
+    <string name="m_install_obb">Oyun verileri kopyalanıyor…</string>
+    <string name="m_install_bundle_empty">Bu dosyada yüklenebilir APK bulunamadı</string>
+    <string name="m_install_bundle_needs_api21">Bu dosya birkaç APK\'ya bölünmüştür ve Android 5.0 veya üstünü gerektirir</string>
+    <string name="m_install_abi_hint">Uygulamanın yerel kitaplıkları (%1$s) bu sistemle uyuşmuyor, bu yüzden çalışmayabilir.</string>
+</resources>

@@ -18,9 +18,9 @@
     <string name="nav_left">D-pad лево</string>
     <string name="nav_right">D-pad десно</string>
     <string name="nav_center">D-pad центар</string>
-    <string name="nav_call">Call</string>
-    <string name="nav_end_call">End call</string>
-    <string name="nav_trackball">Trackball</string>
+    <string name="nav_call">Позив</string>
+    <string name="nav_end_call">Заврши позив</string>
+    <string name="nav_trackball">Куглица за праћење</string>
     <string name="nav_trackball_sub">Превуците преко круга изнад навигационе траке да котрљате; додирните да изаберете.</string>
     <string name="nav_dpad_mode">Режим тастера са стрелицама</string>
     <string name="nav_dpad_sub">Искључено: прави релативни trackball догађаји за апликације госта. Укључено: уместо тога притисци D-pad тастера. Не шаље оба.</string>
@@ -49,4 +49,10 @@
     <string name="vi_spen_button">Дугме S-Pen (Air Command)</string>
     <string name="vi_spen_sub">Региструје у госту дигитајзер S-Pen (sec_e-pen) уз тач екран и додаје два дугмета у траку за навигацију. Режим S-Pen: док је укључен, сваки додир екрана стиже до госта као S-Pen (тип алата „стилус”, притисак, лебдење пре и после контакта; један контакт одједном, без мултитача), а стилус хоста такође лебди и његово бочни дугме ради. Дугме S-Pen: додир током лебдења притиска и отпушта бочни тастер оловке, што отвара Air Command на Samsung фирмверу који га има. Потребан је Android 4.0 или новији и потпун рестарт ВМ.</string>
     <string name="vi_spen_toggle">Режим S-Pen</string>
+    <string name="vi_xperia_play">Клизач и гејмпад Xperia Play</string>
+    <string name="vi_xperia_play_sub">Региструје прекидач клизача Xperia Play у госту и додаје дугме у траку навигације које извлачи и увлачи нумеричку тастатуру. Док је извучена, лебдећи гејмпад шаље своје тастере госту и фирмвер види клизач отворен (закључавање се прескаче). Аналогне тач плоче се не емулирају. Само за R800; тражи пуни рестарт VM-а.</string>
+    <string name="vi_xperia_play_toggle">Извуци гејмпад Xperia Play</string>
+    <string name="vi_xperia_play_title">Xperia Play</string>
+    <string name="m_scale_1x_on">Користи величину пиксела 1×</string>
+    <string name="m_scale_1x_off">Уклопи екран у прозор</string>
 </resources>

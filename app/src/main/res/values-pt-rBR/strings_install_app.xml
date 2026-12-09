@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_install_app">Instalar app do celular…</string>
+    <string name="m_install_app_title">Escolha um app deste celular</string>
+    <string name="m_install_app_sub">Copia o APK de um app já instalado neste celular para o sistema e o instala.</string>
+    <string name="m_install_app_search">Buscar apps</string>
+    <string name="m_install_app_empty">Nenhum app encontrado</string>
+    <string name="m_install_app_start">Instalando %1$s…</string>
+    <string name="m_install_app_done">%1$s instalado</string>
+    <string name="m_install_app_no_apk">Não é possível ler o APK deste app</string>
+    <string name="m_install_obb">Copiando dados do jogo…</string>
+    <string name="m_install_bundle_empty">Nenhum APK instalável encontrado neste arquivo</string>
+    <string name="m_install_bundle_needs_api21">Este arquivo está dividido em vários APKs, o que exige Android 5.0 ou mais recente</string>
+    <string name="m_install_abi_hint">As bibliotecas nativas do app (%1$s) não correspondem a este sistema, então ele pode não funcionar.</string>
+</resources>

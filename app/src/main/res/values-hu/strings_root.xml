@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vm_root_method">Root módszer</string>
+    <string name="vm_root_none">Nincs</string>
+    <string name="vm_root_none_sub">Nincs kiválasztott root-szolgáltató.</string>
+    <string name="vm_root_magisk">Magisk</string>
+    <string name="vm_root_supersu">SuperSU</string>
+    <string name="vm_root_chainsdd">ChainsDD Superuser</string>
+    <string name="vm_root_restart">Mentsd el és indítsd újra teljesen a virtuális gépet a root módszer módosításához.</string>
+    <string name="vm_root_magisk_sub">Használj teljes Magisk APK-t vagy kompatibilis forkot.</string>
+    <string name="vm_root_supersu_sub">Használj SuperSU telepítő ZIP-et, amely tartalmazza az ehhez a vendéghez való binárisokat és a kezelő APK-t.</string>
+    <string name="vm_root_chainsdd_sub">Használj ChainsDD Superuser telepítő ZIP-et a megfelelő su binárissal és kezelő APK-val.</string>
+    <string name="vm_root_magisk_unavailable">A Magisk ARM64 Android vendéget igényel natív motoron.</string>
+    <string name="vm_root_supersu_unavailable">A SuperSU Android 4.3–4.4-et igényel univerzális motoron vagy Android 5.0–7.1-et natív motoron.</string>
+    <string name="vm_root_chainsdd_unavailable">A ChainsDD Superuser Android 1.5–4.2-höz érhető el univerzális motoron, bekapcsolt fordítással.</string>
+    <string name="vm_root_legacy_runner">Ehhez a szolgáltatóhoz frissített futtató szükséges (%1$s).</string>
+    <string name="vm_root_legacy_imported_blocked">A csomag importálva. Az aktiváláshoz és a kezelő telepítéséhez frissített futtató szükséges (%1$s).</string>
+    <string name="vm_root_legacy_pending">A csomag importálva. Mentsd el ezt a módszert, és indítsd újra teljesen a virtuális gépet a kezelő telepítéséhez.</string>
+    <string name="vm_root_legacy_waiting">Várakozás, hogy az Android telepítse a root-kezelőt.</string>
+    <string name="vm_root_legacy_manager_installed">A kezelő telepítve a virtuális gépben. A root ellenőrzéséhez futtasd a su -c id parancsot a virtuális gép shelljében.</string>
+    <string name="vm_root_legacy_setup_failed">A root beállítása sikertelen: %1$s</string>
+    <string name="vm_root_pick_apk">Root APK kiválasztása</string>
+    <string name="vm_root_replace_apk">Root APK cseréje</string>
+    <string name="vm_root_pick_zip">Telepítő ZIP kiválasztása</string>
+    <string name="vm_root_replace_zip">Telepítő ZIP cseréje</string>
+    <string name="vm_root_remove_package">Root csomag eltávolítása</string>
+    <string name="vm_root_importing">Root csomag importálása… Először állítsd le az összes virtuális gépet.</string>
+    <string name="vm_root_imported">A root csomag kész. Mentsd el ezt a módszert, majd indítsd el a virtuális gépet.</string>
+    <string name="vm_root_shell_hint">Írj be egy parancsot a virtuális gépben való futtatáshoz.</string>
+</resources>

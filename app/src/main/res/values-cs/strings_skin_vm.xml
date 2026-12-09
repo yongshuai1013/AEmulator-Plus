@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_skin">Vzhled obrazovky</string>
+    <string name="vs_skin_default">Výchozí vzhled: %1$s</string>
+    <string name="vs_skin_size">Výchozí obrazovka hosta: %1$d×%2$d</string>
+    <string name="vs_resolution_skin_size">Rozlišení vzhledu (%1$d×%2$d)</string>
+    <string name="vs_resolution_skin_none">Rozlišení vzhledu (tento vzhled žádné neuvádí)</string>
+    <string name="th_vm_title">Vzhled pro tuto VM</string>
+    <string name="th_vm_sub">Vyberte vzhled zařízení jen pro tuto VM, nebo ponechte výchozí. Vzhled nastaví obrazovku hosta na rozlišení telefonu či tabletu, který zobrazuje.</string>
+    <string name="th_vm_default">Výchozí vzhled</string>
+    <string name="th_vm_default_sub">Nyní: %1$s (vybráno v nastavení aplikace)</string>
+    <string name="th_default_hint">Toto je výchozí vzhled každé VM; VM může mít ve svém nastavení vlastní vzhled. Každý vzhled uvádí velikost obrazovky hosta skutečného zařízení, které zobrazuje.</string>
+</resources>

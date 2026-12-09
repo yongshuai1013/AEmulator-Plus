@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vm_root_method">Root 方式</string>
+    <string name="vm_root_none">無</string>
+    <string name="vm_root_none_sub">未選擇 Root 提供者。</string>
+    <string name="vm_root_magisk">Magisk</string>
+    <string name="vm_root_supersu">SuperSU</string>
+    <string name="vm_root_chainsdd">ChainsDD Superuser</string>
+    <string name="vm_root_restart">儲存並完全重新啟動虛擬機器以變更其 Root 方式。</string>
+    <string name="vm_root_magisk_sub">使用完整的 Magisk APK 或相容的分支版本。</string>
+    <string name="vm_root_supersu_sub">使用包含此客體所需二進位檔的 SuperSU 安裝 ZIP 及管理員 APK。</string>
+    <string name="vm_root_chainsdd_sub">使用包含對應 su 二進位檔的 ChainsDD Superuser 安裝 ZIP 及管理員 APK。</string>
+    <string name="vm_root_magisk_unavailable">Magisk 需要在原生引擎上執行 ARM64 Android 客體。</string>
+    <string name="vm_root_supersu_unavailable">SuperSU 需要通用引擎上的 Android 4.3–4.4，或原生引擎上的 Android 5.0–7.1。</string>
+    <string name="vm_root_chainsdd_unavailable">ChainsDD Superuser 適用於通用引擎上啟用轉譯的 Android 1.5–4.2。</string>
+    <string name="vm_root_legacy_runner">此提供者需要更新的執行器（%1$s）。</string>
+    <string name="vm_root_legacy_imported_blocked">套件已匯入。啟用和安裝管理員需要更新的執行器（%1$s）。</string>
+    <string name="vm_root_legacy_pending">套件已匯入。儲存此方式並完全重新啟動虛擬機器以安裝其管理員。</string>
+    <string name="vm_root_legacy_waiting">正在等待 Android 安裝 Root 管理員。</string>
+    <string name="vm_root_legacy_manager_installed">管理員已安裝到虛擬機器中。在虛擬機器 Shell 中執行 su -c id 以驗證 Root。</string>
+    <string name="vm_root_legacy_setup_failed">Root 設定失敗：%1$s</string>
+    <string name="vm_root_pick_apk">選擇 Root APK</string>
+    <string name="vm_root_replace_apk">取代 Root APK</string>
+    <string name="vm_root_pick_zip">選擇安裝 ZIP</string>
+    <string name="vm_root_replace_zip">取代安裝 ZIP</string>
+    <string name="vm_root_remove_package">移除 Root 套件</string>
+    <string name="vm_root_importing">正在匯入 Root 套件… 請先停止所有虛擬機器。</string>
+    <string name="vm_root_imported">Root 套件已就緒。儲存此方式，然後啟動虛擬機器。</string>
+    <string name="vm_root_shell_hint">輸入要在虛擬機器中執行的指令。</string>
+</resources>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vm_root_method">Metóda root</string>
+    <string name="vm_root_none">Žiadna</string>
+    <string name="vm_root_none_sub">Nie je vybraný poskytovateľ root.</string>
+    <string name="vm_root_magisk">Magisk</string>
+    <string name="vm_root_supersu">SuperSU</string>
+    <string name="vm_root_chainsdd">ChainsDD Superuser</string>
+    <string name="vm_root_restart">Ak chcete zmeniť metódu root, uložte a úplne reštartujte VM.</string>
+    <string name="vm_root_magisk_sub">Použite úplné APK Magisk alebo kompatibilný fork.</string>
+    <string name="vm_root_supersu_sub">Použite inštalačný ZIP SuperSU s binárkami pre tento hosťovaný systém a APK správcu.</string>
+    <string name="vm_root_chainsdd_sub">Použite inštalačný ZIP ChainsDD Superuser so zodpovedajúcou binárkou su a APK správcu.</string>
+    <string name="vm_root_magisk_unavailable">Magisk vyžaduje hosťovaný systém Android ARM64 na natívnom engine.</string>
+    <string name="vm_root_supersu_unavailable">SuperSU vyžaduje Android 4.3 – 4.4 na univerzálnom engine alebo Android 5.0 – 7.1 na natívnom engine.</string>
+    <string name="vm_root_chainsdd_unavailable">ChainsDD Superuser je dostupný pre Android 1.5 – 4.2 na univerzálnom engine so zapnutým prekladom.</string>
+    <string name="vm_root_legacy_runner">Tento poskytovateľ vyžaduje aktualizovaný runner (%1$s).</string>
+    <string name="vm_root_legacy_imported_blocked">Balík importovaný. Aktivácia a inštalácia správcu vyžadujú aktualizovaný runner (%1$s).</string>
+    <string name="vm_root_legacy_pending">Balík importovaný. Uložte túto metódu a úplne reštartujte VM, aby sa nainštaloval jej správca.</string>
+    <string name="vm_root_legacy_waiting">Čaká sa, kým Android nainštaluje správcu root.</string>
+    <string name="vm_root_legacy_manager_installed">Správca nainštalovaný vo VM. Overte root príkazom su -c id v shelli VM.</string>
+    <string name="vm_root_legacy_setup_failed">Nastavenie root zlyhalo: %1$s</string>
+    <string name="vm_root_pick_apk">Vybrať APK root</string>
+    <string name="vm_root_replace_apk">Nahradiť APK root</string>
+    <string name="vm_root_pick_zip">Vybrať inštalačný ZIP</string>
+    <string name="vm_root_replace_zip">Nahradiť inštalačný ZIP</string>
+    <string name="vm_root_remove_package">Odstrániť balík root</string>
+    <string name="vm_root_importing">Importuje sa balík root… Najprv zastavte všetky VM.</string>
+    <string name="vm_root_imported">Balík root je pripravený. Uložte túto metódu a potom spustite VM.</string>
+    <string name="vm_root_shell_hint">Zadajte príkaz na spustenie vo VM.</string>
+</resources>

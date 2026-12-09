@@ -49,4 +49,10 @@
     <string name="vi_spen_button">S-Pen 버튼(Air Command)</string>
     <string name="vi_spen_sub">게스트에 S-Pen 디지타이저(sec_e-pen)를 터치스크린과 함께 등록하고 탐색 모음에 버튼 두 개를 추가합니다. S-Pen 모드: 켜져 있는 동안 화면의 모든 터치가 S-Pen으로 게스트에 전달됩니다(스타일러스 도구 유형, 필압, 접촉 직전·직후 호버, 한 번에 한 접점, 멀티터치 없음). 호스트 스타일러스도 호버되고 측면 버튼도 동작합니다. S-Pen 버튼: 호버 중에 한 번 누르면 펜의 측면 버튼이 눌렸다 떼지며, 해당 기능이 있는 Samsung 펌웨어에서는 Air Command가 열립니다. Android 4.0 이상과 VM 전체 재시작이 필요합니다.</string>
     <string name="vi_spen_toggle">S-Pen 모드</string>
+    <string name="m_scale_1x_on">1× 픽셀 크기 사용</string>
+    <string name="m_scale_1x_off">화면을 창에 맞추기</string>
+    <string name="vi_xperia_play">Xperia Play 슬라이더와 게임패드</string>
+    <string name="vi_xperia_play_sub">Xperia Play의 슬라이더 스위치를 게스트에 등록하고, 키패드를 밀어 열고 닫는 버튼을 내비게이션 바에 추가합니다. 열려 있는 동안 플로팅 게임패드(방향 패드, 크로스, 서클, 스퀘어, 트라이앵글, L, R, Start, Select, Menu, Play)가 게스트에 키를 보내며, 펌웨어는 슬라이더가 열린 것으로 인식합니다(키가드는 건너뜁니다). 아날로그 터치패드는 에뮬레이션되지 않습니다. R800 머신(R800i, R800a, R800at, R800x) 전용이며 VM을 완전히 다시 시작해야 합니다.</string>
+    <string name="vi_xperia_play_toggle">Xperia Play 게임패드 열기</string>
+    <string name="vi_xperia_play_title">Xperia Play</string>
 </resources>

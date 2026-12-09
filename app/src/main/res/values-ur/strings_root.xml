@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vm_root_method">روٹ کا طریقہ</string>
+    <string name="vm_root_none">کوئی نہیں</string>
+    <string name="vm_root_none_sub">کوئی روٹ فراہم کنندہ منتخب نہیں۔</string>
+    <string name="vm_root_magisk">Magisk</string>
+    <string name="vm_root_supersu">SuperSU</string>
+    <string name="vm_root_chainsdd">ChainsDD Superuser</string>
+    <string name="vm_root_restart">روٹ کا طریقہ بدلنے کے لیے محفوظ کریں اور VM کو مکمل ری اسٹارٹ کریں۔</string>
+    <string name="vm_root_magisk_sub">مکمل Magisk APK یا کوئی مطابقت رکھنے والا فورک استعمال کریں۔</string>
+    <string name="vm_root_supersu_sub">اس مہمان کے لیے بائنریز والی SuperSU انسٹالر ZIP اور مینیجر APK استعمال کریں۔</string>
+    <string name="vm_root_chainsdd_sub">متعلقہ su بائنری اور مینیجر APK والی ChainsDD Superuser انسٹالر ZIP استعمال کریں۔</string>
+    <string name="vm_root_magisk_unavailable">Magisk کو نیٹو انجن پر ARM64 Android مہمان درکار ہے۔</string>
+    <string name="vm_root_supersu_unavailable">SuperSU کو یونیورسل انجن پر Android 4.3–4.4 یا نیٹو انجن پر Android 5.0–7.1 درکار ہے۔</string>
+    <string name="vm_root_chainsdd_unavailable">ChainsDD Superuser یونیورسل انجن پر ترجمہ فعال ہونے کے ساتھ Android 1.5–4.2 کے لیے دستیاب ہے۔</string>
+    <string name="vm_root_legacy_runner">اس فراہم کنندہ کو اپ ڈیٹ شدہ رنر (%1$s) درکار ہے۔</string>
+    <string name="vm_root_legacy_imported_blocked">پیکیج درآمد ہو گیا۔ فعال کرنے اور مینیجر انسٹال کرنے کے لیے اپ ڈیٹ شدہ رنر (%1$s) درکار ہے۔</string>
+    <string name="vm_root_legacy_pending">پیکیج درآمد ہو گیا۔ اس کا مینیجر انسٹال کرنے کے لیے یہ طریقہ محفوظ کریں اور VM کو مکمل ری اسٹارٹ کریں۔</string>
+    <string name="vm_root_legacy_waiting">Android کی جانب سے روٹ مینیجر انسٹال ہونے کا انتظار ہے۔</string>
+    <string name="vm_root_legacy_manager_installed">مینیجر VM میں انسٹال ہو گیا۔ روٹ کی تصدیق کے لیے VM شیل میں su -c id چلائیں۔</string>
+    <string name="vm_root_legacy_setup_failed">روٹ سیٹ اپ ناکام: %1$s</string>
+    <string name="vm_root_pick_apk">روٹ APK منتخب کریں</string>
+    <string name="vm_root_replace_apk">روٹ APK تبدیل کریں</string>
+    <string name="vm_root_pick_zip">انسٹالر ZIP منتخب کریں</string>
+    <string name="vm_root_replace_zip">انسٹالر ZIP تبدیل کریں</string>
+    <string name="vm_root_remove_package">روٹ پیکیج ہٹائیں</string>
+    <string name="vm_root_importing">روٹ پیکیج درآمد ہو رہا ہے… پہلے تمام VMs روکیں۔</string>
+    <string name="vm_root_imported">روٹ پیکیج تیار ہے۔ یہ طریقہ محفوظ کریں، پھر VM شروع کریں۔</string>
+    <string name="vm_root_shell_hint">VM میں چلانے کے لیے کمانڈ لکھیں۔</string>
+</resources>

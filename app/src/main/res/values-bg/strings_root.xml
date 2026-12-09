@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vm_root_method">Метод за root</string>
+    <string name="vm_root_none">Няма</string>
+    <string name="vm_root_none_sub">Не е избран доставчик на root.</string>
+    <string name="vm_root_magisk">Magisk</string>
+    <string name="vm_root_supersu">SuperSU</string>
+    <string name="vm_root_chainsdd">ChainsDD Superuser</string>
+    <string name="vm_root_restart">Запазете и рестартирайте VM напълно, за да смените метода за root.</string>
+    <string name="vm_root_magisk_sub">Използвайте пълен APK на Magisk или съвместим форк.</string>
+    <string name="vm_root_supersu_sub">Използвайте инсталационен ZIP на SuperSU с двоични файлове за този гост и APK на мениджъра.</string>
+    <string name="vm_root_chainsdd_sub">Използвайте инсталационен ZIP на ChainsDD Superuser със съответния двоичен файл su и APK на мениджъра.</string>
+    <string name="vm_root_magisk_unavailable">Magisk изисква ARM64 Android гост на нативния енджин.</string>
+    <string name="vm_root_supersu_unavailable">SuperSU изисква Android 4.3–4.4 на универсалния енджин или Android 5.0–7.1 на нативния енджин.</string>
+    <string name="vm_root_chainsdd_unavailable">ChainsDD Superuser е наличен за Android 1.5–4.2 на универсалния енджин с включен превод.</string>
+    <string name="vm_root_legacy_runner">Този доставчик изисква актуализиран изпълнител (%1$s).</string>
+    <string name="vm_root_legacy_imported_blocked">Пакетът е импортиран. Активирането и инсталирането на мениджъра изискват актуализиран изпълнител (%1$s).</string>
+    <string name="vm_root_legacy_pending">Пакетът е импортиран. Запазете този метод и рестартирайте VM напълно, за да се инсталира неговият мениджър.</string>
+    <string name="vm_root_legacy_waiting">Изчаква се Android да инсталира мениджъра за root.</string>
+    <string name="vm_root_legacy_manager_installed">Мениджърът е инсталиран във VM. Изпълнете su -c id в шела на VM, за да проверите root.</string>
+    <string name="vm_root_legacy_setup_failed">Настройката на root се провали: %1$s</string>
+    <string name="vm_root_pick_apk">Избор на APK за root</string>
+    <string name="vm_root_replace_apk">Замяна на APK за root</string>
+    <string name="vm_root_pick_zip">Избор на инсталационен ZIP</string>
+    <string name="vm_root_replace_zip">Замяна на инсталационния ZIP</string>
+    <string name="vm_root_remove_package">Премахване на пакета за root</string>
+    <string name="vm_root_importing">Импортира се пакет за root… Първо спрете всички VM.</string>
+    <string name="vm_root_imported">Пакетът за root е готов. Запазете този метод, после стартирайте VM.</string>
+    <string name="vm_root_shell_hint">Въведете команда, която да се изпълни във VM.</string>
+</resources>

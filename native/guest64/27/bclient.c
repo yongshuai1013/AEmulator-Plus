@@ -369,6 +369,12 @@ static void binder_closed(int fd) {
         struct bth *t = &g_bth[i];
         if (t->bfd == fd && t->tid > 0 && t->sock > 0) S2(NR_shutdown, t->sock, 2);
     }
+    // Added for AEmulator Plus (2026-12-08): forget the descriptor. Its number goes to the next file the program opens, and
+    // a stale entry made that file's read-only mmap return an empty binder buffer (a program that only probes
+    // /dev/binder: open, BINDER_VERSION, close). Not in a fork child: this table is the parent's after a vfork.
+    if (g_bpid != (int)S0(NR_getpid)) return;
+    for (int i = 0; i < NTH; i++) if (g_bth[i].bfd == fd) g_bth[i].bfd = -1;
+    for (int i = 0; i < 8; i++) if (g_bfds[i] == fd + 1) { g_bfds[i] = 0; g_bfd_socks[i][0] = 0; }
 }
 
 // ---------------------------------------------------------------------------------------------------- protocol 7

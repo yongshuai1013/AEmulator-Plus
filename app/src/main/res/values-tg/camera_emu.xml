@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_camera_manager">Мудири камера</string>
+    <string name="cm_title">Мудири камера</string>
+    <string name="cm_tab_cameras">Камераҳо</string>
+    <string name="cm_tab_media">Медиа</string>
+    <string name="cm_tab_log">Сабт</string>
+    <string name="cm_close">Пӯшидан</string>
+    <string name="cm_note">Интихоб кунед, ки ҳар як камераи меҳмон чиро нишон диҳад. Камера худи ҳамон тавсифҳоро хабар медиҳад (андозаи акс ва пешнамоиш, суръати кадрҳо, наздикнамоӣ, самт); танҳо тасвир аз ҷои дигар меояд ва ба андозае, ки меҳмон талаб мекунад, тағйир дода мешавад. Тағйирот фавран татбиқ мешавад, ҳатто ҳангоми кушода будани барномаи камера.</string>
+    <string name="cm_no_cameras">Ин меҳмон ҳанӯз камераи идорашаванда надорад. Онро бо танзими камераи фаъол ва камера дар телефон оғоз кунед.</string>
+    <string name="cm_camera_title">Камера %1$d · %2$s</string>
+    <string name="cm_rear">Қафо</string>
+    <string name="cm_front">Пеш</string>
+    <string name="cm_reports">Хабар медиҳад: акс %1$s, пешнамоиш %2$s, %3$d к/с, сенсор %4$d° гардонида шудааст</string>
+    <string name="cm_streaming">Ҳоло аз ҷониби меҳмон истифода мешавад</string>
+    <string name="cm_source">Тасвир аз</string>
+    <string name="cm_source_own">Камераи худи телефон</string>
+    <string name="cm_source_lens">Камераи телефон %1$d · %2$s · %3$s МП</string>
+    <string name="cm_source_image">Тасвир: %1$s</string>
+    <string name="cm_source_video">Видео: %1$s</string>
+    <string name="cm_source_pattern">Намунаи санҷишӣ</string>
+    <string name="cm_source_missing">(намерасад)</string>
+    <string name="cm_source_import">Илова кардани тасвир ё видео…</string>
+    <string name="cm_swap">Иваз кардани камераи пеш ва қафо</string>
+    <string name="cm_reset">Аз нав танзим кардани ҳама</string>
+    <string name="cm_fit">Ҷойгиркунӣ</string>
+    <string name="cm_fit_fill">Пур кардан (буридан)</string>
+    <string name="cm_fit_fit">Мутобиқ кардан (навори сиёҳ)</string>
+    <string name="cm_rotation">Гардонидани тасвир</string>
+    <string name="cm_mirror">Инъикоси чап ба рост</string>
+    <string name="cm_perm_note">Камераи телефон иҷозати камера талаб мекунад.</string>
+    <string name="cm_grant">Додан</string>
+    <string name="cm_swapped_note">Аксҳое, ки бо камераи дигари телефон ё бо камераи инъикосшуда гирифта шудаанд, андозаи тасвири пешнамоишро доранд.</string>
+    <string name="cm_add_media">Илова кардани тасвир ё видео</string>
+    <string name="cm_media_note">Тасвирҳо ва видеоҳо ба барнома нусхабардорӣ мешаванд. Видео бе садо дар давра пахш мешавад; тасвир собит мемонад.</string>
+    <string name="cm_empty_media">Ҳанӯз тасвир ё видео нест. Яктоашро илова кунед, сипас онро барои камера дар варақаи Камераҳо интихоб кунед.</string>
+    <string name="cm_import_busy">Илова карда истодааст…</string>
+    <string name="cm_import_fail">Файлро илова карда нашуд: %1$s</string>
+    <string name="cm_kind_image">Тасвир</string>
+    <string name="cm_kind_video">Видео</string>
+    <string name="cm_used_by">Камераи %1$s истифода мебарад</string>
+    <string name="cm_delete">Нест кардан</string>
+    <string name="cm_clear">Тоза кардан</string>
+</resources>

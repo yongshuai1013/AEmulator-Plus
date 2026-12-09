@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_camera_manager">ক্যামেরা ম্যানেজার</string>
+    <string name="cm_title">ক্যামেরা ম্যানেজার</string>
+    <string name="cm_tab_cameras">ক্যামেরা</string>
+    <string name="cm_tab_media">মিডিয়া</string>
+    <string name="cm_tab_log">লগ</string>
+    <string name="cm_close">বন্ধ করুন</string>
+    <string name="cm_note">গেস্টের প্রতিটি ক্যামেরা কী দেখাবে তা বেছে নিন। ক্যামেরা ঠিক একই স্পেক জানাতে থাকে (ছবি ও প্রিভিউয়ের আকার, ফ্রেম রেট, জুম, ওরিয়েন্টেশন); শুধু ছবিটি অন্য জায়গা থেকে আসে, গেস্টের চাওয়া আকারে স্কেল করে। পরিবর্তন সঙ্গে সঙ্গে কার্যকর হয়, ক্যামেরা অ্যাপ খোলা থাকলেও।</string>
+    <string name="cm_no_cameras">এই গেস্টে পরিচালনার মতো কোনো ক্যামেরা এখনও নেই। ক্যামেরা সেটিং চালু রেখে এবং ফোনে একটি ক্যামেরা থাকা অবস্থায় এটি চালু করুন।</string>
+    <string name="cm_camera_title">ক্যামেরা %1$d · %2$s</string>
+    <string name="cm_rear">পেছনের</string>
+    <string name="cm_front">সামনের</string>
+    <string name="cm_reports">জানায়: ছবি %1$s, প্রিভিউ %2$s, %3$d fps, সেন্সর %4$d° ঘোরানো</string>
+    <string name="cm_streaming">এখন গেস্ট ব্যবহার করছে</string>
+    <string name="cm_source">ছবির উৎস</string>
+    <string name="cm_source_own">নিজের ফোন ক্যামেরা</string>
+    <string name="cm_source_lens">ফোন ক্যামেরা %1$d · %2$s · %3$s MP</string>
+    <string name="cm_source_image">ছবি: %1$s</string>
+    <string name="cm_source_video">ভিডিও: %1$s</string>
+    <string name="cm_source_pattern">টেস্ট প্যাটার্ন</string>
+    <string name="cm_source_missing">(পাওয়া যাচ্ছে না)</string>
+    <string name="cm_source_import">ছবি বা ভিডিও যোগ করুন…</string>
+    <string name="cm_swap">সামনের ও পেছনের অদলবদল করুন</string>
+    <string name="cm_reset">সব রিসেট করুন</string>
+    <string name="cm_fit">অবস্থান</string>
+    <string name="cm_fit_fill">ভরাট (ক্রপ)</string>
+    <string name="cm_fit_fit">ফিট (কালো বার)</string>
+    <string name="cm_rotation">ছবি ঘোরান</string>
+    <string name="cm_mirror">বাঁ থেকে ডানে আয়না করুন</string>
+    <string name="cm_perm_note">ফোন ক্যামেরার জন্য ক্যামেরার অনুমতি দরকার।</string>
+    <string name="cm_grant">অনুমতি দিন</string>
+    <string name="cm_swapped_note">অন্য ফোন ক্যামেরা বা আয়নাকৃত ক্যামেরা থেকে তোলা ছবি প্রিভিউ ছবির আকারের হয়।</string>
+    <string name="cm_add_media">ছবি বা ভিডিও যোগ করুন</string>
+    <string name="cm_media_note">ছবি ও ভিডিও অ্যাপে কপি করা হয়। ভিডিও শব্দ ছাড়া লুপে চলে; ছবি স্থির থাকে।</string>
+    <string name="cm_empty_media">এখনও কোনো ছবি বা ভিডিও নেই। একটি যোগ করুন, তারপর ক্যামেরা ট্যাবে কোনো ক্যামেরার জন্য সেটি বেছে নিন।</string>
+    <string name="cm_import_busy">যোগ করা হচ্ছে…</string>
+    <string name="cm_import_fail">ফাইলটি যোগ করা যায়নি: %1$s</string>
+    <string name="cm_kind_image">ছবি</string>
+    <string name="cm_kind_video">ভিডিও</string>
+    <string name="cm_used_by">ক্যামেরা %1$s ব্যবহার করছে</string>
+    <string name="cm_delete">মুছুন</string>
+    <string name="cm_clear">মুছুন</string>
+</resources>

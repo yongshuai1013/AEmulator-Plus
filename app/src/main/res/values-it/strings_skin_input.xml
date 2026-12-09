@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vi_mouse">Mouse</string>
+    <string name="vi_mouse_sub">Un touchpad emulato sostituisce il touchscreen: lo schermo diventa il tappetino del mouse. Si applica al prossimo avvio completo.</string>
+    <string name="vi_keyboard_sub">Una tastiera fisica emulata e un pulsante tastiera (o i tasti disegnati da una skin). Tocco e mouse restano invariati. Si applica al prossimo avvio completo.</string>
+    <string name="sk_mode_n">Modalità %1$d</string>
+    <string name="sk_mode_add">Aggiungi una seconda modalità di visualizzazione</string>
+    <string name="sk_mode_remove">Rimuovi la seconda modalità di visualizzazione</string>
+    <string name="sk_key_mode">Cambia modalità di visualizzazione</string>
+    <string name="sk_key_mode_short">Modalità</string>
+    <string name="sk_key_spen">Interruttore S-Pen</string>
+    <string name="sk_key_spen_short">S-Pen</string>
+    <string name="sk_key_spen_button">Tasto laterale S-Pen</string>
+    <string name="sk_key_spen_button_short">Tasto penna</string>
+    <string name="sk_keys_keyboard">Tasti della tastiera</string>
+    <string name="sk_keys_keypad">Tasti del tastierino</string>
+    <string name="sk_keys_gamepad">Tasti gamepad (Xperia Play)</string>
+    <string name="sk_keys_back">Indietro</string>
+    <string name="sk_pad_sub">Scegli un tasto, poi trascina il riquadro giallo su di esso nell\'immagine. Funziona finché quel metodo di input è attivo nelle impostazioni della macchina; la sua finestra non si apre.</string>
+</resources>

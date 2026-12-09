@@ -1,4 +1,5 @@
 #define CONF_PATH "/vendor/etc/aemu-radio.conf"
+#define CONF_PATH_2 "/vendor/etc/aemu-radio2.conf"
 #define INT_MAX_U 0x7fffffff
 #define RAT_LTE 14
 #define RAT_GSM 16
@@ -6,12 +7,14 @@
 #define RAT_LTE_CA 19
 #define RAT_NR 20
 
+/* Added for AEmulator Plus (2026-12-07): the second modem instance reads its own file (see radio_service.c main) */
+static const char *g_conf_path = CONF_PATH;
 static char g_cfg[8192];
 static size_t g_cfgl;
 
 static void cfg_load(void) {
     g_cfgl = 0;
-    int fd = open(CONF_PATH, O_RDONLY);
+    int fd = open(g_conf_path, O_RDONLY);
     if (fd < 0) { g_cfg[0] = 0; return; }
     for (;;) {
         ssize_t n = read(fd, g_cfg + g_cfgl, sizeof g_cfg - 1 - g_cfgl);

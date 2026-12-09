@@ -10,4 +10,13 @@
     <string name="rom_dl_hide">Verbergen</string>
     <string name="rom_dl_page">Downloadlink</string>
     <string name="rom_dl_page_text">Deze link is een webpagina. Tik om hem in de browser te openen.</string>
+    <string name="catalog_search">ROM\'s zoeken</string>
+    <string name="catalog_search_hint">Naam, versie, auteur, beschrijving</string>
+    <string name="catalog_search_close">Zoeken sluiten</string>
+    <string name="catalog_search_clear">Zoekopdracht wissen</string>
+    <string name="catalog_search_empty">Geen ROM\'s komen overeen met je zoekopdracht.</string>
+    <plurals name="catalog_search_results">
+        <item quantity="one">%d resultaat</item>
+        <item quantity="other">%d resultaten</item>
+    </plurals>
 </resources>

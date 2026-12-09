@@ -205,8 +205,8 @@ class AdbServer(private val vm: GuestVm) {
                 val reason = service.removePrefix("reboot:")
                 vm.onPower?.invoke(true, if (reason == "recovery") "recovery" else "")
             }
-            service.startsWith("root:") -> s.out.write("adbd is already running as root\n".toByteArray())
-            service.startsWith("unroot:") -> s.out.write("adbd cannot run as non-root in AEmulator\n".toByteArray())
+            service.startsWith("root:") -> s.out.write("Use su in adb shell to request root from the guest's root provider.\n".toByteArray())
+            service.startsWith("unroot:") -> s.out.write("adbd is already running as non-root\n".toByteArray())
             service.startsWith("remount:") -> s.out.write("remount succeeded\n".toByteArray())
             else -> vm.log("adb: unsupported service $service")
         }
@@ -214,19 +214,21 @@ class AdbServer(private val vm: GuestVm) {
 
     /** guest sh under qemu; stdout+stderr merged (legacy shell protocol has no separate stderr) */
     private fun shell(s: Stream, cmd: String, interactive: Boolean) {
-        if (!interactive && logcat(s, cmd)) return
         val r = vm.guestRunner
-        // N64 (5.0+ on the 64-bit engine) uses the host's tool wrappers; the 32-bit engines use the fork's shell functions
         val n64 = vm.engine == Engine.N64
         val prefix = if (n64) vm.shellPrefix else GuestRunner.scriptFns(vm.paths.root)
         val argv = if (interactive) listOf("/system/bin/sh", "-i") else listOf("/system/bin/sh", "-c", prefix + cmd)
         val pb = ProcessBuilder(r.cmdline(argv)).directory(vm.paths.bin).redirectErrorStream(true)
+        val p: Process
+        val pump: Thread
+
+        if (!interactive && logcat(s, cmd)) return
         pb.environment().clear()
-        pb.environment().putAll(r.env(mapOf("HOME" to "/data/local/tmp", "TERM" to "dumb")))
+        pb.environment().putAll(r.shellEnv())
         if (!n64) pb.environment()["PATH"] = GuestRunner.shellPath(pb.environment()["PATH"])
-        val p = pb.start()
+        p = pb.start()
         if (interactive) runCatching { p.outputStream.write((prefix + "\n").toByteArray()); p.outputStream.flush() }
-        val pump = thread(isDaemon = true) {
+        pump = thread(isDaemon = true) {
             runCatching {
                 val buf = ByteArray(8192)
                 val o = p.outputStream

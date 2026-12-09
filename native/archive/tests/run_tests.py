@@ -189,12 +189,24 @@ p = run(["lz4block", os.path.join(tmp, "blk"), os.path.join(tmp, "blk.out"), 100
 check("lz4 block", p.returncode == 0 and open(os.path.join(tmp, "blk.out"), "rb").read() == big[:100000])
 
 # ---- 7z ---------------------------------------------------------------------------------------------------------------
+def make_x86(n, seed=1):
+    """x86-looking bytes: lots of CALL / JMP / Jcc with small relative targets, so BCJ2 really converts them and its call / jump streams are large"""
+    r = random.Random(seed)
+    out = bytearray()
+    while len(out) < n:
+        k = r.random()
+        if k < 0.30: out += b"\xe8" + struct.pack("<i", r.randint(-300000, 300000))
+        elif k < 0.40: out += b"\xe9" + struct.pack("<i", r.randint(-300000, 300000))
+        elif k < 0.46: out += b"\x0f" + bytes([0x80 | r.randint(0, 15)]) + struct.pack("<i", r.randint(-100000, 100000))
+        else: out += r.randbytes(r.randint(1, 12))
+    return bytes(out[:n])
+
 def build_tree(root):
     shutil.rmtree(root, ignore_errors=True)
     files = {
         "a.txt": make_data(50000, 21), "dir/b.bin": make_data(1500000, 22), "dir/sub/c.exe": make_data(900000, 23),
         "empty.txt": b"", "dir/sub/d.img": make_data(2300000, 24), "ünï-çødé.txt": make_data(777, 25),
-        "z_last": make_data(123457, 26), "small": b"x",
+        "z_last": make_data(123457, 26), "small": b"x", "dir/x86.exe": make_x86(6000000, 27),
     }
     for n, d in files.items():
         p = os.path.join(root, n); os.makedirs(os.path.dirname(p), exist_ok=True); open(p, "wb").write(d)
@@ -251,8 +263,15 @@ if Z7:
         ("headers uncompressed", ["-mhc=off", "-m0=LZMA2:d20"]), ("headers lzma2 filenames", ["-m0=LZMA2:d20", "-mhc=on"]),
     ]
     for name, args in configs: seven(name, args, files)
-    seven("bcj2 in memory", ["-m0=BCJ2", "-m1=LZMA:d22", "-m2=LZMA:d20", "-m3=LZMA:d20", "-mb0:1", "-mb0s1:2", "-mb0s2:3"], files, orders=("forward", "reverse"))
-    seven("bcj2 over the memory cap", ["-m0=BCJ2", "-m1=LZMA:d22", "-m2=LZMA:d20", "-m3=LZMA:d20", "-mb0:1", "-mb0s1:2", "-mb0s2:3"], files, orders=("forward",), cap=100, expect_unsupported=True)
+    bcj2 = lambda main, call, jump: ["-m0=BCJ2", f"-m1={main}", f"-m2={call}", f"-m3={jump}", "-mb0:1", "-mb0s1:2", "-mb0s2:3"]
+    # BCJ2 folders are streamed: the memory cap does not apply, and every read pattern works
+    seven("bcj2 lzma", bcj2("LZMA:d22", "LZMA:d20", "LZMA:d20"), files)
+    seven("bcj2 lzma2 main (7-Zip default layout)", bcj2("LZMA2:d22", "LZMA:d20", "LZMA:d20"), files)
+    seven("bcj2 lzma2 everywhere, tiny memory cap", bcj2("LZMA2:d20", "LZMA2:d20", "LZMA2:d20"), files, cap=100)
+    seven("bcj2 ppmd main", bcj2("PPMd:mem=22:o=6", "LZMA:d20", "LZMA:d20"), files, orders=("forward", "reverse"))
+    seven("bcj2 copy call/jump", bcj2("LZMA2:d22", "Copy", "Copy"), files, orders=("forward", "reverse"))
+    seven("bcj2 non-solid", bcj2("LZMA:d22", "LZMA:d20", "LZMA:d20") + ["-ms=off"], files, orders=("forward", "reverse"))
+    seven("bcj2 tiny chunks", bcj2("LZMA:d22", "LZMA:d20", "LZMA:d20"), files, orders=("forward",), chunk=7)
     seven("encrypted", ["-psecret", "-mhe=on"], files, orders=("forward",), expect_unsupported=False if False else False) if False else None
     # an encrypted archive must not be taken for readable
     arc = os.path.join(tmp, "enc.7z"); 

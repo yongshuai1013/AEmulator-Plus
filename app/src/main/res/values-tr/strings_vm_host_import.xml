@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vmf_import_host">Cihazdan dosya içe aktar</string>
+    <string name="vmf_importing">Dosyalar içe aktarılıyor…</string>
+    <string name="vmf_import_destination">Dosyalar VM\'e ‎/data/local/tmp‎ konumuna kopyalanır. Önce çalışan tüm VM\'leri durdurun.</string>
+    <string name="vmf_import_done">%1$d dosya içe aktarıldı.</string>
+</resources>

@@ -3,7 +3,7 @@
     <string name="catalog_err_bad_json">catalog သည် တရားဝင် ROM စာရင်း မဟုတ်ပါ။</string>
     <string name="catalog_err_too_many_roms">catalog တွင် ROM 10000 ထက် ပိုသည်။</string>
     <string name="catalog_submitted_by">%1$s က တင်သည်</string>
-    <string name="catalog_tested_on">Emulator %1$s</string>
+    <string name="catalog_tested_on">အီမူလေတာ %1$s</string>
     <string name="submit_action">ROM တင်ပါ</string>
     <string name="submit_another">နောက်ထပ် တင်ပါ</string>
     <string name="submit_bad_size">နံပါတ် ရိုက်ထည့်ပါ၊ 0 သို့မဟုတ် ပိုသည်</string>

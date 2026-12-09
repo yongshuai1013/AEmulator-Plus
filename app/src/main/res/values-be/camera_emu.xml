@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_camera_manager">Менеджар камер</string>
+    <string name="cm_title">Менеджар камер</string>
+    <string name="cm_tab_cameras">Камеры</string>
+    <string name="cm_tab_media">Медыя</string>
+    <string name="cm_tab_log">Журнал</string>
+    <string name="cm_close">Закрыць</string>
+    <string name="cm_note">Выберыце, што паказвае кожная камера госця. Камера і далей паведамляе тыя ж самыя характарыстыкі (памеры фота і прагляду, частату кадраў, маштабаванне, арыентацыю); толькі карцінка бярэцца з іншай крыніцы і маштабуецца да памеру, які просіць госць. Змены ўжываюцца адразу, нават калі адкрыта праграма камеры.</string>
+    <string name="cm_no_cameras">У гэтага госця яшчэ няма камеры для кіравання. Запусціце яго з уключанай наладай камеры і пры наяўнасці камеры на тэлефоне.</string>
+    <string name="cm_camera_title">Камера %1$d · %2$s</string>
+    <string name="cm_rear">Задняя</string>
+    <string name="cm_front">Пярэдняя</string>
+    <string name="cm_reports">Паведамляе: фота %1$s, прагляд %2$s, %3$d к/с, датчык павернуты на %4$d°</string>
+    <string name="cm_streaming">Зараз выкарыстоўваецца госцем</string>
+    <string name="cm_source">Выява з</string>
+    <string name="cm_source_own">Уласная камера тэлефона</string>
+    <string name="cm_source_lens">Камера тэлефона %1$d · %2$s · %3$s Мп</string>
+    <string name="cm_source_image">Выява: %1$s</string>
+    <string name="cm_source_video">Відэа: %1$s</string>
+    <string name="cm_source_pattern">Тэставая выява</string>
+    <string name="cm_source_missing">(адсутнічае)</string>
+    <string name="cm_source_import">Дадаць выяву або відэа…</string>
+    <string name="cm_swap">Памяняць месцамі пярэднюю і заднюю</string>
+    <string name="cm_reset">Скінуць усё</string>
+    <string name="cm_fit">Размяшчэнне</string>
+    <string name="cm_fit_fill">Запоўніць (абрэзаць)</string>
+    <string name="cm_fit_fit">Умясціць (чорныя палосы)</string>
+    <string name="cm_rotation">Павярнуць выяву</string>
+    <string name="cm_mirror">Люстраванне злева направа</string>
+    <string name="cm_perm_note">Для камеры тэлефона патрэбны дазвол на камеру.</string>
+    <string name="cm_grant">Даць</string>
+    <string name="cm_swapped_note">Фота, зробленыя іншай камерай тэлефона або люстранай, маюць памер выявы прагляду.</string>
+    <string name="cm_add_media">Дадаць выяву або відэа</string>
+    <string name="cm_media_note">Выявы і відэа капіруюцца ў праграму. Відэа прайграецца ў цыкле без гуку; выява застаецца нерухомай.</string>
+    <string name="cm_empty_media">Выяў або відэа пакуль няма. Дадайце адно, потым абярыце яго для камеры на ўкладцы «Камеры».</string>
+    <string name="cm_import_busy">Даданне…</string>
+    <string name="cm_import_fail">Не ўдалося дадаць файл: %1$s</string>
+    <string name="cm_kind_image">Выява</string>
+    <string name="cm_kind_video">Відэа</string>
+    <string name="cm_used_by">Выкарыстоўваецца камерай %1$s</string>
+    <string name="cm_delete">Выдаліць</string>
+    <string name="cm_clear">Ачысціць</string>
+</resources>

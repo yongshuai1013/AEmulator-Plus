@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vm_root_method">Root მეთოდი</string>
+    <string name="vm_root_none">არცერთი</string>
+    <string name="vm_root_none_sub">Root პროვაიდერი არჩეული არ არის.</string>
+    <string name="vm_root_magisk">Magisk</string>
+    <string name="vm_root_supersu">SuperSU</string>
+    <string name="vm_root_chainsdd">ChainsDD Superuser</string>
+    <string name="vm_root_restart">შეინახეთ და სრულად გადატვირთეთ VM მისი root მეთოდის შესაცვლელად.</string>
+    <string name="vm_root_magisk_sub">გამოიყენეთ სრული Magisk APK ან თავსებადი ფორკი.</string>
+    <string name="vm_root_supersu_sub">გამოიყენეთ SuperSU-ის ინსტალერის ZIP ამ სტუმრის ბინარული ფაილებითა და მმართველის APK-ით.</string>
+    <string name="vm_root_chainsdd_sub">გამოიყენეთ ChainsDD Superuser-ის ინსტალერის ZIP შესაბამისი su ბინარული ფაილითა და მმართველის APK-ით.</string>
+    <string name="vm_root_magisk_unavailable">Magisk-ს სჭირდება ARM64 Android სტუმარი ნატიურ ძრავზე.</string>
+    <string name="vm_root_supersu_unavailable">SuperSU-ს სჭირდება Android 4.3–4.4 უნივერსალურ ძრავზე ან Android 5.0–7.1 ნატიურ ძრავზე.</string>
+    <string name="vm_root_chainsdd_unavailable">ChainsDD Superuser ხელმისაწვდომია Android 1.5–4.2-ისთვის უნივერსალურ ძრავზე ჩართული თარგმნით.</string>
+    <string name="vm_root_legacy_runner">ამ პროვაიდერს სჭირდება განახლებული runner (%1$s).</string>
+    <string name="vm_root_legacy_imported_blocked">პაკეტი იმპორტირებულია. აქტივაციასა და მმართველის ინსტალაციას სჭირდება განახლებული runner (%1$s).</string>
+    <string name="vm_root_legacy_pending">პაკეტი იმპორტირებულია. შეინახეთ ეს მეთოდი და სრულად გადატვირთეთ VM მისი მმართველის დასაინსტალირებლად.</string>
+    <string name="vm_root_legacy_waiting">ველოდებით, სანამ Android root მმართველს დააინსტალირებს.</string>
+    <string name="vm_root_legacy_manager_installed">მმართველი დაინსტალირებულია VM-ში. root-ის შესამოწმებლად VM-ის shell-ში გაუშვით su -c id.</string>
+    <string name="vm_root_legacy_setup_failed">Root-ის დაყენება ვერ მოხერხდა: %1$s</string>
+    <string name="vm_root_pick_apk">Root APK-ის არჩევა</string>
+    <string name="vm_root_replace_apk">Root APK-ის შეცვლა</string>
+    <string name="vm_root_pick_zip">ინსტალერის ZIP-ის არჩევა</string>
+    <string name="vm_root_replace_zip">ინსტალერის ZIP-ის შეცვლა</string>
+    <string name="vm_root_remove_package">Root პაკეტის წაშლა</string>
+    <string name="vm_root_importing">Root პაკეტი იმპორტირდება… ჯერ შეაჩერეთ ყველა VM.</string>
+    <string name="vm_root_imported">Root პაკეტი მზადაა. შეინახეთ ეს მეთოდი, შემდეგ გაუშვით VM.</string>
+    <string name="vm_root_shell_hint">შეიყვანეთ ბრძანება VM-ში გასაშვებად.</string>
+</resources>

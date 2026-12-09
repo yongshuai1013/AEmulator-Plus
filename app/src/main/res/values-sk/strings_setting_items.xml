@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setting_btn_export">Exportovať…</string>
+    <string name="setting_btn_import">Importovať…</string>
+    <string name="setting_btn_browse">Prehľadávať…</string>
+    <string name="setting_btn_reset">Obnoviť…</string>
+    <string name="vm_export_sub">Uložte túto VM ako súbor ‎.aessvm‎, ktorý si môžete zálohovať alebo preniesť na iné zariadenie. Rozhodnete sa, či zahrnúť systém, nastavenia VM a používateľské dáta.</string>
+    <string name="vm_import_settings_sub">Načítajte nastavenia VM zo súboru ‎.aessvm‎ do tejto VM. Firmvér a dáta tejto VM sa nemenia.</string>
+    <string name="vmf_browse_sub">Prehliadajte súbory vnútri tejto VM. Skopírujte ich do svojho zariadenia, pridajte súbory zo zariadenia a vytvárajte, premenúvajte alebo mazejte súbory a priečinky.</string>
+    <string name="vm_reset_sub">Natrvalo odstráni aplikácie hosťa, účty, nastavenia a interné dáta (‎/data‎ a ‎/cache‎). Firmvér, nastavenia VM a zdieľaný priečinok SD karty zostanú. Najprv VM vypnite.</string>
+</resources>

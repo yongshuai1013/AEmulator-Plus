@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">По умолчанию</string>
+    <string name="vs_battery_spoof">Батарея</string>
+    <string name="vs_battery_spoof_sub">Что сообщается гостю о его аккумуляторе. Уровень и состояние зарядки по-прежнему берутся с телефона. Пусто = по умолчанию. Вступает в силу после полного перезапуска VM.</string>
+    <string name="vs_battery_tech">Технология</string>
+    <string name="vs_battery_capacity">Ёмкость</string>
+    <string name="vs_battery_voltage">Напряжение</string>
+    <string name="vs_battery_temp">Температура</string>
+    <string name="vs_battery_cycles">Циклы зарядки</string>
+    <string name="vs_battery_spoof_note">Ёмкость записывается в sysfs-файлы батареи (charge_full_design и подобные). Приложения, которые вместо этого читают профиль питания фреймворка, по-прежнему показывают значение из прошивки.</string>
+    <string name="vs_screen_size">Размер экрана (диагональ)</string>
+    <string name="vs_screen_size_sub">Задаёт число пикселей на дюйм, которое сообщает дисплей, исходя из разрешения. Не меняет разрешение и настройку плотности. Требуется пересобранная библиотека дисплея движка. Вступает в силу после полного перезапуска VM.</string>
+    <string name="vs_hdr">Поддержка HDR</string>
+    <string name="vs_hdr_none">Нет</string>
+    <string name="vs_hdr_sub">Типы HDR, заявленные дисплеем. Только заявление: тональная компрессия не выполняется. Требуется пересобранная библиотека дисплея движка.</string>
+    <string name="vs_hdr_old">HDR сообщается начиная с Android 7.0.</string>
+    <string name="vs_spoof_treble">Имитировать Project Treble</string>
+    <string name="vs_spoof_treble_sub">Приложения видят устройство с Treble и версией VNDK. Применяется после загрузки; на самом деле ничего не выносится в раздел vendor.</string>
+    <string name="vs_spoof_sar">Имитировать system-as-root</string>
+    <string name="vs_spoof_sar_sub">Приложения видят разметку system-as-root. Ничего не перемонтируется.</string>
+</resources>

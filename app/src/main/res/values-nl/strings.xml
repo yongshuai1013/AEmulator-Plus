@@ -143,7 +143,7 @@
     <string name="vs_strace">Systeemaanroepen van services traceren</string>
     <string name="vs_strace_sub">Servicenamen gescheiden door komma’s, bijv. mediaserver,zygote. Vertraagt die services en schrijft de trace naar hun logs. Wordt toegepast bij de volgende start.</string>
     <string name="vs_wifi">Wifi-netwerk</string>
-    <string name="vs_wifi_sub">Toont het internet van de host aan de VM als een verbonden wifi-netwerk in plaats van Ethernet. Android 2.3, 4.0–17 (8–17: experimenteel). Wordt toegepast bij de volgende start.</string>
+    <string name="vs_wifi_sub">Toont het internet van de host aan de VM als een verbonden wifi-netwerk in plaats van Ethernet. Android 1.0–17 (8–17: experimenteel). Wordt toegepast bij de volgende start.</string>
     <string name="vs_wifi_ssid">Netwerknaam (SSID)</string>
     <string name="vs_wifi_ssid_sub">Maximaal 32 bytes</string>
     <string name="vs_wifi_ssid_error">De netwerknaam mag niet leeg zijn</string>
@@ -563,7 +563,7 @@
     <string name="vs_soc">Aan de gast gemelde chip (SoC)</string>
     <string name="vs_soc_sub">Wordt geschreven naar /proc/cpuinfo en /sys/devices/soc0 en naar de eigenschappen ro.board.platform (elke Android-versie) en ro.soc.model / ro.soc.manufacturer (Android 12+). Aantal kernen en cpu-frequenties volgen hem. Geldt na een volledige herstart van de virtuele machine.</string>
     <string name="vs_soc_default">Standaard (%1$s)</string>
-    <string name="vs_soc_host">Dit toestel (deze telefoon)</string>
+    <string name="vs_soc_host">Standaard</string>
     <string name="vs_soc_custom">Aangepast</string>
     <string name="vs_soc_preset">Klakbare set</string>
     <string name="vs_soc_preset_title">Kies een chip</string>
@@ -653,199 +653,278 @@
     <string name="vs_wifi_sec_wpa3">WPA3 Personal</string>
     <string name="vs_wifi_std_auto">Automatisch</string>
 
-    <string name="setting_btn_export">Exporteren…</string>
 
-    <string name="setting_btn_import">Importeren…</string>
 
-    <string name="setting_btn_browse">Bladeren…</string>
 
-    <string name="setting_btn_reset">Resetten…</string>
 
-    <string name="vm_export_sub">Sla deze VM op als een ‎.aessvm‎-bestand dat je kunt back-uppen of naar een ander toestel kunt verplaatsen. Jij bepaalt of het systeem, de VM-instellingen en de gebruikersgegevens worden meegenomen.</string>
 
-    <string name="vm_import_settings_sub">Laad de VM-instellingen uit een ‎.aessvm‎-bestand in deze VM. De firmware en gegevens van deze VM blijven ongewijzigd.</string>
 
-    <string name="vmf_browse_sub">Bekijk de bestanden in deze VM. Kopieer ze naar je toestel, voeg bestanden vanaf het toestel toe en maak, hernoem of verwijder bestanden en mappen.</string>
 
-    <string name="vm_reset_sub">Verwijdert gastapps, accounts, instellingen en interne gegevens (‎/data‎ en ‎/cache‎) permanent. Firmware, VM-instellingen en de gedeelde SD-kaartmap blijven behouden. Zet de VM eerst uit.</string>
 
-    <string name="vmf_import_host">Bestanden van toestel importeren</string>
 
-    <string name="vmf_importing">Bestanden importeren…</string>
 
-    <string name="vmf_import_destination">Bestanden worden naar de VM gekopieerd in ‎/data/local/tmp‎. Stop eerst alle actieve VM\'s.</string>
 
-    <string name="vmf_import_done">%1$d bestanden geïmporteerd.</string>
 
-    <string name="vs_skin">Schermhuid</string>
 
-    <string name="vs_skin_default">Standaardhuid: %1$s</string>
 
-    <string name="vs_skin_size">Standaard gastscherm: %1$d×%2$d</string>
 
-    <string name="vs_resolution_skin_size">Resolutie van de huid (%1$d×%2$d)</string>
 
-    <string name="vs_resolution_skin_none">Resolutie van de huid (deze huid vermeldt geen)</string>
 
-    <string name="th_vm_title">Huid voor deze VM</string>
 
-    <string name="th_vm_sub">Kies een toestelhuid alleen voor deze VM, of laat de standaardhuid staan. Een huid zet het gastscherm op de resolutie van het getoonde toestel.</string>
 
-    <string name="th_vm_default">Standaardhuid</string>
 
-    <string name="th_vm_default_sub">Nu: %1$s (gekozen in de app-instellingen)</string>
 
-    <string name="th_default_hint">Dit is de standaardhuid van elke VM; een VM kan in zijn instellingen een eigen huid dragen. Elke huid vermeldt de gastschermgrootte van het echte toestel dat hij toont.</string>
 
-    <string name="vi_mouse">Muis</string>
 
-    <string name="vi_mouse_sub">Een geëmuleerd touchpad vervangt het touchscreen: het scherm wordt de muismat. Geldt bij de volgende volledige start.</string>
 
-    <string name="vi_keyboard_sub">Een geëmuleerd hardwaretoetsenbord en een toetsenbordknop (of de toetsen die een huid tekent). Aanraken en muis blijven zoals ze zijn. Geldt bij de volgende volledige start.</string>
 
-    <string name="sk_key_mode">Weergavemodus wisselen</string>
 
-    <string name="sk_key_mode_short">Modus</string>
 
-    <string name="sk_key_spen">S-Pen-schakelaar</string>
 
-    <string name="sk_key_spen_short">S-Pen</string>
 
-    <string name="sk_key_spen_button">S-Pen-zijknop</string>
 
-    <string name="sk_key_spen_button_short">Penknop</string>
 
-    <string name="sk_keys_keyboard">Toetsenbordtoetsen</string>
 
-    <string name="sk_keys_keypad">Cijfertoetsen</string>
 
-    <string name="sk_keys_gamepad">Gamepadtoetsen (Xperia Play)</string>
 
-    <string name="sk_keys_back">Terug</string>
 
-    <string name="sk_mode_n">Modus %1$d</string>
 
-    <string name="sk_mode_add">Een tweede weergavemodus toevoegen</string>
 
-    <string name="sk_mode_remove">De tweede weergavemodus verwijderen</string>
 
-    <string name="sk_pad_sub">Kies een toets en sleep het gele vakje daarover in de afbeelding. Het werkt zolang die invoermethode aan staat in de instellingen van de machine; zijn zwevende venster opent niet.</string>
 
-    <string name="sk_help">Hulp</string>
 
-    <string name="sk_help_next">Volgende</string>
 
-    <string name="sk_help_done">Klaar</string>
 
-    <string name="sk_help_skip">Overslaan</string>
 
-    <string name="sk_help_page">%1$d van %2$d</string>
 
-    <string name="sk_help_1_t">1. Voeg de telefoonfoto toe</string>
 
-    <string name="sk_help_2_t">2. Scherm aanpassen</string>
 
-    <string name="sk_help_3_t">3. Resolutie en dichtheid</string>
 
-    <string name="sk_help_4_t">4. Toetsen op de afbeelding</string>
 
-    <string name="sk_help_5_t">5. LED, inkeping en stijl</string>
 
-    <string name="sk_help_6_t">6. Tweede weergavemodus (optioneel)</string>
 
-    <string name="sk_help_1">Tik op "Nieuwe PNG toevoegen" (rechts onder) en kies een foto van een telefoon. Een PNG met doorzichtige scherm werkt het best. De app probeert het scherm zelf te vinden.</string>
 
-    <string name="sk_help_2">Het blauwe gebied toont het gastscherm. Sleep het om te verplaatsen, sleep een witte hoekpunt om te schalen. "Scherm automatisch vinden" in het ⋮-menu probeert opnieuw.</string>
 
-    <string name="sk_help_3">Tik op "Resolutie kiezen" (links onder) en stel de schermgrootte en dpi in die de telefoon op de afbeelding had. Het blauwe gebied behoudt deze vorm bij schalen. Laat dpi leeg voor een automatische waarde.</string>
 
-    <string name="fb_title_save">Opslaan in een map</string>
 
-    <string name="fb_file_name">Bestandsnaam</string>
 
-    <string name="fb_replace_title">Bestand vervangen?</string>
 
-    <string name="fb_replace_text">%1$s bestaat al in deze map. Vervangen?</string>
 
-    <string name="fb_replace">Vervangen</string>
 
-    <string name="fb_not_writable">In deze map kan niet worden geschreven. Kies een andere.</string>
 
-    <string name="fb_search_truncated">Eerste %1$d overeenkomsten worden getoond. Typ meer van de naam om de zoekopdracht te verfijnen.</string>
 
-    <string name="m_install_app">Installeer een app van de telefoon…</string>
 
-    <string name="m_install_app_sub">Kopieer het APK van een app die al op deze telefoon is geïnstalleerd naar het systeem en installeer het.</string>
 
-    <string name="m_install_app_title">Kies een app van deze telefoon</string>
 
-    <string name="m_install_app_search">Apps zoeken</string>
 
-    <string name="m_install_app_empty">Geen apps gevonden</string>
 
-    <string name="m_install_app_done">%1$s geïnstalleerd</string>
 
-    <string name="m_install_app_start">%1$s wordt geïnstalleerd…</string>
 
-    <string name="m_install_app_no_apk">Het APK van deze app kan niet worden gelezen</string>
 
-    <string name="m_install_obb">Spelgegevens worden gekopieerd…</string>
 
-    <string name="m_install_bundle_empty">Geen installeerbare APK in dit bestand</string>
 
-    <string name="m_install_bundle_needs_api21">Dit bestand is verdeeld in meerdere APK\'s en vereist Android 5.0 of nieuwer</string>
 
-    <string name="m_install_abi_hint">De native bibliotheken van de app (%1$s) passen niet bij dit systeem, dus hij werkt misschien niet.</string>
 
-    <string name="catalog_search">ROM\'s zoeken</string>
 
-    <string name="catalog_search_hint">Naam, versie, auteur, beschrijving</string>
 
-    <string name="catalog_search_close">Zoeken sluiten</string>
 
-    <string name="catalog_search_clear">Zoekopdracht wissen</string>
 
-    <string name="catalog_search_empty">Geen ROM\'s komen overeen met je zoekopdracht.</string>
 
-    <string name="vmf_add_from_device">Bestand van toestel toevoegen</string>
 
-    <string name="vmf_replace_from_device">Vervangen van toestel</string>
 
-    <string name="vmf_replace_confirm_title">Bestand vervangen?</string>
 
-    <string name="vmf_replace_confirm">«%1$s» in de VM vervangen door «%2$s» van het toestel? De oude inhoud gaat verloren.</string>
 
-    <string name="vmf_result_added">Toegevoegd: %1$d. Een bezette naam kreeg een nummer.</string>
 
-    <string name="vmf_result_replaced">«%1$s» vervangen.</string>
 
-    <string name="vmf_working_add">Toevoegen…</string>
 
-    <string name="vmf_working_replace">Vervangen…</string>
 
-    <string name="sk_help_6">"Een tweede weergavemodus toevoegen" in het ⋮-menu geeft de huid een ander uiterlijk, bijvoorbeeld een uitgetrokken toetsenbord of een opengevouwen opvouwbaar toestel. Wissel met de chips tussen Modus 1 en Modus 2 om elk te bewerken, en voeg aan elk een toets "Weergavemodus wisselen" toe zodat de VM kan omschakelen. Tik op Opslaan wanneer je klaar bent. Deze hulp zit altijd achter de ? boven.</string>
 
-    <string name="vmf_replace_not_file">Alleen een normaal bestand kan worden vervangen.</string>
 
-    <string name="vi_xperia_play_sub">Registreert de schuifschakelaar van Xperia Play in de gast en voegt een knop toe in de navigatiebalk die het cijfertoetsenblok uit- en inschuift. Terwijl het uit staat, stuurt een zwevende gamepad zijn toetsen naar de gast en ziet de firmware de schuif open (de keyguard wordt omzeild). De analoge touchpads worden niet geëmuleerd. Alleen voor R800; vereist een volledige VM-herstart.</string>
 
-    <plurals name="catalog_search_results">
-        <item quantity="one">%d resultaat</item>
-        <item quantity="other">%d resultaten</item>
-    </plurals>
 
-    <string name="sk_help_4">Kies in het ⋮-menu "Een hardwaretoets toevoegen": Back, Home, toetsenbord, cijfertoetsen, gamepad of S-Pen-schakelaar. Onder het scherm verschijnt een geel vakje: sleep het over de knop in de afbeelding en pas de grootte aan. Die plek in de VM aanraken drukt de toets, en zijn zwevende venster verschijnt niet. Tik op een vakje om het te selecteren, dan "Geselecteerde toets verwijderen".</string>
 
-    <string name="sk_help_5">Sleep de rode LED-punt naar waar het notificatielicht van de telefoon zit. Het sliderpictogram (rechts onder) opent kleuren, schermhoeken, de camerauitsparing en een overlay-afbeelding.</string>
 
-    <string name="vi_xperia_play">Xperia Play-schuif en gamepad</string>
 
-    <string name="vi_xperia_play_toggle">Xperia Play-gamepad uitschuiven</string>
 
-    <string name="vi_xperia_play_title">Xperia Play</string>
     <string name="vs_vulkan">Vulkan-renderer</string>
     <string name="vs_vulkan_sub">Geeft 64-bits Android 7.0+-gasten een Vulkan 1.0-stuurprogramma dat op de GPU van de telefoon draait. Experimenteel: nog niet getest op een echte telefoon. Gaat in bij de volgende start.</string>
     <string name="vs_wifi_emulated_ssid_sub">Tot 32 UTF-16-eenheden, of 96 UTF-8-bytes voor sommige Unicode-namen</string>
     <string name="m_sms_sender_hint">Voer een telefoonnummer of afzendernaam in. Namen die de limieten van de modem overschrijden, gaan rechtstreeks naar de inbox van de gast.</string>
     <string name="m_sms_inbox_saved">Sms toegevoegd aan de inbox van de gast</string>
+    <string name="vs_sd">SD-kaart</string>
+    <string name="vs_sd_off">Uit (alleen gedeelde map)</string>
+    <string name="vs_sd_dir">Hostmap</string>
+    <string name="vs_sd_img">Schijfkopie (.img)</string>
+    <string name="vs_sd_sub">Een geheugenkaart van de grootte die je kiest, ondersteund door een map op de telefoon (standaard AEmuPlus-SD in de opslag van de telefoon). Vrije ruimte is nooit meer dan de telefoon echt heeft, en gebruikt = grootte − vrij: met de telefoon voor 254 van 256 GB vol toont een kaart van 16 GB 14 van 16 GB gebruikt. Werkt na een volledige herstart van de VM.</string>
+    <string name="vs_sd_dir_label">Map op de telefoon</string>
+    <string name="vs_sd_size">Kaartgrootte</string>
+    <string name="vs_sd_custom">Aangepast</string>
+    <string name="vs_sd_custom_hint">Aangepaste grootte (GB)</string>
+    <string name="vs_sd_brand">Kaartmerk</string>
+    <string name="vs_sd_brand_sub">De fabrikant die de kaart meldt (fabrikant-ID, OEM-ID en productnaam in /sys).</string>
+    <string name="vs_sd_kind">Kaarttype</string>
+    <string name="vs_sd_kind_auto">Op grootte</string>
+    <string name="vs_sd_kind_sub">SD, SDHC of SDXC. Op grootte: SD tot 2 GB, SDHC tot 32 GB, SDXC daarboven.</string>
+    <string name="vs_camera_custom">Aangepaste cameraspecificaties</string>
+    <string name="vs_camera_custom_sub">Uit: alles wat de camera\'s van de telefoon bieden wordt doorgegeven. Aan: stel elke camera hieronder in. Een waarde onder die van de telefoon wordt gemeld en geeft minder; een waarde erboven wordt gemeld zoals ingesteld en geeft het maximum dat de telefoon kan. Leeg = die van de telefoon zelf.</string>
+    <string name="vs_camera_none">Geen hostcamera gevonden (of cameratoestemming nog niet gegeven)</string>
+    <string name="vs_camera_rear">Achter</string>
+    <string name="vs_camera_front">Voor</string>
+    <string name="vs_camera_summary">Foto\'s tot %1$s MP (%2$s), voorbeeld %3$s, video %4$s, %5$d fps, zoom tot %6$.1f×</string>
+    <string name="vs_camera_photo">Fotoformaat (tot)</string>
+    <string name="vs_camera_preview">Voorbeeldformaat</string>
+    <string name="vs_camera_video">Videoformaat</string>
+    <string name="vs_camera_fps">Framerate (tot)</string>
+    <string name="vs_camera_zoom">Zoom (tot)</string>
+    <string name="vs_camera_host_auto">Host (auto)</string>
+    <string name="vs_camera_same_preview">Zoals voorbeeld</string>
+    <string name="vs_camera_host_value">Host: %1$s</string>
+    <string name="vs_camera_modules">Cameramodules</string>
+    <string name="vs_camera_lens">Camera %1$d · %2$s (hostlens %3$s)</string>
+    <string name="vs_camera_gives">(de telefoon geeft %1$s)</string>
+    <string name="vs_camera_custom_value">Aangepast</string>
+    <string name="vs_camera_host_details">Camera van de telefoon</string>
+    <string name="vs_camera_d_res">Resolutie %1$s MP · max. resolutie %2$s MP</string>
+    <string name="vs_camera_d_aperture">Diafragma f/%1$s</string>
+    <string name="vs_camera_d_focal">Brandpuntsafstand %1$s mm (35 mm-equivalent %2$s mm)</string>
+    <string name="vs_camera_d_sensor">Sensor %1$s × %2$s mm, diagonaal %3$s mm, pixel ~%4$s µm</string>
+    <string name="vs_camera_d_view">Beeldhoek %1$s° (D), %2$s° (H) · cropfactor %3$s×</string>
+    <string name="vs_camera_d_focus">Focusmodi: %1$s</string>
+    <string name="vs_camera_d_zoom">Zoom tot %1$s×</string>
+    <string name="vs_camera_d_iso">ISO %1$d–%2$d</string>
+    <string name="vs_camera_d_misc">Kleurfilter %1$s · oriëntatie %2$d° · flitser %3$s</string>
+    <string name="vs_camera_d_video">Video tot %1$s</string>
+    <string name="vs_camera_d_level">Camera2-niveau: %1$s</string>
+    <string name="vs_camera_d_formats">Doorgegeven aan de gast: %1$s</string>
+    <string name="vs_camera_d_formats_host">Alleen op de telefoon (nog niet doorgegeven): %1$s</string>
+    <string name="vs_camera_yes">ja</string>
+    <string name="vs_camera_no">nee</string>
+    <string name="vs_camera_aperture">Diafragma (f-getal)</string>
+    <string name="vs_camera_focal">Brandpuntsafstand (mm)</string>
+    <string name="vs_camera_sensor_w">Sensorbreedte (mm)</string>
+    <string name="vs_camera_iso_min">ISO, laagste</string>
+    <string name="vs_camera_iso_max">ISO, hoogste</string>
+    <string name="vs_camera_cfa">Kleurfilter</string>
+    <string name="vs_camera_orientation">Sensororiëntatie</string>
+    <string name="vs_camera_flash">Flitser</string>
+    <string name="vs_camera_level">Gemeld Camera2-hardwareniveau</string>
+    <string name="vs_camera_level_auto">Wat deze camera ondersteunt (limited)</string>
+    <string name="vs_camera_focus_modes">Focusmodi</string>
+    <string name="vs_fingerprint">Vingerafdruksensor</string>
+    <string name="vs_fingerprint_sub">Emuleert een vingerafdruksensor in de gast voor apps met BiometricPrompt en FingerprintManager.</string>
+    <string name="m_fingerprint">Vingerafdruksensor</string>
+    <string name="m_fingerprint_hint">Simuleer het aanraken van de vingerafdruksensor voor biometrische verificatie in apps van de gast.</string>
+    <string name="m_fingerprint_id">Vinger-ID</string>
+    <string name="m_fingerprint_match">Aanraken (overeenkomst)</string>
+    <string name="m_fingerprint_reject">Aanraken (afgewezen)</string>
+    <string name="m_fingerprint_enroll">Vinger registreren</string>
+    <string name="m_fingerprint_remove">Vingerafdrukken wissen</string>
+    <string name="m_fingerprint_match_sent">Overeenkomende aanraking verzonden voor vinger %1$d</string>
+    <string name="m_fingerprint_reject_sent">Onherkende aanraking verzonden</string>
+    <string name="m_fingerprint_enrolled">Vinger %1$d geregistreerd</string>
+    <string name="m_fingerprint_removed">Vinger %1$d gewist</string>
+    <string name="vs_scale_1x">1×-pixelschaal</string>
+    <string name="vs_scale_1x_sub">Toon de VM op de ingestelde pixelgrootte (1:1 fysieke pixels) zonder uitrekken; alleen verkleind als het venster kleiner is. Genegeerd zolang een apparaatskin actief is.</string>
+    <string name="m_fold_screen">Vouwscherm</string>
+    <string name="m_fold_title">Houding van vouwbaar scherm</string>
+    <string name="m_fold_unfolded">Uitgevouwen (plat)</string>
+    <string name="m_fold_half">Half open (Flex)</string>
+    <string name="m_fold_closed">Dichtgevouwen (gesloten)</string>
+    <string name="m_fold_simulated">Vouwhouding: %1$s</string>
+    <string name="sk_hide_led">LED verbergen</string>
+    <string name="sk_show_led">LED tonen</string>
+    <string name="vs_sec_all">Alles</string>
+    <string name="vs_expand">Menu uitvouwen</string>
+    <string name="vs_contract">Menu samenvouwen</string>
+    <string name="vs_resize">Sleep om het venster te vergroten of verkleinen</string>
+    <string name="vs_columns">Kolommen</string>
+    <string name="vs_col_auto">Auto</string>
+    <string name="vs_col_n">%1$d kol.</string>
+    <string name="m_gps">GPS-beheer</string>
+    <string name="vs_gps">Geëmuleerde gps</string>
+    <string name="vs_gps_sub">Geeft de gast een gps-ontvanger en voegt GPS-beheer toe aan het ⋮-menu: typ coördinaten, kies een punt op een kaart of laat de positie bewegen terwijl de VM draait. Apps krijgen een echte gps-fix met satellieten en NMEA, geen neplocatie. Als ze geen gps melden, zet Locatie aan in de gast. Android 1.0–17.</string>
+    <string name="gps_guest_linked">Gps-ontvanger van de gast verbonden.</string>
+    <string name="gps_guest_waiting">Wachten op de gps-ontvanger van de gast (die verbindt zodra de gast is opgestart).</string>
+    <string name="gps_now">Gast is op %1$s</string>
+    <string name="gps_lat">Breedtegraad</string>
+    <string name="gps_lon">Lengtegraad</string>
+    <string name="gps_alt">Hoogte (m)</string>
+    <string name="gps_acc">Nauwkeurigheid (m)</string>
+    <string name="gps_apply">Positie instellen</string>
+    <string name="gps_map">Kiezen op kaart</string>
+    <string name="gps_paste">Plakken</string>
+    <string name="gps_paste_bad">Het klembord bevat geen coördinaten. Gebruik \"lat, lon\", graden-minuten-seconden of een kaartlink.</string>
+    <string name="gps_places">Plaatsen</string>
+    <string name="gps_signal">Gps-signaal</string>
+    <string name="gps_signal_sub">Uit: de gast krijgt geen fixes, zoals in een tunnel of kelder.</string>
+    <string name="gps_move">Bewegen</string>
+    <string name="gps_heading">Koers (°, 0 = noord)</string>
+    <string name="gps_start">Starten</string>
+    <string name="gps_stop">Stoppen</string>
+    <string name="gps_moving">In beweging: koers %1$d°, %2$s km/u</string>
+    <string name="gps_pace_walk">Lopen</string>
+    <string name="gps_pace_run">Hardlopen</string>
+    <string name="gps_pace_bike">Fiets</string>
+    <string name="gps_pace_city">Stad</string>
+    <string name="gps_pace_highway">Snelweg</string>
+    <string name="gps_pace_train">Trein</string>
+    <string name="gps_err_range">Breedtegraad moet −90…90 zijn, lengtegraad −180…180, nauwkeurigheid 0…5000 m, hoogte een getal of leeg.</string>
+    <string name="gps_err_heading">De koers is een getal van 0 tot 360.</string>
+    <string name="gps_log">Activiteit</string>
+    <string name="gps_log_empty">Nog niets.</string>
+    <string name="gps_copy">Kopiëren</string>
+    <string name="gps_clear">Wissen</string>
+    <string name="gps_log_typed">positie getypt</string>
+    <string name="gps_log_map">gekozen op de kaart</string>
+    <string name="gps_map_title">Kies een locatie</string>
+    <string name="gps_map_hint">Tik op de kaart om een speld te plaatsen. Blauw: waar de gast is.</string>
+    <string name="gps_map_picked">Speld op %1$s</string>
+    <string name="gps_map_use">Deze locatie gebruiken</string>
+    <string name="gps_map_online">Stratenkaart</string>
+    <string name="gps_map_attr_online">© OpenStreetMap-bijdragers. Tegels worden op de telefoon in de cache bewaard; contouren werken offline.</string>
+    <string name="gps_map_attr_offline">Offline contouren: Natural Earth (publiek domein). Zet de stratenkaart aan voor detail.</string>
+    <string name="m_nfc">NFC-beheer</string>
+    <string name="vs_nfc">Geëmuleerde NFC</string>
+    <string name="vs_nfc_sub">Geeft de gast een NFC-adapter en voegt NFC-beheer toe aan het ⋮-menu: voer virtuele tags in of de eigen lezer van de telefoon. Android 4.4–13. Geldt bij de volgende volledige opstart.</string>
+    <string name="nfc_mode_emulated">Geëmuleerd</string>
+    <string name="nfc_mode_host">NFC van telefoon</string>
+    <string name="nfc_mode_emulated_hint">Stel een virtuele tag samen, houd hem voor de gast en kijk wat de gast ermee doet.</string>
+    <string name="nfc_mode_host_hint">Houd een echte tag tegen de achterkant van de telefoon; de gast leest, schrijft en communiceert met die tag.</string>
+    <string name="nfc_guest_linked">NFC-service van de gast verbonden.</string>
+    <string name="nfc_guest_waiting">Wachten op de NFC-service van de gast (die start met het systeem).</string>
+    <string name="nfc_guest_adapter">NFC aan in de gast</string>
+    <string name="nfc_host_none">Deze telefoon heeft geen NFC-lezer.</string>
+    <string name="nfc_host_off">NFC staat uit op de telefoon.</string>
+    <string name="nfc_host_on">NFC van de telefoon staat aan: tags worden gelezen zolang dit venster open is.</string>
+    <string name="nfc_open_settings">NFC-instellingen openen</string>
+    <string name="nfc_allow_writes">De gast laten schrijven naar de tags van de telefoon</string>
+    <string name="nfc_allow_writes_sub">Standaard uit: een app van de gast zou een echte kaart kunnen overschrijven. Een tag alleen-lezen maken is nooit toegestaan.</string>
+    <string name="nfc_tag_type">Tag</string>
+    <string name="nfc_kind_ntag">NTAG215 (type 2)</string>
+    <string name="nfc_kind_type4">Type 4</string>
+    <string name="nfc_kind_isodep">ISO-DEP-kaart</string>
+    <string name="nfc_kind_blank">Leeg</string>
+    <string name="nfc_c_text">Tekst</string>
+    <string name="nfc_c_url">URL</string>
+    <string name="nfc_c_mime">MIME-type</string>
+    <string name="nfc_c_payload">Inhoud</string>
+    <string name="nfc_c_hex">Ruwe NDEF (hex)</string>
+    <string name="nfc_aar">Android-apprecord (pakket)</string>
+    <string name="nfc_aar_hint">Optioneel: Android opent deze app als de tag wordt gelezen</string>
+    <string name="nfc_script">APDU-script</string>
+    <string name="nfc_script_hint">opdrachtprefix = antwoord, hex, één per regel; * beantwoordt al het andere</string>
+    <string name="nfc_uid">UID (hex)</string>
+    <string name="nfc_uid_hint">Laat leeg voor een willekeurige</string>
+    <string name="nfc_err_hex">De hex is geen geldig NDEF-bericht.</string>
+    <string name="nfc_err_uid">De UID moet %1$d bytes hex zijn.</string>
+    <string name="nfc_tap">Tikken</string>
+    <string name="nfc_hold">Vasthouden</string>
+    <string name="nfc_remove">Tag verwijderen</string>
+    <string name="nfc_beam_out">Beam: vraag de gast om te verzenden</string>
+    <string name="nfc_beam_in">Beam: verzenden naar de gast</string>
+    <string name="nfc_in_range">Binnen bereik: %1$s, UID %2$s</string>
+    <string name="nfc_log">Activiteit</string>
+    <string name="nfc_log_empty">Nog niets. Uitvoer van de gast (wat hij schrijft, verzendt of de tag vraagt) verschijnt hier.</string>
+    <string name="nfc_copy">Kopiëren</string>
+    <string name="nfc_clear">Wissen</string>
 </resources>

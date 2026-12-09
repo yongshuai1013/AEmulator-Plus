@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_camera_manager">Kamera yöneticisi</string>
+    <string name="cm_title">Kamera yöneticisi</string>
+    <string name="cm_tab_cameras">Kameralar</string>
+    <string name="cm_tab_media">Medya</string>
+    <string name="cm_tab_log">Günlük</string>
+    <string name="cm_close">Kapat</string>
+    <string name="cm_note">Her misafir kameranın neyi göstereceğini seçin. Kamera tamamen aynı özellikleri bildirmeye devam eder (fotoğraf ve önizleme boyutları, kare hızları, yakınlaştırma, yönelim); yalnızca görüntü başka yerden gelir ve misafirin istediği boyuta ölçeklenir. Değişiklikler hemen, bir kamera uygulaması açıkken de uygulanır.</string>
+    <string name="cm_no_cameras">Bu misafirin yönetilecek bir kamerası henüz yok. Kamera ayarı açık ve telefonda bir kamera varken başlatın.</string>
+    <string name="cm_camera_title">Kamera %1$d · %2$s</string>
+    <string name="cm_rear">Arka</string>
+    <string name="cm_front">Ön</string>
+    <string name="cm_reports">Bildirilen: %1$s fotoğraf, %2$s önizleme, %3$d fps, sensör %4$d° döndürülmüş</string>
+    <string name="cm_streaming">Şu anda misafir tarafından kullanılıyor</string>
+    <string name="cm_source">Görüntü kaynağı</string>
+    <string name="cm_source_own">Kendi telefon kamerası</string>
+    <string name="cm_source_lens">Telefon kamerası %1$d · %2$s · %3$s MP</string>
+    <string name="cm_source_image">Görsel: %1$s</string>
+    <string name="cm_source_video">Video: %1$s</string>
+    <string name="cm_source_pattern">Test deseni</string>
+    <string name="cm_source_missing">(eksik)</string>
+    <string name="cm_source_import">Resim veya video ekle…</string>
+    <string name="cm_swap">Ön ve arkayı değiştir</string>
+    <string name="cm_reset">Tümünü sıfırla</string>
+    <string name="cm_fit">Yerleşim</string>
+    <string name="cm_fit_fill">Doldur (kırp)</string>
+    <string name="cm_fit_fit">Sığdır (siyah çubuklar)</string>
+    <string name="cm_rotation">Görüntüyü döndür</string>
+    <string name="cm_mirror">Soldan sağa yansıt</string>
+    <string name="cm_perm_note">Telefon kamerası için kamera izni gerekir.</string>
+    <string name="cm_grant">İzin ver</string>
+    <string name="cm_swapped_note">Başka bir telefon kamerasından veya yansıtılmış bir kameradan çekilen fotoğraflar önizleme görüntüsü boyutundadır.</string>
+    <string name="cm_add_media">Resim veya video ekle</string>
+    <string name="cm_media_note">Resimler ve videolar uygulamaya kopyalanır. Video sessiz ve döngü halinde oynatılır; resim sabit kalır.</string>
+    <string name="cm_empty_media">Henüz resim veya video yok. Bir tane ekleyin, ardından Kameralar sekmesinden bir kamera için seçin.</string>
+    <string name="cm_import_busy">Ekleniyor…</string>
+    <string name="cm_import_fail">Dosya eklenemedi: %1$s</string>
+    <string name="cm_kind_image">Görsel</string>
+    <string name="cm_kind_video">Video</string>
+    <string name="cm_used_by">Kamera %1$s tarafından kullanılıyor</string>
+    <string name="cm_delete">Sil</string>
+    <string name="cm_clear">Temizle</string>
+</resources>

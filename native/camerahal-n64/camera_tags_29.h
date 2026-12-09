@@ -210,7 +210,9 @@ static const struct { const char *section, *name; int type; } g_vtags[] = {
     { "xiaomi.flash", "mode", 1 },
     { "xiaomi.flip", "enabled", 0 },
     { "xiaomi.hdr", "enabled", 0 },
-    { "xiaomi.hdr", "hdrChecker", 0 },
+    /* no { "xiaomi.hdr", "hdrChecker" } here: its key name "xiaomi.hdr.hdrChecker" is also the section name of the four tags
+     * below, and the framework's tag lookup cannot resolve it (IllegalArgumentException: Could not find tag for key
+     * 'xiaomi.hdr.hdrChecker' as soon as an app lists the camera's keys, e.g. a Google Camera port) */
     { "xiaomi.hdr.hdrChecker", "adrc", 1 },
     { "xiaomi.hdr.hdrChecker", "enabled", 0 },
     { "xiaomi.hdr.hdrChecker", "sceneType", 1 },

@@ -10,4 +10,13 @@
     <string name="rom_dl_hide">छिपाएँ</string>
     <string name="rom_dl_page">डाउनलोड लिंक</string>
     <string name="rom_dl_page_text">यह लिंक एक वेब पेज है। इसे ब्राउज़र में खोलने के लिए टैप करें।</string>
+    <string name="catalog_search">ROM खोजें</string>
+    <string name="catalog_search_hint">नाम, संस्करण, लेखक, विवरण</string>
+    <string name="catalog_search_close">खोज बंद करें</string>
+    <string name="catalog_search_clear">खोज साफ़ करें</string>
+    <string name="catalog_search_empty">आपकी खोज से कोई ROM नहीं मिलता।</string>
+    <plurals name="catalog_search_results">
+        <item quantity="one">%d परिणाम</item>
+        <item quantity="other">%d परिणाम</item>
+    </plurals>
 </resources>

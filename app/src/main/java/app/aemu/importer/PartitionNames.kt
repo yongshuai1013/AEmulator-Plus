@@ -18,7 +18,7 @@ internal object PartitionNames {
     private val SYSTEM = Regex("(?i)system(\\.ext4)?\\.img(\\.ext4)?|system\\.ext[234]|system_image\\.img|system\\.raw\\.img|system\\.rfs|factoryfs(\\.img|\\.rfs)?|system_signed(\\.img)?|system_a\\.(img|bin)")
     private val BOOT = Regex("(?i)boot(\\.img|_signed(\\.img)?)|boot_a\\.(img|bin)")
     private val OEM = Regex("(?i)oem(\\.ext4)?\\.img(\\.ext4)?|oem\\.ext[234]|oem_signed(\\.img)?|oem\\.rfs|oem_a\\.(img|bin)")
-    private val VENDOR = Regex("(?i)vendor(\\.ext4)?\\.img|vendor\\.ext[234]|vendor_a\\.(img|bin)")
+    private val VENDOR = Regex("(?i)vendor(\\.ext4)?\\.img(\\.ext4)?|vendor\\.ext[234]|vendor_a\\.(img|bin)")
     /** More partitions that keep their name as the mount point (carrier / region packs, GKI module partitions). The guest asks for them by that very path. */
     private const val EXTRA_NAMES = "cust|preload|carrier|hw_product|hw_odm|hw_country|special_preload|system_dlkm|vendor_dlkm|odm_dlkm"
     /**

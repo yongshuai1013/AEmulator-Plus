@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">Domyślne</string>
+    <string name="vs_battery_spoof">Bateria</string>
+    <string name="vs_battery_spoof_sub">Informacje o ogniwie baterii przekazywane gościowi. Poziom i stan ładowania nadal pochodzą z telefonu. Puste = wartość domyślna. Zmiana zadziała po pełnym restarcie maszyny wirtualnej.</string>
+    <string name="vs_battery_tech">Technologia</string>
+    <string name="vs_battery_capacity">Pojemność</string>
+    <string name="vs_battery_voltage">Napięcie</string>
+    <string name="vs_battery_temp">Temperatura</string>
+    <string name="vs_battery_cycles">Cykle ładowania</string>
+    <string name="vs_battery_spoof_note">Pojemność trafia do plików sysfs baterii (m.in. charge_full_design). Aplikacje, które odczytują profil zasilania frameworka, nadal pokażą wartość z firmware\'u.</string>
+    <string name="vs_screen_size">Rozmiar ekranu (przekątna)</string>
+    <string name="vs_screen_size_sub">Ustawia liczbę pikseli na cal zgłaszaną przez wyświetlacz, na podstawie rozdzielczości. Nie zmienia rozdzielczości ani ustawienia gęstości. Wymaga przebudowanej biblioteki wyświetlacza silnika. Zmiana zadziała po pełnym restarcie maszyny wirtualnej.</string>
+    <string name="vs_hdr">Obsługa HDR</string>
+    <string name="vs_hdr_none">Brak</string>
+    <string name="vs_hdr_sub">Typy HDR, które wyświetlacz deklaruje. To tylko deklaracja: nie jest wykonywany żaden tone mapping. Wymaga przebudowanej biblioteki wyświetlacza silnika.</string>
+    <string name="vs_hdr_old">HDR jest zgłaszany od Androida 7.0.</string>
+    <string name="vs_spoof_treble">Podszywaj się pod Project Treble</string>
+    <string name="vs_spoof_treble_sub">Aplikacje widzą urządzenie z Trebleem i wersją VNDK. Stosowane po uruchomieniu; nic nie jest naprawdę wydzielane do partycji vendor.</string>
+    <string name="vs_spoof_sar">Podszywaj się pod system-as-root</string>
+    <string name="vs_spoof_sar_sub">Aplikacje widzą układ system-as-root. Nic nie jest ponownie montowane.</string>
+</resources>

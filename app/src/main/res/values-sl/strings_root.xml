@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vm_root_method">Metoda root</string>
+    <string name="vm_root_none">Brez</string>
+    <string name="vm_root_none_sub">Ponudnik root ni izbran.</string>
+    <string name="vm_root_magisk">Magisk</string>
+    <string name="vm_root_supersu">SuperSU</string>
+    <string name="vm_root_chainsdd">ChainsDD Superuser</string>
+    <string name="vm_root_restart">Shranite in popolnoma znova zaženite navidezni stroj, da spremenite njegovo metodo root.</string>
+    <string name="vm_root_magisk_sub">Uporabite celoten APK Magisk ali združljivo različico (fork).</string>
+    <string name="vm_root_supersu_sub">Uporabite namestitveni ZIP SuperSU z binarnimi datotekami za tega gosta in APK upravitelja.</string>
+    <string name="vm_root_chainsdd_sub">Uporabite namestitveni ZIP ChainsDD Superuser z ustrezno binarno datoteko su in APK upravitelja.</string>
+    <string name="vm_root_magisk_unavailable">Magisk zahteva gosta Android ARM64 na izvornem pogonu.</string>
+    <string name="vm_root_supersu_unavailable">SuperSU zahteva Android 4.3–4.4 na univerzalnem pogonu ali Android 5.0–7.1 na izvornem pogonu.</string>
+    <string name="vm_root_chainsdd_unavailable">ChainsDD Superuser je na voljo za Android 1.5–4.2 na univerzalnem pogonu z vklopljenim prevajanjem.</string>
+    <string name="vm_root_legacy_runner">Ta ponudnik zahteva posodobljen runner (%1$s).</string>
+    <string name="vm_root_legacy_imported_blocked">Paket je uvožen. Za aktivacijo in namestitev upravitelja je potreben posodobljen runner (%1$s).</string>
+    <string name="vm_root_legacy_pending">Paket je uvožen. Shranite to metodo in popolnoma znova zaženite navidezni stroj, da namestite njegovega upravitelja.</string>
+    <string name="vm_root_legacy_waiting">Čakanje, da Android namesti upravitelja root.</string>
+    <string name="vm_root_legacy_manager_installed">Upravitelj je nameščen v navideznem stroju. V lupini navideznega stroja zaženite su -c id, da preverite root.</string>
+    <string name="vm_root_legacy_setup_failed">Nastavitev root ni uspela: %1$s</string>
+    <string name="vm_root_pick_apk">Izberi APK root</string>
+    <string name="vm_root_replace_apk">Zamenjaj APK root</string>
+    <string name="vm_root_pick_zip">Izberi namestitveni ZIP</string>
+    <string name="vm_root_replace_zip">Zamenjaj namestitveni ZIP</string>
+    <string name="vm_root_remove_package">Odstrani paket root</string>
+    <string name="vm_root_importing">Uvoz paketa root … Najprej ustavite vse navidezne stroje.</string>
+    <string name="vm_root_imported">Paket root je pripravljen. Shranite to metodo, nato zaženite navidezni stroj.</string>
+    <string name="vm_root_shell_hint">Vnesite ukaz, ki naj se izvede v navideznem stroju.</string>
+</resources>

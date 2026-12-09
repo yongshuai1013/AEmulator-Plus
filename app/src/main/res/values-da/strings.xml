@@ -153,7 +153,7 @@
     <string name="vs_strace">Spor tjenesters systemkald</string>
     <string name="vs_strace_sub">Tjenestenavne adskilt af kommaer, f.eks. mediaserver,zygote. Gør disse tjenester langsommere og skriver sporingen til deres logs. Anvendes ved næste opstart.</string>
     <string name="vs_wifi">Wi-Fi-netværk</string>
-    <string name="vs_wifi_sub">Viser værtens internet for den virtuelle maskine som et tilsluttet Wi-Fi-netværk i stedet for Ethernet. Android 2.3, 4.0–17 (8–17: eksperimentel). Anvendes ved næste opstart.</string>
+    <string name="vs_wifi_sub">Viser værtens internet for den virtuelle maskine som et tilsluttet Wi-Fi-netværk i stedet for Ethernet. Android 1.0–17 (8–17: eksperimentel). Anvendes ved næste opstart.</string>
     <string name="vs_wifi_ssid">Netværksnavn (SSID)</string>
     <string name="vs_wifi_ssid_sub">Op til 32 bytes</string>
     <string name="vs_wifi_ssid_error">Netværksnavnet må ikke være tomt</string>
@@ -562,7 +562,7 @@
     <string name="vs_soc">Chip (SoC) rapporteret til gæsten</string>
     <string name="vs_soc_sub">Skrives til /proc/cpuinfo og /sys/devices/soc0 samt til egenskaberne ro.board.platform (alle Android-versioner) og ro.soc.model / ro.soc.manufacturer (Android 12+). Antal kerner og CPU-frekvenser følger den. Gælder efter en fuld genstart af den virtuelle maskine.</string>
     <string name="vs_soc_default">Standard (%1$s)</string>
-    <string name="vs_soc_host">Denne enhed (denne telefon)</string>
+    <string name="vs_soc_host">Standard</string>
     <string name="vs_soc_custom">Egen</string>
     <string name="vs_soc_preset">Klar samling</string>
     <string name="vs_soc_preset_title">Vælg chip</string>
@@ -652,199 +652,278 @@
     <string name="vs_wifi_sec_wpa3">WPA3 Personal</string>
     <string name="vs_wifi_std_auto">Automatisk</string>
 
-    <string name="setting_btn_export">Eksportér…</string>
 
-    <string name="setting_btn_import">Importér…</string>
 
-    <string name="setting_btn_browse">Gennemse…</string>
 
-    <string name="setting_btn_reset">Nulstil…</string>
 
-    <string name="vm_export_sub">Gem denne VM som en ‎.aessvm‎-fil, du kan tage backup af eller flytte til en anden enhed. Du vælger, om systemet, VM-indstillingerne og brugerdataene skal med.</string>
 
-    <string name="vm_import_settings_sub">Indlæs VM-indstillingerne fra en ‎.aessvm‎-fil i denne VM. Firmware og data i denne VM ændres ikke.</string>
 
-    <string name="vmf_browse_sub">Gennemse filerne i denne VM. Kopiér dem til din enhed, tilføj filer fra enheden, og opret, omdøb eller slet filer og mapper.</string>
 
-    <string name="vm_reset_sub">Sletter permanent gæsteapps, konti, indstillinger og interne data (‎/data‎ og ‎/cache‎). Firmware, VM-indstillinger og den delte SD-kortmappe bevares. Luk VM\'en ned først.</string>
 
-    <string name="vmf_import_host">Importér filer fra enheden</string>
 
-    <string name="vmf_importing">Importerer filer…</string>
 
-    <string name="vmf_import_destination">Filerne kopieres ind i VM\'en på ‎/data/local/tmp‎. Stop alle kørende VM\'er først.</string>
 
-    <string name="vmf_import_done">Importerede %1$d filer.</string>
 
-    <string name="vs_skin">Skærmskin</string>
 
-    <string name="vs_skin_default">Standardskin: %1$s</string>
 
-    <string name="vs_skin_size">Standard gæsteskærm: %1$d×%2$d</string>
 
-    <string name="vs_resolution_skin_size">Skins opløsning (%1$d×%2$d)</string>
 
-    <string name="vs_resolution_skin_none">Skins opløsning (denne skin angiver ingen)</string>
 
-    <string name="th_vm_title">Skin til denne VM</string>
 
-    <string name="th_vm_sub">Vælg et enhedsskin kun for denne VM, eller behold standardskinnet. Et skin sætter gæsteskærmen til opløsningen af den telefon eller tablet, det viser.</string>
 
-    <string name="th_vm_default">Standardskin</string>
 
-    <string name="th_vm_default_sub">Nu: %1$s (valgt i appens indstillinger)</string>
 
-    <string name="th_default_hint">Dette er standardskinnet for hver VM; en VM kan bære sit eget skin i sine indstillinger. Hvert skin angiver gæsteskærmens størrelse for den virkelige enhed, det viser.</string>
 
-    <string name="vi_mouse">Mus</string>
 
-    <string name="vi_mouse_sub">En emuleret touchpad erstatter touchskærmen: skærmen bliver musemåtten. Træder i kraft ved næste fulde opstart.</string>
 
-    <string name="vi_keyboard_sub">En emuleret hardwaretastatur og en tastaturknap (eller de taster et skin tegner). Berøring og mus forbliver som de er. Træder i kraft ved næste fulde opstart.</string>
 
-    <string name="sk_key_mode">Skift visningstilstand</string>
 
-    <string name="sk_key_mode_short">Tilstand</string>
 
-    <string name="sk_key_spen">S-Pen-kontakt</string>
 
-    <string name="sk_key_spen_short">S-Pen</string>
 
-    <string name="sk_key_spen_button">S-Pen-sideknap</string>
 
-    <string name="sk_key_spen_button_short">Pen-knap</string>
 
-    <string name="sk_keys_keyboard">Tastaturtaster</string>
 
-    <string name="sk_keys_keypad">Taltastatur</string>
 
-    <string name="sk_keys_gamepad">Gamepad-taster (Xperia Play)</string>
 
-    <string name="sk_keys_back">Tilbage</string>
 
-    <string name="sk_mode_n">Tilstand %1$d</string>
 
-    <string name="sk_mode_add">Tilføj en anden visningstilstand</string>
 
-    <string name="sk_mode_remove">Fjern den anden visningstilstand</string>
 
-    <string name="sk_pad_sub">Vælg en tast, og træk den gule boks hen over den på billedet. Den virker, mens den inputmetode er slået til i maskinens indstillinger; dens flydende vindue åbnes ikke.</string>
 
-    <string name="sk_help">Hjælp</string>
 
-    <string name="sk_help_next">Næste</string>
 
-    <string name="sk_help_done">Færdig</string>
 
-    <string name="sk_help_skip">Spring over</string>
 
-    <string name="sk_help_page">%1$d af %2$d</string>
 
-    <string name="sk_help_1_t">1. Tilføj telefonbilledet</string>
 
-    <string name="sk_help_2_t">2. Tilpas skærmen</string>
 
-    <string name="sk_help_3_t">3. Opløsning og tæthed</string>
 
-    <string name="sk_help_4_t">4. Taster på billedet</string>
 
-    <string name="sk_help_5_t">5. LED, udskæring og stil</string>
 
-    <string name="sk_help_6_t">6. Anden visningstilstand (valgfrit)</string>
 
-    <string name="sk_help_1">Tryk på "Tilføj ny PNG" (nederst til højre), og vælg et billede af en telefon. En PNG med gennemsigtig skærm virker bedst. Appen prøver selv at finde skærmen.</string>
 
-    <string name="sk_help_2">Det blå område er hvor gæstens skærm vises. Træk i det for at flytte det, træk i en hvid hjørnepunkt for at ændre størrelsen. "Find skærm automatisk" i ⋮-menuen prøver igen.</string>
 
-    <string name="sk_help_3">Tryk på "Vælg opløsning" (nederst til venstre) og indstil skærmstørrelse og dpi, som telefonen på billedet havde. Det blå område beholder formen, mens du ændrer størrelsen. Lad dpi være tomt for en automatisk værdi.</string>
 
-    <string name="fb_title_save">Gem i en mappe</string>
 
-    <string name="fb_file_name">Filnavn</string>
 
-    <string name="fb_replace_title">Erstat fil?</string>
 
-    <string name="fb_replace_text">%1$s findes allerede i denne mappe. Erstatte?</string>
 
-    <string name="fb_replace">Erstat</string>
 
-    <string name="fb_not_writable">Denne mappe kan ikke skrives til. Vælg en anden.</string>
 
-    <string name="fb_search_truncated">Viser de første %1$d match. Skriv mere af navnet for at indsnævre søgningen.</string>
 
-    <string name="m_install_app">Installer en app fra telefonen…</string>
 
-    <string name="m_install_app_sub">Kopiér APK\'et for en app, der allerede er installeret på denne telefon, ind i systemet, og installer den.</string>
 
-    <string name="m_install_app_title">Vælg en app fra denne telefon</string>
 
-    <string name="m_install_app_search">Søg i apps</string>
 
-    <string name="m_install_app_empty">Ingen apps fundet</string>
 
-    <string name="m_install_app_done">%1$s installeret</string>
 
-    <string name="m_install_app_start">Installerer %1$s…</string>
 
-    <string name="m_install_app_no_apk">Denne apps APK kan ikke læses</string>
 
-    <string name="m_install_obb">Kopierer spildata…</string>
 
-    <string name="m_install_bundle_empty">Ingen installerbar APK i denne fil</string>
 
-    <string name="m_install_bundle_needs_api21">Denne fil er delt i flere APK\'er og kræver Android 5.0 eller nyere</string>
 
-    <string name="m_install_abi_hint">Appens native-biblioteker (%1$s) passer ikke til dette system, så den kører måske ikke.</string>
 
-    <string name="catalog_search">Søg efter ROM\'er</string>
 
-    <string name="catalog_search_hint">Navn, version, forfatter, beskrivelse</string>
 
-    <string name="catalog_search_close">Luk søgningen</string>
 
-    <string name="catalog_search_clear">Ryd søgning</string>
 
-    <string name="catalog_search_empty">Ingen ROM\'er matcher søgningen.</string>
 
-    <string name="vmf_add_from_device">Tilføj fil fra enheden</string>
 
-    <string name="vmf_replace_from_device">Erstat fra enheden</string>
 
-    <string name="vmf_replace_confirm_title">Erstat fil?</string>
 
-    <string name="vmf_replace_confirm">Erstat «%1$s» i VM\'en med «%2$s» fra enheden? Det gamle indhold går tabt.</string>
 
-    <string name="vmf_result_added">Tilføjet: %1$d. Et optaget navn fik et nummer.</string>
 
-    <string name="vmf_result_replaced">Erstattede «%1$s».</string>
 
-    <string name="vmf_working_add">Tilføjer…</string>
 
-    <string name="vmf_working_replace">Erstatter…</string>
 
-    <string name="sk_help_6">"Tilføj en anden visningstilstand" i ⋮-menuen giver skinnet et andet look, fx et fremdraget tastatur eller en åbnet foldbar enhed. Skift mellem Tilstand 1 og Tilstand 2 med chips for at redigere hver, og tilføj en "Skift visningstilstand"-tast til hver, så VM\'en kan skifte. Tryk på Gem, når du er færdig. Denne hjælp er altid bag ? øverst.</string>
 
-    <string name="vmf_replace_not_file">Kun en almindelig fil kan erstattes.</string>
 
-    <string name="vi_xperia_play_sub">Registrerer Xperia Play-skyvekontakten i gæsten og tilføjer en knap i navigationslinjen, der skubber tastaturet ud og ind. Mens det er ude, sender en flydende gamepad sine taster til gæsten, og firmwaren ser skyveknappen åben (låseskærmen omgås). De analoge touchpads emuleres ikke. Kun til R800; kræver fuld VM-genstart.</string>
 
-    <plurals name="catalog_search_results">
-        <item quantity="one">%d resultat</item>
-        <item quantity="other">%d resultater</item>
-    </plurals>
 
-    <string name="sk_help_4">Vælg "Tilføj en hardwaretast" i ⋮-menuen: Back, Home, tastatur, taltastatur, gamepad eller S-Pen-kontakt. Under skærmen vises en gul boks: træk den hen over knappen på billedet, og tilpas størrelsen. Berøring af det sted i VM\'en trykker tasten, og dens flydende vindue vises ikke. Tryk på en boks for at vælge den, og brug "Fjern valgt tast" til at slette den.</string>
 
-    <string name="sk_help_5">Træk den røde LED-prik hen, hvor telefonens notifikationslys er. Skyderikonet (nederst til højre) åbner farver, skærmhjørner, kameraudskæringen og et overlay-billede.</string>
 
-    <string name="vi_xperia_play">Xperia Play-skinne og gamepad</string>
 
-    <string name="vi_xperia_play_toggle">Skub Xperia Play-gamepadden ud</string>
 
-    <string name="vi_xperia_play_title">Xperia Play</string>
     <string name="vs_vulkan">Vulkan-renderer</string>
     <string name="vs_vulkan_sub">Giver 64-bit-gæster med Android 7.0+ en Vulkan 1.0-driver, der kører på telefonens GPU. Eksperimentel: endnu ikke testet på en rigtig telefon. Træder i kraft ved næste start.</string>
     <string name="vs_wifi_emulated_ssid_sub">Op til 32 UTF-16-enheder eller 96 UTF-8-bytes for nogle Unicode-navne</string>
     <string name="m_sms_sender_hint">Indtast et telefonnummer eller et afsendernavn. Navne ud over modemmets grænser går direkte til gæstens indbakke.</string>
     <string name="m_sms_inbox_saved">SMS føjet til gæstens indbakke</string>
+    <string name="vs_sd">SD-kort</string>
+    <string name="vs_sd_off">Fra (kun delt mappe)</string>
+    <string name="vs_sd_dir">Værtsmappe</string>
+    <string name="vs_sd_img">Diskbillede (.img)</string>
+    <string name="vs_sd_sub">Et hukommelseskort i den størrelse, du vælger, understøttet af en mappe på telefonen (standard AEmuPlus-SD i telefonens lager). Ledig plads er aldrig mere end telefonen faktisk har, og brugt = størrelse − ledig: med telefonen 254 af 256 GB fuld viser et 16 GB-kort 14 af 16 GB brugt. Træder i kraft efter en fuld genstart af VM\'en.</string>
+    <string name="vs_sd_dir_label">Mappe på telefonen</string>
+    <string name="vs_sd_size">Kortstørrelse</string>
+    <string name="vs_sd_custom">Brugerdefineret</string>
+    <string name="vs_sd_custom_hint">Brugerdefineret størrelse (GB)</string>
+    <string name="vs_sd_brand">Kortmærke</string>
+    <string name="vs_sd_brand_sub">Producenten, som kortet rapporterer (producent-ID, OEM-ID og produktnavn i /sys).</string>
+    <string name="vs_sd_kind">Korttype</string>
+    <string name="vs_sd_kind_auto">Efter størrelse</string>
+    <string name="vs_sd_kind_sub">SD, SDHC eller SDXC. Efter størrelse: SD op til 2 GB, SDHC op til 32 GB, SDXC derover.</string>
+    <string name="vs_camera_custom">Brugerdefinerede kameraspecifikationer</string>
+    <string name="vs_camera_custom_sub">Fra: alt, hvad telefonens kameraer tilbyder, sendes videre. Til: indstil hvert kamera nedenfor. En værdi under telefonens rapporteres og giver mindre; en værdi over rapporteres som indstillet og giver det mest, telefonen kan. Tom = telefonens egen.</string>
+    <string name="vs_camera_none">Intet værtskamera fundet (eller kameratilladelse er ikke givet endnu)</string>
+    <string name="vs_camera_rear">Bag</string>
+    <string name="vs_camera_front">For</string>
+    <string name="vs_camera_summary">Fotos op til %1$s MP (%2$s), forhåndsvisning %3$s, video %4$s, %5$d fps, zoom op til %6$.1f×</string>
+    <string name="vs_camera_photo">Fotostørrelse (op til)</string>
+    <string name="vs_camera_preview">Forhåndsvisningsstørrelse</string>
+    <string name="vs_camera_video">Videostørrelse</string>
+    <string name="vs_camera_fps">Billedhastighed (op til)</string>
+    <string name="vs_camera_zoom">Zoom (op til)</string>
+    <string name="vs_camera_host_auto">Vært (auto)</string>
+    <string name="vs_camera_same_preview">Som forhåndsvisning</string>
+    <string name="vs_camera_host_value">Vært: %1$s</string>
+    <string name="vs_camera_modules">Kameramoduler</string>
+    <string name="vs_camera_lens">Kamera %1$d · %2$s (værtslinse %3$s)</string>
+    <string name="vs_camera_gives">(telefonen giver %1$s)</string>
+    <string name="vs_camera_custom_value">Brugerdefineret</string>
+    <string name="vs_camera_host_details">Telefonens kamera</string>
+    <string name="vs_camera_d_res">Opløsning %1$s MP · maks. opløsning %2$s MP</string>
+    <string name="vs_camera_d_aperture">Blænde f/%1$s</string>
+    <string name="vs_camera_d_focal">Brændvidde %1$s mm (35 mm-ækvivalent %2$s mm)</string>
+    <string name="vs_camera_d_sensor">Sensor %1$s × %2$s mm, diagonal %3$s mm, pixel ~%4$s µm</string>
+    <string name="vs_camera_d_view">Billedvinkel %1$s° (D), %2$s° (H) · beskæringsfaktor %3$s×</string>
+    <string name="vs_camera_d_focus">Fokustilstande: %1$s</string>
+    <string name="vs_camera_d_zoom">Zoom op til %1$s×</string>
+    <string name="vs_camera_d_iso">ISO %1$d–%2$d</string>
+    <string name="vs_camera_d_misc">Farvefilter %1$s · retning %2$d° · blitz %3$s</string>
+    <string name="vs_camera_d_video">Video op til %1$s</string>
+    <string name="vs_camera_d_level">Camera2-niveau: %1$s</string>
+    <string name="vs_camera_d_formats">Sendt til gæsten: %1$s</string>
+    <string name="vs_camera_d_formats_host">Kun på telefonen (ikke sendt videre endnu): %1$s</string>
+    <string name="vs_camera_yes">ja</string>
+    <string name="vs_camera_no">nej</string>
+    <string name="vs_camera_aperture">Blænde (f-tal)</string>
+    <string name="vs_camera_focal">Brændvidde (mm)</string>
+    <string name="vs_camera_sensor_w">Sensorbredde (mm)</string>
+    <string name="vs_camera_iso_min">ISO, laveste</string>
+    <string name="vs_camera_iso_max">ISO, højeste</string>
+    <string name="vs_camera_cfa">Farvefilter</string>
+    <string name="vs_camera_orientation">Sensorretning</string>
+    <string name="vs_camera_flash">Blitz</string>
+    <string name="vs_camera_level">Rapporteret Camera2-hardwareniveau</string>
+    <string name="vs_camera_level_auto">Hvad dette kamera overholder (limited)</string>
+    <string name="vs_camera_focus_modes">Fokustilstande</string>
+    <string name="vs_fingerprint">Fingeraftrykssensor</string>
+    <string name="vs_fingerprint_sub">Emulerer en fingeraftrykssensor i gæsten til apps med BiometricPrompt og FingerprintManager.</string>
+    <string name="m_fingerprint">Fingeraftrykssensor</string>
+    <string name="m_fingerprint_hint">Simuler berøring af fingeraftrykssensoren til biometrisk godkendelse i gæstens apps.</string>
+    <string name="m_fingerprint_id">Finger-ID</string>
+    <string name="m_fingerprint_match">Berøring (match)</string>
+    <string name="m_fingerprint_reject">Berøring (afvist)</string>
+    <string name="m_fingerprint_enroll">Registrer finger</string>
+    <string name="m_fingerprint_remove">Ryd fingeraftryk</string>
+    <string name="m_fingerprint_match_sent">Matchende berøring sendt for finger %1$d</string>
+    <string name="m_fingerprint_reject_sent">Ukendt berøring sendt</string>
+    <string name="m_fingerprint_enrolled">Finger %1$d registreret</string>
+    <string name="m_fingerprint_removed">Finger %1$d ryddet</string>
+    <string name="vs_scale_1x">1×-pixelskalering</string>
+    <string name="vs_scale_1x_sub">Vis VM\'en i dens indstillede pixelstørrelse (1:1 fysiske pixels) uden at strække den; formindskes kun, hvis vinduet er mindre. Ignoreres, mens et enhedsskin er aktivt.</string>
+    <string name="m_fold_screen">Foldeskærm</string>
+    <string name="m_fold_title">Stilling for foldbar skærm</string>
+    <string name="m_fold_unfolded">Foldet ud (flad)</string>
+    <string name="m_fold_half">Halvt åben (Flex)</string>
+    <string name="m_fold_closed">Foldet sammen (lukket)</string>
+    <string name="m_fold_simulated">Foldestilling: %1$s</string>
+    <string name="sk_hide_led">Skjul LED</string>
+    <string name="sk_show_led">Vis LED</string>
+    <string name="vs_sec_all">Alle</string>
+    <string name="vs_expand">Udvid menu</string>
+    <string name="vs_contract">Skjul menu</string>
+    <string name="vs_resize">Træk for at ændre vinduets størrelse</string>
+    <string name="vs_columns">Kolonner</string>
+    <string name="vs_col_auto">Auto</string>
+    <string name="vs_col_n">%1$d kol.</string>
+    <string name="m_gps">GPS-administrator</string>
+    <string name="vs_gps">Emuleret GPS</string>
+    <string name="vs_gps_sub">Giver gæsten en GPS-modtager og tilføjer en GPS-administrator til ⋮-menuen: indtast koordinater, vælg et punkt på et kort, eller lad positionen bevæge sig, mens VM\'en kører. Apps får en rigtig GPS-position med satellitter og NMEA, ikke en falsk placering. Hvis de melder, at der ikke er GPS, så slå Placering til i gæsten. Android 1.0–17.</string>
+    <string name="gps_guest_linked">Gæstens GPS-modtager er forbundet.</string>
+    <string name="gps_guest_waiting">Venter på gæstens GPS-modtager (den forbinder, når gæsten er startet op).</string>
+    <string name="gps_now">Gæsten er ved %1$s</string>
+    <string name="gps_lat">Breddegrad</string>
+    <string name="gps_lon">Længdegrad</string>
+    <string name="gps_alt">Højde (m)</string>
+    <string name="gps_acc">Nøjagtighed (m)</string>
+    <string name="gps_apply">Angiv position</string>
+    <string name="gps_map">Vælg på kort</string>
+    <string name="gps_paste">Indsæt</string>
+    <string name="gps_paste_bad">Udklipsholderen indeholder ingen koordinater. Brug \"lat, lon\", grader-minutter-sekunder eller et kortlink.</string>
+    <string name="gps_places">Steder</string>
+    <string name="gps_signal">GPS-signal</string>
+    <string name="gps_signal_sub">Fra: gæsten får ingen positioner, som i en tunnel eller en kælder.</string>
+    <string name="gps_move">Bevæg</string>
+    <string name="gps_heading">Kurs (°, 0 = nord)</string>
+    <string name="gps_start">Start</string>
+    <string name="gps_stop">Stop</string>
+    <string name="gps_moving">Bevæger sig: kurs %1$d°, %2$s km/t</string>
+    <string name="gps_pace_walk">Gang</string>
+    <string name="gps_pace_run">Løb</string>
+    <string name="gps_pace_bike">Cykel</string>
+    <string name="gps_pace_city">By</string>
+    <string name="gps_pace_highway">Motorvej</string>
+    <string name="gps_pace_train">Tog</string>
+    <string name="gps_err_range">Breddegrad skal være −90…90, længdegrad −180…180, nøjagtighed 0…5000 m og højde et tal eller tom.</string>
+    <string name="gps_err_heading">Kursen er et tal fra 0 til 360.</string>
+    <string name="gps_log">Aktivitet</string>
+    <string name="gps_log_empty">Intet endnu.</string>
+    <string name="gps_copy">Kopiér</string>
+    <string name="gps_clear">Ryd</string>
+    <string name="gps_log_typed">position indtastet</string>
+    <string name="gps_log_map">valgt på kortet</string>
+    <string name="gps_map_title">Vælg en placering</string>
+    <string name="gps_map_hint">Tryk på kortet for at sætte en nål. Blå: hvor gæsten er.</string>
+    <string name="gps_map_picked">Nål ved %1$s</string>
+    <string name="gps_map_use">Brug denne placering</string>
+    <string name="gps_map_online">Vejkort</string>
+    <string name="gps_map_attr_online">© OpenStreetMap-bidragydere. Kortfliser caches på telefonen; omrids virker offline.</string>
+    <string name="gps_map_attr_offline">Offline omrids: Natural Earth (offentligt domæne). Slå vejkortet til for detaljer.</string>
+    <string name="m_nfc">NFC-administrator</string>
+    <string name="vs_nfc">Emuleret NFC</string>
+    <string name="vs_nfc_sub">Giver gæsten en NFC-adapter og tilføjer en NFC-administrator til ⋮-menuen: giv den virtuelle tags eller telefonens egen læser. Android 4.4–13. Gælder ved næste fulde opstart.</string>
+    <string name="nfc_mode_emulated">Emuleret</string>
+    <string name="nfc_mode_host">Telefonens NFC</string>
+    <string name="nfc_mode_emulated_hint">Sammensæt et virtuelt tag, hold det foran gæsten, og se, hvad gæsten gør med det.</string>
+    <string name="nfc_mode_host_hint">Hold et rigtigt tag mod telefonens bagside; gæsten læser, skriver og kommunikerer med det tag.</string>
+    <string name="nfc_guest_linked">Gæstens NFC-tjeneste er forbundet.</string>
+    <string name="nfc_guest_waiting">Venter på gæstens NFC-tjeneste (den starter med systemet).</string>
+    <string name="nfc_guest_adapter">NFC slået til i gæsten</string>
+    <string name="nfc_host_none">Denne telefon har ingen NFC-læser.</string>
+    <string name="nfc_host_off">NFC er slået fra på telefonen.</string>
+    <string name="nfc_host_on">Telefonens NFC er slået til: tags læses, mens dette vindue er åbent.</string>
+    <string name="nfc_open_settings">Åbn NFC-indstillinger</string>
+    <string name="nfc_allow_writes">Lad gæsten skrive til telefonens tags</string>
+    <string name="nfc_allow_writes_sub">Fra som standard: en app i gæsten kunne overskrive et rigtigt kort. Det er aldrig tilladt at gøre et tag skrivebeskyttet.</string>
+    <string name="nfc_tag_type">Tag</string>
+    <string name="nfc_kind_ntag">NTAG215 (type 2)</string>
+    <string name="nfc_kind_type4">Type 4</string>
+    <string name="nfc_kind_isodep">ISO-DEP-kort</string>
+    <string name="nfc_kind_blank">Tom</string>
+    <string name="nfc_c_text">Tekst</string>
+    <string name="nfc_c_url">URL</string>
+    <string name="nfc_c_mime">MIME-type</string>
+    <string name="nfc_c_payload">Indhold</string>
+    <string name="nfc_c_hex">Rå NDEF (hex)</string>
+    <string name="nfc_aar">Android-appregistrering (pakke)</string>
+    <string name="nfc_aar_hint">Valgfrit: Android åbner denne app, når tagget læses</string>
+    <string name="nfc_script">APDU-script</string>
+    <string name="nfc_script_hint">kommandopræfiks = svar, hex, én pr. linje; * besvarer alt andet</string>
+    <string name="nfc_uid">UID (hex)</string>
+    <string name="nfc_uid_hint">Lad være tom for et tilfældigt</string>
+    <string name="nfc_err_hex">Hex-værdien er ikke en gyldig NDEF-meddelelse.</string>
+    <string name="nfc_err_uid">UID skal være %1$d byte hex.</string>
+    <string name="nfc_tap">Tryk</string>
+    <string name="nfc_hold">Hold</string>
+    <string name="nfc_remove">Fjern tag</string>
+    <string name="nfc_beam_out">Beam: bed gæsten om at sende</string>
+    <string name="nfc_beam_in">Beam: send til gæsten</string>
+    <string name="nfc_in_range">Inden for rækkevidde: %1$s, UID %2$s</string>
+    <string name="nfc_log">Aktivitet</string>
+    <string name="nfc_log_empty">Intet endnu. Gæstens output (hvad den skriver, sender eller spørger tagget om) vises her.</string>
+    <string name="nfc_copy">Kopiér</string>
+    <string name="nfc_clear">Ryd</string>
 </resources>

@@ -26,11 +26,62 @@ object ElfPatch {
         symbolsMatching(d, includeSymtab) { it in names }
 
     /** Like [symbolsIn], for every function whose name satisfies [wanted] (a pattern instead of a fixed list). */
-    fun symbolsMatching(d: ByteArray, includeSymtab: Boolean = false, wanted: (String) -> Boolean): Map<String, Long>? =
-        elfSymbols(d, 40, includeSymtab, wanted) // EM_ARM only: every caller of this writes ARM code
+    fun symbolsMatching(d: ByteArray, includeSymtab: Boolean = false, wanted: (String) -> Boolean): Map<String, Long>? {
+        if (d.size >= 52 && d[0] == 0x7f.toByte() && d[1] == 'E'.code.toByte()) {
+            if (d[4] == 2.toByte()) {
+                val machine = (d[18].toInt() and 0xff) or ((d[19].toInt() and 0xff) shl 8)
+                return elf64Symbols(d, machine, includeSymtab, wanted)
+            }
+        }
+        return elfSymbols(d, EM_ARM, includeSymtab, wanted)
+    }
 
     private const val EM_386 = 3
     private const val EM_ARM = 40
+    private const val EM_AARCH64 = 183
+
+    private fun elf64Symbols(d: ByteArray, machine: Int, includeSymtab: Boolean, wanted: (String) -> Boolean): Map<String, Long>? {
+        if (d.size < 64 || d[0] != 0x7f.toByte() || d[1] != 'E'.code.toByte() || d[4] != 2.toByte()) return null
+        val b = ByteBuffer.wrap(d).order(ByteOrder.LITTLE_ENDIAN)
+        if ((b.getShort(18).toInt() and 0xffff) != machine) return null
+        val shoff = b.getLong(40); val shentsize = b.getShort(58).toInt() and 0xffff; val shnum = b.getShort(60).toInt() and 0xffff
+        val phoff = b.getLong(32); val phentsize = b.getShort(54).toInt() and 0xffff; val phnum = b.getShort(56).toInt() and 0xffff
+        if (shoff <= 0 || shentsize < 64 || shoff + shnum.toLong() * shentsize > d.size) return null
+        class Load(val off: Long, val va: Long, val size: Long)
+        val loads = ArrayList<Load>()
+        for (i in 0 until phnum) {
+            val ph = (phoff + i.toLong() * phentsize).toInt()
+            if (b.getInt(ph) == 1) loads.add(Load(b.getLong(ph + 8), b.getLong(ph + 16), b.getLong(ph + 32)))
+        }
+        val out = HashMap<String, Long>()
+        for (i in 0 until shnum) {
+            val sh = (shoff + i.toLong() * shentsize).toInt()
+            val shType = b.getInt(sh + 4)
+            if (shType != 11 && !(includeSymtab && shType == 2)) continue
+            val symOff = b.getLong(sh + 24); val symSize = b.getLong(sh + 32); val link = b.getInt(sh + 40)
+            if (link <= 0 || link >= shnum || symOff < 0 || symOff + symSize > d.size) continue
+            val strSh = (shoff + link.toLong() * shentsize).toInt()
+            val strOff = b.getLong(strSh + 24); val strSize = b.getLong(strSh + 32)
+            if (strOff < 0 || strOff + strSize > d.size) continue
+            var o = symOff
+            while (o + 24 <= symOff + symSize) {
+                val nameOff = b.getInt(o.toInt()); val stInfo = d[(o + 4).toInt()].toInt() and 0xff
+                val stVal = b.getLong((o + 8).toInt())
+                if ((stInfo and 0xf) == 2 && stVal != 0L) { // STT_FUNC
+                    var e = (strOff + nameOff).toInt(); val s0 = e
+                    while (e < d.size && d[e] != 0.toByte()) e++
+                    val name = String(d, s0, e - s0, Charsets.US_ASCII)
+                    if (wanted(name)) {
+                        loads.firstOrNull { stVal >= it.va && stVal + 8 <= it.va + it.size }?.let {
+                            out[name] = it.off + (stVal - it.va)
+                        }
+                    }
+                }
+                o += 24
+            }
+        }
+        return out
+    }
 
     /**
      * [symbolsMatching] for the ELF32 machine [machine] (EM_ARM or EM_386). Only an ARM symbol carries the Thumb bit (bit 40 of
@@ -704,20 +755,38 @@ object ElfPatch {
 
     private fun returnValueMatching(f: File, value: Int, includeSymtab: Boolean, wanted: (String) -> Boolean): Int {
         require(value in 0..255)
-        val syms = runCatching { f.readBytes() }.getOrNull()?.let { symbolsMatching(it, includeSymtab, wanted) } ?: return 0
+        val d = runCatching { f.readBytes() }.getOrNull() ?: return 0
+        if (d.size < 52) return 0
+        val is64 = d[4] == 2.toByte()
+        val machine = (d[18].toInt() and 0xff) or ((d[19].toInt() and 0xff) shl 8)
+        val syms = symbolsMatching(d, includeSymtab, wanted) ?: return 0
         var n = 0
         RandomAccessFile(f, "rw").use { raf ->
             for ((_, v) in syms) {
-                val thumb = (v shr 40) and 1L == 1L
+                val thumb = !is64 && ((v shr 40) and 1L == 1L)
                 val off = v and 0xffffffffffL
-                val thumbCode = THUMB_RET0 or value                       // movs r0, #value ; bx lr
-                val want = ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).apply {
-                    if (thumb) putInt(thumbCode).putInt(thumbCode) else putInt(ARM_RET0 or value).putInt(ARM_BX_LR)
-                }.array()
-                val have = ByteArray(if (thumb) 4 else 8)
+                val want = when {
+                    is64 && machine == EM_AARCH64 -> {
+                        ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN)
+                            .putInt(0xd2800000.toInt() or (value shl 5)) // mov x0, #value
+                            .putInt(0xd65f03c0.toInt())                 // ret
+                            .array()
+                    }
+                    thumb -> {
+                        val thumbCode = THUMB_RET0 or value             // movs r0, #value ; bx lr
+                        ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putInt(thumbCode).array()
+                    }
+                    else -> {
+                        ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN)
+                            .putInt(ARM_RET0 or value)
+                            .putInt(ARM_BX_LR)
+                            .array()
+                    }
+                }
+                val have = ByteArray(want.size)
                 raf.seek(off); raf.readFully(have)
-                if (have.contentEquals(want.copyOf(have.size))) continue
-                raf.seek(off); raf.write(want, 0, have.size)
+                if (have.contentEquals(want)) continue
+                raf.seek(off); raf.write(want)
                 n++
             }
         }

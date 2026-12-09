@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vi_mouse">Миша</string>
+    <string name="vi_mouse_sub">Емульована сенсорна панель замінює сенсорний екран: екран стає килимком для миші. Діє за наступного повного завантаження.</string>
+    <string name="vi_keyboard_sub">Емульована апаратна клавіатура й кнопка клавіатури (або клавіші, які малює оформлення). Дотик і миша лишаються як є. Діє за наступного повного завантаження.</string>
+    <string name="sk_mode_n">Режим %1$d</string>
+    <string name="sk_mode_add">Додати другий режим екрана</string>
+    <string name="sk_mode_remove">Видалити другий режим екрана</string>
+    <string name="sk_key_mode">Перемкнути режим екрана</string>
+    <string name="sk_key_mode_short">Режим</string>
+    <string name="sk_key_spen">Перемикач S-Pen</string>
+    <string name="sk_key_spen_short">S-Pen</string>
+    <string name="sk_key_spen_button">Бічна кнопка S-Pen</string>
+    <string name="sk_key_spen_button_short">Кнопка пера</string>
+    <string name="sk_keys_keyboard">Клавіші клавіатури</string>
+    <string name="sk_keys_keypad">Клавіші цифрової клавіатури</string>
+    <string name="sk_keys_gamepad">Клавіші геймпада (Xperia Play)</string>
+    <string name="sk_keys_back">Назад</string>
+    <string name="sk_pad_sub">Виберіть клавішу, потім перетягніть жовту рамку на неї зображенням. Працює, доки цей спосіб введення увімкнено в налаштуваннях машини; його плаваюче вікно не відкривається.</string>
+</resources>

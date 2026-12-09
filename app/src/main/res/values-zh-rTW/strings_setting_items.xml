@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setting_btn_export">匯出…</string>
+    <string name="setting_btn_import">匯入…</string>
+    <string name="setting_btn_browse">瀏覽…</string>
+    <string name="setting_btn_reset">重設…</string>
+    <string name="vm_export_sub">將此虛擬機器儲存為 .aessvm 檔案，可用來備份或移至其他裝置。你可以選擇是否包含系統、虛擬機器設定和使用者資料。</string>
+    <string name="vm_import_settings_sub">將 .aessvm 檔案中的虛擬機器設定載入此虛擬機器。此虛擬機器的韌體和資料不會變更。</string>
+    <string name="vmf_browse_sub">瀏覽此虛擬機器內的檔案。可將檔案複製到你的裝置、從裝置加入檔案，以及建立、重新命名或刪除檔案和資料夾。</string>
+    <string name="vm_reset_sub">永久刪除客體的應用程式、帳戶、設定和內部資料（/data 和 /cache）。韌體、虛擬機器設定和共用 SD 卡資料夾會保留。請先關閉虛擬機器。</string>
+</resources>

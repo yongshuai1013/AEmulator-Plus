@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vm_root_method">루팅 방법</string>
+    <string name="vm_root_none">없음</string>
+    <string name="vm_root_none_sub">선택된 루팅 제공자가 없습니다.</string>
+    <string name="vm_root_magisk">Magisk</string>
+    <string name="vm_root_supersu">SuperSU</string>
+    <string name="vm_root_chainsdd">ChainsDD Superuser</string>
+    <string name="vm_root_restart">루팅 방법을 변경하려면 저장하고 VM을 완전히 다시 시작하세요.</string>
+    <string name="vm_root_magisk_sub">전체 Magisk APK 또는 호환되는 포크를 사용합니다.</string>
+    <string name="vm_root_supersu_sub">이 게스트용 바이너리가 포함된 SuperSU 설치 ZIP과 관리자 APK를 사용합니다.</string>
+    <string name="vm_root_chainsdd_sub">해당 su 바이너리가 포함된 ChainsDD Superuser 설치 ZIP과 관리자 APK를 사용합니다.</string>
+    <string name="vm_root_magisk_unavailable">Magisk를 사용하려면 네이티브 엔진에서 ARM64 Android 게스트가 필요합니다.</string>
+    <string name="vm_root_supersu_unavailable">SuperSU를 사용하려면 유니버설 엔진의 Android 4.3–4.4 또는 네이티브 엔진의 Android 5.0–7.1이 필요합니다.</string>
+    <string name="vm_root_chainsdd_unavailable">ChainsDD Superuser는 변환이 켜진 유니버설 엔진의 Android 1.5–4.2에서 사용할 수 있습니다.</string>
+    <string name="vm_root_legacy_runner">이 제공자에는 업데이트된 러너(%1$s)가 필요합니다.</string>
+    <string name="vm_root_legacy_imported_blocked">패키지를 가져왔습니다. 활성화와 관리자 설치에는 업데이트된 러너(%1$s)가 필요합니다.</string>
+    <string name="vm_root_legacy_pending">패키지를 가져왔습니다. 이 방법을 저장하고 VM을 완전히 다시 시작하여 관리자를 설치하세요.</string>
+    <string name="vm_root_legacy_waiting">Android가 루팅 관리자를 설치하기를 기다리는 중입니다.</string>
+    <string name="vm_root_legacy_manager_installed">관리자가 VM에 설치되었습니다. VM 셸에서 su -c id를 실행하여 루팅을 확인하세요.</string>
+    <string name="vm_root_legacy_setup_failed">루팅 설정 실패: %1$s</string>
+    <string name="vm_root_pick_apk">루팅 APK 선택</string>
+    <string name="vm_root_replace_apk">루팅 APK 교체</string>
+    <string name="vm_root_pick_zip">설치 ZIP 선택</string>
+    <string name="vm_root_replace_zip">설치 ZIP 교체</string>
+    <string name="vm_root_remove_package">루팅 패키지 제거</string>
+    <string name="vm_root_importing">루팅 패키지를 가져오는 중… 먼저 모든 VM을 정지하세요.</string>
+    <string name="vm_root_imported">루팅 패키지가 준비되었습니다. 이 방법을 저장한 다음 VM을 시작하세요.</string>
+    <string name="vm_root_shell_hint">VM에서 실행할 명령을 입력하세요.</string>
+</resources>

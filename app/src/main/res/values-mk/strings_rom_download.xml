@@ -10,4 +10,13 @@
     <string name="rom_dl_hide">Скриј</string>
     <string name="rom_dl_page">Линк за преземање</string>
     <string name="rom_dl_page_text">Овој линк е веб-страница. Допрете за да ја отворите во прелистувачот.</string>
+    <string name="catalog_search">Пребарај ROM</string>
+    <string name="catalog_search_hint">Име, верзија, автор, опис</string>
+    <string name="catalog_search_close">Затвори пребарување</string>
+    <string name="catalog_search_clear">Исчисти пребарување</string>
+    <string name="catalog_search_empty">Ниту еден ROM не одговара на пребарувањето.</string>
+    <plurals name="catalog_search_results">
+        <item quantity="one">%d резултат</item>
+        <item quantity="other">%d резултати</item>
+    </plurals>
 </resources>

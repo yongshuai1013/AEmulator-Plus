@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">မူရင်း</string>
+    <string name="vs_battery_spoof">ဘက်ထရီ</string>
+    <string name="vs_battery_spoof_sub">ဧည့်သည်၏ ဘက်ထရီဆဲလ်အကြောင်း ဧည့်သည်ကို ပြောပြသည့်အရာ။ အဆင့်နှင့် အားသွင်းအခြေအနေသည် ဖုန်းကို ဆက်လက်လိုက်နာသည်။ ဗလာ = မူရင်း။ VM ကို အပြည့်အဝ ပြန်စပြီးမှ အကျိုးသက်ရောက်သည်။</string>
+    <string name="vs_battery_tech">နည်းပညာ</string>
+    <string name="vs_battery_capacity">ဆံ့ပမာဏ</string>
+    <string name="vs_battery_voltage">ဗို့အား</string>
+    <string name="vs_battery_temp">အပူချိန်</string>
+    <string name="vs_battery_cycles">အားသွင်းအကြိမ်ရေ</string>
+    <string name="vs_battery_spoof_note">ဆံ့ပမာဏကို ဘက်ထရီ၏ sysfs ဖိုင်များ (charge_full_design စသည်) သို့ ပို့သည်။ ယင်းအစား ဖရိမ်ဝပ်၏ ပါဝါပရိုဖိုင်ကို ဖတ်သော အက်ပ်များသည် ဖမ်းဝဲ၏ ကိုယ်ပိုင်ကိန်းဂဏန်းကိုသာ ဆက်ပြနေမည်။</string>
+    <string name="vs_screen_size">စခရင်အရွယ်အစား (ထောင့်ဖြတ်)</string>
+    <string name="vs_screen_size_sub">ပြတ်သားမှုမှ ဖန်သားပြင်က ပြောပြသော ပစ်ဇယ်/လက်မ ကို သတ်မှတ်သည်။ ပြတ်သားမှု သို့မဟုတ် သိပ်သည်းဆ ဆက်တင်ကို မပြောင်းပါ။ အင်ဂျင်၏ ပြန်လည်တည်ဆောက်ထားသော ဖန်သားပြင် ကုဒ်တိုက်ကို လိုအပ်သည်။ VM ကို အပြည့်အဝ ပြန်စပြီးမှ အကျိုးသက်ရောက်သည်။</string>
+    <string name="vs_hdr">HDR ပံ့ပိုးမှု</string>
+    <string name="vs_hdr_none">မရှိ</string>
+    <string name="vs_hdr_sub">ဖန်သားပြင်က ပံ့ပိုးသည်ဟု ဆိုသော HDR အမျိုးအစားများ။ ပြောဆိုချက်သာ ဖြစ်သည်- tone mapping မလုပ်ပါ။ အင်ဂျင်၏ ပြန်လည်တည်ဆောက်ထားသော ဖန်သားပြင် ကုဒ်တိုက်ကို လိုအပ်သည်။</string>
+    <string name="vs_hdr_old">HDR ကို Android 7.0 မှစ၍ ပြောပြသည်။</string>
+    <string name="vs_spoof_treble">Project Treble အတုလုပ်ရန်</string>
+    <string name="vs_spoof_treble_sub">အက်ပ်များသည် VNDK ဗားရှင်းပါသော Treble စက်ပစ္စည်းကို မြင်ရသည်။ စတင်ပြီးနောက် အသုံးချသည်၊ vendor ပါတိရှင်းသို့ အမှန်တကယ် မခွဲထုတ်ပါ။</string>
+    <string name="vs_spoof_sar">system-as-root အတုလုပ်ရန်</string>
+    <string name="vs_spoof_sar_sub">အက်ပ်များသည် system-as-root ပုံစံကို မြင်ရသည်။ မည်သည့်အရာမျှ ပြန်မတပ်ပါ။</string>
+</resources>

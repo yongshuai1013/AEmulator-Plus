@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vm_root_method">Root-tapa</string>
+    <string name="vm_root_none">Ei mitään</string>
+    <string name="vm_root_none_sub">Root-toimittajaa ei ole valittu.</string>
+    <string name="vm_root_magisk">Magisk</string>
+    <string name="vm_root_supersu">SuperSU</string>
+    <string name="vm_root_chainsdd">ChainsDD Superuser</string>
+    <string name="vm_root_restart">Tallenna ja käynnistä virtuaalikone täysin uudelleen vaihtaaksesi sen root-tapaa.</string>
+    <string name="vm_root_magisk_sub">Käytä täyttä Magisk-APK:ta tai yhteensopivaa forkkia.</string>
+    <string name="vm_root_supersu_sub">Käytä SuperSU-asennus-ZIPiä, jossa on binäärit tälle vieraalle ja hallinta-APK.</string>
+    <string name="vm_root_chainsdd_sub">Käytä ChainsDD Superuser -asennus-ZIPiä, jossa on vastaava su-binääri ja hallinta-APK.</string>
+    <string name="vm_root_magisk_unavailable">Magisk vaatii ARM64-Android-vieraan natiivimoottorilla.</string>
+    <string name="vm_root_supersu_unavailable">SuperSU vaatii Android 4.3–4.4:n yleismoottorilla tai Android 5.0–7.1:n natiivimoottorilla.</string>
+    <string name="vm_root_chainsdd_unavailable">ChainsDD Superuser on käytettävissä Android 1.5–4.2:lle yleismoottorilla, kun käännös on käytössä.</string>
+    <string name="vm_root_legacy_runner">Tämä toimittaja vaatii päivitetyn suorittimen (%1$s).</string>
+    <string name="vm_root_legacy_imported_blocked">Paketti tuotu. Aktivointi ja hallinnan asennus vaativat päivitetyn suorittimen (%1$s).</string>
+    <string name="vm_root_legacy_pending">Paketti tuotu. Tallenna tämä tapa ja käynnistä virtuaalikone täysin uudelleen asentaaksesi sen hallinnan.</string>
+    <string name="vm_root_legacy_waiting">Odotetaan, että Android asentaa root-hallinnan.</string>
+    <string name="vm_root_legacy_manager_installed">Hallinta asennettu virtuaalikoneeseen. Tarkista root suorittamalla su -c id virtuaalikoneen komentotulkissa.</string>
+    <string name="vm_root_legacy_setup_failed">Rootin käyttöönotto epäonnistui: %1$s</string>
+    <string name="vm_root_pick_apk">Valitse root-APK</string>
+    <string name="vm_root_replace_apk">Korvaa root-APK</string>
+    <string name="vm_root_pick_zip">Valitse asennus-ZIP</string>
+    <string name="vm_root_replace_zip">Korvaa asennus-ZIP</string>
+    <string name="vm_root_remove_package">Poista root-paketti</string>
+    <string name="vm_root_importing">Tuodaan root-pakettia… Pysäytä ensin kaikki virtuaalikoneet.</string>
+    <string name="vm_root_imported">Root-paketti valmis. Tallenna tämä tapa ja käynnistä sitten virtuaalikone.</string>
+    <string name="vm_root_shell_hint">Kirjoita virtuaalikoneessa suoritettava komento.</string>
+</resources>

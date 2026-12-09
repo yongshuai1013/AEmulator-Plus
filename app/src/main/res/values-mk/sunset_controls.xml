@@ -18,14 +18,14 @@
     <string name="nav_left">D-pad налево</string>
     <string name="nav_right">D-pad надесно</string>
     <string name="nav_center">D-pad центар</string>
-    <string name="nav_call">Call</string>
-    <string name="nav_end_call">End call</string>
-    <string name="nav_trackball">Trackball</string>
+    <string name="nav_call">Повик</string>
+    <string name="nav_end_call">Заврши повик</string>
+    <string name="nav_trackball">Топче за следење</string>
     <string name="nav_trackball_sub">Повлечете по кругот над навигациската лента за да се тркала; допрете за избор.</string>
     <string name="nav_dpad_mode">Режим на стрелки</string>
     <string name="nav_dpad_sub">Исклучено: вистински релативни настани на trackball за апликациите на гостинот. Вклучено: наместо тоа притискања на тастери од D-pad. Не испраќа и двете.</string>
     <string name="nav_sensitivity">Чувствителност: %1$d dp по чекор (пониско е побрзо)</string>
-    <string name="nav_trackball_waiting">Сè уште нема врска со trackball на гостинот</string>
+    <string name="nav_trackball_waiting">Сѐ уште нема врска со trackball на гостинот</string>
     <string name="nav_trackball_recovery">Recovery: користете режим на стрелки</string>
     <string name="vs_bluetooth">Bluetooth на домаќинот (експериментално)</string>
     <string name="vs_bluetooth_sub">Дозволува гостинот да скенира, да прикажува спарени уреди и да комуницира со Bluetooth уреди преку телефонот: класична сериска врска (RFCOMM) и Bluetooth LE (GATT). Бара дозвола за Bluetooth и целосно рестартирање на виртуелната машина. Не е суров HCI: гостинот го гледа адаптерот на телефонот преку мост, па слушалките (аудио профили) не се поддржани.</string>
@@ -49,4 +49,10 @@
     <string name="vi_spen_button">Копче S-Pen (Air Command)</string>
     <string name="vi_spen_sub">Регистрира дигитајзер S-Pen (sec_e-pen) во гостинот покрај екранот на допир и додава две копчиња во лентата за навигација. Режим S-Pen: додека е вклучен, секој допир на екранот стигнува до гостинот како S-Pen (тип на алатка „стилус“, притисок, лебдење пред и по контактот; еден контакт истовремено, без мултитач), а стилусот на домаќинот исто така лебди и неговото странично копче работи. Копче S-Pen: допир за време на лебдење го притиска и отпушта страничното копче на пенкалото, што отвора Air Command на Samsung фирмвер што го има. Потребен е Android 4.0 или понов и целосен рестарт на ВМ.</string>
     <string name="vi_spen_toggle">Режим S-Pen</string>
+    <string name="vi_xperia_play">Лизгач и геймпад на Xperia Play</string>
+    <string name="vi_xperia_play_sub">Регистрира го прекинувачот на лизгачот на Xperia Play во гостинот и додава копче во навигациската лента што ја извлекува и враќа бројната тастатура. Додека е извлечена, лебдечки геймпад ги праќа копчињата до гостинот и фирмверот го гледа лизгачот отворен (заклучувањето се прескокнува). Аналогните допирни плочи не се емулираат. Само за R800; бара целосно рестартирање на VM.</string>
+    <string name="vi_xperia_play_toggle">Извади го геймпадот на Xperia Play</string>
+    <string name="vi_xperia_play_title">Xperia Play</string>
+    <string name="m_scale_1x_on">Користи големина на пиксел 1×</string>
+    <string name="m_scale_1x_off">Прилагоди го екранот на прозорецот</string>
 </resources>

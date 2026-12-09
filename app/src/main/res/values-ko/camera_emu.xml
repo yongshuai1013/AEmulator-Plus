@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_camera_manager">카메라 관리자</string>
+    <string name="cm_title">카메라 관리자</string>
+    <string name="cm_tab_cameras">카메라</string>
+    <string name="cm_tab_media">미디어</string>
+    <string name="cm_tab_log">로그</string>
+    <string name="cm_close">닫기</string>
+    <string name="cm_note">각 게스트 카메라가 보여줄 내용을 선택하세요. 카메라는 정확히 같은 사양(사진 및 미리보기 크기, 프레임 속도, 줌, 방향)을 계속 보고하며, 화면만 다른 곳에서 가져와 게스트가 요청한 크기로 조정됩니다. 변경 사항은 카메라 앱이 열려 있을 때도 즉시 적용됩니다.</string>
+    <string name="cm_no_cameras">이 게스트에는 아직 관리할 카메라가 없습니다. 카메라 설정을 켜고 휴대폰에 카메라가 있는 상태에서 시작하세요.</string>
+    <string name="cm_camera_title">카메라 %1$d · %2$s</string>
+    <string name="cm_rear">후면</string>
+    <string name="cm_front">전면</string>
+    <string name="cm_reports">보고: 사진 %1$s, 미리보기 %2$s, %3$d fps, 센서 %4$d° 회전</string>
+    <string name="cm_streaming">현재 게스트가 사용 중</string>
+    <string name="cm_source">화면 소스</string>
+    <string name="cm_source_own">해당 휴대폰 카메라</string>
+    <string name="cm_source_lens">휴대폰 카메라 %1$d · %2$s · %3$s MP</string>
+    <string name="cm_source_image">이미지: %1$s</string>
+    <string name="cm_source_video">동영상: %1$s</string>
+    <string name="cm_source_pattern">테스트 패턴</string>
+    <string name="cm_source_missing">(없음)</string>
+    <string name="cm_source_import">이미지 또는 동영상 추가…</string>
+    <string name="cm_swap">전면과 후면 바꾸기</string>
+    <string name="cm_reset">모두 재설정</string>
+    <string name="cm_fit">배치</string>
+    <string name="cm_fit_fill">채우기(자르기)</string>
+    <string name="cm_fit_fit">맞추기(검은 여백)</string>
+    <string name="cm_rotation">화면 회전</string>
+    <string name="cm_mirror">좌우 반전</string>
+    <string name="cm_perm_note">휴대폰 카메라를 사용하려면 카메라 권한이 필요합니다.</string>
+    <string name="cm_grant">허용</string>
+    <string name="cm_swapped_note">다른 휴대폰 카메라나 반전된 카메라로 찍은 사진은 미리보기 화면 크기가 됩니다.</string>
+    <string name="cm_add_media">이미지 또는 동영상 추가</string>
+    <string name="cm_media_note">이미지와 동영상은 앱으로 복사됩니다. 동영상은 소리 없이 반복 재생되고, 이미지는 정지 상태로 유지됩니다.</string>
+    <string name="cm_empty_media">아직 이미지나 동영상이 없습니다. 하나를 추가한 다음 카메라 탭에서 카메라에 지정하세요.</string>
+    <string name="cm_import_busy">추가 중…</string>
+    <string name="cm_import_fail">파일을 추가할 수 없습니다: %1$s</string>
+    <string name="cm_kind_image">이미지</string>
+    <string name="cm_kind_video">동영상</string>
+    <string name="cm_used_by">카메라 %1$s에서 사용 중</string>
+    <string name="cm_delete">삭제</string>
+    <string name="cm_clear">지우기</string>
+</resources>

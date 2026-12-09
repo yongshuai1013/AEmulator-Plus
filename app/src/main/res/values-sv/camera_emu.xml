@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_camera_manager">Kamerahanterare</string>
+    <string name="cm_title">Kamerahanterare</string>
+    <string name="cm_tab_cameras">Kameror</string>
+    <string name="cm_tab_media">Media</string>
+    <string name="cm_tab_log">Logg</string>
+    <string name="cm_close">Stäng</string>
+    <string name="cm_note">Välj vad varje kamera i gästen visar. Kameran fortsätter att rapportera exakt samma specifikationer (foto- och förhandsgranskningsstorlekar, bildfrekvenser, zoom, orientering); bara bilden kommer från annat håll, skalad till den storlek gästen ber om. Ändringar gäller direkt, även medan en kameraapp är öppen.</string>
+    <string name="cm_no_cameras">Den här gästen har ingen kamera att hantera än. Starta den med kamerainställningen på och en kamera i telefonen.</string>
+    <string name="cm_camera_title">Kamera %1$d · %2$s</string>
+    <string name="cm_rear">Bak</string>
+    <string name="cm_front">Fram</string>
+    <string name="cm_reports">Rapporterar: foton %1$s, förhandsgranskning %2$s, %3$d fps, sensor vriden %4$d°</string>
+    <string name="cm_streaming">Används av gästen nu</string>
+    <string name="cm_source">Bild från</string>
+    <string name="cm_source_own">Sin egen telefonkamera</string>
+    <string name="cm_source_lens">Telefonkamera %1$d · %2$s · %3$s MP</string>
+    <string name="cm_source_image">Bild: %1$s</string>
+    <string name="cm_source_video">Video: %1$s</string>
+    <string name="cm_source_pattern">Testmönster</string>
+    <string name="cm_source_missing">(saknas)</string>
+    <string name="cm_source_import">Lägg till en bild eller video…</string>
+    <string name="cm_swap">Byt fram och bak</string>
+    <string name="cm_reset">Återställ allt</string>
+    <string name="cm_fit">Placering</string>
+    <string name="cm_fit_fill">Fyll (beskär)</string>
+    <string name="cm_fit_fit">Anpassa (svarta kanter)</string>
+    <string name="cm_rotation">Vrid bilden</string>
+    <string name="cm_mirror">Spegla vänster till höger</string>
+    <string name="cm_perm_note">En telefonkamera kräver kamerabehörighet.</string>
+    <string name="cm_grant">Ge</string>
+    <string name="cm_swapped_note">Foton tagna från en annan telefonkamera eller en speglad får förhandsbildens storlek.</string>
+    <string name="cm_add_media">Lägg till bild eller video</string>
+    <string name="cm_media_note">Bilder och videor kopieras till appen. En video spelas i en slinga utan ljud; en bild står still.</string>
+    <string name="cm_empty_media">Inga bilder eller videor än. Lägg till en och välj den sedan för en kamera på fliken Kameror.</string>
+    <string name="cm_import_busy">Lägger till…</string>
+    <string name="cm_import_fail">Kunde inte lägga till filen: %1$s</string>
+    <string name="cm_kind_image">Bild</string>
+    <string name="cm_kind_video">Video</string>
+    <string name="cm_used_by">Används av kamera %1$s</string>
+    <string name="cm_delete">Ta bort</string>
+    <string name="cm_clear">Rensa</string>
+</resources>

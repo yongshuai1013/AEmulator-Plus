@@ -20,8 +20,8 @@
     <string name="nav_left">D-pad наляво</string>
     <string name="nav_right">D-pad надясно</string>
     <string name="nav_center">D-pad център</string>
-    <string name="nav_call">Call</string>
-    <string name="nav_end_call">End call</string>
+    <string name="nav_call">Обаждане</string>
+    <string name="nav_end_call">Край на разговора</string>
     <string name="nav_trackball">Трекбол</string>
     <string name="nav_trackball_sub">Плъзнете върху кръга над навигационната лента, за да превъртате; докоснете, за да изберете.</string>
     <string name="nav_dpad_mode">Режим със стрелки</string>
@@ -51,4 +51,10 @@
     <string name="vi_spen_button">Бутон S-Pen (Air Command)</string>
     <string name="vi_spen_sub">Регистрира в госта дигитайзер S-Pen (sec_e-pen) до тъчскрийна и добавя два бутона в лентата за навигация. Режим S-Pen: докато е включен, всяко докосване на екрана стига до госта като S-Pen (тип инструмент „стилус“, натиск, задържане преди и след контакт; един контакт наведнъж, без мултитъч), а стилусът на хоста също се задържа и страничният му бутон работи. Бутон S-Pen: докосване при задържане натиска и отпуска страничния бутон на писалката, което отваря Air Command във фърмуер на Samsung, който го поддържа. Изисква Android 4.0 или по-нов и пълно рестартиране на ВМ.</string>
     <string name="vi_spen_toggle">Режим S-Pen</string>
+    <string name="vi_xperia_play">Плъзгач и геймпад на Xperia Play</string>
+    <string name="vi_xperia_play_sub">Регистрира превключвателя на плъзгача на Xperia Play в госта и добавя бутон в навигационната лента, който изважда и прибира цифровата клавиатура. Докато е извадена, плаващ геймпад изпраща клавишите си към госта и фърмуерът вижда плъзгача отворен (заключването се прескача). Аналоговите тъчпадове не се емулират. Само за R800; нужен е пълен рестарт на ВМ.</string>
+    <string name="vi_xperia_play_toggle">Извадете геймпада на Xperia Play</string>
+    <string name="vi_xperia_play_title">Xperia Play</string>
+    <string name="m_scale_1x_on">Използване на размер на пиксела 1×</string>
+    <string name="m_scale_1x_off">Побиране на екрана в прозореца</string>
 </resources>

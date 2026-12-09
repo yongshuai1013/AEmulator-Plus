@@ -19,8 +19,8 @@
     <string name="nav_left">D-pad clé</string>
     <string name="nav_right">D-pad deas</string>
     <string name="nav_center">D-pad lár</string>
-    <string name="nav_call">Call</string>
-    <string name="nav_end_call">End call</string>
+    <string name="nav_call">Glao</string>
+    <string name="nav_end_call">Cuir deireadh leis an nglao</string>
     <string name="nav_trackball">Liathróid rianta</string>
     <string name="nav_trackball_sub">Scuab an ciorcal os cionn an bharra nascleanúna chun rolladh; tapáil chun roghnú.</string>
     <string name="nav_dpad_mode">Mód eochracha saigheada</string>
@@ -50,4 +50,6 @@
     <string name="vi_spen_button">Cnaipe S-Pen (Air Command)</string>
     <string name="vi_spen_sub">Cláraíonn sé digiteoir S-Pen (sec_e-pen) san aoi taobh leis an scáileán tadhaill agus cuireann sé dhá chnaipe leis an mbarra nascleanúna. Mód S-Pen: fad a bhíonn sé ar siúl, sroicheann gach tadhlach ar an scáileán an t-aíonna mar S-Pen (cineál uirlise peann, brú, foluaimh díreach roimh agus tar éis teagmhála; teagmháil amháin ag an am, gan iltadhlach), agus foluíonn peann óstaigh freisin agus oibríonn a chnaipe cliathánach. Cnaipe S-Pen: brúnn agus scaoileann cnaipe cliathánach an phinn fad a bhíonn sé ag foluaimh, rud a osclaíonn Air Command ar fhormhuire Samsung a bhfuil sé aici. Teastaíonn Android 4.0 nó níos nuaí agus athlascadh iomlán den mheaisín fíorúil.</string>
     <string name="vi_spen_toggle">Mód S-Pen</string>
+    <string name="m_scale_1x_on">Úsáid méid picteilín 1×</string>
+    <string name="m_scale_1x_off">Oiriúnaigh an scáileán don fhuinneog</string>
 </resources>

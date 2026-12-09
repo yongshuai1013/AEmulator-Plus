@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_camera_manager">კამერის მმართველი</string>
+    <string name="cm_title">კამერის მმართველი</string>
+    <string name="cm_tab_cameras">კამერები</string>
+    <string name="cm_tab_media">მედია</string>
+    <string name="cm_tab_log">ჟურნალი</string>
+    <string name="cm_close">დახურვა</string>
+    <string name="cm_note">აირჩიეთ, რას აჩვენებს სტუმრის თითოეული კამერა. კამერა კვლავ ზუსტად იმავე მახასიათებლებს აცხადებს (ფოტოსა და გადახედვის ზომები, კადრების სიხშირე, მასშტაბი, ორიენტაცია); მხოლოდ სურათი მოდის სხვა წყაროდან და მასშტაბირდება იმ ზომამდე, რასაც სტუმარი ითხოვს. ცვლილებები მყისვე ძალაში შედის, კამერის აპის გახსნისასაც.</string>
+    <string name="cm_no_cameras">ამ სტუმარს ჯერ არ აქვს სამართავი კამერა. გაუშვით ჩართული კამერის პარამეტრით და ტელეფონის კამერით.</string>
+    <string name="cm_camera_title">კამერა %1$d · %2$s</string>
+    <string name="cm_rear">უკანა</string>
+    <string name="cm_front">წინა</string>
+    <string name="cm_reports">აცხადებს: ფოტოები %1$s, გადახედვა %2$s, %3$d fps, სენსორი შემობრუნებულია %4$d°-ით</string>
+    <string name="cm_streaming">ახლა სტუმარი იყენებს</string>
+    <string name="cm_source">სურათი აქედან</string>
+    <string name="cm_source_own">მისი საკუთარი ტელეფონის კამერა</string>
+    <string name="cm_source_lens">ტელეფონის კამერა %1$d · %2$s · %3$s მგპ</string>
+    <string name="cm_source_image">სურათი: %1$s</string>
+    <string name="cm_source_video">ვიდეო: %1$s</string>
+    <string name="cm_source_pattern">სატესტო ნიმუში</string>
+    <string name="cm_source_missing">(არ არის)</string>
+    <string name="cm_source_import">სურათის ან ვიდეოს დამატება…</string>
+    <string name="cm_swap">წინა და უკანა კამერის გაცვლა</string>
+    <string name="cm_reset">ყველაფრის დაბრუნება</string>
+    <string name="cm_fit">განლაგება</string>
+    <string name="cm_fit_fill">შევსება (მოჭრა)</string>
+    <string name="cm_fit_fit">ჩატევა (შავი ზოლები)</string>
+    <string name="cm_rotation">სურათის შებრუნება</string>
+    <string name="cm_mirror">სარკისებური ასახვა მარცხნიდან მარჯვნივ</string>
+    <string name="cm_perm_note">ტელეფონის კამერას კამერის ნებართვა სჭირდება.</string>
+    <string name="cm_grant">მიცემა</string>
+    <string name="cm_swapped_note">სხვა ტელეფონის კამერიდან ან სარკისებრი კამერიდან გადაღებული ფოტოები გადახედვის სურათის ზომისაა.</string>
+    <string name="cm_add_media">სურათის ან ვიდეოს დამატება</string>
+    <string name="cm_media_note">სურათები და ვიდეოები აპში კოპირდება. ვიდეო მეორდება ციკლურად ხმის გარეშე; სურათი უძრავია.</string>
+    <string name="cm_empty_media">სურათები ან ვიდეოები ჯერ არ არის. დაამატეთ ერთი, შემდეგ აირჩიეთ ის კამერისთვის ჩანართში „კამერები“.</string>
+    <string name="cm_import_busy">ემატება…</string>
+    <string name="cm_import_fail">ფაილის დამატება ვერ მოხერხდა: %1$s</string>
+    <string name="cm_kind_image">სურათი</string>
+    <string name="cm_kind_video">ვიდეო</string>
+    <string name="cm_used_by">იყენებს კამერა %1$s</string>
+    <string name="cm_delete">წაშლა</string>
+    <string name="cm_clear">გასუფთავება</string>
+</resources>

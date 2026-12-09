@@ -18,8 +18,8 @@
     <string name="nav_left">D-pad بائیں</string>
     <string name="nav_right">D-pad دائیں</string>
     <string name="nav_center">D-pad درمیان</string>
-    <string name="nav_call">Call</string>
-    <string name="nav_end_call">End call</string>
+    <string name="nav_call">کال</string>
+    <string name="nav_end_call">کال ختم کریں</string>
     <string name="nav_trackball">ٹریک بال</string>
     <string name="nav_trackball_sub">گھمانے کے لیے نیویگیشن بار کے اوپر دائرے پر سوائپ کریں؛ منتخب کرنے کے لیے ٹیپ کریں۔</string>
     <string name="nav_dpad_mode">ایرو کی موڈ</string>
@@ -49,4 +49,6 @@
     <string name="vi_spen_button">S-Pen بٹن (Air Command)</string>
     <string name="vi_spen_sub">مہمان میں ٹچ اسکرین کے ساتھ S-Pen ڈیجیٹائزر (sec_e-pen) رجسٹر کرتا ہے اور نیویگیشن بار میں دو بٹن شامل کرتا ہے۔ S-Pen موڈ: فعال رہنے کے دوران اسکرین کا ہر لمس مہمان تک S-Pen کے طور پر پہنچتا ہے (اسٹائلس ٹول قسم، دباؤ، لمس سے ٹھیک پہلے اور بعد میں ہوور؛ ایک وقت میں ایک لمس، ملٹی ٹچ نہیں)، اور میزبان کا اسٹائلس بھی ہوور کرتا ہے اور اس کا سائیڈ بٹن کام کرتا ہے۔ S-Pen بٹن: ہوور کے دوران ٹیپ قلم کے سائیڈ بٹن کو دباتا اور چھوڑتا ہے، جو اس خصوصیت والے Samsung فرم ویئر پر Air Command کھولتا ہے۔ Android 4.0 یا نیا اور VM کی مکمل ری اسٹارٹ درکار ہے۔</string>
     <string name="vi_spen_toggle">S-Pen موڈ</string>
+    <string name="m_scale_1x_on">1× پکسل سائز استعمال کریں</string>
+    <string name="m_scale_1x_off">اسکرین کو ونڈو میں فٹ کریں</string>
 </resources>

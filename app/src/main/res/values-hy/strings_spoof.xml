@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">Լռելյայն</string>
+    <string name="vs_battery_spoof">Մարտկոց</string>
+    <string name="vs_battery_spoof_sub">Ինչ է ասվում հյուրին իր մարտկոցի բջջի մասին։ Լիցքի մակարդակը և լիցքավորման վիճակը դեռ հետևում են հեռախոսին։ Դատարկ = լռելյայնը։ Ուժի մեջ է մտնում VM-ի լրիվ վերագործարկումից հետո։</string>
+    <string name="vs_battery_tech">Տեխնոլոգիա</string>
+    <string name="vs_battery_capacity">Տարողություն</string>
+    <string name="vs_battery_voltage">Լարում</string>
+    <string name="vs_battery_temp">Ջերմաստիճան</string>
+    <string name="vs_battery_cycles">Լիցքավորման ցիկլեր</string>
+    <string name="vs_battery_spoof_note">Տարողությունն անցնում է մարտկոցի sysfs ֆայլերին (charge_full_design և նմանները)։ Հավելվածները, որոնք փոխարենը կարդում են framework-ի էներգիայի պրոֆիլը, դեռ ցույց են տալիս որոնվածքի սեփական թիվը։</string>
+    <string name="vs_screen_size">Էկրանի չափ (անկյունագիծ)</string>
+    <string name="vs_screen_size_sub">Սահմանում է այն պիքսելների թիվը մեկ դյույմում, որը հայտնում է էկրանը՝ ելնելով թույլատրելիությունից։ Չի փոխում թույլատրելիությունը կամ «Խտություն» կարգավորումը։ Պահանջում է շարժիչի վերակառուցված էկրանի գրադարանը։ Ուժի մեջ է մտնում VM-ի լրիվ վերագործարկումից հետո։</string>
+    <string name="vs_hdr">HDR աջակցություն</string>
+    <string name="vs_hdr_none">Չկա</string>
+    <string name="vs_hdr_sub">HDR տեսակները, որոնց աջակցությունը էկրանը հայտարարում է։ Միայն հայտարարություն. տոնային քարտեզագրում չի կատարվում։ Պահանջում է շարժիչի վերակառուցված էկրանի գրադարանը։</string>
+    <string name="vs_hdr_old">HDR-ը հայտնվում է Android 7.0-ից սկսած։</string>
+    <string name="vs_spoof_treble">Կեղծել Project Treble</string>
+    <string name="vs_spoof_treble_sub">Հավելվածները տեսնում են Treble սարք VNDK տարբերակով։ Կիրառվում է բեռնումից հետո. իրականում ոչինչ չի բաժանվում vendor բաժնի։</string>
+    <string name="vs_spoof_sar">Կեղծել system-as-root</string>
+    <string name="vs_spoof_sar_sub">Հավելվածները տեսնում են system-as-root դասավորություն։ Ոչինչ նորից չի մոնտաժվում։</string>
+</resources>

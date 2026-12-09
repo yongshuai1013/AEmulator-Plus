@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vm_root_method">root 化の方法</string>
+    <string name="vm_root_none">なし</string>
+    <string name="vm_root_none_sub">root プロバイダーが選択されていません。</string>
+    <string name="vm_root_magisk">Magisk</string>
+    <string name="vm_root_supersu">SuperSU</string>
+    <string name="vm_root_chainsdd">ChainsDD Superuser</string>
+    <string name="vm_root_restart">root 化の方法を変更するには、保存して VM を完全に再起動してください。</string>
+    <string name="vm_root_magisk_sub">完全な Magisk APK または互換フォークを使用します。</string>
+    <string name="vm_root_supersu_sub">このゲスト用のバイナリを含む SuperSU インストーラー ZIP とマネージャー APK を使用します。</string>
+    <string name="vm_root_chainsdd_sub">対応する su バイナリを含む ChainsDD Superuser インストーラー ZIP とマネージャー APK を使用します。</string>
+    <string name="vm_root_magisk_unavailable">Magisk にはネイティブエンジン上の ARM64 Android ゲストが必要です。</string>
+    <string name="vm_root_supersu_unavailable">SuperSU にはユニバーサルエンジン上の Android 4.3–4.4、またはネイティブエンジン上の Android 5.0–7.1 が必要です。</string>
+    <string name="vm_root_chainsdd_unavailable">ChainsDD Superuser は、変換を有効にしたユニバーサルエンジン上の Android 1.5–4.2 で使用できます。</string>
+    <string name="vm_root_legacy_runner">このプロバイダーには更新されたランナー（%1$s）が必要です。</string>
+    <string name="vm_root_legacy_imported_blocked">パッケージをインポートしました。有効化とマネージャーのインストールには更新されたランナー（%1$s）が必要です。</string>
+    <string name="vm_root_legacy_pending">パッケージをインポートしました。この方法を保存し、VM を完全に再起動してマネージャーをインストールしてください。</string>
+    <string name="vm_root_legacy_waiting">Android が root マネージャーをインストールするのを待っています。</string>
+    <string name="vm_root_legacy_manager_installed">マネージャーを VM にインストールしました。VM のシェルで su -c id を実行して root を確認してください。</string>
+    <string name="vm_root_legacy_setup_failed">root のセットアップに失敗しました：%1$s</string>
+    <string name="vm_root_pick_apk">root APK を選択</string>
+    <string name="vm_root_replace_apk">root APK を置き換え</string>
+    <string name="vm_root_pick_zip">インストーラー ZIP を選択</string>
+    <string name="vm_root_replace_zip">インストーラー ZIP を置き換え</string>
+    <string name="vm_root_remove_package">root パッケージを削除</string>
+    <string name="vm_root_importing">root パッケージをインポート中… 先にすべての VM を停止してください。</string>
+    <string name="vm_root_imported">root パッケージの準備ができました。この方法を保存してから VM を起動してください。</string>
+    <string name="vm_root_shell_hint">VM で実行するコマンドを入力してください。</string>
+</resources>

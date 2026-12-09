@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vi_mouse">Mus</string>
+    <string name="vi_mouse_sub">En emulert styreplate erstatter berøringsskjermen: skjermen blir musematten. Gjelder ved neste fulle oppstart.</string>
+    <string name="vi_keyboard_sub">Et emulert maskinvaretastatur og en tastaturknapp (eller tastene et skall tegner). Berøring og mus forblir som de er. Gjelder ved neste fulle oppstart.</string>
+    <string name="sk_mode_n">Modus %1$d</string>
+    <string name="sk_mode_add">Legg til en andre visningsmodus</string>
+    <string name="sk_mode_remove">Fjern den andre visningsmodusen</string>
+    <string name="sk_key_mode">Bytt visningsmodus</string>
+    <string name="sk_key_mode_short">Modus</string>
+    <string name="sk_key_spen">S-Pen-bryter</string>
+    <string name="sk_key_spen_short">S-Pen</string>
+    <string name="sk_key_spen_button">S-Pen-sideknapp</string>
+    <string name="sk_key_spen_button_short">Pennknapp</string>
+    <string name="sk_keys_keyboard">Tastaturtaster</string>
+    <string name="sk_keys_keypad">Tastatursett-taster</string>
+    <string name="sk_keys_gamepad">Spillkontrolltaster (Xperia Play)</string>
+    <string name="sk_keys_back">Tilbake</string>
+    <string name="sk_pad_sub">Velg en tast, og dra deretter den gule boksen over den på bildet. Den virker så lenge den inndatametoden er på i maskinens innstillinger; vinduet for den åpnes ikke.</string>
+</resources>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vm_root_method">Root metode</string>
+    <string name="vm_root_none">Nav</string>
+    <string name="vm_root_none_sub">Root nodrošinātājs nav izvēlēts.</string>
+    <string name="vm_root_magisk">Magisk</string>
+    <string name="vm_root_supersu">SuperSU</string>
+    <string name="vm_root_chainsdd">ChainsDD Superuser</string>
+    <string name="vm_root_restart">Saglabājiet un pilnībā restartējiet virtuālo mašīnu, lai mainītu tās root metodi.</string>
+    <string name="vm_root_magisk_sub">Izmantojiet pilnu Magisk APK vai saderīgu atzarojumu.</string>
+    <string name="vm_root_supersu_sub">Izmantojiet SuperSU instalētāja ZIP ar bināriem failiem šim viesim un pārvaldnieka APK.</string>
+    <string name="vm_root_chainsdd_sub">Izmantojiet ChainsDD Superuser instalētāja ZIP ar atbilstošu su bināro failu un pārvaldnieka APK.</string>
+    <string name="vm_root_magisk_unavailable">Magisk nepieciešams ARM64 Android viesis ar vietējo dzinēju.</string>
+    <string name="vm_root_supersu_unavailable">SuperSU nepieciešams Android 4.3–4.4 ar universālo dzinēju vai Android 5.0–7.1 ar vietējo dzinēju.</string>
+    <string name="vm_root_chainsdd_unavailable">ChainsDD Superuser ir pieejams Android 1.5–4.2 ar universālo dzinēju un ieslēgtu tulkošanu.</string>
+    <string name="vm_root_legacy_runner">Šim nodrošinātājam nepieciešams atjaunināts izpildītājs (%1$s).</string>
+    <string name="vm_root_legacy_imported_blocked">Pakotne importēta. Aktivizēšanai un pārvaldnieka instalēšanai nepieciešams atjaunināts izpildītājs (%1$s).</string>
+    <string name="vm_root_legacy_pending">Pakotne importēta. Saglabājiet šo metodi un pilnībā restartējiet virtuālo mašīnu, lai instalētu tās pārvaldnieku.</string>
+    <string name="vm_root_legacy_waiting">Gaida, kamēr Android instalēs root pārvaldnieku.</string>
+    <string name="vm_root_legacy_manager_installed">Pārvaldnieks instalēts virtuālajā mašīnā. Palaidiet su -c id virtuālās mašīnas čaulā, lai pārbaudītu root.</string>
+    <string name="vm_root_legacy_setup_failed">Root iestatīšana neizdevās: %1$s</string>
+    <string name="vm_root_pick_apk">Izvēlēties root APK</string>
+    <string name="vm_root_replace_apk">Aizstāt root APK</string>
+    <string name="vm_root_pick_zip">Izvēlēties instalētāja ZIP</string>
+    <string name="vm_root_replace_zip">Aizstāt instalētāja ZIP</string>
+    <string name="vm_root_remove_package">Noņemt root pakotni</string>
+    <string name="vm_root_importing">Importē root pakotni… Vispirms apturiet visas virtuālās mašīnas.</string>
+    <string name="vm_root_imported">Root pakotne gatava. Saglabājiet šo metodi, pēc tam palaidiet virtuālo mašīnu.</string>
+    <string name="vm_root_shell_hint">Ievadiet komandu, kas jāpalaiž virtuālajā mašīnā.</string>
+</resources>

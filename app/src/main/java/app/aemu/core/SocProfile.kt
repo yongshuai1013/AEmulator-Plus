@@ -429,7 +429,7 @@ class SocResolved(
 )
 
 object SocProfiles {
-    /** The setting's blank value: Yellowstone on a Project Tango image, the host's chip on every other. */
+    /** The setting's blank value ("Default"): Yellowstone on a Project Tango image, the chip a MediaTek firmware is built for (see [firmwareChipId]), else the phone's own. */
     const val DEFAULT = ""
     const val HOST = "host"
     const val CUSTOM = "custom"
@@ -474,7 +474,9 @@ object SocProfiles {
 
     /** The id that is really used: the setting's own, or the default of the image. */
     fun effectiveId(setting: String, tango: Boolean, isa: SocIsa = SocIsa.ARM): String {
-        val id = clean(setting)
+        // Modified for AEmulator Plus (2026-12-08): "host" is what the setting's "Host" entry used to store; that entry is now "Default",
+        // so an old stored "host" means the default too (any other id, a preset or the custom chip, is a choice and is used as it is)
+        val id = clean(setting).let { if (it == HOST) DEFAULT else it }
         // (a chip of the other instruction set is ignored: the image then reports its own default)
         if (id != HOST && id != CUSTOM && id.isNotEmpty() && preset(id)?.isa != isa) return if (tango) YELLOWSTONE else HOST
         return id.ifEmpty { if (tango) YELLOWSTONE else HOST }
@@ -482,7 +484,7 @@ object SocProfiles {
 
     /** Name for the settings list. */
     fun label(id: String, custom: SocSpec?): String = when (id) {
-        HOST -> "Host"
+        HOST -> "Default"
         CUSTOM -> custom?.label ?: "Custom"
         YELLOWSTONE -> YELLOWSTONE_SPEC.label
         else -> preset(id)?.label ?: id
@@ -503,6 +505,28 @@ object SocProfiles {
         for (n in listOf("system/build.prop", "vendor/build.prop", "system/vendor/build.prop", "default.prop", "system/default.prop", "vendor/default.prop"))
             runCatching { java.io.File(root, n).takeIf { it.isFile && it.length() < 1_000_000 }?.let { f -> PropArea.parseProps(f.readText()).forEach { (k, v) -> props.putIfAbsent(k, v) } } }
         return isTango(props)
+    }
+
+    /**
+     * Added for AEmulator Plus (2026-12-08). The preset of the chip a MediaTek firmware is built for, for a VM whose SoC setting is
+     * left on its default. MediaTek's framework refuses a phone that is not MediaTek: NativeCheck.checkMtk throws "error - not mtk",
+     * the settings provider fails to start, system_server dies and zygote exits with 137 (BLU Life One, MT6589, which was being
+     * shown the phone's own Snapdragon). Found from ro.mediatek.platform / ro.board.platform / ro.hardware in the build properties,
+     * or from the chip's own HAL file names (hwcomposer.mt6589.so). Null for any other firmware, or a MediaTek chip with no preset
+     * (the Host chip is then reported as before). A chip chosen in the VM settings is never replaced by this.
+     */
+    fun firmwareChipId(root: java.io.File): String? {
+        val props = LinkedHashMap<String, String>()
+        for (n in listOf("system/build.prop", "vendor/build.prop", "system/vendor/build.prop", "default.prop", "system/default.prop", "vendor/default.prop"))
+            runCatching { java.io.File(root, n).takeIf { it.isFile && it.length() < 1_000_000 }?.let { f -> PropArea.parseProps(f.readText()).forEach { (k, v) -> props.putIfAbsent(k, v) } } }
+        val re = Regex("(?i)\\bmt(\\d{4})[a-z]?\\b")
+        for (k in listOf("ro.mediatek.platform", "ro.board.platform", "ro.hardware", "ro.product.board", "ro.chipname"))
+            props[k]?.let { v -> re.find(v)?.let { m -> preset("mt" + m.groupValues[1])?.let { return it.id } } }
+        // (the HAL modules are named after the chip: hwcomposer.mt6589.so, gralloc.mt6589.so ...)
+        val hw = Regex("(?i)\\.mt(\\d{4})[a-z]?\\.so$")
+        for (d in listOf("system/lib/hw", "vendor/lib/hw", "system/vendor/lib/hw", "system/lib64/hw", "vendor/lib64/hw"))
+            runCatching { java.io.File(root, d).list()?.sorted()?.forEach { f -> hw.find(f)?.let { m -> preset("mt" + m.groupValues[1])?.let { return it.id } } } }
+        return null
     }
 
     // ---- cpuinfo --------------------------------------------------------------------------------------------------

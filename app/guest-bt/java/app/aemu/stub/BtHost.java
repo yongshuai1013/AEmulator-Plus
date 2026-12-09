@@ -25,7 +25,7 @@ import java.util.concurrent.TimeUnit;
 final class BtHost {
     // guest -> host
     static final int OP_HELLO = 0x01, OP_ADAPTER_INFO = 0x02, OP_BONDED = 0x03, OP_SCAN_START = 0x04, OP_SCAN_STOP = 0x05,
-            OP_BOND_CREATE = 0x06,
+            OP_BOND_CREATE = 0x06, OP_BOND_REMOVE = 0x07,
             OP_SPP_OPEN = 0x10, OP_SPP_WRITE = 0x11, OP_SPP_CLOSE = 0x12, OP_SPP_LISTEN = 0x13, OP_SPP_UNLISTEN = 0x14,
             OP_GATT_OPEN = 0x20, OP_GATT_DISCOVER = 0x21, OP_GATT_READ = 0x22, OP_GATT_WRITE = 0x23,
             OP_GATT_NOTIFY = 0x24, OP_GATT_MTU = 0x25, OP_GATT_CLOSE = 0x26;
@@ -39,7 +39,7 @@ final class BtHost {
     static final int OK = 0, EPERM = -1, ENOENT = -2, EIO = -5, EAGAIN = -11, EBUSY = -16, ENODEV = -19, EINVAL = -22,
             ETIMEDOUT = -110;
 
-    static final int CAP_BOND = 16;
+    static final int CAP_BOND = 16, CAP_BOND_REMOVE = 64;
     static final int MAX_FRAME = 65536;
     static final String SOCKET = "/dev/aemu_bluetooth";
 

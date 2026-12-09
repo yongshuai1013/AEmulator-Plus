@@ -16,7 +16,7 @@
     <string name="storage_title">Заедничка папка за системите</string>
     <string name="storage_text">Дозволете пристап до сите датотеки: тогаш мемориската картичка на секој систем се наоѓа во папката AEmulator во внатрешната меморија – практично за APK-датотеки, музика и фотографии.</string>
     <string name="allow">Дозволи</string>
-    <string name="empty_title">Сè уште нема системи</string>
+    <string name="empty_title">Сѐ уште нема системи</string>
     <string name="empty_text">Додајте ARM фирмвер за Android 1.0–17: recovery ZIP, архива Odin (.tar.md5), system.img или фабричка слика.</string>
     <string name="empty_help">Кои датотеки работат?</string>
     <string name="import_failed">Увозот не успеа</string>
@@ -153,7 +153,7 @@
     <string name="vs_strace">Следи системски повици на услугите</string>
     <string name="vs_strace_sub">Имиња на услуги одделени со запирки, на пр. mediaserver,zygote. Ги забавува тие услуги и ги запишува трагите во нивните дневници. Се применува при следното стартување.</string>
     <string name="vs_wifi">Wi-Fi мрежа</string>
-    <string name="vs_wifi_sub">Го прикажува интернетот на домаќинот на виртуелната машина како поврзана Wi-Fi мрежа наместо Ethernet. Android 2.3, 4.0–17 (8–17: експериментално). Се применува при следното стартување.</string>
+    <string name="vs_wifi_sub">Го прикажува интернетот на домаќинот на виртуелната машина како поврзана Wi-Fi мрежа наместо Ethernet. Android 1.0–17 (8–17: експериментално). Се применува при следното стартување.</string>
     <string name="vs_wifi_ssid">Име на мрежата (SSID)</string>
     <string name="vs_wifi_ssid_sub">До 32 бајти</string>
     <string name="vs_wifi_ssid_error">Името на мрежата не смее да биде празно</string>
@@ -481,7 +481,7 @@
     <string name="vmos_preset_balanced">Избалансирано</string>
     <string name="vmos_preset_lite">Лесно / малку RAM</string>
     <string name="lib_title">Библиотека на фирмвер</string>
-    <string name="lib_empty">Сè уште нема фирмвер: увезете датотека со фирмвер за да ја создадете првата машина.</string>
+    <string name="lib_empty">Сѐ уште нема фирмвер: увезете датотека со фирмвер за да ја создадете првата машина.</string>
     <string name="new_machine">Нова машина</string>
     <string name="reset_data">Ресетирај податоци</string>
     <string name="reset_title">Да се ресетира „%1$s“?</string>
@@ -489,7 +489,7 @@
     <string name="reset_running">Прво изгасете го активниот систем.</string>
     <string name="vs_nav_compact">Компактна лента</string>
     <string name="vs_nav_compact_sub">Помали копчиња, повеќе простор за екранот.</string>
-    <string name="nav_dpad">Трекбол</string>
+    <string name="nav_dpad">Топче за следење</string>
     <string name="m_reset_menu_pos">Ресетирај го копчето за мени</string>
     <string name="as_led">Светло за известувања</string>
     <string name="as_led_sub">Прикажи го LED-от на гостинскиот телефон над екранот</string>
@@ -498,7 +498,7 @@
     <string name="th_group_plain">Едноставни теми</string>
     <string name="th_group_skins">Теми со изглед на уред (од @regectt)</string>
     <string name="th_group_custom">Прилагодени теми</string>
-    <string name="th_custom_empty">Сè уште нема прилагодени теми. Допрете „Нова тема“ за да создадете или увезете датотека .aetheme. Едноставните теми и изгледите на уредите не можат да се менуваат: дуплирајте една за да ја уредите.</string>
+    <string name="th_custom_empty">Сѐ уште нема прилагодени теми. Допрете „Нова тема“ за да создадете или увезете датотека .aetheme. Едноставните теми и изгледите на уредите не можат да се менуваат: дуплирајте една за да ја уредите.</string>
     <string name="th_expand">Прошири список</string>
     <string name="th_collapse">Собери список</string>
     <string name="vs_art_boot_image">Користи ART boot слика (Android 14+)</string>
@@ -562,7 +562,7 @@
     <string name="vs_soc">Чип (SoC) што го гледа гостинот</string>
     <string name="vs_soc_sub">Се запишува во /proc/cpuinfo и /sys/devices/soc0 и во својствата ro.board.platform (секоја верзија на Android) и ro.soc.model / ro.soc.manufacturer (Android 12+). Бројот на јадра и фреквенциите на CPU го следат. Се применува по целосно рестартирање на виртуелната машина.</string>
     <string name="vs_soc_default">Стандардно (%1$s)</string>
-    <string name="vs_soc_host">Овој уред (овој телефон)</string>
+    <string name="vs_soc_host">Стандардно</string>
     <string name="vs_soc_custom">Сопствено</string>
     <string name="vs_soc_preset">Готов сет</string>
     <string name="vs_soc_preset_title">Изберете чип</string>
@@ -628,7 +628,7 @@
     <string name="sk_cutout_drop">Капков засек</string>
     <string name="sk_overlay_pick">Слика за преклопување…</string>
     <string name="sk_overlay_remove">Отстрани преклопување</string>
-    <string name="sk_overlay_note">PNG со проѕирни области, растегната преку екранот на системот на овој skin и нацртана по исечокот. Само цртеж: системот сè уште го гледа целиот екран.</string>
+    <string name="sk_overlay_note">PNG со проѕирни области, растегната преку екранот на системот на овој skin и нацртана по исечокот. Само цртеж: системот сѐ уште го гледа целиот екран.</string>
     <string name="nav_dock">Прицврсти ја лебдечката лента со копчиња</string>
     <string name="vs_sec_emulation">Емулација</string>
     <string name="vs_sec_memory">Меморија</string>
@@ -652,199 +652,278 @@
     <string name="vs_wifi_sec_wpa3">WPA3 Personal</string>
     <string name="vs_wifi_std_auto">Автоматски</string>
 
-    <string name="setting_btn_export">Извези…</string>
 
-    <string name="setting_btn_import">Увези…</string>
 
-    <string name="setting_btn_browse">Прегледај…</string>
 
-    <string name="setting_btn_reset">Ресетирај…</string>
 
-    <string name="vm_export_sub">Зачувајте ја оваа VM како ‎.aessvm‎ датотека што можете да ја архивирате или преместите на друг уред. Вие одлучувате дали да ги вклучите системот, поставките на VM и корисничките податоци.</string>
 
-    <string name="vm_import_settings_sub">Вчитајте ги поставките на VM од ‎.aessvm‎ датотека во оваа VM. Фирмверот и податоците на оваа VM не се менуваат.</string>
 
-    <string name="vmf_browse_sub">Прегледајте ги датотеките во оваа VM. Копирајте ги на вашиот уред, додајте датотеки од уредот и создавајте, преименувајте или бришете датотеки и папки.</string>
 
-    <string name="vm_reset_sub">Трајно ги брише апликациите на гостинот, сметките, поставките и внатрешните податоци (‎/data‎ и ‎/cache‎). Фирмверот, поставките на VM и споделената папка на SD картичката остануваат. Прво исклучете ја VM.</string>
 
-    <string name="vmf_import_host">Увези датотеки од уредот</string>
 
-    <string name="vmf_importing">Се увезуваат датотеки…</string>
 
-    <string name="vmf_import_destination">Датотеките се копираат во VM на ‎/data/local/tmp‎. Прво запрете ги сите активни VM.</string>
 
-    <string name="vmf_import_done">Увезени датотеки: %1$d.</string>
 
-    <string name="vs_skin">Изглед на екранот</string>
 
-    <string name="vs_skin_default">Стандарден изглед: %1$s</string>
 
-    <string name="vs_skin_size">Стандарден екран на гостинот: %1$d×%2$d</string>
 
-    <string name="vs_resolution_skin_size">Резолуција на изгледот (%1$d×%2$d)</string>
 
-    <string name="vs_resolution_skin_none">Резолуција на изгледот (овој изглед не наведува)</string>
 
-    <string name="th_vm_title">Изглед за оваа VM</string>
 
-    <string name="th_vm_sub">Изберете изглед на уред само за оваа VM или оставете стандардниот. Изгледот го поставува екранот на гостинот на резолуцијата на телефонот или таблетот што го прикажува.</string>
 
-    <string name="th_vm_default">Стандарден изглед</string>
 
-    <string name="th_vm_default_sub">Сега: %1$s (избрано во поставките на апликацијата)</string>
 
-    <string name="th_default_hint">Ова е стандардниот изглед на секоја VM; VM може да носи свој изглед во своите поставки. Секој изглед ја наведува големината на екранот на гостинот на вистинскиот уред што го прикажува.</string>
 
-    <string name="vi_mouse">Глувче</string>
 
-    <string name="vi_mouse_sub">Емулирана допирна плоча го заменува екранот на допир: екранот станува подлога за глувчето. Се применува при следното целосно подигање.</string>
 
-    <string name="vi_keyboard_sub">Емулирана хардверска тастатура и копче за тастатура (или копчињата што ги црта изгледот). Допирот и глувчето остануваат како што се. Се применува при следното целосно подигање.</string>
 
-    <string name="sk_key_mode">Смени режим на приказ</string>
 
-    <string name="sk_key_mode_short">Режим</string>
 
-    <string name="sk_key_spen">S-Pen прекинувач</string>
 
-    <string name="sk_key_spen_short">S-Pen</string>
 
-    <string name="sk_key_spen_button">S-Pen странично копче</string>
 
-    <string name="sk_key_spen_button_short">Копче за пенкало</string>
 
-    <string name="sk_keys_keyboard">Копчиња за тастатура</string>
 
-    <string name="sk_keys_keypad">Копчиња за бројчен дел</string>
 
-    <string name="sk_keys_gamepad">Копчиња за геймпад (Xperia Play)</string>
 
-    <string name="sk_keys_back">Назад</string>
 
-    <string name="sk_mode_n">Режим %1$d</string>
 
-    <string name="sk_mode_add">Додај втор режим на приказ</string>
 
-    <string name="sk_mode_remove">Отстрани втор режим на приказ</string>
 
-    <string name="sk_pad_sub">Изберете копче, потоа повлечете го жолтото поле врз него на сликата. Работи додека тој начин на внесување е вклучен во поставките на машината; неговиот лебдечки прозорец не се отвора.</string>
 
-    <string name="sk_help">Помош</string>
 
-    <string name="sk_help_next">Следно</string>
 
-    <string name="sk_help_done">Готово</string>
 
-    <string name="sk_help_skip">Прескокни</string>
 
-    <string name="sk_help_page">%1$d од %2$d</string>
 
-    <string name="sk_help_1_t">1. Додајте слика на телефон</string>
 
-    <string name="sk_help_2_t">2. Намести екран</string>
 
-    <string name="sk_help_3_t">3. Резолуција и густина</string>
 
-    <string name="sk_help_4_t">4. Копчиња на сликата</string>
 
-    <string name="sk_help_5_t">5. LED, отсек и стил</string>
 
-    <string name="sk_help_6_t">6. Втор режим на приказ (опционално)</string>
 
-    <string name="sk_help_1">Допрете „Додај нов PNG“ (долу десно) и изберете слика од телефон. Најдобро работи PNG со проѕирен екран. Апликацијата сама се обидува да го најде екранот.</string>
 
-    <string name="sk_help_2">Сината зона е местото каде се прикажува екранот на гостинот. Повлечете го за да го поместите, повлечете бела точка во аголот за да ја смените големината. „Најди екран автоматски“ во менито ⋮ обидува повторно.</string>
 
-    <string name="sk_help_3">Допрете „Избери резолуција“ (долу лево) и поставете ја големината на екранот и dpi што ги имал телефонот на сликата. Сината зона ја задржува оваа форма при промена на големината. Оставете dpi празно за автоматска вредност.</string>
 
-    <string name="fb_title_save">Зачувај во папка</string>
 
-    <string name="fb_file_name">Име на датотека</string>
 
-    <string name="fb_replace_title">Да се замени датотеката?</string>
 
-    <string name="fb_replace_text">%1$s веќе постои во оваа папка. Да се замени?</string>
 
-    <string name="fb_replace">Замени</string>
 
-    <string name="fb_not_writable">Во оваа папка не може да се запишува. Изберете друга.</string>
 
-    <string name="fb_search_truncated">Прикажани се првите %1$d совпаѓања. Внесете повеќе од името за да го стесните пребарувањето.</string>
 
-    <string name="m_install_app">Инсталирај апликација од телефонот…</string>
 
-    <string name="m_install_app_sub">Копирајте го APK-то на апликација веќе инсталирана на овој телефон во системот и инсталирајте ја.</string>
 
-    <string name="m_install_app_title">Изберете апликација од овој телефон</string>
 
-    <string name="m_install_app_search">Пребарај апликации</string>
 
-    <string name="m_install_app_empty">Не се пронајдени апликации</string>
 
-    <string name="m_install_app_done">%1$s е инсталирана</string>
 
-    <string name="m_install_app_start">Се инсталира %1$s…</string>
 
-    <string name="m_install_app_no_apk">APK-то на оваа апликација не може да се прочита</string>
 
-    <string name="m_install_obb">Се копираат податоците од играта…</string>
 
-    <string name="m_install_bundle_empty">Во оваа датотека нема APK за инсталација</string>
 
-    <string name="m_install_bundle_needs_api21">Оваа датотека е поделена на неколку APK и бара Android 5.0 или понов</string>
 
-    <string name="m_install_abi_hint">Нативните библиотеки на апликацијата (%1$s) не одговараат на овој систем, па може да не работи.</string>
 
-    <string name="catalog_search">Пребарај ROM</string>
 
-    <string name="catalog_search_hint">Име, верзија, автор, опис</string>
 
-    <string name="catalog_search_close">Затвори пребарување</string>
 
-    <string name="catalog_search_clear">Исчисти пребарување</string>
 
-    <string name="catalog_search_empty">Ниту еден ROM не одговара на пребарувањето.</string>
 
-    <string name="vmf_add_from_device">Додај датотека од уредот</string>
 
-    <string name="vmf_replace_from_device">Замени од уредот</string>
 
-    <string name="vmf_replace_confirm_title">Да се замени датотеката?</string>
 
-    <string name="vmf_replace_confirm">Да се замени «%1$s» во VM со «%2$s» од уредот? Старата содржина се губи.</string>
 
-    <string name="vmf_result_added">Додадено: %1$d. Зафатеното име доби број.</string>
 
-    <string name="vmf_result_replaced">Заменето: «%1$s».</string>
 
-    <string name="vmf_working_add">Се додава…</string>
 
-    <string name="vmf_working_replace">Се заменува…</string>
 
-    <string name="sk_help_6">„Додај втор режим на приказ“ во менито ⋮ му дава на изгледот друг лик, на пример извлечена тастатура или отворен преклопен уред. Префрлајте помеѓу Режим 1 и Режим 2 со чиповите за да го уредите секој, и додајте на секој копче „Смени режим на приказ“ за VM да може да ги менува. Кога ќе завршите, допрете Зачувај. Оваа помош е секогаш зад ? горе.</string>
 
-    <string name="vmf_replace_not_file">Може да се замени само обична датотека.</string>
 
-    <string name="vi_xperia_play_sub">Регистрира го прекинувачот на лизгачот на Xperia Play во гостинот и додава копче во навигациската лента што ја извлекува и враќа бројната тастатура. Додека е извлечена, лебдечки геймпад ги праќа копчињата до гостинот и фирмверот го гледа лизгачот отворен (заклучувањето се прескокнува). Аналогните допирни плочи не се емулираат. Само за R800; бара целосно рестартирање на VM.</string>
 
-    <plurals name="catalog_search_results">
-        <item quantity="one">%d резултат</item>
-        <item quantity="other">%d резултати</item>
-    </plurals>
 
-    <string name="sk_help_4">Од менито ⋮ изберете „Додај хардверско копче“: Back, Home, тастатура, бројчен дел, геймпад или S-Pen прекинувач. Под екранот се појавува жолто поле: повлечете го врз копчето на сликата и сменете ја големината. Допирање на тоа место во VM го притиска копчето и неговиот лебдечки прозорец не се прикажува. Допрете поле за да го изберете, потоа „Отстрани го избраното копче“.</string>
 
-    <string name="sk_help_5">Повлечете ја црвената LED точка таму каде што е светлото за известувања на телефонот. Иконата за лизгачи (долу десно) отвора бои, агли на екранот, отсекот за камерата и слика за преклопување.</string>
 
-    <string name="vi_xperia_play">Лизгач и геймпад на Xperia Play</string>
 
-    <string name="vi_xperia_play_toggle">Извади го геймпадот на Xperia Play</string>
 
-    <string name="vi_xperia_play_title">Xperia Play</string>
     <string name="vs_vulkan">Vulkan рендерер</string>
-    <string name="vs_vulkan_sub">Им дава на 64-битните гости со Android 7.0+ драјвер Vulkan 1.0 што работи на GPU-то на телефонот. Експериментално: сè уште не е тестирано на вистински телефон. Важи при следното стартување.</string>
+    <string name="vs_vulkan_sub">Им дава на 64-битните гости со Android 7.0+ драјвер Vulkan 1.0 што работи на GPU-то на телефонот. Експериментално: сѐ уште не е тестирано на вистински телефон. Важи при следното стартување.</string>
     <string name="vs_wifi_emulated_ssid_sub">До 32 единици UTF-16 или 96 бајти UTF-8 за некои имиња во Unicode</string>
     <string name="m_sms_sender_hint">Внесете телефонски број или име на испраќач. Имињата што ги надминуваат ограничувањата на модемот одат директно во приемното сандаче на гостинот.</string>
     <string name="m_sms_inbox_saved">SMS е додадена во приемното сандаче на гостинот</string>
+    <string name="vs_sd">SD картичка</string>
+    <string name="vs_sd_off">Исклучено (само споделена папка)</string>
+    <string name="vs_sd_dir">Папка на домаќинот</string>
+    <string name="vs_sd_img">Слика на диск (.img)</string>
+    <string name="vs_sd_sub">Мемориска картичка со избрана големина, поддржана од папка на телефонот (стандардно AEmuPlus-SD во складот на телефонот). Слободниот простор никогаш не е поголем од тој што телефонот навистина го има, а искористено = големина − слободно: кога телефонот е полн 254 од 256 GB, картичка од 16 GB покажува 14 од 16 GB искористено. Важи по целосно рестартирање на ВМ.</string>
+    <string name="vs_sd_dir_label">Папка на телефонот</string>
+    <string name="vs_sd_size">Големина на картичката</string>
+    <string name="vs_sd_custom">Прилагодено</string>
+    <string name="vs_sd_custom_hint">Прилагодена големина (GB)</string>
+    <string name="vs_sd_brand">Бренд на картичката</string>
+    <string name="vs_sd_brand_sub">Производителот што го пријавува картичката (ID на производител, OEM ID и име на производ во /sys).</string>
+    <string name="vs_sd_kind">Тип на картичка</string>
+    <string name="vs_sd_kind_auto">По големина</string>
+    <string name="vs_sd_kind_sub">SD, SDHC или SDXC. По големина: SD до 2 GB, SDHC до 32 GB, SDXC над тоа.</string>
+    <string name="vs_camera_custom">Прилагодени спецификации на камерата</string>
+    <string name="vs_camera_custom_sub">Исклучено: се пренесува сѐ што нудат камерите на телефонот. Вклучено: поставете ја секоја камера подолу. Вредност под онаа на телефонот се пријавува и дава помалку; вредност над неа се пријавува како што е поставена и го дава максимумот што телефонот може. Празно = сопствената вредност на телефонот.</string>
+    <string name="vs_camera_none">Не е пронајдена камера на домаќинот (или дозволата за камера сѐ уште не е дадена)</string>
+    <string name="vs_camera_rear">Задна</string>
+    <string name="vs_camera_front">Предна</string>
+    <string name="vs_camera_summary">Фотографии до %1$s MP (%2$s), преглед %3$s, видео %4$s, %5$d fps, зум до %6$.1f×</string>
+    <string name="vs_camera_photo">Големина на фотографија (до)</string>
+    <string name="vs_camera_preview">Големина на преглед</string>
+    <string name="vs_camera_video">Големина на видео</string>
+    <string name="vs_camera_fps">Брзина на кадри (до)</string>
+    <string name="vs_camera_zoom">Зум (до)</string>
+    <string name="vs_camera_host_auto">Домаќин (автоматски)</string>
+    <string name="vs_camera_same_preview">Како прегледот</string>
+    <string name="vs_camera_host_value">Домаќин: %1$s</string>
+    <string name="vs_camera_modules">Модули на камерата</string>
+    <string name="vs_camera_lens">Камера %1$d · %2$s (објектив на домаќинот %3$s)</string>
+    <string name="vs_camera_gives">(телефонот дава %1$s)</string>
+    <string name="vs_camera_custom_value">Прилагодено</string>
+    <string name="vs_camera_host_details">Камера на телефонот</string>
+    <string name="vs_camera_d_res">Резолуција %1$s MP · макс. резолуција %2$s MP</string>
+    <string name="vs_camera_d_aperture">Бленда f/%1$s</string>
+    <string name="vs_camera_d_focal">Фокусна далечина %1$s mm (еквивалент 35 mm: %2$s mm)</string>
+    <string name="vs_camera_d_sensor">Сензор %1$s × %2$s mm, дијагонала %3$s mm, пиксел ~%4$s µm</string>
+    <string name="vs_camera_d_view">Агол на гледање %1$s° (дијаг.), %2$s° (хор.) · кроп фактор %3$s×</string>
+    <string name="vs_camera_d_focus">Режими на фокусирање: %1$s</string>
+    <string name="vs_camera_d_zoom">Зум до %1$s×</string>
+    <string name="vs_camera_d_iso">ISO %1$d–%2$d</string>
+    <string name="vs_camera_d_misc">Филтер на боја %1$s · ориентација %2$d° · блиц %3$s</string>
+    <string name="vs_camera_d_video">Видео до %1$s</string>
+    <string name="vs_camera_d_level">Ниво на Camera2: %1$s</string>
+    <string name="vs_camera_d_formats">Пренесено на гостинот: %1$s</string>
+    <string name="vs_camera_d_formats_host">Само на телефонот (сѐ уште не е пренесено): %1$s</string>
+    <string name="vs_camera_yes">да</string>
+    <string name="vs_camera_no">не</string>
+    <string name="vs_camera_aperture">Бленда (f-број)</string>
+    <string name="vs_camera_focal">Фокусна далечина (mm)</string>
+    <string name="vs_camera_sensor_w">Ширина на сензорот (mm)</string>
+    <string name="vs_camera_iso_min">ISO, најнизок</string>
+    <string name="vs_camera_iso_max">ISO, највисок</string>
+    <string name="vs_camera_cfa">Филтер на боја</string>
+    <string name="vs_camera_orientation">Ориентација на сензорот</string>
+    <string name="vs_camera_flash">Блиц</string>
+    <string name="vs_camera_level">Пријавено хардверско ниво на Camera2</string>
+    <string name="vs_camera_level_auto">Што почитува оваа камера (ограничено)</string>
+    <string name="vs_camera_focus_modes">Режими на фокусирање</string>
+    <string name="vs_fingerprint">Сензор за отпечаток од прст</string>
+    <string name="vs_fingerprint_sub">Емулира сензор за отпечаток од прст во гостинот за апликации што користат BiometricPrompt и FingerprintManager.</string>
+    <string name="m_fingerprint">Сензор за отпечаток од прст</string>
+    <string name="m_fingerprint_hint">Симулирајте допир на сензорот за отпечаток од прст за биометриска автентикација во апликациите на гостинот.</string>
+    <string name="m_fingerprint_id">ID на прст</string>
+    <string name="m_fingerprint_match">Допир (совпаѓање)</string>
+    <string name="m_fingerprint_reject">Допир (одбивање)</string>
+    <string name="m_fingerprint_enroll">Регистрирај прст</string>
+    <string name="m_fingerprint_remove">Исчисти ги отпечатоците</string>
+    <string name="m_fingerprint_match_sent">Испратен допир со совпаѓање за прст %1$d</string>
+    <string name="m_fingerprint_reject_sent">Испратен настан на непрепознаен допир</string>
+    <string name="m_fingerprint_enrolled">Регистриран прст %1$d</string>
+    <string name="m_fingerprint_removed">Избришан прст %1$d</string>
+    <string name="vs_scale_1x">Скалирање на пиксели 1×</string>
+    <string name="vs_scale_1x_sub">Ја прикажува ВМ во конфигурираната големина на пиксели (физички пиксели 1:1) без развлекување, намалувајќи само ако прозорецот е помал. Се игнорира додека е активна обвивка на уред.</string>
+    <string name="m_fold_screen">Преклоплив екран</string>
+    <string name="m_fold_title">Положба на преклопливиот екран</string>
+    <string name="m_fold_unfolded">Расклопен (рамен)</string>
+    <string name="m_fold_half">Полуотворен (Flex)</string>
+    <string name="m_fold_closed">Преклопен (затворен)</string>
+    <string name="m_fold_simulated">Положба на преклопливиот уред: %1$s</string>
+    <string name="sk_hide_led">Скриј LED</string>
+    <string name="sk_show_led">Прикажи LED</string>
+    <string name="vs_sec_all">Сите</string>
+    <string name="vs_expand">Прошири го менито</string>
+    <string name="vs_contract">Собери го менито</string>
+    <string name="vs_resize">Повлечете за промена на големината на прозорецот</string>
+    <string name="vs_columns">Колони</string>
+    <string name="vs_col_auto">Автоматски</string>
+    <string name="vs_col_n">Колони: %1$d</string>
+    <string name="m_gps">GPS менаџер</string>
+    <string name="vs_gps">Емулиран GPS</string>
+    <string name="vs_gps_sub">Му дава на гостинот GPS-приемник и додава GPS менаџер во менито ⋮: внесувајте координати, изберете точка на мапата или оставете ја положбата да се движи додека ВМ работи. Апликациите добиваат вистинско GPS-определување со сателити и NMEA, а не лажна локација. Ако пријават дека нема GPS, вклучете Локација во гостинот. Android 1.0–17.</string>
+    <string name="gps_guest_linked">GPS-приемникот на гостинот е поврзан.</string>
+    <string name="gps_guest_waiting">Се чека GPS-приемникот на гостинот (се поврзува откако гостинот ќе се подигне).</string>
+    <string name="gps_now">Гостинот е на %1$s</string>
+    <string name="gps_lat">Географска ширина</string>
+    <string name="gps_lon">Географска должина</string>
+    <string name="gps_alt">Надморска височина (m)</string>
+    <string name="gps_acc">Точност (m)</string>
+    <string name="gps_apply">Постави положба</string>
+    <string name="gps_map">Избери на мапата</string>
+    <string name="gps_paste">Залепи</string>
+    <string name="gps_paste_bad">Привремената меморија нема координати. Користете „ширина, должина“, степени-минути-секунди или врска до мапа.</string>
+    <string name="gps_places">Места</string>
+    <string name="gps_signal">GPS сигнал</string>
+    <string name="gps_signal_sub">Исклучено: гостинот не добива определувања, како во тунел или подрум.</string>
+    <string name="gps_move">Движење</string>
+    <string name="gps_heading">Насока (°, 0 = север)</string>
+    <string name="gps_start">Почни</string>
+    <string name="gps_stop">Стопирај</string>
+    <string name="gps_moving">Движење: насока %1$d°, %2$s km/h</string>
+    <string name="gps_pace_walk">Одење</string>
+    <string name="gps_pace_run">Трчање</string>
+    <string name="gps_pace_bike">Велосипед</string>
+    <string name="gps_pace_city">Град</string>
+    <string name="gps_pace_highway">Автопат</string>
+    <string name="gps_pace_train">Воз</string>
+    <string name="gps_err_range">Ширината мора да биде −90…90, должината −180…180, точноста 0…5000 m, височината број или празно.</string>
+    <string name="gps_err_heading">Насоката е број од 0 до 360.</string>
+    <string name="gps_log">Активност</string>
+    <string name="gps_log_empty">Сѐ уште ништо.</string>
+    <string name="gps_copy">Копирај</string>
+    <string name="gps_clear">Исчисти</string>
+    <string name="gps_log_typed">положбата е внесена</string>
+    <string name="gps_log_map">избрано на мапата</string>
+    <string name="gps_map_title">Изберете локација</string>
+    <string name="gps_map_hint">Допрете ја мапата за да ставите игла. Сино: каде е гостинот.</string>
+    <string name="gps_map_picked">Игла на %1$s</string>
+    <string name="gps_map_use">Користи ја оваа локација</string>
+    <string name="gps_map_online">Улична мапа</string>
+    <string name="gps_map_attr_online">© соработници на OpenStreetMap. Плочките се кешираат на телефонот; контурите работат без интернет.</string>
+    <string name="gps_map_attr_offline">Контури без интернет: Natural Earth (јавен домен). Вклучете ја уличната мапа за детали.</string>
+    <string name="m_nfc">NFC менаџер</string>
+    <string name="vs_nfc">Емулиран NFC</string>
+    <string name="vs_nfc_sub">Му дава на гостинот NFC адаптер и додава NFC менаџер во менито ⋮: хранете го со виртуелни ознаки или со сопствениот читач на телефонот. Android 4.4–13. Се применува при следното целосно подигање.</string>
+    <string name="nfc_mode_emulated">Емулирано</string>
+    <string name="nfc_mode_host">NFC на телефонот</string>
+    <string name="nfc_mode_emulated_hint">Составете виртуелна ознака, принесете ја до гостинот и гледајте што гостинот прави со неа.</string>
+    <string name="nfc_mode_host_hint">Принесете вистинска ознака до задната страна на телефонот; гостинот ја чита, пишува на неа и комуницира со неа.</string>
+    <string name="nfc_guest_linked">NFC услугата на гостинот е поврзана.</string>
+    <string name="nfc_guest_waiting">Се чека NFC услугата на гостинот (се стартува со системот).</string>
+    <string name="nfc_guest_adapter">NFC во гостинот е вклучен</string>
+    <string name="nfc_host_none">Овој телефон нема NFC читач.</string>
+    <string name="nfc_host_off">NFC е исклучен на телефонот.</string>
+    <string name="nfc_host_on">NFC на телефонот е вклучен: ознаките се читаат додека овој прозорец е отворен.</string>
+    <string name="nfc_open_settings">Отвори поставки за NFC</string>
+    <string name="nfc_allow_writes">Дозволи му на гостинот да пишува на ознаките на телефонот</string>
+    <string name="nfc_allow_writes_sub">Стандардно исклучено: апликација на гостинот би можела да пребрише вистинска картичка. Правењето ознака само за читање никогаш не е дозволено.</string>
+    <string name="nfc_tag_type">Ознака</string>
+    <string name="nfc_kind_ntag">NTAG215 (тип 2)</string>
+    <string name="nfc_kind_type4">Тип 4</string>
+    <string name="nfc_kind_isodep">ISO-DEP картичка</string>
+    <string name="nfc_kind_blank">Празна</string>
+    <string name="nfc_c_text">Текст</string>
+    <string name="nfc_c_url">URL</string>
+    <string name="nfc_c_mime">MIME тип</string>
+    <string name="nfc_c_payload">Содржина</string>
+    <string name="nfc_c_hex">Суров NDEF (hex)</string>
+    <string name="nfc_aar">Запис на Android апликација (пакет)</string>
+    <string name="nfc_aar_hint">Незадолжително: Android ја отвора оваа апликација кога ќе се прочита ознаката</string>
+    <string name="nfc_script">APDU скрипта</string>
+    <string name="nfc_script_hint">префикс на команда = одговор, hex, по една во ред; * одговара на сѐ друго</string>
+    <string name="nfc_uid">UID (hex)</string>
+    <string name="nfc_uid_hint">Оставете празно за случаен</string>
+    <string name="nfc_err_hex">Овој hex не е важечка NDEF порака.</string>
+    <string name="nfc_err_uid">UID мора да биде %1$d бајти hex.</string>
+    <string name="nfc_tap">Допри</string>
+    <string name="nfc_hold">Држи</string>
+    <string name="nfc_remove">Отстрани ознака</string>
+    <string name="nfc_beam_out">Beam: побарај од гостинот да испрати</string>
+    <string name="nfc_beam_in">Beam: испрати до гостинот</string>
+    <string name="nfc_in_range">Во дофат: %1$s, UID %2$s</string>
+    <string name="nfc_log">Активност</string>
+    <string name="nfc_log_empty">Сѐ уште ништо. Овде се појавува излезот на гостинот (што пишува, испраќа или го прашува ознаката).</string>
+    <string name="nfc_copy">Копирај</string>
+    <string name="nfc_clear">Исчисти</string>
 </resources>

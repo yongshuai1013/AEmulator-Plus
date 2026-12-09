@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">Подразумевано</string>
+    <string name="vs_battery_spoof">Батерија</string>
+    <string name="vs_battery_spoof_sub">Шта се госту говори о ћелији батерије. Ниво и стање пуњења и даље прате телефон. Празно = подразумевано. Ступа на снагу након потпуног поновног покретања ВМ.</string>
+    <string name="vs_battery_tech">Технологија</string>
+    <string name="vs_battery_capacity">Капацитет</string>
+    <string name="vs_battery_voltage">Напон</string>
+    <string name="vs_battery_temp">Температура</string>
+    <string name="vs_battery_cycles">Циклуси пуњења</string>
+    <string name="vs_battery_spoof_note">Капацитет иде у sysfs датотеке батерије (charge_full_design и сличне). Апликације које уместо тога читају профил напајања фрејмворка и даље показују сопствену вредност фирмвера.</string>
+    <string name="vs_screen_size">Величина екрана (дијагонала)</string>
+    <string name="vs_screen_size_sub">Поставља број пиксела по инчу који екран пријављује, на основу резолуције. Не мења резолуцију нити поставку густине. Потребна је поново изграђена библиотека екрана мотора. Ступа на снагу након потпуног поновног покретања ВМ.</string>
+    <string name="vs_hdr">HDR подршка</string>
+    <string name="vs_hdr_none">Нема</string>
+    <string name="vs_hdr_sub">HDR типови које екран тврди да подржава. Само тврдња: ништа се не тонски мапира. Потребна је поново изграђена библиотека екрана мотора.</string>
+    <string name="vs_hdr_old">HDR се пријављује од Android 7.0.</string>
+    <string name="vs_spoof_treble">Лажирај Project Treble</string>
+    <string name="vs_spoof_treble_sub">Апликације виде Treble уређај са VNDK верзијом. Примењује се након покретања; ништа се заправо не раздваја у vendor партицију.</string>
+    <string name="vs_spoof_sar">Лажирај system-as-root</string>
+    <string name="vs_spoof_sar_sub">Апликације виде system-as-root распоред. Ништа се поново не монтира.</string>
+</resources>

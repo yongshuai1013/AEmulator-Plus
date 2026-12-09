@@ -49,4 +49,10 @@
     <string name="vi_spen_button">Bouton S-Pen (Air Command)</string>
     <string name="vi_spen_sub">Enregistre un numériseur S-Pen (sec_e-pen) dans l’invité à côté de l’écran tactile et ajoute deux boutons à la barre de navigation. Mode S-Pen : tant qu’il est actif, chaque contact sur l’écran parvient à l’invité en tant que S-Pen (type d’outil stylet, pression, survol juste avant et après le contact ; un contact à la fois, pas de multi-touch), et un stylet hôte survole aussi et son bouton latéral fonctionne. Bouton S-Pen : une pression appuie puis relâche le bouton latéral du stylet pendant le survol, ce qui ouvre Air Command sur un firmware Samsung qui en dispose. Nécessite Android 4.0 ou plus et un redémarrage complet de la VM.</string>
     <string name="vi_spen_toggle">Mode S-Pen</string>
+    <string name="m_scale_1x_on">Utiliser la taille de pixel 1×</string>
+    <string name="m_scale_1x_off">Adapter l\'écran à la fenêtre</string>
+    <string name="vi_xperia_play">Glissière et manette Xperia Play</string>
+    <string name="vi_xperia_play_sub">Enregistre le commutateur de glissière de l’Xperia Play dans le système et ajoute à la barre de navigation un bouton qui sort et rentre le pavé. Tant qu’il est sorti, une manette flottante (croix directionnelle, Croix, Rond, Carré, Triangle, L, R, Start, Select, Menu, Play) envoie ses touches au système, et le firmware voit la glissière ouverte (le verrouillage des touches est contourné). Les pavés tactiles analogiques ne sont pas émulés. Uniquement pour une machine R800 (R800i, R800a, R800at, R800x) ; nécessite un redémarrage complet de la VM.</string>
+    <string name="vi_xperia_play_toggle">Sortir la manette Xperia Play</string>
+    <string name="vi_xperia_play_title">Xperia Play</string>
 </resources>

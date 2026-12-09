@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vi_mouse">滑鼠</string>
+    <string name="vi_mouse_sub">模擬觸控板取代觸控螢幕：螢幕變成滑鼠墊。下次完整開機時套用。</string>
+    <string name="vi_keyboard_sub">模擬實體鍵盤及鍵盤按鈕（或外觀繪製的按鍵）。觸控和滑鼠維持不變。下次完整開機時套用。</string>
+    <string name="sk_mode_n">模式 %1$d</string>
+    <string name="sk_mode_add">加入第二顯示模式</string>
+    <string name="sk_mode_remove">移除第二顯示模式</string>
+    <string name="sk_key_mode">切換顯示模式</string>
+    <string name="sk_key_mode_short">模式</string>
+    <string name="sk_key_spen">S Pen 開關</string>
+    <string name="sk_key_spen_short">S Pen</string>
+    <string name="sk_key_spen_button">S Pen 側鍵</string>
+    <string name="sk_key_spen_button_short">筆按鈕</string>
+    <string name="sk_keys_keyboard">鍵盤按鍵</string>
+    <string name="sk_keys_keypad">小鍵盤按鍵</string>
+    <string name="sk_keys_gamepad">遊戲手把按鍵（Xperia Play）</string>
+    <string name="sk_keys_back">返回</string>
+    <string name="sk_pad_sub">選擇一個按鍵，然後將黃色方框拖到圖片中的該按鍵上。只要機器設定中開啟了該輸入方式即可使用；其視窗不會開啟。</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vi_mouse">Глувче</string>
+    <string name="vi_mouse_sub">Емулирана допирна плоча го заменува екранот на допир: екранот станува подлога за глувчето. Се применува при следното целосно подигање.</string>
+    <string name="vi_keyboard_sub">Емулирана хардверска тастатура и копче за тастатура (или копчињата што ги црта изгледот). Допирот и глувчето остануваат како што се. Се применува при следното целосно подигање.</string>
+    <string name="sk_mode_n">Режим %1$d</string>
+    <string name="sk_mode_add">Додај втор режим на приказ</string>
+    <string name="sk_mode_remove">Отстрани втор режим на приказ</string>
+    <string name="sk_key_mode">Смени режим на приказ</string>
+    <string name="sk_key_mode_short">Режим</string>
+    <string name="sk_key_spen">S-Pen прекинувач</string>
+    <string name="sk_key_spen_short">S-Pen</string>
+    <string name="sk_key_spen_button">S-Pen странично копче</string>
+    <string name="sk_key_spen_button_short">Копче за пенкало</string>
+    <string name="sk_keys_keyboard">Копчиња за тастатура</string>
+    <string name="sk_keys_keypad">Копчиња за бројчен дел</string>
+    <string name="sk_keys_gamepad">Копчиња за геймпад (Xperia Play)</string>
+    <string name="sk_keys_back">Назад</string>
+    <string name="sk_pad_sub">Изберете копче, потоа повлечете го жолтото поле врз него на сликата. Работи додека тој начин на внесување е вклучен во поставките на машината; неговиот лебдечки прозорец не се отвора.</string>
+</resources>

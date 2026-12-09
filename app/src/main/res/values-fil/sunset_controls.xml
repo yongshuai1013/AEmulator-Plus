@@ -8,7 +8,7 @@
     <string name="nav_earlier">Mas maaga</string>
     <string name="nav_later">Mas huli</string>
     <string name="nav_reset">I-reset ang mga button</string>
-    <string name="nav_search">Search</string>
+    <string name="nav_search">Hanapin</string>
     <string name="nav_power">Power</string>
     <string name="nav_go_to_recovery">Pumunta sa recovery</string>
     <string name="nav_volume_down">Hinaan ang volume</string>
@@ -18,11 +18,11 @@
     <string name="nav_left">D-pad pakaliwa</string>
     <string name="nav_right">D-pad pakanan</string>
     <string name="nav_center">D-pad gitna</string>
-    <string name="nav_call">Call</string>
-    <string name="nav_end_call">End call</string>
+    <string name="nav_call">Tawag</string>
+    <string name="nav_end_call">Tapusin ang tawag</string>
     <string name="nav_trackball">Trackball</string>
     <string name="nav_trackball_sub">I-swipe ang bilog sa itaas ng navigation bar para gumulong; i-tap para pumili.</string>
-    <string name="nav_dpad_mode">Arrow-key mode</string>
+    <string name="nav_dpad_mode">Mode ng arrow key</string>
     <string name="nav_dpad_sub">Off: totoong relative trackball event para sa mga app ng guest. On: D-pad key press na lang. Hindi ipinapadala ang dalawa.</string>
     <string name="nav_sensitivity">Sensitivity: %1$d dp bawat hakbang (mas mababa = mas mabilis)</string>
     <string name="nav_trackball_waiting">Wala pang koneksyon ng trackball ng guest</string>
@@ -46,7 +46,9 @@
     <string name="m_resize_reset">I-reset ang laki ng screen</string>
     <string name="vi_resize_hint">I-drag ang sulok ng screen para baguhin ang laki nito. Kapag tapos na, buksan ang menu at i-tap ang “Tapos na ang pagbabago ng laki”.</string>
     <string name="vi_spen">Input: S-Pen</string>
-    <string name="vi_spen_button">S-Pen button (Air Command)</string>
+    <string name="vi_spen_button">Button ng S-Pen (Air Command)</string>
     <string name="vi_spen_sub">Nagrerehistro ng S-Pen digitizer (sec_e-pen) sa guest kasama ng touch screen at nagdadagdag ng dalawang button sa navigation bar. S-Pen mode: habang buhay ito, bawat hawak sa screen ay umaabot sa guest bilang S-Pen (stylus tool type, presyon, hover bago at pagkatapos ng hawak; isang hawak sa isang pagkakataon, walang multi-touch), at ang stylus ng host ay nagho-hover din at gumagana ang side button nito. S-Pen button: ang pag-tap ay pumipindi at nagbibitaw sa side button ng pen habang nagho-hover, na nagbubukas ng Air Command sa Samsung firmware na mayroon nito. Kailangan ang Android 4.0 o mas bago at buong restart ng VM.</string>
-    <string name="vi_spen_toggle">S-Pen mode</string>
+    <string name="vi_spen_toggle">Mode ng S-Pen</string>
+    <string name="m_scale_1x_on">Gamitin ang 1× na laki ng pixel</string>
+    <string name="m_scale_1x_off">Isukat ang screen sa window</string>
 </resources>

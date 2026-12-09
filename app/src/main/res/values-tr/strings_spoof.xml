@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">Varsayılan</string>
+    <string name="vs_battery_spoof">Pil</string>
+    <string name="vs_battery_spoof_sub">Misafire pil hücresi hakkında söylenenler. Seviye ve şarj durumu yine telefonu izler. Boş = varsayılan. VM\'nin tamamen yeniden başlatılmasından sonra etkili olur.</string>
+    <string name="vs_battery_tech">Teknoloji</string>
+    <string name="vs_battery_capacity">Kapasite</string>
+    <string name="vs_battery_voltage">Voltaj</string>
+    <string name="vs_battery_temp">Sıcaklık</string>
+    <string name="vs_battery_cycles">Şarj döngüleri</string>
+    <string name="vs_battery_spoof_note">Kapasite, pilin sysfs dosyalarına (charge_full_design vb.) gider. Bunun yerine çerçevenin güç profilini okuyan uygulamalar yine ürün yazılımının kendi değerini gösterir.</string>
+    <string name="vs_screen_size">Ekran boyutu (köşegen)</string>
+    <string name="vs_screen_size_sub">Ekranın bildirdiği inç başına piksel değerini çözünürlükten ayarlar. Çözünürlüğü veya Yoğunluk ayarını değiştirmez. Motorun yeniden derlenmiş ekran kitaplığı gerekir. VM\'nin tamamen yeniden başlatılmasından sonra etkili olur.</string>
+    <string name="vs_hdr">HDR desteği</string>
+    <string name="vs_hdr_none">Yok</string>
+    <string name="vs_hdr_sub">Ekranın desteklediğini bildirdiği HDR türleri. Yalnızca bildirim: ton eşleme yapılmaz. Motorun yeniden derlenmiş ekran kitaplığı gerekir.</string>
+    <string name="vs_hdr_old">HDR, Android 7.0\'dan itibaren bildirilir.</string>
+    <string name="vs_spoof_treble">Project Treble\'ı taklit et</string>
+    <string name="vs_spoof_treble_sub">Uygulamalar VNDK sürümüne sahip bir Treble cihazı görür. Açılıştan sonra uygulanır; hiçbir şey gerçekten bir vendor bölümüne ayrılmaz.</string>
+    <string name="vs_spoof_sar">System-as-root\'u taklit et</string>
+    <string name="vs_spoof_sar_sub">Uygulamalar system-as-root düzeni görür. Hiçbir şey yeniden bağlanmaz.</string>
+</resources>

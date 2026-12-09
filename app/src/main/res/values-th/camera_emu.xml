@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_camera_manager">ตัวจัดการกล้อง</string>
+    <string name="cm_title">ตัวจัดการกล้อง</string>
+    <string name="cm_tab_cameras">กล้อง</string>
+    <string name="cm_tab_media">สื่อ</string>
+    <string name="cm_tab_log">บันทึก</string>
+    <string name="cm_close">ปิด</string>
+    <string name="cm_note">เลือกสิ่งที่กล้องแต่ละตัวของเกสต์จะแสดง กล้องยังคงรายงานสเปกเดิมทุกอย่าง (ขนาดภาพถ่ายและภาพตัวอย่าง อัตราเฟรม การซูม การวางแนว) มีเพียงภาพที่มาจากที่อื่น โดยปรับขนาดตามที่เกสต์ร้องขอ การเปลี่ยนแปลงมีผลทันที แม้ขณะที่แอปกล้องเปิดอยู่</string>
+    <string name="cm_no_cameras">เกสต์นี้ยังไม่มีกล้องให้จัดการ เริ่มต้นโดยเปิดการตั้งค่ากล้องและมีกล้องในโทรศัพท์</string>
+    <string name="cm_camera_title">กล้อง %1$d · %2$s</string>
+    <string name="cm_rear">หลัง</string>
+    <string name="cm_front">หน้า</string>
+    <string name="cm_reports">รายงาน: ภาพถ่าย %1$s ภาพตัวอย่าง %2$s %3$d fps เซนเซอร์หมุน %4$d°</string>
+    <string name="cm_streaming">เกสต์กำลังใช้งานอยู่</string>
+    <string name="cm_source">ภาพจาก</string>
+    <string name="cm_source_own">กล้องของโทรศัพท์เอง</string>
+    <string name="cm_source_lens">กล้องโทรศัพท์ %1$d · %2$s · %3$s MP</string>
+    <string name="cm_source_image">รูปภาพ: %1$s</string>
+    <string name="cm_source_video">วิดีโอ: %1$s</string>
+    <string name="cm_source_pattern">แพทเทิร์นทดสอบ</string>
+    <string name="cm_source_missing">(ไม่พบ)</string>
+    <string name="cm_source_import">เพิ่มรูปภาพหรือวิดีโอ…</string>
+    <string name="cm_swap">สลับกล้องหน้าและหลัง</string>
+    <string name="cm_reset">รีเซ็ตทั้งหมด</string>
+    <string name="cm_fit">การจัดวาง</string>
+    <string name="cm_fit_fill">เต็มกรอบ (ครอบตัด)</string>
+    <string name="cm_fit_fit">พอดีกรอบ (แถบดำ)</string>
+    <string name="cm_rotation">หมุนภาพ</string>
+    <string name="cm_mirror">พลิกซ้ายขวา</string>
+    <string name="cm_perm_note">กล้องของโทรศัพท์ต้องใช้สิทธิ์กล้อง</string>
+    <string name="cm_grant">ให้สิทธิ์</string>
+    <string name="cm_swapped_note">ภาพถ่ายที่ถ่ายจากกล้องอื่นของโทรศัพท์หรือกล้องที่พลิกภาพมีขนาดเท่าภาพตัวอย่าง</string>
+    <string name="cm_add_media">เพิ่มรูปภาพหรือวิดีโอ</string>
+    <string name="cm_media_note">รูปภาพและวิดีโอจะถูกคัดลอกเข้าไปในแอป วิดีโอเล่นวนซ้ำโดยไม่มีเสียง ส่วนรูปภาพจะนิ่งอยู่กับที่</string>
+    <string name="cm_empty_media">ยังไม่มีรูปภาพหรือวิดีโอ เพิ่มหนึ่งรายการ แล้วเลือกให้กล้องในแท็บกล้อง</string>
+    <string name="cm_import_busy">กำลังเพิ่ม…</string>
+    <string name="cm_import_fail">เพิ่มไฟล์ไม่ได้: %1$s</string>
+    <string name="cm_kind_image">รูปภาพ</string>
+    <string name="cm_kind_video">วิดีโอ</string>
+    <string name="cm_used_by">ใช้โดยกล้อง %1$s</string>
+    <string name="cm_delete">ลบ</string>
+    <string name="cm_clear">ล้าง</string>
+</resources>

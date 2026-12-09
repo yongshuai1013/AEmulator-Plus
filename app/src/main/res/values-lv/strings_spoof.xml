@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">Noklusējums</string>
+    <string name="vs_battery_spoof">Akumulators</string>
+    <string name="vs_battery_spoof_sub">Ko viesim saka par tā akumulatora elementu. Uzlādes līmenis un stāvoklis joprojām seko tālrunim. Tukšs = noklusējums. Stājas spēkā pēc pilnas virtuālās mašīnas restartēšanas.</string>
+    <string name="vs_battery_tech">Tehnoloģija</string>
+    <string name="vs_battery_capacity">Ietilpība</string>
+    <string name="vs_battery_voltage">Spriegums</string>
+    <string name="vs_battery_temp">Temperatūra</string>
+    <string name="vs_battery_cycles">Uzlādes cikli</string>
+    <string name="vs_battery_spoof_note">Ietilpība tiek nosūtīta akumulatora sysfs failiem (charge_full_design un tamlīdzīgi). Lietotnes, kas tā vietā lasa sistēmas enerģijas profilu, joprojām rāda programmaparatūras paša skaitli.</string>
+    <string name="vs_screen_size">Ekrāna izmērs (diagonāle)</string>
+    <string name="vs_screen_size_sub">Iestata pikseļu skaitu collā, ko ziņo displejs, no izšķirtspējas. Nemaina izšķirtspēju vai blīvuma iestatījumu. Nepieciešama dzinēja pārbūvētā displeja bibliotēka. Stājas spēkā pēc pilnas virtuālās mašīnas restartēšanas.</string>
+    <string name="vs_hdr">HDR atbalsts</string>
+    <string name="vs_hdr_none">Nav</string>
+    <string name="vs_hdr_sub">HDR veidi, ko displejs apgalvo, ka atbalsta. Tikai apgalvojums: nekāda toņu kartēšana netiek veikta. Nepieciešama dzinēja pārbūvētā displeja bibliotēka.</string>
+    <string name="vs_hdr_old">HDR tiek paziņots no Android 7.0.</string>
+    <string name="vs_spoof_treble">Uzdoties par Project Treble</string>
+    <string name="vs_spoof_treble_sub">Lietotnes redz Treble ierīci ar VNDK versiju. Tiek lietots pēc palaišanas; nekas patiesībā netiek sadalīts piegādātāja nodalījumā.</string>
+    <string name="vs_spoof_sar">Uzdoties par system-as-root</string>
+    <string name="vs_spoof_sar_sub">Lietotnes redz system-as-root izkārtojumu. Nekas netiek pārmontēts.</string>
+</resources>

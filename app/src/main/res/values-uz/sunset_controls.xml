@@ -18,8 +18,8 @@
     <string name="nav_left">D-pad chapga</string>
     <string name="nav_right">D-pad oʻngga</string>
     <string name="nav_center">D-pad markaz</string>
-    <string name="nav_call">Call</string>
-    <string name="nav_end_call">End call</string>
+    <string name="nav_call">Qoʻngʻiroq</string>
+    <string name="nav_end_call">Qoʻngʻiroqni tugatish</string>
     <string name="nav_trackball">Trekbol</string>
     <string name="nav_trackball_sub">Aylantirish uchun navigatsiya paneli ustidagi doiradan suring; tanlash uchun bosing.</string>
     <string name="nav_dpad_mode">Strelka tugmalari rejimi</string>
@@ -49,4 +49,6 @@
     <string name="vi_spen_button">S-Pen tugmasi (Air Command)</string>
     <string name="vi_spen_sub">Mehmonda sensorli ekran bilan birga S-Pen raqamlashtirgichini (sec_e-pen) ro‘yxatdan o‘tkazadi va navigatsiya paneliga ikkita tugma qo‘shadi. S-Pen rejimi: yoqilganda ekrandagi har bir tegish mehmonga S-Pen sifatida yetib boradi (stilus asbob turi, bosim, tegishdan oldin va keyin havoda turish; bir vaqtda bitta tegish, multi-touch yo‘q), host stilus ham havoda turadi va uning yon tugmasi ishlaydi. S-Pen tugmasi: havoda turganda bosish qalamning yon tugmasini bosib qo‘yib yuboradi, bu esa ushbu funksiyaga ega Samsung firmware’da Air Command’ni ochadi. Android 4.0 yoki yangiroq va VM’ni to‘liq qayta ishga tushirish kerak.</string>
     <string name="vi_spen_toggle">S-Pen rejimi</string>
+    <string name="m_scale_1x_on">1× piksel oʻlchamidan foydalanish</string>
+    <string name="m_scale_1x_off">Ekranni oynaga sigʻdirish</string>
 </resources>

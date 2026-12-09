@@ -33,6 +33,8 @@ object BluetoothProtocol {
     const val OP_SCAN_START = 0x04
     const val OP_SCAN_STOP = 0x05
     const val OP_BOND_CREATE = 0x06
+    /** Remove the pairing with an address (string). Only a backend that owns its pairings takes it ([CAP_BOND_REMOVE]); a phone's real pairings are never touched. */
+    const val OP_BOND_REMOVE = 0x07
     const val OP_SPP_OPEN = 0x10
     const val OP_SPP_WRITE = 0x11
     const val OP_SPP_CLOSE = 0x12
@@ -86,6 +88,7 @@ object BluetoothProtocol {
     const val CAP_GATT = 8
     const val CAP_BOND = 16
     const val CAP_LISTEN = 32
+    const val CAP_BOND_REMOVE = 64
 
     // status codes (negative errno)
     const val OK = 0
@@ -141,9 +144,9 @@ object BluetoothProtocol {
         putU64(it, 8, uuid.leastSignificantBits)
     }
 
-    fun capabilities(classic: Boolean, le: Boolean): Int =
+    fun capabilities(classic: Boolean, le: Boolean, removeBond: Boolean = false): Int =
         (if (classic) CAP_CLASSIC_SCAN or CAP_SPP or CAP_LISTEN else 0) or (if (le) CAP_LE_SCAN or CAP_GATT else 0) or
-            (if (classic || le) CAP_BOND else 0)
+            (if (classic || le) CAP_BOND else 0) or (if (removeBond && (classic || le)) CAP_BOND_REMOVE else 0)
 
     private fun readFully(input: InputStream, buf: ByteArray, offset: Int, count: Int) {
         var done = 0

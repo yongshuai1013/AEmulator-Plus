@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vi_mouse">Мышь</string>
+    <string name="vi_mouse_sub">Эмулируемый тачпад заменяет сенсорный экран: экран становится ковриком для мыши. Применяется при следующей полной загрузке.</string>
+    <string name="vi_keyboard_sub">Эмулируемая аппаратная клавиатура и кнопка клавиатуры (или клавиши, нарисованные скином). Касания и мышь остаются как есть. Применяется при следующей полной загрузке.</string>
+    <string name="sk_mode_n">Режим %1$d</string>
+    <string name="sk_mode_add">Добавить второй режим отображения</string>
+    <string name="sk_mode_remove">Удалить второй режим отображения</string>
+    <string name="sk_key_mode">Сменить режим отображения</string>
+    <string name="sk_key_mode_short">Режим</string>
+    <string name="sk_key_spen">Переключатель S-Pen</string>
+    <string name="sk_key_spen_short">S-Pen</string>
+    <string name="sk_key_spen_button">Боковая кнопка S-Pen</string>
+    <string name="sk_key_spen_button_short">Кн. пера</string>
+    <string name="sk_keys_keyboard">Клавиши клавиатуры</string>
+    <string name="sk_keys_keypad">Клавиши клавишной панели</string>
+    <string name="sk_keys_gamepad">Клавиши геймпада (Xperia Play)</string>
+    <string name="sk_keys_back">Назад</string>
+    <string name="sk_pad_sub">Выберите клавишу, затем перетащите на неё жёлтую рамку на изображении. Она работает, пока этот способ ввода включён в настройках машины; её окно не открывается.</string>
+</resources>

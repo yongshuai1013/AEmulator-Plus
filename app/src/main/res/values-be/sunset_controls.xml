@@ -18,8 +18,8 @@
     <string name="nav_left">D-pad улева</string>
     <string name="nav_right">D-pad управа</string>
     <string name="nav_center">D-pad цэнтр</string>
-    <string name="nav_call">Call</string>
-    <string name="nav_end_call">End call</string>
+    <string name="nav_call">Выклік</string>
+    <string name="nav_end_call">Скончыць выклік</string>
     <string name="nav_trackball">Трэкбол</string>
     <string name="nav_trackball_sub">Правядзіце па крузе над панэллю навігацыі, каб пракруціць; націсніце, каб выбраць.</string>
     <string name="nav_dpad_mode">Рэжым стрэлак</string>
@@ -49,4 +49,10 @@
     <string name="vi_spen_button">Кнопка S-Pen (Air Command)</string>
     <string name="vi_spen_sub">Рэгіструе ў гасцявой сістэме дыгітайзер S-Pen (sec_e-pen) побач з сэнсарным экранам і дадае дзве кнопкі ў панэль навігацыі. Рэжым S-Pen: пакуль ён уключаны, кожнае дотыканне экрана даходзіць да госця як S-Pen (тып інструмента «стылус», ціск, навядзенне да і пасля дотыку; адно дотыканне за раз, без мультытачу), а стылус хоста таксама наводзіцца і яго бакавая кнопка працуе. Кнопка S-Pen: націск падчас навядзення націскае і адпускае бакавую кнопку пяра, што адкрывае Air Command на прашыўках Samsung з гэтай функцыяй. Патрабуецца Android 4.0 або навейшы і поўны перазапуск ВМ.</string>
     <string name="vi_spen_toggle">Рэжым S-Pen</string>
+    <string name="vi_xperia_play">Паўзунок і геймпад Xperia Play</string>
+    <string name="vi_xperia_play_sub">Рэгіструе перамыкач паўзунка Xperia Play у госці і дадае кнопку ў панэль навігацыі, якая высоўвае і ўсоўвае лічбавую клавіятуру. Пакуль яна высунута, плаваючы геймпад перадае свае клавішы госцю, і прашыўка бачыць паўзунок адкрытым (блакіроўка экрана абыходзіцца). Аналагавыя сэнсарныя панэлі не эмулююцца. Толькі для R800; патрабуе поўнага перазапуску ВМ.</string>
+    <string name="vi_xperia_play_toggle">Высуньце геймпад Xperia Play</string>
+    <string name="vi_xperia_play_title">Xperia Play</string>
+    <string name="m_scale_1x_on">Выкарыстоўваць памер пікселя 1×</string>
+    <string name="m_scale_1x_off">Падагнаць экран пад акно</string>
 </resources>

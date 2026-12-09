@@ -49,4 +49,10 @@
     <string name="vi_spen_button">Tlačítko S-Pen (Air Command)</string>
     <string name="vi_spen_sub">Zaregistruje v hostu digitalizátor S-Pen (sec_e-pen) vedle dotykové obrazovky a přidá do navigační lišty dvě tlačítka. Režim S-Pen: dokud je zapnutý, každý dotyk obrazovky dorazí hostu jako S-Pen (typ nástroje stylus, tlak, vznášení těsně před a po kontaktu; jeden kontakt naráz, žádný multitouch), a stylus hostitele se také vznáší a jeho boční tlačítko funguje. Tlačítko S-Pen: klepnutí stiskne a uvolní boční tlačítko pera během vznášení, což otevře Air Command ve firmware Samsung, který to má. Vyžaduje Android 4.0 nebo novější a úplné restartování VM.</string>
     <string name="vi_spen_toggle">Režim S-Pen</string>
+    <string name="vi_xperia_play">Posuvník a gamepad Xperia Play</string>
+    <string name="vi_xperia_play_sub">Zaregistruje přepínač posuvníku Xperia Play v hostu a přidá do navigační lišty tlačítko, které vysouvá a zasouvá numerickou klávesnici. Dokud je vysunutá, plovoucí gamepad posílá své klávesy hostu a firmware vidí posuvník otevřený (zámek obrazovky se obchází). Analogové dotykové plochy se neemulují. Jen pro R800; vyžaduje plný restart VM.</string>
+    <string name="vi_xperia_play_toggle">Vysunout gamepad Xperia Play</string>
+    <string name="vi_xperia_play_title">Xperia Play</string>
+    <string name="m_scale_1x_on">Použít velikost pixelu 1×</string>
+    <string name="m_scale_1x_off">Přizpůsobit obrazovku oknu</string>
 </resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vmf_import_host">Импорт на файлове от устройството</string>
+    <string name="vmf_importing">Импортиране на файлове…</string>
+    <string name="vmf_import_destination">Файловете се копират във ВМ в ‎/data/local/tmp‎. Първо спрете всички работещи ВМ.</string>
+    <string name="vmf_import_done">Импортирани файлове: %1$d.</string>
+</resources>

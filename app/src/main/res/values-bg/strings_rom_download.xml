@@ -10,4 +10,13 @@
     <string name="rom_dl_hide">Скриване</string>
     <string name="rom_dl_page">Линк за изтегляне</string>
     <string name="rom_dl_page_text">Този линк е уеб страница. Докоснете, за да я отворите в браузъра.</string>
+    <string name="catalog_search">Търсене на ROM</string>
+    <string name="catalog_search_hint">Име, версия, автор, описание</string>
+    <string name="catalog_search_close">Затвори търсенето</string>
+    <string name="catalog_search_clear">Изчисти търсенето</string>
+    <string name="catalog_search_empty">Няма ROM, отговарящи на търсенето.</string>
+    <plurals name="catalog_search_results">
+        <item quantity="one">%d резултат</item>
+        <item quantity="other">%d резултата</item>
+    </plurals>
 </resources>

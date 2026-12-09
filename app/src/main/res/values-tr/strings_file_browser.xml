@@ -30,4 +30,11 @@
     <string name="fb_search">Ara</string>
     <string name="fb_search_hint">Bu klasörde ara</string>
     <string name="fb_no_matches">Eşleşen dosya veya klasör yok</string>
+    <string name="fb_search_truncated">İlk %1$d eşleşme gösteriliyor. Aramayı daraltmak için adın daha fazlasını yazın.</string>
+    <string name="fb_title_save">Klasöre kaydet</string>
+    <string name="fb_file_name">Dosya adı</string>
+    <string name="fb_replace_title">Dosya değiştirilsin mi?</string>
+    <string name="fb_replace_text">%1$s bu klasörde zaten var. Değiştirilsin mi?</string>
+    <string name="fb_replace">Değiştir</string>
+    <string name="fb_not_writable">Bu klasöre yazılamaz. Başka bir tane seçin.</string>
 </resources>

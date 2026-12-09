@@ -16,4 +16,8 @@
     <string name="vs_hdr_none">None</string>
     <string name="vs_hdr_sub">The HDR types the display claims. Only the claim: nothing is tone mapped. Needs the engine\'s rebuilt display library.</string>
     <string name="vs_hdr_old">HDR is reported from Android 7.0.</string>
+    <string name="vs_spoof_treble">Spoof Project Treble</string>
+    <string name="vs_spoof_treble_sub">Apps see a Treble device with a VNDK version. Applied after boot; nothing is really split into a vendor partition.</string>
+    <string name="vs_spoof_sar">Spoof system-as-root</string>
+    <string name="vs_spoof_sar_sub">Apps see a system-as-root layout. Nothing is remounted.</string>
 </resources>

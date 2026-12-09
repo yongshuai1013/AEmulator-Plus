@@ -1,0 +1,67 @@
+Thumb: нечётный PC блока трансляции — бит 0 сбрасывается, а не assert, когда включено GUEST_THUMB_ODD_PC=1.
+
+Симптом (образ Android 5.0.1, движок «универсальный», run/zygote.log):
+
+  Assertion failed: (dc->base.pc_next & 1) == 0 (../target/arm/tcg/translate.c: thumb_tr_translate_insn: 9428)
+  *** SIGABRT … thread RenderThread   (libhwui.so -> libGLES_bridge.so)
+
+Транслятор сам превращает проваленный assert в abort() гостя; когда это RenderThread
+system_server, уходит весь system_server, следом zygote, а SurfaceFlinger теряет клиента.
+
+Причина. Блок трансляции Thumb привязан к env->regs[15]; гостевой переход в Thumb с
+оставленным битом взаимодействия (вызов или возврат по указателю на функцию, который
+настоящее железо маскирует) оставляет бит 0 установленным. Настоящий ARM бит 0 Thumb-PC
+игнорирует (BranchWritePC), так что единственно верное — сбросить его.
+
+Решение. В thumb_tr_translate_insn вместо assert — pc_next &= ~1 и то же для локального pc,
+в точности две команды, которыми это делала прежняя сборка универсального транслятора
+(tools/patch_qemu_thumb_odd_pc.py). Для чётного PC ничего не меняется. Включается только
+переменной GUEST_THUMB_ODD_PC=1; приложение ставит её там, где раньше стояла эта сборка
+(универсальный движок, кроме образов Android 1.x и до 1.0). Без переменной assert на месте.
+Отдельно от патча 0091, который чинит тот же PC на возврате из обработчика сигнала.
+
+--- a/target/arm/tcg/translate.c
++++ b/target/arm/tcg/translate.c
+@@ -9413,6 +9413,18 @@
+     return false;
+ }
+ 
++/* GUEST_THUMB_ODD_PC=1: see thumb_tr_translate_insn (patch 0108). Read once. */
++static bool thumb_odd_pc_fix(void)
++{
++    static int v = -1;
++
++    if (v < 0) {
++        const char *e = getenv("GUEST_THUMB_ODD_PC");
++        v = e && *e && *e != '0';
++    }
++    return v;
++}
++
+ static void thumb_tr_translate_insn(DisasContextBase *dcbase, CPUState *cpu)
+ {
+     DisasContext *dc = container_of(dcbase, DisasContext, base);
+@@ -9424,8 +9436,21 @@
+     TCGOp *insn_eci_rewind = NULL;
+     target_ulong insn_eci_pc_save = -1;
+ 
+-    /* Misaligned thumb PC is architecturally impossible. */
+-    assert((dc->base.pc_next & 1) == 0);
++    if (thumb_odd_pc_fix()) {
++        /*
++         * GUEST_THUMB_ODD_PC=1 (patch 0108). Real ARM ignores bit 0 of a Thumb PC
++         * (BranchWritePC); a guest branch that reaches Thumb code with the
++         * interworking bit still set made the assert below kill the guest process.
++         * Clear the bit in dc->base.pc_next and in the local copy, as the former
++         * universal translator build did with two instructions here. For an even PC
++         * the store writes back the value just loaded.
++         */
++        dc->base.pc_next &= ~1u;
++        pc = dc->base.pc_next;
++    } else {
++        /* Misaligned thumb PC is architecturally impossible. */
++        assert((dc->base.pc_next & 1) == 0);
++    }
+ 
+     if (arm_check_ss_active(dc) || arm_check_kernelpage(dc)) {
+         dc->base.pc_next = pc + 2;

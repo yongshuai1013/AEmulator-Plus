@@ -1,6 +1,7 @@
 /* Modified for AEmulator Super Plus, 2026-10-11: configurable SIM card, empty SIM slot.
  * Modified for AEmulator Super Plus, 2026-10-23: CDMA modem mode.
- * Modified for AEmulator Plus, 2026-10-25: wireless emergency alerts. GPL-3.0; see LICENSE and NOTICE.md. */
+ * Modified for AEmulator Plus, 2026-10-25: wireless emergency alerts.
+ * Modified for AEmulator Plus, 2026-12-07: second SIM slot on Android 8-13 (second radio HAL instance, slot2; HIDL and AIDL). GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.core
 
 import android.net.LocalSocket
@@ -92,7 +93,8 @@ class RilStub(
         return true
     }
 
-    fun halConfig(secbridge: Boolean): String {
+    /** [second]: the modem of the second SIM slot; the radio config HAL answers its slot queries (slots=2, the second card) from this file */
+    fun halConfig(secbridge: Boolean, second: RilStub? = null): String {
         fun hex(b: ByteArray?) = b?.joinToString("") { "%02x".format(it) }.orEmpty()
         val numeric = card.mcc + card.mnc
         return buildString {
@@ -114,6 +116,12 @@ class RilStub(
             append("ef_msisdn=").append(hex(simFiles.msisdn)).append('\n')
             append("ef_ad=").append(hex(simFiles.ad)).append('\n')
             append("secbridge=").append(if (secbridge) 1 else 0).append('\n')
+            if (second != null) {
+                append("slots=2\n")
+                append("sim2=").append(if (second.sim.present) 1 else 0).append('\n')
+                append("iccid2=").append(second.card.iccid).append('\n')
+                append("ef_iccid2=").append(hex(second.simFiles.iccid)).append('\n')
+            }
         }
     }
 
@@ -143,7 +151,9 @@ class RilStub(
     /** serial number of the next alert: every alert needs a new one or the guest drops it as a repeat */
     private val alertIds = java.util.concurrent.atomic.AtomicInteger((System.nanoTime() and 0x3ff).toInt())
 
-    private val halServer = UnixServer(paths.socket("aemu-radio"), "aemu-radio") { c -> serveHal(c) }
+    // the radio HAL service of the second slot (a second instance of the same program, started with the argument 2) has its own socket
+    private val halSocketName = if (slot == 0) "aemu-radio" else "aemu-radio${slot + 1}"
+    private val halServer = UnixServer(paths.socket(halSocketName), halSocketName) { c -> serveHal(c) }
     @Volatile private var halOut: OutputStream? = null
 
     private fun serveHal(c: LocalSocket) {
@@ -152,7 +162,7 @@ class RilStub(
         val ins = c.inputStream
 
         halOut = o
-        log("radio: HAL service connected")
+        log("radio: HAL service connected" + if (slot == 0) "" else " (SIM slot ${slot + 1})")
         try {
             if (modernHal) halSend("rat $networkType")
             while (true) {
@@ -170,13 +180,14 @@ class RilStub(
     }
 
     fun serve(): Boolean {
-        if (slot == 0 && api >= 26) halServer.start(log)
+        if (api >= 26) halServer.start(log)
         return server.start(log)
     }
     fun stop() {
-        if (slot == 0) halServer.stop()
+        if (api >= 26) halServer.stop()
         server.stop()
     }
+
 
     /**
      * RIL_RadioState for "radio on". AOSP 4.0+ has ON = 10, but Samsung's 4.0.x RIL.java stops at the 2.3 list and throws
@@ -659,6 +670,13 @@ class RilStub(
     }
 
     companion object {
+        /**
+         * Added for AEmulator Plus (2026-12-07): Android versions that can have a second SIM slot. 4.4-7.1 get a second RIL socket
+         * (rild2), 8 and newer a second instance of the radio HAL service (HIDL IRadio/slot2, from 14 the AIDL per-slot services, slot2).
+         * Before 4.4 the framework has no second SIM; vendors did their own (MediaTek, Samsung, Qualcomm), which a generic modem does not fit.
+         */
+        fun secondSlotSupported(api: Int): Boolean = api >= 19
+
         private const val RIL_VERSION = 6
         private const val IFACE = "rmnet0"
         private const val UNSOL_RADIO_STATE_CHANGED = 1000

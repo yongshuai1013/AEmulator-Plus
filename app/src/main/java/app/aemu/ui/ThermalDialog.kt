@@ -74,7 +74,10 @@ fun ThermalDialog(img: GuestImage, onDismiss: () -> Unit) {
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.thermal_title)) },
+        title = {
+            VmDialogWindowConfig()
+            Text(stringResource(R.string.thermal_title))
+        },
         text = {
             Column {
                 Text(ThermalSysfs.GUEST_PATH, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

@@ -124,7 +124,7 @@
     <string name="vs_qemu_args">Доп. параметры qemu</string>
     <string name="vs_qemu_args_sub">Пример: -d unimp DHD_TBFLUSH=2 (ИМЯ=значение становится переменной окружения)</string>
     <string name="vs_wifi">Сеть Wi-Fi</string>
-    <string name="vs_wifi_sub">Показывает интернет хоста в ВМ как подключённую сеть Wi-Fi вместо Ethernet. Android 2.3, 4.0–17 (8–17: экспериментально). Применяется при следующей загрузке.</string>
+    <string name="vs_wifi_sub">Показывает интернет хоста в ВМ как подключённую сеть Wi-Fi вместо Ethernet. Android 1.0–17 (8–17: экспериментально). Применяется при следующей загрузке.</string>
     <string name="vs_wifi_ssid">Имя сети (SSID)</string>
     <string name="vs_wifi_ssid_sub">До 32 байт</string>
     <string name="vs_wifi_ssid_error">Имя сети не может быть пустым</string>
@@ -286,6 +286,12 @@
     <string name="vs_disable_google_sub">После полного перезапуска отключить найденные приложения Google, Play Маркет, сервисы Play и компоненты аккаунта Google. Сохраняются лаунчеры, клавиатуры, WebView и важные системные компоненты. Мастер настройки управляется отдельно. Зависимые приложения могут перестать работать. Выключение опции восстановит только отключённые ею приложения; APK и данные не удаляются.</string>
     <string name="m_rotate_screen">Повернуть экран</string>
     <string name="m_rotate_simulated">Поворот телефона имитирован. Включите автоповорот в гостевом Android.</string>
+    <string name="m_fold_screen">Сложить экран</string>
+    <string name="m_fold_title">Положение складного экрана</string>
+    <string name="m_fold_unfolded">Раскрыт (плоский)</string>
+    <string name="m_fold_half">Полураскрыт (Flex)</string>
+    <string name="m_fold_closed">Сложен (закрыт)</string>
+    <string name="m_fold_simulated">Положение складного экрана: %1$s</string>
     <string name="vm_export_system_boot">Система и загрузочный раздел</string>
     <string name="vm_export_system">Система</string>
     <string name="vm_export_system_info">Сохранить систему вместе с доступными загрузочными файлами. Без системы из архива нельзя создать новую ВМ.</string>
@@ -556,7 +562,7 @@
     <string name="vs_soc">Чип (SoC), сообщаемый гостю</string>
     <string name="vs_soc_sub">Записывается в /proc/cpuinfo и /sys/devices/soc0, а также в свойства ro.board.platform (все версии Android) и ro.soc.model / ro.soc.manufacturer (Android 12+). Число ядер и частоты CPU следуют за ним. Применяется после полного перезапуска виртуальной машины.</string>
     <string name="vs_soc_default">По умолчанию (%1$s)</string>
-    <string name="vs_soc_host">Это устройство (этот телефон)</string>
+    <string name="vs_soc_host">По умолчанию</string>
     <string name="vs_soc_custom">Своё значение</string>
     <string name="vs_soc_preset">Готовый набор</string>
     <string name="vs_soc_preset_title">Выберите чип</string>
@@ -644,125 +650,65 @@
     <string name="vs_wifi_sec_wpa3">WPA3 Personal</string>
     <string name="vs_wifi_std_auto">Автоматически</string>
 
-    <string name="setting_btn_export">Экспорт…</string>
 
-    <string name="setting_btn_import">Импорт…</string>
 
-    <string name="setting_btn_browse">Обзор…</string>
 
-    <string name="setting_btn_reset">Сброс…</string>
 
-    <string name="vm_export_sub">Сохраните эту VM в файл ‎.aessvm‎, который можно держать как резервную копию или перенести на другое устройство. Вы сами выбираете, включать ли систему, настройки VM и данные пользователя.</string>
 
-    <string name="vm_import_settings_sub">Загрузите настройки VM из файла ‎.aessvm‎ в эту VM. Прошивка и данные этой VM не меняются.</string>
 
-    <string name="vmf_browse_sub">Просмотрите файлы внутри этой VM. Копируйте их на своё устройство, добавляйте файлы с устройства, создавайте, переименовывайте и удаляйте файлы и папки.</string>
 
-    <string name="vm_reset_sub">Безвозвратно удаляет гостевые приложения, аккаунты, настройки и внутренние данные (‎/data‎ и ‎/cache‎). Прошивка, настройки VM и общая папка SD-карты сохраняются. Сначала выключите VM.</string>
 
-    <string name="vmf_import_host">Импорт файлов с устройства</string>
 
-    <string name="vmf_importing">Импорт файлов…</string>
 
-    <string name="vmf_import_destination">Файлы копируются в VM по пути ‎/data/local/tmp‎. Сначала остановите все работающие VM.</string>
 
-    <string name="vmf_import_done">Импортировано файлов: %1$d.</string>
 
-    <string name="vs_skin">Оформление экрана</string>
 
-    <string name="vs_skin_default">Оформление по умолчанию: %1$s</string>
 
-    <string name="vs_skin_size">Экран гостя по умолчанию: %1$d×%2$d</string>
 
-    <string name="vs_resolution_skin_size">Разрешение оформления (%1$d×%2$d)</string>
 
-    <string name="vs_resolution_skin_none">Разрешение оформления (это оформление не задаёт его)</string>
 
-    <string name="th_vm_title">Оформление для этой VM</string>
 
-    <string name="th_vm_sub">Выберите оформление устройства только для этой VM или оставьте оформление по умолчанию. Оформление задаёт экран гостя по разрешению телефона или планшета, который оно показывает.</string>
 
-    <string name="th_vm_default">Оформление по умолчанию</string>
 
-    <string name="th_vm_default_sub">Сейчас: %1$s (выбрано в настройках приложения)</string>
 
-    <string name="th_default_hint">Это оформление по умолчанию для каждой VM; VM может носить своё оформление в своих настройках. Каждое оформление указывает размер экрана гостя реального устройства, которое оно показывает.</string>
 
-    <string name="vi_mouse">Мышь</string>
 
-    <string name="vi_mouse_sub">Эмулируемая сенсорная панель заменяет сенсорный экран: экран становится ковриком для мыши. Действует при следующей полной загрузке.</string>
 
-    <string name="vi_keyboard_sub">Эмулируемая аппаратная клавиатура и кнопка клавиатуры (или клавиши, которые рисует оформление). Касание и мышь остаются как есть. Действует при следующей полной загрузке.</string>
 
-    <string name="sk_key_mode">Переключить режим экрана</string>
 
-    <string name="sk_key_mode_short">Режим</string>
 
-    <string name="sk_key_spen">Переключатель S-Pen</string>
 
-    <string name="sk_key_spen_short">S-Pen</string>
 
-    <string name="sk_key_spen_button">Боковая кнопка S-Pen</string>
 
-    <string name="sk_key_spen_button_short">Кнопка пера</string>
 
-    <string name="sk_keys_keyboard">Клавиши клавиатуры</string>
 
-    <string name="sk_keys_keypad">Клавиши цифровой клавиатуры</string>
 
-    <string name="sk_keys_gamepad">Клавиши геймпада (Xperia Play)</string>
 
-    <string name="sk_keys_back">Назад</string>
 
-    <string name="sk_mode_n">Режим %1$d</string>
 
-    <string name="sk_mode_add">Добавить второй режим экрана</string>
 
-    <string name="sk_mode_remove">Удалить второй режим экрана</string>
 
-    <string name="sk_pad_sub">Выберите клавишу, затем перетащите жёлтую рамку на неё на картинке. Работает, пока этот способ ввода включён в настройках машины; его плавающее окно не открывается.</string>
 
-    <string name="sk_help">Справка</string>
 
-    <string name="sk_help_next">Далее</string>
 
-    <string name="sk_help_done">Готово</string>
 
-    <string name="sk_help_skip">Пропустить</string>
 
-    <string name="sk_help_page">%1$d из %2$d</string>
 
-    <string name="sk_help_1_t">1. Добавьте изображение телефона</string>
 
-    <string name="sk_help_2_t">2. Подгоните экран</string>
 
-    <string name="sk_help_3_t">3. Разрешение и плотность</string>
 
-    <string name="sk_help_4_t">4. Клавиши на картинке</string>
 
-    <string name="sk_help_5_t">5. LED, вырез и стиль</string>
 
-    <string name="sk_help_6_t">6. Второй режим экрана (необязательно)</string>
 
-    <string name="sk_help_1">Нажмите «Добавить новый PNG» (справа внизу) и выберите изображение телефона. Лучше всего подходит PNG с прозрачным экраном. Приложение само пытается найти экран.</string>
 
-    <string name="sk_help_2">Синяя область — место, где показывается экран гостя. Перетащите её, чтобы переместить, белая точка в углу меняет размер. «Найти экран автоматически» в меню ⋮ пробует снова.</string>
 
-    <string name="sk_help_3">Нажмите «Выбрать разрешение» (слева внизу) и задайте размер экрана и dpi, которые были у телефона на картинке. Синяя область сохраняет эту форму при изменении размера. Оставьте dpi пустым для автоматического значения.</string>
 
-    <string name="fb_title_save">Сохранить в папку</string>
 
-    <string name="fb_file_name">Имя файла</string>
 
-    <string name="fb_replace_title">Заменить файл?</string>
 
-    <string name="fb_replace_text">%1$s уже есть в этой папке. Заменить?</string>
 
-    <string name="fb_replace">Заменить</string>
 
-    <string name="fb_not_writable">В эту папку нельзя записать. Выберите другую.</string>
 
-    <string name="fb_search_truncated">Показаны первые %1$d совпадений. Введите больше названия, чтобы сузить поиск.</string>
 
 
 
@@ -776,37 +722,21 @@
 
 
 
-    <string name="catalog_search">Поиск ROM</string>
 
-    <string name="catalog_search_hint">Название, версия, автор, описание</string>
 
-    <string name="catalog_search_close">Закрыть поиск</string>
 
-    <string name="catalog_search_clear">Очистить поиск</string>
 
-    <string name="catalog_search_empty">Ни один ROM не подходит под поиск.</string>
 
-    <string name="vmf_add_from_device">Добавить файл с устройства</string>
 
-    <string name="vmf_replace_from_device">Заменить с устройства</string>
 
-    <string name="vmf_replace_confirm_title">Заменить файл?</string>
 
-    <string name="vmf_replace_confirm">Заменить «%1$s» в VM на «%2$s» с устройства? Старое содержимое будет потеряно.</string>
 
-    <string name="vmf_result_added">Добавлено: %1$d. Занятое имя получило номер.</string>
 
-    <string name="vmf_result_replaced">«%1$s» заменён.</string>
 
-    <string name="vmf_working_add">Добавление…</string>
 
-    <string name="vmf_working_replace">Замена…</string>
 
-    <string name="sk_help_6">«Добавить второй режим экрана» в меню ⋮ даёт оформлению другой вид, например выдвинутую клавиатуру или раскрытый складной аппарат. Переключайтесь между Режимом 1 и Режимом 2 кнопками, чтобы править каждый, и добавьте каждому клавишу «Переключить режим экрана», чтобы VM могла переключать. По завершении нажмите «Сохранить». Эта справка всегда за ? сверху.</string>
 
-    <string name="vmf_replace_not_file">Заменить можно только обычный файл.</string>
 
-    <string name="vi_xperia_play_sub">Регистрирует переключатель ползунка Xperia Play в госте и добавляет кнопку в панель навигации, которая выдвигает и задвигает цифровую клавиатуру. Пока она выдвинута, плавающий геймпад отправляет свои клавиши гостю, и прошивка видит ползунок открытым (блокировка обходится). Аналоговые тачпады не эмулируются. Только для R800; нужен полный перезапуск VM.</string>
 
     <plurals name="folder_roms">
         <item quantity="one">%1$d ROM</item>
@@ -818,23 +748,184 @@
         <item quantity="other">%1$d ROM</item>
     </plurals>
 
-    <plurals name="catalog_search_results">
-        <item quantity="one">%d результат</item>
-        <item quantity="other">%d результатов</item>
-    </plurals>
 
-    <string name="sk_help_4">В меню ⋮ выберите «Добавить аппаратную клавишу»: Back, Home, клавиатуру, цифровую клавиатуру, геймпад или переключатель S-Pen. Под экраном появляется жёлтая рамка: перетащите её на кнопку на картинке и измените размер. Касание этого места в VM нажимает клавишу, а её плавающее окно не показывается. Нажмите на рамку, чтобы выбрать её, затем «Удалить выбранную клавишу».</string>
 
-    <string name="sk_help_5">Перетащите красную точку LED туда, где у телефона индикатор уведомлений. Значок ползунков (справа внизу) открывает цвета, углы экрана, вырез камеры и картинку наложения.</string>
 
-    <string name="vi_xperia_play">Ползунок и геймпад Xperia Play</string>
 
-    <string name="vi_xperia_play_toggle">Выдвинуть геймпад Xperia Play</string>
 
-    <string name="vi_xperia_play_title">Xperia Play</string>
     <string name="vs_vulkan">Рендерер Vulkan</string>
     <string name="vs_vulkan_sub">Даёт 64-разрядным гостям Android 7.0+ драйвер Vulkan 1.0, работающий на GPU телефона. Экспериментально: ещё не проверено на реальном телефоне. Вступает в силу при следующем запуске.</string>
     <string name="vs_wifi_emulated_ssid_sub">До 32 единиц UTF-16 или 96 байт UTF-8 для некоторых имён Unicode</string>
     <string name="m_sms_sender_hint">Введите номер телефона или имя отправителя. Имена, превышающие ограничения модема, попадают прямо во входящие гостя.</string>
     <string name="m_sms_inbox_saved">SMS добавлено во входящие гостя</string>
+    <string name="vs_sd">SD-карта</string>
+    <string name="vs_sd_off">Выкл. (только общая папка)</string>
+    <string name="vs_sd_dir">Папка хоста</string>
+    <string name="vs_sd_img">Образ диска (.img)</string>
+    <string name="vs_sd_sub">Карта памяти выбранного размера на основе папки в телефоне (по умолчанию AEmuPlus-SD в памяти телефона). Свободное место никогда не превышает реально доступное на телефоне, а занято = размер − свободно: если на телефоне занято 254 из 256 ГБ, карта на 16 ГБ показывает 14 из 16 ГБ занятыми. Вступает в силу после полного перезапуска VM.</string>
+    <string name="vs_sd_dir_label">Папка в телефоне</string>
+    <string name="vs_sd_size">Размер карты</string>
+    <string name="vs_sd_custom">Свой</string>
+    <string name="vs_sd_custom_hint">Свой размер (ГБ)</string>
+    <string name="vs_sd_brand">Марка карты</string>
+    <string name="vs_sd_brand_sub">Производитель, о котором сообщает карта (ID производителя, ID OEM и название продукта в /sys).</string>
+    <string name="vs_sd_kind">Тип карты</string>
+    <string name="vs_sd_kind_auto">По размеру</string>
+    <string name="vs_sd_kind_sub">SD, SDHC или SDXC. По размеру: SD до 2 ГБ, SDHC до 32 ГБ, SDXC выше.</string>
+    <string name="vs_camera_custom">Свои характеристики камеры</string>
+    <string name="vs_camera_custom_sub">Выкл.: передаётся всё, что предлагают камеры телефона. Вкл.: настройте каждую камеру ниже. Значение ниже, чем у телефона, сообщается и даёт меньше; значение выше сообщается как задано и даёт максимум возможностей телефона. Пусто = значение телефона.</string>
+    <string name="vs_camera_none">Камера хоста не найдена (или разрешение на камеру ещё не предоставлено)</string>
+    <string name="vs_camera_rear">Задняя</string>
+    <string name="vs_camera_front">Фронтальная</string>
+    <string name="vs_camera_summary">Фото до %1$s Мп (%2$s), превью %3$s, видео %4$s, %5$d кадр/с, зум до %6$.1f×</string>
+    <string name="vs_camera_photo">Размер фото (до)</string>
+    <string name="vs_camera_preview">Размер превью</string>
+    <string name="vs_camera_video">Размер видео</string>
+    <string name="vs_camera_fps">Частота кадров (до)</string>
+    <string name="vs_camera_zoom">Зум (до)</string>
+    <string name="vs_camera_host_auto">Хост (авто)</string>
+    <string name="vs_camera_same_preview">Как превью</string>
+    <string name="vs_camera_host_value">Хост: %1$s</string>
+    <string name="vs_camera_modules">Модули камеры</string>
+    <string name="vs_camera_lens">Камера %1$d · %2$s (объектив хоста %3$s)</string>
+    <string name="vs_camera_gives">(телефон даёт %1$s)</string>
+    <string name="vs_camera_custom_value">Своё</string>
+    <string name="vs_camera_host_details">Камера телефона</string>
+    <string name="vs_camera_d_res">Разрешение %1$s Мп · макс. разрешение %2$s Мп</string>
+    <string name="vs_camera_d_aperture">Диафрагма f/%1$s</string>
+    <string name="vs_camera_d_focal">Фокусное расстояние %1$s мм (эквивалент 35 мм: %2$s мм)</string>
+    <string name="vs_camera_d_sensor">Сенсор %1$s × %2$s мм, диагональ %3$s мм, пиксель ~%4$s мкм</string>
+    <string name="vs_camera_d_view">Угол обзора %1$s° (диаг.), %2$s° (гориз.) · кроп-фактор %3$s×</string>
+    <string name="vs_camera_d_focus">Режимы фокуса: %1$s</string>
+    <string name="vs_camera_d_zoom">Зум до %1$s×</string>
+    <string name="vs_camera_d_iso">ISO %1$d–%2$d</string>
+    <string name="vs_camera_d_misc">Цветовой фильтр %1$s · ориентация %2$d° · вспышка %3$s</string>
+    <string name="vs_camera_d_video">Видео до %1$s</string>
+    <string name="vs_camera_d_level">Уровень Camera2: %1$s</string>
+    <string name="vs_camera_d_formats">Передаётся гостю: %1$s</string>
+    <string name="vs_camera_d_formats_host">Только на телефоне (пока не передаётся): %1$s</string>
+    <string name="vs_camera_yes">да</string>
+    <string name="vs_camera_no">нет</string>
+    <string name="vs_camera_aperture">Диафрагма (f-число)</string>
+    <string name="vs_camera_focal">Фокусное расстояние (мм)</string>
+    <string name="vs_camera_sensor_w">Ширина сенсора (мм)</string>
+    <string name="vs_camera_iso_min">ISO, минимум</string>
+    <string name="vs_camera_iso_max">ISO, максимум</string>
+    <string name="vs_camera_cfa">Цветовой фильтр</string>
+    <string name="vs_camera_orientation">Ориентация сенсора</string>
+    <string name="vs_camera_flash">Вспышка</string>
+    <string name="vs_camera_level">Сообщаемый аппаратный уровень Camera2</string>
+    <string name="vs_camera_level_auto">Что эта камера соблюдает (limited)</string>
+    <string name="vs_camera_focus_modes">Режимы фокуса</string>
+    <string name="vs_fingerprint">Сканер отпечатков</string>
+    <string name="vs_fingerprint_sub">Эмулирует сканер отпечатков в госте для приложений с BiometricPrompt и FingerprintManager.</string>
+    <string name="m_fingerprint">Сканер отпечатков</string>
+    <string name="m_fingerprint_hint">Имитируйте касание сканера отпечатков для биометрической аутентификации в приложениях гостя.</string>
+    <string name="m_fingerprint_id">ID пальца</string>
+    <string name="m_fingerprint_match">Касание (совпадение)</string>
+    <string name="m_fingerprint_reject">Касание (отказ)</string>
+    <string name="m_fingerprint_enroll">Добавить палец</string>
+    <string name="m_fingerprint_remove">Удалить отпечатки</string>
+    <string name="m_fingerprint_match_sent">Отправлено совпадающее касание для пальца %1$d</string>
+    <string name="m_fingerprint_reject_sent">Отправлено нераспознанное касание</string>
+    <string name="m_fingerprint_enrolled">Палец %1$d добавлен</string>
+    <string name="m_fingerprint_removed">Палец %1$d удалён</string>
+    <string name="vs_scale_1x">Масштаб пикселей 1×</string>
+    <string name="vs_scale_1x_sub">Показывает VM в заданном размере пикселей (1:1 физических пикселей) без растягивания, уменьшая только если окно меньше. Игнорируется, пока активен скин устройства.</string>
+    <string name="sk_hide_led">Скрыть LED</string>
+    <string name="sk_show_led">Показать LED</string>
+    <string name="vs_sec_all">Все</string>
+    <string name="vs_expand">Развернуть меню</string>
+    <string name="vs_contract">Свернуть меню</string>
+    <string name="vs_resize">Перетащите, чтобы изменить размер окна</string>
+    <string name="vs_columns">Столбцы</string>
+    <string name="vs_col_auto">Авто</string>
+    <string name="vs_col_n">Столбцов: %1$d</string>
+    <string name="m_gps">Менеджер GPS</string>
+    <string name="vs_gps">Эмулируемый GPS</string>
+    <string name="vs_gps_sub">Даёт гостю GPS-приёмник и добавляет в меню ⋮ менеджер GPS: вводите координаты, выбирайте точку на карте или задайте движение, пока работает VM. Приложения получают настоящие GPS-данные со спутниками и NMEA, а не фиктивное местоположение. Если они сообщают об отсутствии GPS, включите геолокацию в госте. Android 1.0–17.</string>
+    <string name="gps_guest_linked">GPS-приёмник гостя подключён.</string>
+    <string name="gps_guest_waiting">Ожидание GPS-приёмника гостя (он подключится после загрузки гостя).</string>
+    <string name="gps_now">Гость находится в %1$s</string>
+    <string name="gps_lat">Широта</string>
+    <string name="gps_lon">Долгота</string>
+    <string name="gps_alt">Высота (м)</string>
+    <string name="gps_acc">Точность (м)</string>
+    <string name="gps_apply">Задать позицию</string>
+    <string name="gps_map">Выбрать на карте</string>
+    <string name="gps_paste">Вставить</string>
+    <string name="gps_paste_bad">В буфере обмена нет координат. Используйте «шир, долг», градусы-минуты-секунды или ссылку на карту.</string>
+    <string name="gps_places">Места</string>
+    <string name="gps_signal">Сигнал GPS</string>
+    <string name="gps_signal_sub">Выкл.: гость не получает координат, как в тоннеле или подвале.</string>
+    <string name="gps_move">Движение</string>
+    <string name="gps_heading">Курс (°, 0 = север)</string>
+    <string name="gps_start">Старт</string>
+    <string name="gps_stop">Стоп</string>
+    <string name="gps_moving">Движение: курс %1$d°, %2$s км/ч</string>
+    <string name="gps_pace_walk">Шаг</string>
+    <string name="gps_pace_run">Бег</string>
+    <string name="gps_pace_bike">Велосипед</string>
+    <string name="gps_pace_city">Город</string>
+    <string name="gps_pace_highway">Трасса</string>
+    <string name="gps_pace_train">Поезд</string>
+    <string name="gps_err_range">Широта должна быть −90…90, долгота −180…180, точность 0…5000 м, высота — число или пусто.</string>
+    <string name="gps_err_heading">Курс — число от 0 до 360.</string>
+    <string name="gps_log">Активность</string>
+    <string name="gps_log_empty">Пока ничего.</string>
+    <string name="gps_copy">Копировать</string>
+    <string name="gps_clear">Очистить</string>
+    <string name="gps_log_typed">позиция введена</string>
+    <string name="gps_log_map">выбрано на карте</string>
+    <string name="gps_map_title">Выберите место</string>
+    <string name="gps_map_hint">Нажмите на карту, чтобы поставить метку. Синим: где находится гость.</string>
+    <string name="gps_map_picked">Метка: %1$s</string>
+    <string name="gps_map_use">Использовать это место</string>
+    <string name="gps_map_online">Карта улиц</string>
+    <string name="gps_map_attr_online">© Участники OpenStreetMap. Тайлы кешируются на телефоне; контуры работают офлайн.</string>
+    <string name="gps_map_attr_offline">Офлайн-контуры: Natural Earth (общественное достояние). Для подробностей включите карту улиц.</string>
+    <string name="m_nfc">Менеджер NFC</string>
+    <string name="vs_nfc">Эмулируемый NFC</string>
+    <string name="vs_nfc_sub">Даёт гостю NFC-адаптер и добавляет в меню ⋮ менеджер NFC: подавайте ему виртуальные метки или собственный считыватель телефона. Android 4.4–13. Применяется при следующей полной загрузке.</string>
+    <string name="nfc_mode_emulated">Эмуляция</string>
+    <string name="nfc_mode_host">NFC телефона</string>
+    <string name="nfc_mode_emulated_hint">Создайте виртуальную метку, поднесите её к гостю и посмотрите, что он с ней сделает.</string>
+    <string name="nfc_mode_host_hint">Приложите настоящую метку к задней панели телефона; гость читает, записывает и обменивается данными с этой меткой.</string>
+    <string name="nfc_guest_linked">Служба NFC гостя подключена.</string>
+    <string name="nfc_guest_waiting">Ожидание службы NFC гостя (она запускается вместе с системой).</string>
+    <string name="nfc_guest_adapter">NFC в госте включён</string>
+    <string name="nfc_host_none">У этого телефона нет NFC-считывателя.</string>
+    <string name="nfc_host_off">NFC на телефоне выключен.</string>
+    <string name="nfc_host_on">NFC телефона включён: метки считываются, пока открыто это окно.</string>
+    <string name="nfc_open_settings">Открыть настройки NFC</string>
+    <string name="nfc_allow_writes">Разрешить гостю запись на метки телефона</string>
+    <string name="nfc_allow_writes_sub">По умолчанию выключено: приложение гостя может перезаписать настоящую карту. Делать метку доступной только для чтения не разрешается никогда.</string>
+    <string name="nfc_tag_type">Метка</string>
+    <string name="nfc_kind_ntag">NTAG215 (тип 2)</string>
+    <string name="nfc_kind_type4">Тип 4</string>
+    <string name="nfc_kind_isodep">Карта ISO-DEP</string>
+    <string name="nfc_kind_blank">Пустая</string>
+    <string name="nfc_c_text">Текст</string>
+    <string name="nfc_c_url">URL</string>
+    <string name="nfc_c_mime">Тип MIME</string>
+    <string name="nfc_c_payload">Полезные данные</string>
+    <string name="nfc_c_hex">Сырой NDEF (hex)</string>
+    <string name="nfc_aar">Запись приложения Android (пакет)</string>
+    <string name="nfc_aar_hint">Необязательно: Android откроет это приложение при чтении метки</string>
+    <string name="nfc_script">Скрипт APDU</string>
+    <string name="nfc_script_hint">префикс команды = ответ, hex, по одному на строку; * отвечает на всё остальное</string>
+    <string name="nfc_uid">UID (hex)</string>
+    <string name="nfc_uid_hint">Оставьте пустым для случайного</string>
+    <string name="nfc_err_hex">Этот hex не является допустимым NDEF-сообщением.</string>
+    <string name="nfc_err_uid">UID должен состоять из %1$d байт в hex.</string>
+    <string name="nfc_tap">Коснуться</string>
+    <string name="nfc_hold">Удерживать</string>
+    <string name="nfc_remove">Убрать метку</string>
+    <string name="nfc_beam_out">Beam: попросить гостя отправить</string>
+    <string name="nfc_beam_in">Beam: отправить гостю</string>
+    <string name="nfc_in_range">В зоне действия: %1$s, UID %2$s</string>
+    <string name="nfc_log">Активность</string>
+    <string name="nfc_log_empty">Пока ничего. Здесь появится вывод гостя (что он записывает, отправляет или запрашивает у метки).</string>
+    <string name="nfc_copy">Копировать</string>
+    <string name="nfc_clear">Очистить</string>
 </resources>

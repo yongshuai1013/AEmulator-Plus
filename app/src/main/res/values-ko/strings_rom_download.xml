@@ -10,4 +10,12 @@
     <string name="rom_dl_hide">숨기기</string>
     <string name="rom_dl_page">다운로드 링크</string>
     <string name="rom_dl_page_text">이 링크는 웹페이지입니다. 탭하면 브라우저에서 열립니다.</string>
+    <string name="catalog_search">ROM 검색</string>
+    <string name="catalog_search_hint">이름, 버전, 제작자, 설명</string>
+    <string name="catalog_search_close">검색 닫기</string>
+    <string name="catalog_search_clear">검색 지우기</string>
+    <string name="catalog_search_empty">검색과 일치하는 ROM이 없습니다.</string>
+    <plurals name="catalog_search_results">
+        <item quantity="other">결과 %d개</item>
+    </plurals>
 </resources>

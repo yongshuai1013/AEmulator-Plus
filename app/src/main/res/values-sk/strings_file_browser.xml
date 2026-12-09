@@ -30,4 +30,11 @@
     <string name="fb_search">Hľadať</string>
     <string name="fb_search_hint">Hľadať v tejto zložke</string>
     <string name="fb_no_matches">Žiadne súbory ani zložky nezodpovedajú</string>
+    <string name="fb_search_truncated">Zobrazených prvých %1$d zhôd. Napíšte viac z názvu na zúženie hľadania.</string>
+    <string name="fb_title_save">Uložiť do priečinka</string>
+    <string name="fb_file_name">Názov súboru</string>
+    <string name="fb_replace_title">Nahradiť súbor?</string>
+    <string name="fb_replace_text">%1$s už v tomto priečinku existuje. Nahradiť?</string>
+    <string name="fb_replace">Nahradiť</string>
+    <string name="fb_not_writable">Do tohto priečinka sa nedá zapisovať. Vyberte iný.</string>
 </resources>

@@ -6,14 +6,21 @@ internal object DisplayGeometry {
     enum class Edge { BOTTOM, RIGHT, TOP, LEFT }
     fun edge(turns: Int) = Edge.entries[Math.floorMod(turns, 4)]
     data class Rect(val width: Int, val height: Int, val left: Int, val top: Int)
-    fun fit(width: Int, height: Int, guestWidth: Int, guestHeight: Int, controls: Int, turns: Int, overlay: Boolean): Rect {
+    fun fit(width: Int, height: Int, guestWidth: Int, guestHeight: Int, controls: Int, turns: Int, overlay: Boolean, scale1x: Boolean = false): Rect {
         val amount = if (overlay) 0 else controls.coerceAtLeast(0)
         val edge = edge(turns)
         val aw = (width - if (edge == Edge.LEFT || edge == Edge.RIGHT) amount else 0).coerceAtLeast(1)
         val ah = (height - if (edge == Edge.TOP || edge == Edge.BOTTOM) amount else 0).coerceAtLeast(1)
-        val scale = minOf(aw.toFloat() / guestWidth, ah.toFloat() / guestHeight)
-        val w = (guestWidth * scale).toInt().coerceAtLeast(1)
-        val h = (guestHeight * scale).toInt().coerceAtLeast(1)
+        val w: Int
+        val h: Int
+        if (scale1x && guestWidth in 1..aw && guestHeight in 1..ah) {
+            w = guestWidth
+            h = guestHeight
+        } else {
+            val scale = minOf(aw.toFloat() / guestWidth, ah.toFloat() / guestHeight)
+            w = (guestWidth * scale).toInt().coerceAtLeast(1)
+            h = (guestHeight * scale).toInt().coerceAtLeast(1)
+        }
         // overlay + bottom bar (the "Host" resolution): the bar covers the bottom of the window, so a guest shorter than the
         // window sits at the top instead of being centred, which would leave part of its bottom under the bar
         val top = if (overlay && edge == Edge.BOTTOM) 0 else (ah - h) / 2 + if (edge == Edge.TOP) amount else 0

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_install_app">Инсталирај апликацију са телефона…</string>
+    <string name="m_install_app_title">Изабери апликацију са овог телефона</string>
+    <string name="m_install_app_sub">Копирај APK апликације већ инсталиране на овом телефону у систем и инсталирај је.</string>
+    <string name="m_install_app_search">Претражи апликације</string>
+    <string name="m_install_app_empty">Нема пронађених апликација</string>
+    <string name="m_install_app_start">Инсталирање %1$s…</string>
+    <string name="m_install_app_done">%1$s инсталиран</string>
+    <string name="m_install_app_no_apk">APK ове апликације се не може прочитати</string>
+    <string name="m_install_obb">Копирање података игре…</string>
+    <string name="m_install_bundle_empty">У овој датотеци нема APK-а за инсталацију</string>
+    <string name="m_install_bundle_needs_api21">Ова датотека је подељена на више APK-ова и тражи Android 5.0 или новији</string>
+    <string name="m_install_abi_hint">Нативне библиотеке апликације (%1$s) не одговарају овом систему, па можда неће радити.</string>
+</resources>

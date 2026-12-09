@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">Стандардно</string>
+    <string name="vs_battery_spoof">Батерија</string>
+    <string name="vs_battery_spoof_sub">Што му се кажува на гостинот за ќелијата на батеријата. Нивото и состојбата на полнење сѐ уште го следат телефонот. Празно = стандардно. Важи по целосно рестартирање на ВМ.</string>
+    <string name="vs_battery_tech">Технологија</string>
+    <string name="vs_battery_capacity">Капацитет</string>
+    <string name="vs_battery_voltage">Напон</string>
+    <string name="vs_battery_temp">Температура</string>
+    <string name="vs_battery_cycles">Циклуси на полнење</string>
+    <string name="vs_battery_spoof_note">Капацитетот оди во sysfs датотеките на батеријата (charge_full_design и слични). Апликациите што наместо тоа го читаат профилот на напојување на рамката сепак ја прикажуваат сопствената вредност на фирмверот.</string>
+    <string name="vs_screen_size">Големина на екранот (дијагонала)</string>
+    <string name="vs_screen_size_sub">Ги поставува пикселите по инч што ги пријавува екранот, според резолуцијата. Не ја менува резолуцијата ниту поставката за густина. Потребна е повторно изградена библиотека за екран на моторот. Важи по целосно рестартирање на ВМ.</string>
+    <string name="vs_hdr">HDR поддршка</string>
+    <string name="vs_hdr_none">Нема</string>
+    <string name="vs_hdr_sub">Типовите HDR што екранот ги тврди. Само тврдење: ништо не се тонски мапира. Потребна е повторно изградена библиотека за екран на моторот.</string>
+    <string name="vs_hdr_old">HDR се пријавува од Android 7.0.</string>
+    <string name="vs_spoof_treble">Лажирај Project Treble</string>
+    <string name="vs_spoof_treble_sub">Апликациите гледаат Treble уред со VNDK верзија. Се применува по подигањето; ништо навистина не се дели во vendor партиција.</string>
+    <string name="vs_spoof_sar">Лажирај system-as-root</string>
+    <string name="vs_spoof_sar_sub">Апликациите гледаат system-as-root распоред. Ништо не се монтира одново.</string>
+</resources>

@@ -43,14 +43,14 @@ object LegacyFirmware {
     /** The directory the pre-1.0 media scanner opens when ACTION_BOOT_COMPLETED reaches it (see GuestVm.watchLegacyBoot). */
     const val BOOT_SCAN_DIR = "system/media"
 
-    const val PRE_RELEASE_TRANSLATOR = "libqemu_arm_pre1.0.so"
+    const val PRE_RELEASE_TRANSLATOR = ARM_TRANSLATOR
 
     /**
      * libqemu_kk.so with only the framebuffer answer changed (yres_virtual = 2 * yres, tools/patch_qemu_fb_yres.py): the translator for
      * Android 1.0 / 1.1 images (API 1 and 2) that are not pre-1.0 builds. Without it libagl finds no second page, stops page flipping and
      * the screen stays black. The pre-1.0 translator carries the same change on top of its own.
      */
-    const val API1_TRANSLATOR = "libqemu_arm_1.0.so"
+    const val API1_TRANSLATOR = ARM_TRANSLATOR
 
     /** True for an image the importer recorded as a pre-1.0 build (release "0.9", see [PRE_RELEASE_RELEASE]). */
     fun isPreRelease(release: String): Boolean = release.startsWith("0.")

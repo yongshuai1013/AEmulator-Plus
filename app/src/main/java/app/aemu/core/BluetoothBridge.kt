@@ -1,3 +1,4 @@
+/* Modified for AEmulator Plus, 2026-12-05: emulated Bluetooth mode (fake devices, VM-to-VM, selective host passthrough). GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.core
 
 import android.annotation.SuppressLint
@@ -33,26 +34,63 @@ import java.util.concurrent.atomic.AtomicInteger
 import app.aemu.core.BluetoothProtocol as P
 
 /**
- * Host Bluetooth for the guest: the guest's Bluetooth service talks to /dev/aemu_bluetooth, this class
- * answers from the phone's adapter. Only available when the VM setting is on and permissions are granted;
- * one guest connection at a time (a new one replaces the old one and releases its devices).
+ * Bluetooth for the guest: the guest's Bluetooth service talks to /dev/aemu_bluetooth, this class answers it. In [BtMode.HOST]
+ * the answers come from the phone's adapter (permissions needed); in [BtMode.EMULATED] from [BtEmuBackend]: fake devices, other
+ * VMs, and only those phone devices the person listed in the manager. One guest connection at a time (a new one replaces
+ * the old one and releases its devices).
  */
-class BluetoothBridge(private val ctx: Context, paths: VmPaths, private val enabled: () -> Boolean, private val log: (String) -> Unit) {
-    private val backend = AndroidBtBackend(ctx, log)
+class BluetoothBridge(
+    private val ctx: Context,
+    paths: VmPaths,
+    private val mode: () -> BtMode,
+    private val log: (String) -> Unit,
+    /** Emulated mode: where this VM's manager data is kept, the VM's slot and its display name (shown to the other VMs). */
+    private val storeFile: () -> File? = { null },
+    private val slot: Int = 0,
+    private val label: () -> String = { "VM" },
+    /** Emulated mode: true for a watch image, which then advertises itself as a wrist watch. */
+    private val wear: () -> Boolean = { false },
+) {
+    private val host = AndroidBtBackend(ctx, log)
+    @Volatile private var backend: BtBackend? = null
+    /** The emulated adapter while the bridge serves in emulated mode; the manager works on it. */
+    @Volatile internal var emulated: BtEmuBackend? = null
+        private set
     private val lock = Any()
     private var session: BluetoothSession? = null
     private var client: LocalSocket? = null
     private var stateReceiver: BroadcastReceiver? = null
     private val server = UnixServer(File(paths.root, "dev/aemu_bluetooth"), "bluetooth") { socket -> serveClient(socket) }
 
+    /** What the phone offers right now: the adapter when it is usable, otherwise why not. */
+    private fun hostAccess(): BtHostAccess = when {
+        !host.available -> BtHostAccess(null, BtHostStatus.NO_ADAPTER)
+        BluetoothPermissions.missing(ctx).isNotEmpty() -> BtHostAccess(null, BtHostStatus.NO_PERMISSION)
+        !host.enabled() -> BtHostAccess(null, BtHostStatus.ADAPTER_OFF)
+        else -> BtHostAccess(host, BtHostStatus.READY)
+    }
+
     fun serve(): Boolean {
-        if (!enabled()) return false
-        if (!backend.available) { log("bluetooth: host has no Bluetooth adapter"); return false }
-        val missing = BluetoothPermissions.missing(ctx)
-        if (missing.isNotEmpty()) { log("bluetooth: permission not granted (${missing.joinToString { it.substringAfterLast('.') }})"); return false }
+        when (mode()) {
+            BtMode.OFF -> return false
+            BtMode.HOST -> {
+                if (!host.available) { log("bluetooth: host has no Bluetooth adapter"); return false }
+                val missing = BluetoothPermissions.missing(ctx)
+                if (missing.isNotEmpty()) { log("bluetooth: permission not granted (${missing.joinToString { it.substringAfterLast('.') }})"); return false }
+                backend = host
+            }
+            BtMode.EMULATED -> {
+                // No permission is needed for fake devices and other VMs; the phone's adapter is only used for devices on the host list.
+                val emu = BtEmuBackend(BtEmuStore(storeFile()), slot, label(), ::hostAccess, AndroidMeshTransport(), log,
+                    wear = wear(), meshNames = { "aemu.btmesh.${ctx.packageName}.$it" })
+                emulated = emu
+                backend = emu
+            }
+        }
         val ok = server.start(log)
         if (ok) registerStateReceiver()
-        log("bluetooth: bridge ${if (ok) "ready" else "unavailable"}; host adapter ${if (backend.enabled()) "on" else "off"}")
+        log("bluetooth: bridge ${if (ok) "ready" else "unavailable"} (${mode().name.lowercase()}); host adapter ${if (host.enabled()) "on" else "off"}")
+        if (!ok) { emulated?.close(); emulated = null; backend = null }
         return ok
     }
 
@@ -62,16 +100,23 @@ class BluetoothBridge(private val ctx: Context, paths: VmPaths, private val enab
         val (s, c) = synchronized(lock) { Pair(session, client).also { session = null; client = null } }
         s?.close()
         runCatching { c?.close() }
-        backend.close()
+        emulated?.close(); emulated = null
+        backend = null
+        host.close()
     }
 
     private fun serveClient(socket: LocalSocket) {
         val out = socket.outputStream
-        val mine = BluetoothSession(backend, { frame -> writeFrame(out, frame) }, log)
+        val active = backend ?: run { runCatching { socket.close() }; return }
+        val mine = BluetoothSession(active, { frame -> writeFrame(out, frame) }, log)
         val (oldSession, oldClient) = synchronized(lock) { Pair(session, client).also { session = mine; client = socket } }
         // A second guest process replaces the first: release the old one's links before serving the new one.
         oldSession?.close()
         runCatching { oldClient?.close() }
+        active.attachEvents(object : BtEvents {
+            override fun bondChanged(address: String, state: Int, previous: Int) { mine.bondState(address, state, previous) }
+            override fun adapterChanged(enabled: Boolean) { mine.adapterState(enabled) }
+        })
         try {
             val input: InputStream = socket.inputStream
             while (true) {
@@ -82,7 +127,7 @@ class BluetoothBridge(private val ctx: Context, paths: VmPaths, private val enab
             log("bluetooth: guest connection ended: ${e.message}")
         } finally {
             mine.close()
-            synchronized(lock) { if (session === mine) { session = null; client = null } }
+            synchronized(lock) { if (session === mine) { session = null; client = null; active.attachEvents(null) } }
         }
     }
 
@@ -101,14 +146,16 @@ class BluetoothBridge(private val ctx: Context, paths: VmPaths, private val enab
                     else @Suppress("DEPRECATION") intent.getParcelableExtra<BluetoothDevice>(BluetoothDevice.EXTRA_DEVICE)
                     val now = intent.getIntExtra(BluetoothDevice.EXTRA_BOND_STATE, BluetoothDevice.ERROR)
                     val prev = intent.getIntExtra(BluetoothDevice.EXTRA_PREVIOUS_BOND_STATE, BluetoothDevice.ERROR)
-                    if (device != null && now in 10..12) synchronized(lock) { session }
+                    // Emulated mode forwards bond changes only for phone devices the person put on the host list.
+                    if (device != null && now in 10..12 && backend?.visible(device.address) != false) synchronized(lock) { session }
                         ?.bondState(device.address, now, if (prev in 10..12) prev else BluetoothDevice.BOND_NONE)
                     return
                 }
                 if (intent.action != BluetoothAdapter.ACTION_STATE_CHANGED) return
                 val state = intent.getIntExtra(BluetoothAdapter.EXTRA_STATE, BluetoothAdapter.ERROR)
                 val on = state == BluetoothAdapter.STATE_ON
-                if (on || state == BluetoothAdapter.STATE_OFF) synchronized(lock) { session }?.adapterState(on)
+                // In emulated mode the guest's adapter is the emulated one; the phone's adapter switching is not its business.
+                if ((on || state == BluetoothAdapter.STATE_OFF) && mode() == BtMode.HOST) synchronized(lock) { session }?.adapterState(on)
             }
         }
         val filter = IntentFilter(BluetoothAdapter.ACTION_STATE_CHANGED).apply { addAction(BluetoothDevice.ACTION_BOND_STATE_CHANGED) }

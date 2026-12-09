@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vm_root_method">Root usuly</string>
+    <string name="vm_root_none">Ýok</string>
+    <string name="vm_root_none_sub">Root üpjün ediji saýlanmady.</string>
+    <string name="vm_root_magisk">Magisk</string>
+    <string name="vm_root_supersu">SuperSU</string>
+    <string name="vm_root_chainsdd">ChainsDD Superuser</string>
+    <string name="vm_root_restart">Root usulyny üýtgetmek üçin saklaň we VM-i doly täzeden başladyň.</string>
+    <string name="vm_root_magisk_sub">Doly Magisk APK ýa-da utgaşýan şahasyny ulanyň.</string>
+    <string name="vm_root_supersu_sub">Şu myhman ulgama laýyk ikilik faýlly SuperSU gurnaýjy ZIP-i we dolandyryjy APK-ny ulanyň.</string>
+    <string name="vm_root_chainsdd_sub">Laýyk su ikilik faýly we dolandyryjy APK bilen ChainsDD Superuser gurnaýjy ZIP-i ulanyň.</string>
+    <string name="vm_root_magisk_unavailable">Magisk üçin nativ hereketlendirijide ARM64 Android myhman ulgamy gerek.</string>
+    <string name="vm_root_supersu_unavailable">SuperSU üçin uniwersal hereketlendirijide Android 4.3–4.4 ýa-da nativ hereketlendirijide Android 5.0–7.1 gerek.</string>
+    <string name="vm_root_chainsdd_unavailable">ChainsDD Superuser uniwersal hereketlendirijide terjime açyk bolanda Android 1.5–4.2 üçin elýeterli.</string>
+    <string name="vm_root_legacy_runner">Bu üpjün ediji üçin täzelenen runner gerek (%1$s).</string>
+    <string name="vm_root_legacy_imported_blocked">Paket import edildi. Işjeňleşdirmek we dolandyryjyny gurnamak üçin täzelenen runner gerek (%1$s).</string>
+    <string name="vm_root_legacy_pending">Paket import edildi. Dolandyryjysyny gurnamak üçin şu usuly saklaň we VM-i doly täzeden başladyň.</string>
+    <string name="vm_root_legacy_waiting">Android-iň root dolandyryjysyny gurnamagyna garaşylýar.</string>
+    <string name="vm_root_legacy_manager_installed">Dolandyryjy VM-de gurnaldy. Root-y barlamak üçin VM shell-de su -c id işlediň.</string>
+    <string name="vm_root_legacy_setup_failed">Root sazlamasy başa barmady: %1$s</string>
+    <string name="vm_root_pick_apk">Root APK saýla</string>
+    <string name="vm_root_replace_apk">Root APK-ny çalyş</string>
+    <string name="vm_root_pick_zip">Gurnaýjy ZIP saýla</string>
+    <string name="vm_root_replace_zip">Gurnaýjy ZIP-i çalyş</string>
+    <string name="vm_root_remove_package">Root paketini aýyr</string>
+    <string name="vm_root_importing">Root paketi import edilýär… Ilki ähli VM-leri duruzyň.</string>
+    <string name="vm_root_imported">Root paketi taýýar. Şu usuly saklaň, soňra VM-i başladyň.</string>
+    <string name="vm_root_shell_hint">VM-de işletmek üçin buýruk ýazyň.</string>
+</resources>

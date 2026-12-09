@@ -57,7 +57,7 @@ struct attr {
     int on, size, type, norm, integer, stride, div; unsigned buf; const void *ptr;
     const void *sent; uint32_t sent_n; uint64_t sent_sum;     /* what the host's copy of this array holds */
 };
-struct map { unsigned target, access; long offset, length; void *ptr; };
+struct map { unsigned target, name, access; long offset, length; void *ptr; };   /* name: the buffer (0: not known here) */
 struct gstate {
     unsigned array, elem, vao, pack_buf, unpack_buf;
     int p_align, p_row, p_skip_rows, p_skip_pix;                     /* GL_PACK_* */
@@ -301,6 +301,8 @@ static void k_glDeleteBuffers(GLsizei n, const GLuint *b) {
         if (g->elem == b[i]) g->elem = 0;
         if (g->pack_buf == b[i]) g->pack_buf = 0;
         if (g->unpack_buf == b[i]) g->unpack_buf = 0;
+        /* (deleting a mapped buffer unmaps it; its bytes are not sent) */
+        for (int k = 0; k < 8; k++) if (g->maps[k].ptr && g->maps[k].name == b[i]) { free(g->maps[k].ptr); g->maps[k].ptr = 0; }
     }
 }
 static void k_glDeleteVertexArrays(GLsizei n, const GLuint *a) {
@@ -790,10 +792,25 @@ static void e_glReadPixels(GLint x, GLint y, GLsizei w, GLsizei h, GLenum format
     get(T, pixels, n);
 }
 
+/* The mapping of the buffer bound to target. A mapping is the buffer's, not the target's: Unity maps a chunk of its
+ * vertex buffer and one of its index buffer through GL_COPY_WRITE_BUFFER at once (bind VB, map, bind IB, map, write,
+ * bind VB, unmap, bind IB, unmap). With one mapping per target the second map failed and the index chunk was never
+ * sent: Pokemon TCG Live drew its UI, text and full-screen blits with stale or zero indices. When the bound buffer is
+ * not known here (an element buffer of a vertex array bound before), the one mapping made through that target. */
 static struct map *map_of(GLenum target, int make) {
     struct gstate *g = G();
-    for (int i = 0; i < 8; i++) if (g->maps[i].ptr && g->maps[i].target == target) return &g->maps[i];
-    if (make) for (int i = 0; i < 8; i++) if (!g->maps[i].ptr) return &g->maps[i];
+    int known;
+    unsigned name = bound_to(g, target, &known);
+    if (known && !name) return 0;           /* (no buffer bound) */
+    struct map *by_target = 0; int n_target = 0;
+    for (int i = 0; i < 8; i++) {
+        struct map *m = &g->maps[i];
+        if (!m->ptr) continue;
+        if (known && m->name) { if (m->name == name) return m; }
+        else if (m->target == target) { by_target = m; n_target++; }
+    }
+    if (n_target == 1) return by_target;
+    if (make) for (int i = 0; i < 8; i++) if (!g->maps[i].ptr) { g->maps[i].name = known ? name : 0; return &g->maps[i]; }
     return 0;
 }
 static void map_write(struct ts *T, GLenum target, long offset, const void *p, long length) {
@@ -807,11 +824,11 @@ static void map_write(struct ts *T, GLenum target, long offset, const void *p, l
 static void *e_glMapBufferRange(GLenum target, GLintptr offset, GLsizeiptr length, GLbitfield access) {
     struct ts *T = TS();
     struct map *m = map_of(target, 1);
-    if (!m || m->ptr || length <= 0) return 0;
+    if (!m || m->ptr || length <= 0) return 0;      /* (m->ptr: that buffer is mapped already) */
     void *p = malloc((size_t)length);
     if (!p) return 0;
     if ((access & 1) || !(access & (4 | 8))) map_read(T, target, offset, length, p);
-    m->target = target; m->access = access; m->offset = offset; m->length = length; m->ptr = p;
+    m->target = target; m->access = access; m->offset = offset; m->length = length; m->ptr = p;     /* (m->name: map_of) */
     return p;
 }
 static GLboolean e_glUnmapBuffer(GLenum target) {
@@ -1074,8 +1091,23 @@ static void buf_unlock(struct ANativeWindowBuffer *b) {
 static struct { void *egl, *v2, *v1; void *t2[N_FUNCS], *t1[N_FUNCS], *enc[N_FUNCS], *enc1[N_FUNCS]; volatile int up; } SS;
 /* glGetString through the table of "no bridged context is current": the software side answers NULL without a context of its own */
 static const GLubyte *(*ss_gs2)(GLenum), *(*ss_gs1)(GLenum);
-static const GLubyte *ss_glGetString2(GLenum name) { const GLubyte *r = ss_gs2 ? ss_gs2(name) : 0; return r ? r : str_fallback(name); }
-static const GLubyte *ss_glGetString1(GLenum name) { const GLubyte *r = ss_gs1 ? ss_gs1(name) : 0; return r ? r : str_fallback(name); }
+/* Added for AEmulator Plus, 2026-12-06: GL_VENDOR / GL_RENDERER of a context that stays on SwiftShader (every GLES 1 context - a
+ * GLSurfaceView with no setEGLContextClientVersion(2), GL10.glGetString - the boot animation, the compositor below mode 3, the window
+ * toolkit's threads in mode 1) are the host's too: the VM's GPU identity from the SoC / GPU spoofer, else the phone's own. Without
+ * this an info app saw "Google SwiftShader" with the phone GPU on. Version and extensions stay SwiftShader's: they describe what
+ * that context can really do. Returns NULL when the host cannot be asked (the caller keeps SwiftShader's string). */
+static const GLubyte *host_ident(GLenum name) {
+    int i = name == 0x1F00 || name == 0x1F01 ? str_index(name) : -1;
+    if (i < 0) return 0;
+    if (!g_seen[i]) {
+        struct ts *T = ts_get();
+        char *s = T ? host_string(T, name, NIL) : 0;
+        if (s) { str_seen(i, s); free(s); }
+    }
+    return (const GLubyte *)g_seen[i];
+}
+static const GLubyte *ss_glGetString2(GLenum name) { const GLubyte *h = host_ident(name); if (h) return h; const GLubyte *r = ss_gs2 ? ss_gs2(name) : 0; return r ? r : str_fallback(name); }
+static const GLubyte *ss_glGetString1(GLenum name) { const GLubyte *h = host_ident(name); if (h) return h; const GLubyte *r = ss_gs1 ? ss_gs1(name) : 0; return r ? r : str_fallback(name); }
 static pthread_mutex_t g_lock = PTHREAD_MUTEX_INITIALIZER;
 static long nothing(void) { return 0; }
 static long not_carried(void) {
@@ -1939,10 +1971,20 @@ static const struct fbfmt *fb_layout(void) {
     }
     return g_fb.ok ? &g_fb : 0;
 }
-/* one row of RGBA (the host's readback) into the memory of a buffer of this layout */
-static void fb_row(uint8_t *dst, const uint8_t *src, uint32_t w, const struct fbfmt *f) {
+/* one row of RGBA (the host's readback) into the memory of a buffer of this layout. y: the row's place in the frame; a channel
+ * narrower than 8 bits (RGB_565) is dithered with the same 4x4 ordered pattern the host uses (host.c, kBayer4), not cut off:
+ * cut off, a smooth gradient shows as bands with faint red / green / blue edges. */
+static void fb_row(uint8_t *dst, const uint8_t *src, uint32_t w, uint32_t y, const struct fbfmt *f) {
+    static const uint8_t bayer[4][4] = { { 0, 8, 2, 10 }, { 12, 4, 14, 6 }, { 3, 11, 1, 9 }, { 15, 7, 13, 5 } };
     for (uint32_t x = 0; x < w; x++, src += 4) {
-        uint32_t v = (uint32_t)(src[0] >> (8 - f->rl)) << f->ro | (uint32_t)(src[1] >> (8 - f->gl)) << f->go | (uint32_t)(src[2] >> (8 - f->bl)) << f->bo;
+        uint32_t t = bayer[y & 3][x & 3], c[3];
+        const int n[3] = { f->rl, f->gl, f->bl };
+        for (int k = 0; k < 3; k++) {
+            uint32_t v = src[k];
+            if (n[k] < 8) { uint32_t step = 1u << (8 - n[k]); v += (t * step + step / 2) >> 4; if (v > 255) v = 255; }
+            c[k] = v >> (8 - n[k]);
+        }
+        uint32_t v = c[0] << f->ro | c[1] << f->go | c[2] << f->bo;
         if (f->al) v |= (uint32_t)(src[3] >> (8 - f->al)) << f->ao;
         if (f->bpp == 16) ((uint16_t *)dst)[x] = (uint16_t)v;
         else if (f->bpp == 24) { dst[x * 3] = (uint8_t)v; dst[x * 3 + 1] = (uint8_t)(v >> 8); dst[x * 3 + 2] = (uint8_t)(v >> 16); }
@@ -2008,7 +2050,7 @@ static EGLBoolean bridge_swap_egl(struct ts *T, struct esurf *s) {
             get(T, s->tmp, need);
             if (va && lay && s->tmp) {
                 uint32_t stride = e->stride >= (int)w ? (uint32_t)e->stride : w;
-                for (uint32_t y = 0; y < h; y++) fb_row(va + (size_t)y * stride * (uint32_t)(lay->bpp / 8), s->tmp + (size_t)(h - 1 - y) * w * 4, w, lay);
+                for (uint32_t y = 0; y < h; y++) fb_row(va + (size_t)y * stride * (uint32_t)(lay->bpp / 8), s->tmp + (size_t)(h - 1 - y) * w * 4, w, y, lay);
             }
         }
     }
@@ -2139,7 +2181,7 @@ static EGLBoolean bridge_swap(struct ts *T, struct esurf *s) {
         if (!va && lay) { static int said; if (said++ < 5) LOG("a frame is dropped: the gralloc would not lock the window buffer (usage 0x%x)", b->usage_deprecated); }
         if (va) {
             if (lay) for (uint32_t y = 0; y < h; y++)
-                fb_row(va + (size_t)y * (uint32_t)b->stride * (uint32_t)(lay->bpp / 8), s->tmp + (size_t)(h - 1 - y) * w * 4, w, lay);
+                fb_row(va + (size_t)y * (uint32_t)b->stride * (uint32_t)(lay->bpp / 8), s->tmp + (size_t)(h - 1 - y) * w * 4, w, y, lay);
             buf_unlock(b);
         }
     }
@@ -2485,7 +2527,12 @@ EXPORT EGLBoolean eglDestroySyncKHR(EGLDisplay d, EGLSyncKHR s) {
     return DestroySyncKHR ? DestroySyncKHR(d, s) : 0;
 }
 EXPORT EGLint eglClientWaitSyncKHR(EGLDisplay d, EGLSyncKHR s, EGLint flags, uint64_t timeout) {
-    if (s == BRIDGE_SYNC) return 0x30F6;
+    if (s == BRIDGE_SYNC) {
+        /* (waiting on a bridged context's sync: the host has to have caught up, as it had when the sync was made. The shipped
+         * libGLES_aemu.so does this round trip; without it a client wait returns while the host is still drawing) */
+        if (t_ts && t_ts->ctx) { struct ts *T = t_ts; begin(T, OP_PING, 0, 0); rsync(T); get32v(T); }
+        return 0x30F6;
+    }
     SSF(EGLint, ClientWaitSyncKHR, (EGLDisplay, EGLSyncKHR, EGLint, uint64_t));
     return ClientWaitSyncKHR ? ClientWaitSyncKHR(d, s, flags, timeout) : 0;
 }

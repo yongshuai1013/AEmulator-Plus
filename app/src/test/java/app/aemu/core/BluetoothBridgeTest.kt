@@ -193,15 +193,30 @@ class BluetoothBridgeTest {
         assertEquals(P.ENOENT, h.status(32))
     }
 
+    @Test fun removingABondIsOnlyForBackendsThatOwnTheirPairings() {
+        val h = Harness(); h.hello()
+        // the host adapter does not advertise it and refuses it: a guest cannot unpair the phone's real devices
+        h.req(P.OP_BOND_REMOVE, 70, BtWriter().string("AA:BB:CC:00:11:33").build()); assertEquals(P.ENODEV, h.status(70))
+        h.req(P.OP_BOND_REMOVE, 71, BtWriter().string("not-an-address").build()); assertEquals(P.EINVAL, h.status(71))
+        h.backend.on = false
+        h.req(P.OP_BOND_REMOVE, 72, BtWriter().string("AA:BB:CC:00:11:33").build()); assertEquals(P.ENODEV, h.status(72))
+        assertEquals(P.CAP_CLASSIC_SCAN or P.CAP_SPP or P.CAP_LISTEN or P.CAP_BOND or P.CAP_BOND_REMOVE, P.capabilities(true, false, true))
+        assertEquals(P.CAP_CLASSIC_SCAN or P.CAP_SPP or P.CAP_LISTEN or P.CAP_BOND, P.capabilities(true, false))
+    }
+
     @Test fun listenFailuresAndLimit() {
         val h = Harness(); h.hello()
         h.backend.listenLink = null
         h.listen(40); assertEquals(P.EIO, h.status(40))
         h.backend.listenLink = FakeListen()
-        h.listen(41); h.listen(42); h.listen(43)
-        assertEquals(P.OK, h.status(41)); assertEquals(P.OK, h.status(42)); assertEquals(P.EMFILE, h.status(43))
+        // Wear's play-services keeps several server sockets open, so the limit is generous
+        val ids = (41 until 41 + BluetoothSession.MAX_LISTEN).toList()
+        ids.forEach { h.listen(it) }
+        ids.forEach { assertEquals(P.OK, h.status(it)) }
+        val over = 41 + BluetoothSession.MAX_LISTEN
+        h.listen(over); assertEquals(P.EMFILE, h.status(over))
         h.backend.on = false
-        h.listen(44); assertEquals(P.ENODEV, h.status(44))
+        h.listen(over + 1); assertEquals(P.ENODEV, h.status(over + 1))
     }
 
     @Test fun acceptedConnectionBecomesAChannelAndDataFollowsTheAnnouncement() {

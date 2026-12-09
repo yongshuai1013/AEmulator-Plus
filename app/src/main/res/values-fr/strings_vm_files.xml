@@ -31,4 +31,13 @@
     <string name="vmf_working_copy">Copie…</string>
     <string name="vmf_working_delete">Suppression…</string>
     <string name="vmf_working_rename">Renommage…</string>
+    <string name="vmf_add_from_device">Ajouter un fichier depuis l’appareil</string>
+    <string name="vmf_replace_from_device">Remplacer depuis l’appareil</string>
+    <string name="vmf_replace_confirm_title">Remplacer le fichier ?</string>
+    <string name="vmf_replace_confirm">Remplacer « %1$s » dans la VM par « %2$s » de l’appareil ? L’ancien contenu sera perdu.</string>
+    <string name="vmf_working_add">Ajout…</string>
+    <string name="vmf_working_replace">Remplacement…</string>
+    <string name="vmf_result_added">Ajoutés : %1$d. Un nom déjà pris a reçu un numéro.</string>
+    <string name="vmf_result_replaced">« %1$s » remplacé.</string>
+    <string name="vmf_replace_not_file">Seul un fichier ordinaire peut être remplacé.</string>
 </resources>

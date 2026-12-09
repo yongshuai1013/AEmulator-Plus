@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vm_root_method">שיטת root</string>
+    <string name="vm_root_none">ללא</string>
+    <string name="vm_root_none_sub">לא נבחר ספק root.</string>
+    <string name="vm_root_magisk">Magisk</string>
+    <string name="vm_root_supersu">SuperSU</string>
+    <string name="vm_root_chainsdd">ChainsDD Superuser</string>
+    <string name="vm_root_restart">שמרו והפעילו מחדש את המכונה הווירטואלית במלואה כדי לשנות את שיטת ה-root שלה.</string>
+    <string name="vm_root_magisk_sub">השתמשו ב-APK מלא של Magisk או בפורק תואם.</string>
+    <string name="vm_root_supersu_sub">השתמשו בקובץ ZIP של מתקין SuperSU עם קבצים בינאריים לאורח הזה וה-APK של המנהל.</string>
+    <string name="vm_root_chainsdd_sub">השתמשו בקובץ ZIP של מתקין ChainsDD Superuser עם קובץ su בינארי תואם וה-APK של המנהל.</string>
+    <string name="vm_root_magisk_unavailable">Magisk דורש אורח Android ARM64 על המנוע המקורי.</string>
+    <string name="vm_root_supersu_unavailable">SuperSU דורש Android 4.3–4.4 על המנוע האוניברסלי או Android 5.0–7.1 על המנוע המקורי.</string>
+    <string name="vm_root_chainsdd_unavailable">ChainsDD Superuser זמין ל-Android 1.5–4.2 על המנוע האוניברסלי כשהתרגום מופעל.</string>
+    <string name="vm_root_legacy_runner">ספק זה דורש runner מעודכן (%1$s).</string>
+    <string name="vm_root_legacy_imported_blocked">החבילה יובאה. הפעלה והתקנת המנהל דורשות runner מעודכן (%1$s).</string>
+    <string name="vm_root_legacy_pending">החבילה יובאה. שמרו שיטה זו והפעילו מחדש את המכונה הווירטואלית במלואה כדי להתקין את המנהל שלה.</string>
+    <string name="vm_root_legacy_waiting">ממתין ש-Android יתקין את מנהל ה-root.</string>
+    <string name="vm_root_legacy_manager_installed">המנהל הותקן במכונה הווירטואלית. הריצו su -c id במעטפת של המכונה הווירטואלית כדי לאמת root.</string>
+    <string name="vm_root_legacy_setup_failed">הגדרת ה-root נכשלה: %1$s</string>
+    <string name="vm_root_pick_apk">בחירת APK של root</string>
+    <string name="vm_root_replace_apk">החלפת APK של root</string>
+    <string name="vm_root_pick_zip">בחירת ZIP של מתקין</string>
+    <string name="vm_root_replace_zip">החלפת ZIP של מתקין</string>
+    <string name="vm_root_remove_package">הסרת חבילת root</string>
+    <string name="vm_root_importing">מייבא חבילת root… עצרו קודם את כל המכונות הווירטואליות.</string>
+    <string name="vm_root_imported">חבילת root מוכנה. שמרו שיטה זו, ואז הפעילו את המכונה הווירטואלית.</string>
+    <string name="vm_root_shell_hint">הקלידו פקודה להרצה במכונה הווירטואלית.</string>
+</resources>

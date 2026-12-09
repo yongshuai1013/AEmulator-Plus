@@ -14,33 +14,59 @@ static int write_full(int fd, const void *p, size_t n) {
     while (got < n) { ssize_t r = send(fd, (const char *)p + got, n - got, MSG_NOSIGNAL); if (r <= 0) return -1; got += r; }
     return 0;
 }
+static const char *test_params =
+    "preview-size=320x240;preview-size-values=640x480,320x240;picture-size=640x480;picture-size-values=640x480,320x240;"
+    "video-size=320x240;video-size-values=640x480,320x240;preview-fps-range=15000,30000;"
+    "preview-fps-range-values=(15000,30000),(30000,30000),(60000,60000);preview-frame-rate=30;preview-frame-rate-values=60,30,15;"
+    "preview-format=yuv420sp;picture-format=jpeg;focus-mode=continuous-picture;focus-mode-values=continuous-picture,auto;"
+    "flash-mode=off;flash-mode-values=off,torch;zoom=0;max-zoom=3;zoom-ratios=100,150,200,300;exposure-compensation=0;"
+    "min-exposure-compensation=-4;max-exposure-compensation=4;rotation=0;jpeg-quality=90;max-num-detected-faces-hw=0;"
+    "sony-scene-detect-supported=true;sony-scene-detect-apply-types=;sony-extension-version=";
+static void put32(unsigned char *p, unsigned v) { for (unsigned i = 0; i < 4; i++) p[i] = v >> (8 * i); }
+/* the 60-byte CAM2 request: magic + 14 int32 */
+static int read_request(int peer, unsigned v[14]) {
+    unsigned char req[CAM_REQUEST_BYTES]; CHECK(!read_full(peer, req, sizeof(req)));
+    CHECK(!memcmp(req, "CAM2", 4));
+    for (unsigned i = 0; i < 14; i++) v[i] = cam_le32(req + 4 + i * 4);
+    return 0;
+}
 static int fake_host(int server) {
-    for (unsigned op = 0; op < 3; op++) {
+    unsigned v[14];
+    for (unsigned step = 0; step < 5; step++) {
         int peer = accept(server, 0, 0); CHECK(peer >= 0);
-        unsigned char req[16]; CHECK(!read_full(peer, req, 16));
-        CHECK(!memcmp(req, "CAM1", 4) && cam_le32(req + 4) == op && cam_le32(req + 8) == 0);
-        if (op == 0) {
+        if (step == 0) {                        /* metadata: the 16-byte CAM1 request, understood by every bridge */
+            unsigned char first[16]; CHECK(!read_full(peer, first, 16));
+            CHECK(!memcmp(first, "CAM1", 4) && cam_le32(first + 4) == 0 && cam_le32(first + 8) == 0);
             unsigned char metadata[24] = {'I','N','F','1',2,0,0,0,0,0,0,0,90,0,0,0,1,0,0,0,14,1,0,0};
             CHECK(!write_full(peer, metadata, 24)); close(peer);
-        } else if (op == 1) {
-            unsigned char header[16] = {'F','R','M','1'};
-            for (unsigned i = 0; i < 4; i++) header[4 + i] = CAM_BYTES >> (8*i);
-            unsigned char *frame = malloc(CAM_BYTES); CHECK(frame);
-            memset(frame, 128, CAM_BYTES);
-            CHECK(!write_full(peer, header, 16) && !write_full(peer, frame, CAM_BYTES));
+        } else if (step <= 2) {                 /* the parameter string of each camera */
+            CHECK(!read_request(peer, v));
+            CHECK(v[0] == 3 && v[1] == step - 1);
+            unsigned n = strlen(test_params); unsigned char head[8] = {'P','R','M','2'}; put32(head + 4, n);
+            CHECK(!write_full(peer, head, 8) && !write_full(peer, test_params, n)); close(peer);
+        } else if (step == 3) {                 /* the preview, with what set_parameters chose */
+            CHECK(!read_request(peer, v));
+            CHECK(v[0] == 1 && v[1] == 0 && v[3] == 640 && v[4] == 480 && v[5] == 320 && v[6] == 240);
+            CHECK(v[7] == 30000 && v[8] == 30000 && v[9] == 150 && v[10] == 0 && v[11] == 1 && v[12] == 2 && v[2] == 80);
+            unsigned bytes = 640 * 480 * 3 / 2;
+            unsigned char header[24] = {'F','R','M','2'}; put32(header + 4, bytes); put32(header + 8, 640); put32(header + 12, 480);
+            unsigned char *frame = malloc(bytes); CHECK(frame);
+            memset(frame, 128, bytes);
+            CHECK(!write_full(peer, header, 24) && !write_full(peer, frame, bytes));
             free(frame);
-            // Keep preview socket alive while the snapshot uses a separate connection.
-        } else {
-            CHECK(cam_le32(req + 12) == 90);
-            unsigned char response[20] = {'J','P','G','1',4,0,0,0,0,0,0,0,0,0,0,0,0xff,0xd8,0xff,0xd9};
-            CHECK(!write_full(peer, response, 20)); close(peer);
+            /* keep the preview socket alive while the still uses a separate connection */
+        } else {                                /* the still: its own size, quality and rotation */
+            CHECK(!read_request(peer, v));
+            CHECK(v[0] == 2 && v[5] == 320 && v[6] == 240 && v[2] == 80 && v[13] == 90);
+            unsigned char response[28] = {'J','P','G','2',4,0,0,0,64,1,0,0,240,0,0,0,0,0,0,0,0,0,0,0,0xff,0xd8,0xff,0xd9};
+            CHECK(!write_full(peer, response, 28)); close(peer);
         }
     }
     return 0;
 }
 static unsigned char pixels[CAM_WIDTH * CAM_HEIGHT * 4];
 static const void *handle = pixels;
-static int geometry(cam_window *w, int width, int height, int format) { (void)w; return width == CAM_WIDTH && height == CAM_HEIGHT && format == 1 ? 0 : -EINVAL; }
+static int geometry(cam_window *w, int width, int height, int format) { (void)w; return (width == 320 || width == 640) && height * 4 / 3 == width && format == 1 ? 0 : -EINVAL; }
 static int dequeue(cam_window *w, const void ***buffer, int *stride) { (void)w; *buffer = &handle; *stride = CAM_WIDTH; return 0; }
 static int enqueue(cam_window *w, const void **buffer) { (void)w; return *buffer == pixels ? 0 : -EINVAL; }
 static int cancel(cam_window *w, const void **buffer) { (void)w; (void)buffer; return 0; }
@@ -79,12 +105,12 @@ static void data_callback(int message, const cam_memory *memory, unsigned index,
     pthread_mutex_lock(&test.mutex);
     if (message == MSG_PREVIEW) {
         test.preview++;
-        if (memory->size != CAM_BYTES || ((unsigned char *)memory->data)[0] != 128) test.bad++;
+        if (memory->size != 640 * 480 * 3 / 2 || ((unsigned char *)memory->data)[0] != 128) test.bad++;
     }
     if (message == MSG_JPEG) {
         test.jpeg++;
         unsigned char *p = memory->data;
-        if (memory->size != 40 || p[0] != 0xff || p[1] != 0xd8 || p[30] != 6 || p[38] != 0xff || p[39] != 0xd9) test.bad++;
+        if (memory->size != 4 || p[0] != 0xff || p[1] != 0xd8 || p[2] != 0xff || p[3] != 0xd9) test.bad++;   /* as the host made it: no EXIF added */
     }
     pthread_cond_signal(&test.cond); pthread_mutex_unlock(&test.mutex);
     if (message == MSG_PREVIEW) test.device->ops->picture(test.device); // callback re-entry
@@ -127,11 +153,25 @@ int main(void) {
     test.device = (cam_device *)common;
     cam_ops *ops = test.device->ops;
     CHECK(ops->record(test.device) == -ENOSYS && ops->recording(test.device) == 0);
+    camera_state *cs = test.device->priv;
+    CHECK(cs->pw == 320 && cs->ph == 240 && cs->picw == 640 && cs->vw == 320 && cs->fps_lo == 15000 && cs->fps_hi == 30000);
+    /* only what the host lists */
     CHECK(ops->set_parameters(test.device, "preview-size=1920x1080") == -EINVAL);
+    CHECK(ops->set_parameters(test.device, "picture-size=8160x6120") == -EINVAL);
+    CHECK(ops->set_parameters(test.device, "preview-fps-range=120000,120000") == -EINVAL);
+    CHECK(ops->set_parameters(test.device, "zoom=4") == -EINVAL && ops->set_parameters(test.device, "exposure-compensation=5") == -EINVAL);
+    CHECK(ops->set_parameters(test.device, "flash-mode=on") == -EINVAL && ops->set_parameters(test.device, "focus-mode=infinity") == -EINVAL);
     CHECK(ops->set_parameters(test.device, "rotation=45") == -EINVAL);
-    CHECK(!ops->set_parameters(test.device, "preview-size=640x480;rotation=90;jpeg-quality=90"));
-    char *parameters = ops->get_parameters(test.device); CHECK(parameters && strstr(parameters, "jpeg-quality=90") && strstr(parameters, "rotation=90"));
+    CHECK(cs->pw == 320 && cs->zoom_pct == 100);          /* nothing of a rejected set is kept */
+    CHECK(!ops->set_parameters(test.device, "preview-size=640x480;picture-size=320x240;preview-fps-range=30000,30000;zoom=1;"
+        "focus-mode=auto;flash-mode=off;rotation=90;jpeg-quality=80;exposure-compensation=2"));
+    CHECK(cs->pw == 640 && cs->ph == 480 && cs->picw == 320 && cs->fps_lo == 30000 && cs->zoom_pct == 150 && cs->ev == 2 && cs->focus == 1);
+    char *parameters = ops->get_parameters(test.device); CHECK(parameters && strstr(parameters, "jpeg-quality=80") && strstr(parameters, "rotation=90"));
     char capability[64];
+    CHECK(value(parameters, "preview-size", capability, sizeof(capability)) == 1 && !strcmp(capability, "640x480"));
+    CHECK(value(parameters, "preview-fps-range", capability, sizeof(capability)) == 1 && !strcmp(capability, "30000,30000"));
+    CHECK(value(parameters, "zoom", capability, sizeof(capability)) == 1 && !strcmp(capability, "1"));
+    CHECK(value(parameters, "preview-size-values", capability, sizeof(capability)) == 1 && !strcmp(capability, "640x480,320x240"));
     // Reproduce Sony's mode-map precondition: its default Superior Auto launch
     // must not select a mode excluded by sony-scene-detect-supported.
     CHECK(value(parameters, "sony-scene-detect-supported", capability, sizeof(capability)) == 1 && !strcmp(capability, "true"));

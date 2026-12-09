@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_camera_manager">Správca kamier</string>
+    <string name="cm_title">Správca kamier</string>
+    <string name="cm_tab_cameras">Kamery</string>
+    <string name="cm_tab_media">Médiá</string>
+    <string name="cm_tab_log">Záznam</string>
+    <string name="cm_close">Zavrieť</string>
+    <string name="cm_note">Vyberte, čo zobrazuje každá kamera hosťovaného systému. Kamera naďalej hlási presne rovnaké parametre (veľkosti fotiek a ukážky, snímkové frekvencie, zoom, orientáciu); iba obraz pochádza odinakiaľ a prispôsobí sa veľkosti, ktorú hosťovaný systém žiada. Zmeny sa prejavia hneď, aj keď je otvorená aplikácia fotoaparátu.</string>
+    <string name="cm_no_cameras">Tento hosťovaný systém zatiaľ nemá žiadnu kameru na správu. Spustite ho so zapnutým nastavením kamery a s kamerou v telefóne.</string>
+    <string name="cm_camera_title">Kamera %1$d · %2$s</string>
+    <string name="cm_rear">Zadná</string>
+    <string name="cm_front">Predná</string>
+    <string name="cm_reports">Hlási: fotky %1$s, ukážka %2$s, %3$d sn./s, senzor otočený o %4$d°</string>
+    <string name="cm_streaming">Práve ju používa hosťovaný systém</string>
+    <string name="cm_source">Obraz z</string>
+    <string name="cm_source_own">Vlastná kamera telefónu</string>
+    <string name="cm_source_lens">Kamera telefónu %1$d · %2$s · %3$s Mpx</string>
+    <string name="cm_source_image">Obrázok: %1$s</string>
+    <string name="cm_source_video">Video: %1$s</string>
+    <string name="cm_source_pattern">Testovací obrazec</string>
+    <string name="cm_source_missing">(chýba)</string>
+    <string name="cm_source_import">Pridať obrázok alebo video…</string>
+    <string name="cm_swap">Vymeniť prednú a zadnú</string>
+    <string name="cm_reset">Obnoviť všetko</string>
+    <string name="cm_fit">Umiestnenie</string>
+    <string name="cm_fit_fill">Vyplniť (orezať)</string>
+    <string name="cm_fit_fit">Prispôsobiť (čierne pruhy)</string>
+    <string name="cm_rotation">Otočiť obraz</string>
+    <string name="cm_mirror">Zrkadliť zľava doprava</string>
+    <string name="cm_perm_note">Kamera telefónu vyžaduje povolenie na kameru.</string>
+    <string name="cm_grant">Udeliť</string>
+    <string name="cm_swapped_note">Fotky nasnímané inou kamerou telefónu alebo zrkadlenou majú veľkosť obrazu ukážky.</string>
+    <string name="cm_add_media">Pridať obrázok alebo video</string>
+    <string name="cm_media_note">Obrázky a videá sa kopírujú do aplikácie. Video sa prehráva v slučke bez zvuku; obrázok zostáva nehybný.</string>
+    <string name="cm_empty_media">Zatiaľ žiadne obrázky ani videá. Pridajte jeden a potom ho vyberte pre kameru na karte Kamery.</string>
+    <string name="cm_import_busy">Pridáva sa…</string>
+    <string name="cm_import_fail">Súbor sa nepodarilo pridať: %1$s</string>
+    <string name="cm_kind_image">Obrázok</string>
+    <string name="cm_kind_video">Video</string>
+    <string name="cm_used_by">Používa kamera %1$s</string>
+    <string name="cm_delete">Odstrániť</string>
+    <string name="cm_clear">Vymazať</string>
+</resources>

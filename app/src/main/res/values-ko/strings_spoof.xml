@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">기본값</string>
+    <string name="vs_battery_spoof">배터리</string>
+    <string name="vs_battery_spoof_sub">게스트에 배터리 셀에 대해 알려주는 정보입니다. 잔량과 충전 상태는 여전히 휴대폰을 따릅니다. 비워 두면 = 기본값. VM을 완전히 다시 시작한 후 적용됩니다.</string>
+    <string name="vs_battery_tech">기술</string>
+    <string name="vs_battery_capacity">용량</string>
+    <string name="vs_battery_voltage">전압</string>
+    <string name="vs_battery_temp">온도</string>
+    <string name="vs_battery_cycles">충전 사이클</string>
+    <string name="vs_battery_spoof_note">용량은 배터리의 sysfs 파일(charge_full_design 등)에 기록됩니다. 대신 프레임워크의 전원 프로필을 읽는 앱은 여전히 펌웨어 자체의 값을 표시합니다.</string>
+    <string name="vs_screen_size">화면 크기(대각선)</string>
+    <string name="vs_screen_size_sub">해상도를 기준으로 디스플레이가 보고하는 인치당 픽셀 수를 설정합니다. 해상도나 밀도 설정은 바뀌지 않습니다. 엔진의 다시 빌드된 디스플레이 라이브러리가 필요합니다. VM을 완전히 다시 시작한 후 적용됩니다.</string>
+    <string name="vs_hdr">HDR 지원</string>
+    <string name="vs_hdr_none">없음</string>
+    <string name="vs_hdr_sub">디스플레이가 지원한다고 주장하는 HDR 유형입니다. 주장만 할 뿐 톤 매핑은 하지 않습니다. 엔진의 다시 빌드된 디스플레이 라이브러리가 필요합니다.</string>
+    <string name="vs_hdr_old">HDR은 Android 7.0부터 보고됩니다.</string>
+    <string name="vs_spoof_treble">Project Treble 위장</string>
+    <string name="vs_spoof_treble_sub">앱에는 VNDK 버전이 있는 Treble 기기로 보입니다. 부팅 후 적용되며, 실제로 vendor 파티션으로 분리되지는 않습니다.</string>
+    <string name="vs_spoof_sar">system-as-root 위장</string>
+    <string name="vs_spoof_sar_sub">앱에는 system-as-root 레이아웃으로 보입니다. 다시 마운트되는 것은 없습니다.</string>
+</resources>

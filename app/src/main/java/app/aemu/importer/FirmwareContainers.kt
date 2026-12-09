@@ -42,4 +42,26 @@ internal object FirmwareContainers {
         val path = if (target.startsWith('/')) target.trimStart('/') else if (parent.isEmpty()) target else "$parent/$target"
         require(!java.nio.file.Paths.get(path).normalize().startsWith("..")) { "Firmware symlink escapes guest root" }
     }
+
+    /**
+     * Samsung Odin firmware packages (Android 7+) include an encrypted `meta-data/fota.zip`
+     * carrying FOTA / target-files metadata (`META/file_contexts.bin`, etc.), never flashable partitions.
+     */
+    fun isSamsungFotaMetaZip(path: String, base: String = path.replace('\\', '/').substringAfterLast('/')): Boolean {
+        if (!base.endsWith(".zip", true)) return false
+        if (base.equals("fota.zip", true)) return true
+        val p = path.replace('\\', '/').removePrefix("./").trimStart('/').lowercase()
+        return p.startsWith("meta-data/") || p.contains("/meta-data/")
+    }
+
+    /** True when the ZIP has file entries and every single one of them is encrypted (e.g. Samsung's `meta-data/fota.zip`). */
+    fun isEncryptedZip(entries: List<org.apache.commons.compress.archivers.zip.ZipArchiveEntry>): Boolean {
+        var anyFile = false
+        for (e in entries) {
+            if (e.isDirectory) continue
+            anyFile = true
+            if (!e.generalPurposeBit.usesEncryption()) return false
+        }
+        return anyFile
+    }
 }

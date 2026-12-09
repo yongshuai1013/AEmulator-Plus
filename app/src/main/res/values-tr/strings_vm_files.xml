@@ -31,4 +31,13 @@
     <string name="vmf_bad_name">Bu ada izin verilmiyor.</string>
     <string name="vmf_exists">Bu adda bir öğe zaten var.</string>
     <string name="vmf_no_space">Yeterli boş alan yok.</string>
+    <string name="vmf_add_from_device">Cihazdan dosya ekle</string>
+    <string name="vmf_replace_from_device">Cihazdan değiştir</string>
+    <string name="vmf_replace_confirm_title">Dosya değiştirilsin mi?</string>
+    <string name="vmf_replace_confirm">VM\'deki «%1$s» cihazdaki «%2$s» ile değiştirilsin mi? Eski içerik kaybolur.</string>
+    <string name="vmf_working_add">Ekleniyor…</string>
+    <string name="vmf_working_replace">Değiştiriliyor…</string>
+    <string name="vmf_result_added">Eklendi: %1$d. Kullanılan bir ada numara verildi.</string>
+    <string name="vmf_result_replaced">«%1$s» değiştirildi.</string>
+    <string name="vmf_replace_not_file">Yalnız normal bir dosya değiştirilebilir.</string>
 </resources>

@@ -260,7 +260,7 @@ private fun VmFileBrowserDialog(img: GuestImage, onDismiss: () -> Unit) {
     fun summary(r: OpResult) = ctx.getString(if (r.skipped == 0) R.string.vmf_result_copied else R.string.vmf_result_copied_skipped, r.done, r.skipped)
 
     // the same file picker as the imports: the built-in browser, or the system's when that is turned off in the app settings
-    val addPicker = rememberFilePicker(multiple = true) { uris ->
+    val addPicker = rememberFilePicker(multiple = true, folders = true) { uris ->
         if (uris.isNotEmpty()) {
             val dest = current
             runOp(ctx.getString(R.string.vmf_working_add)) { ctx.getString(R.string.vmf_result_added, VmFileOps.addFromHost(ctx, img.id, uris, dest) { progress = it }) }
@@ -299,6 +299,7 @@ private fun VmFileBrowserDialog(img: GuestImage, onDismiss: () -> Unit) {
         else if (searching) { searching = false; query = "" }
         else up(current)?.let { current = it } ?: onDismiss()
     }, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+        VmDialogWindowConfig()
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
             Column(Modifier.fillMaxSize().safeDrawingPadding()) {
                 val dirAccess = VmFileOps.dirInside(vm, current)
@@ -549,6 +550,7 @@ private fun PreviewDialog(node: VmNode, canChange: Boolean, onDismiss: () -> Uni
         value = withContext(Dispatchers.IO) { runCatching { VmFileOps.readPreview(node.file) } }
     }
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+        VmDialogWindowConfig()
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
             Column(Modifier.fillMaxSize().safeDrawingPadding()) {
                 Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {

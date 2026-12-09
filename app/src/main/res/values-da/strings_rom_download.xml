@@ -10,4 +10,13 @@
     <string name="rom_dl_hide">Skjul</string>
     <string name="rom_dl_page">Downloadlink</string>
     <string name="rom_dl_page_text">Dette link er en webside. Tryk for at åbne den i browseren.</string>
+    <string name="catalog_search">Søg i ROM\'er</string>
+    <string name="catalog_search_hint">Navn, version, forfatter, beskrivelse</string>
+    <string name="catalog_search_close">Luk søgning</string>
+    <string name="catalog_search_clear">Ryd søgning</string>
+    <string name="catalog_search_empty">Ingen ROM\'er matcher din søgning.</string>
+    <plurals name="catalog_search_results">
+        <item quantity="one">%d resultat</item>
+        <item quantity="other">%d resultater</item>
+    </plurals>
 </resources>

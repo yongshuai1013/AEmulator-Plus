@@ -153,7 +153,7 @@
     <string name="vs_strace">Xidmətlərin sistem çağırışlarını izlə</string>
     <string name="vs_strace_sub">Vergüllə ayrılmış xidmət adları, məs. mediaserver,zygote. Bu xidmətləri yavaşladır və izi onların jurnallarına yazır. Növbəti yükləmədə tətbiq olunur.</string>
     <string name="vs_wifi">Wi-Fi şəbəkəsi</string>
-    <string name="vs_wifi_sub">Hostun internetini virtual maşına Ethernet əvəzinə qoşulmuş Wi-Fi şəbəkəsi kimi göstərir. Android 2.3, 4.0–17 (8–17: eksperimental). Növbəti yükləmədə tətbiq olunur.</string>
+    <string name="vs_wifi_sub">Hostun internetini virtual maşına Ethernet əvəzinə qoşulmuş Wi-Fi şəbəkəsi kimi göstərir. Android 1.0–17 (8–17: eksperimental). Növbəti yükləmədə tətbiq olunur.</string>
     <string name="vs_wifi_ssid">Şəbəkə adı (SSID)</string>
     <string name="vs_wifi_ssid_sub">32 bayta qədər</string>
     <string name="vs_wifi_ssid_error">Şəbəkə adı boş ola bilməz</string>
@@ -346,7 +346,7 @@
     <string name="as_cutout_barrier_sub">Virtual maşın ekranını çentikdən və ya kamera kəsiyindən kənarda saxlayır. Söndürülü olduqda onun arxasında tam ekrana icazə verilir. Virtual maşın yenidən açılanda tətbiq olunur.</string>
     <string name="as_navbar_style">Naviqasiya panelinin üslubu</string>
     <string name="as_navbar_original">Orijinal</string>
-    <string name="as_navbar_sunset">Sunset</string>
+    <string name="as_navbar_sunset">Gün batımı</string>
     <string name="as_navbar_holo">Holo</string>
     <string name="m_rotate_failed">Qonaq Android ekranı çevirə bilmədi. Virtual maşın jurnallarını yoxlayın.</string>
     <string name="vs_disable_google">Google tətbiqlərini söndür</string>
@@ -561,7 +561,7 @@
     <string name="vs_soc">Qonağa bildirilən çip (SoC)</string>
     <string name="vs_soc_sub">/proc/cpuinfo və /sys/devices/soc0-a, həmçinin ro.board.platform (bütün Android versiyaları) və ro.soc.model / ro.soc.manufacturer (Android 12+) xassələrinə yazılır. Nüvə sayı və CPU tezlikləri ona tabedir. Virtual maşının tam yenidən işə salınmasından sonra qüvvəyə minir.</string>
     <string name="vs_soc_default">Standart (%1$s)</string>
-    <string name="vs_soc_host">Bu cihaz (bu telefon)</string>
+    <string name="vs_soc_host">Standart</string>
     <string name="vs_soc_custom">Fərdi</string>
     <string name="vs_soc_preset">Hazır dəst</string>
     <string name="vs_soc_preset_title">Çip seçin</string>
@@ -655,51 +655,51 @@
 
     <string name="setting_btn_import">İdxal et…</string>
 
-    <string name="setting_btn_browse">Bax…</string>
+    <string name="setting_btn_browse">Gözdən keçir…</string>
 
     <string name="setting_btn_reset">Sıfırla…</string>
 
-    <string name="vm_export_sub">Bu VM-i ehtiyat nüsxə kimi saxlaya və ya başqa cihaza köçürə biləcəyiniz ‎.aessvm‎ faylı kimi yadda saxla. Sistemi, VM ayarlarını və istifadəçi məlumatlarını daxil edib-etməməyi sən seçirsən.</string>
+    <string name="vm_export_sub">Bu virtual maşını ehtiyat nüsxə çıxara və ya başqa cihaza köçürə biləcəyiniz .aessvm faylı kimi saxlayın. Sistemin, virtual maşın parametrlərinin və istifadəçi məlumatlarının daxil edilib-edilməyəcəyini siz seçirsiniz.</string>
 
-    <string name="vm_import_settings_sub">Bu VM-in ayarlarını ‎.aessvm‎ faylından yüklə. Bu VM-in proqram təminatı və məlumatları dəyişmir.</string>
+    <string name="vm_import_settings_sub">Virtual maşın parametrlərini .aessvm faylından bu virtual maşına yükləyin. Bu virtual maşının proqram təminatı və məlumatları dəyişmir.</string>
 
-    <string name="vmf_browse_sub">Bu VM-in içindəki fayllara bax. Onları cihazına köçür, cihazdan fayl əlavə et, fayl və qovluqları yarat, adını dəyiş və ya sil.</string>
+    <string name="vmf_browse_sub">Bu virtual maşının içindəki fayllara baxın. Onları cihazınıza kopyalayın, cihazdan fayl əlavə edin, fayl və qovluq yaradın, adını dəyişin və ya silin.</string>
 
-    <string name="vm_reset_sub">Qonaq tətbiqlərini, hesabları, ayarları və daxili məlumatları (‎/data‎ və ‎/cache‎) birdəfəlik silir. Proqram təminatı, VM ayarları və paylaşılan SD kart qovluğu qalır. Əvvəlcə VM-i söndür.</string>
+    <string name="vm_reset_sub">Qonaq tətbiqlərini, hesabları, parametrləri və daxili məlumatları (/data və /cache) həmişəlik silir. Proqram təminatı, virtual maşın parametrləri və paylaşılan SD kart qovluğu saxlanılır. Əvvəlcə virtual maşını söndürün.</string>
 
-    <string name="vmf_import_host">Cihazdan fayl idxal et</string>
+    <string name="vmf_import_host">Cihazdan faylları idxal et</string>
 
-    <string name="vmf_importing">Fayllar idxal olunur…</string>
+    <string name="vmf_importing">Fayllar idxal edilir…</string>
 
-    <string name="vmf_import_destination">Fayllar VM-ə ‎/data/local/tmp‎ yerinə köçürülür. Əvvəlcə bütün işləyən VM-ləri dayandır.</string>
+    <string name="vmf_import_destination">Fayllar virtual maşında /data/local/tmp qovluğuna kopyalanır. Əvvəlcə işləyən bütün virtual maşınları dayandırın.</string>
 
     <string name="vmf_import_done">%1$d fayl idxal edildi.</string>
 
-    <string name="vs_skin">Ekran qabı</string>
+    <string name="vs_skin">Ekran skini</string>
 
-    <string name="vs_skin_default">Standart qab: %1$s</string>
+    <string name="vs_skin_default">Defolt skin: %1$s</string>
 
-    <string name="vs_skin_size">Standart qonaq ekranı: %1$d×%2$d</string>
+    <string name="vs_skin_size">Defolt qonaq ekranı: %1$d×%2$d</string>
 
-    <string name="vs_resolution_skin_size">Qabın ölçüsü (%1$d×%2$d)</string>
+    <string name="vs_resolution_skin_size">Skinin ayırdetməsi (%1$d×%2$d)</string>
 
-    <string name="vs_resolution_skin_none">Qabın ölçüsü (bu qab heç bir ölçü göstərmir)</string>
+    <string name="vs_resolution_skin_none">Skinin ayırdetməsi (bu skin heç birini göstərmir)</string>
 
-    <string name="th_vm_title">Bu maşın üçün qab</string>
+    <string name="th_vm_title">Bu maşın üçün skin</string>
 
-    <string name="th_vm_sub">Yalnız bu maşın üçün cihaz qabı seç və ya standart qabı saxla. Qab qonaq ekranını təmsil etdiyi telefon və ya planşetin ölçüsünə uyğunlaşdırır.</string>
+    <string name="th_vm_sub">Yalnız bu maşın üçün cihaz skini seçin və ya ona defolt skini geyindirin. Skin qonaq ekranını göstərdiyi telefon və ya planşetin ayırdetməsinə təyin edir.</string>
 
-    <string name="th_vm_default">Standart qab</string>
+    <string name="th_vm_default">Defolt skin</string>
 
-    <string name="th_vm_default_sub">İndi: %1$s (tətbiq ayarlarında seçilib)</string>
+    <string name="th_vm_default_sub">İndi: %1$s (tətbiq parametrlərində seçilib)</string>
 
-    <string name="th_default_hint">Bu hər maşının standart qabıdır; hər maşın öz ayarlarında öz qabını geyə bilər. Hər qab təmsil etdiyi real cihazın qonaq ekran ölçüsünü göstərir.</string>
+    <string name="th_default_hint">Bu, hər maşının defolt skinidir; maşın öz parametrlərində fərdi skin geyinə bilər. Hər skin göstərdiyi real cihazın qonaq ekranı ölçüsünü göstərir.</string>
 
     <string name="vi_mouse">Siçan</string>
 
-    <string name="vi_mouse_sub">Emulyasiya olunan toxunma paneli toxunma ekranını əvəz edir: ekran siçan altlığına çevrilir. Növbəti tam yükləmədə qüvvəyə minir.</string>
+    <string name="vi_mouse_sub">Emulyasiya olunmuş sensor paneli toxunuş ekranını əvəz edir: ekran siçan altlığına çevrilir. Növbəti tam yüklənmədə tətbiq olunur.</string>
 
-    <string name="vi_keyboard_sub">Emulyasiya olunan aparat klaviaturası və klaviatura düyməsi (və ya qabın çəkdiyi düymələr). Toxunma və siçan olduğu kimi qalır. Növbəti tam yükləmədə qüvvəyə minir.</string>
+    <string name="vi_keyboard_sub">Emulyasiya olunmuş aparat klaviaturası və klaviatura düyməsi (və ya skinin çəkdiyi düymələr). Toxunuş və siçan olduğu kimi qalır. Növbəti tam yüklənmədə tətbiq olunur.</string>
 
     <string name="sk_key_mode">Ekran rejimini dəyiş</string>
 
@@ -715,9 +715,9 @@
 
     <string name="sk_keys_keyboard">Klaviatura düymələri</string>
 
-    <string name="sk_keys_keypad">Rəqəm klaviaturasının düymələri</string>
+    <string name="sk_keys_keypad">Düymə dəsti düymələri</string>
 
-    <string name="sk_keys_gamepad">Qeympad düymələri (Xperia Play)</string>
+    <string name="sk_keys_gamepad">Oyun pultu düymələri (Xperia Play)</string>
 
     <string name="sk_keys_back">Geri</string>
 
@@ -727,57 +727,57 @@
 
     <string name="sk_mode_remove">İkinci ekran rejimini sil</string>
 
-    <string name="sk_pad_sub">Bir düymə seç, sonra sarı qutunu şəkildəki həmin düymənin üzərinə sürüklə. Maşının ayarlarında həmin giriş üsulu aktiv olduqda işləyir; onun üzən pəncərəsi açılmır.</string>
+    <string name="sk_pad_sub">Düymə seçin, sonra şəkildə sarı qutunu onun üzərinə sürüşdürün. Maşının parametrlərində həmin daxiletmə üsulu aktiv olduqda işləyir; onun pəncərəsi açılmır.</string>
 
     <string name="sk_help">Kömək</string>
 
     <string name="sk_help_next">Növbəti</string>
 
-    <string name="sk_help_done">Hazırdır</string>
+    <string name="sk_help_done">Hazır</string>
 
     <string name="sk_help_skip">Keç</string>
 
     <string name="sk_help_page">%1$d / %2$d</string>
 
-    <string name="sk_help_1_t">1. Telefon şəklini əlavə et</string>
+    <string name="sk_help_1_t">1. Telefon şəklini əlavə edin</string>
 
-    <string name="sk_help_2_t">2. Ekranı uyğunlaşdır</string>
+    <string name="sk_help_2_t">2. Ekranı yerləşdirin</string>
 
-    <string name="sk_help_3_t">3. Ölçü və sıxlıq</string>
+    <string name="sk_help_3_t">3. Ayırdetmə və sıxlıq</string>
 
-    <string name="sk_help_4_t">4. Şəkildəki düymələr</string>
+    <string name="sk_help_4_t">4. Şəkil üzərindəki düymələr</string>
 
     <string name="sk_help_5_t">5. LED, kəsik və üslub</string>
 
-    <string name="sk_help_6_t">6. İkinci ekran rejimi (istəyə bağlı)</string>
+    <string name="sk_help_6_t">6. İkinci ekran rejimi (könüllü)</string>
 
-    <string name="sk_help_1">"Yeni PNG əlavə et" (sağ alt) düyməsinə toxun və telefon şəkli seç. Şəffaf ekranlı PNG ən yaxşısıdır. Tətbiq ekranı özü tapmağa çalışır.</string>
+    <string name="sk_help_1">„Yeni PNG əlavə et“ düyməsinə (sağ altda) toxunun və telefon şəkli seçin. Şəffaf ekranı olan PNG ən yaxşı işləyir. Tətbiq ekranı özü tapmağa çalışır.</string>
 
-    <string name="sk_help_2">Mavi sahə qonağın ekranının göstərildiyi yerdir. Onu sürükləyərək köçür, ölçüsünü dəyişmək üçün küncdəki ağ nöqtəni dart. ⋮ menyusundakı "Ekranı avtomatik tap" yenidən cəhd edir.</string>
+    <string name="sk_help_2">Mavi sahə qonağın ekranının göstərildiyi yerdir. Yerini dəyişmək üçün sürüşdürün, ölçüsünü dəyişmək üçün ağ künc nöqtəsini çəkin. ⋮ menyusundakı „Ekranı avtomatik tap“ yenidən cəhd edir.</string>
 
-    <string name="sk_help_3">"Ölçü seç" (sol alt) düyməsinə toxun və şəkildəki telefonun ekran ölçüsünü və dpi-ni təyin et. Mavi sahə ölçünü dəyişərkən bu formanı saxlayır. Avtomatik dəyər üçün dpi-ni boş burax.</string>
+    <string name="sk_help_3">Şəkildəki telefonun ekran ölçüsünü və dpi dəyərini təyin etmək üçün „Ayırdetməni seç“ düyməsinə (sol altda) toxunun. Mavi sahə ölçüsünü dəyişdikcə həmin formanı saxlayır. Avtomatik dəyər üçün dpi sahəsini boş buraxın.</string>
 
     <string name="fb_title_save">Qovluğa saxla</string>
 
     <string name="fb_file_name">Fayl adı</string>
 
-    <string name="fb_replace_title">Fayl dəyişdirilsin?</string>
+    <string name="fb_replace_title">Fayl əvəz edilsin?</string>
 
-    <string name="fb_replace_text">%1$s artıq bu qovluqda var. Dəyişdirilsin?</string>
+    <string name="fb_replace_text">%1$s bu qovluqda artıq var. Əvəz edilsin?</string>
 
-    <string name="fb_replace">Dəyişdir</string>
+    <string name="fb_replace">Əvəz et</string>
 
-    <string name="fb_not_writable">Bu qovluğa yazmaq mümkün deyil. Başqa qovluq seç.</string>
+    <string name="fb_not_writable">Bu qovluğa yazmaq mümkün deyil. Başqa qovluq seçin.</string>
 
-    <string name="fb_search_truncated">İlk %1$d uyğunluq göstərilir. Axtarışı daraltmaq üçün adın daha çoxunu yaz.</string>
+    <string name="fb_search_truncated">İlk %1$d uyğunluq göstərilir. Axtarışı daraltmaq üçün adın daha çox hissəsini yazın.</string>
 
     <string name="m_install_app">Telefondan tətbiq quraşdır…</string>
 
-    <string name="m_install_app_sub">Bu telefonda artıq quraşdırılmış tətbiqin APK-sını sistemə köçür və quraşdır.</string>
+    <string name="m_install_app_sub">Bu telefonda artıq quraşdırılmış tətbiqin APK-sını sistemə kopyalayın və quraşdırın.</string>
 
-    <string name="m_install_app_title">Bu telefondan bir tətbiq seç</string>
+    <string name="m_install_app_title">Bu telefondan tətbiq seçin</string>
 
-    <string name="m_install_app_search">Tətbiqlərdə axtar</string>
+    <string name="m_install_app_search">Tətbiqləri axtar</string>
 
     <string name="m_install_app_empty">Tətbiq tapılmadı</string>
 
@@ -787,15 +787,15 @@
 
     <string name="m_install_app_no_apk">Bu tətbiqin APK-sı oxuna bilmir</string>
 
-    <string name="m_install_obb">Oyun məlumatları köçürülür…</string>
+    <string name="m_install_obb">Oyun məlumatları kopyalanır…</string>
 
     <string name="m_install_bundle_empty">Bu faylda quraşdırıla bilən APK tapılmadı</string>
 
-    <string name="m_install_bundle_needs_api21">Bu fayl bir neçə APK-ya bölünüb və Android 5.0 və ya daha yenisini tələb edir</string>
+    <string name="m_install_bundle_needs_api21">Bu fayl bir neçə APK-ya bölünüb, bunun üçün Android 5.0 və ya daha yeni versiya lazımdır</string>
 
-    <string name="m_install_abi_hint">Tətbiqin yerli kitabxanaları (%1$s) bu sistemə uyğun deyil, buna görə işləməyə bilər.</string>
+    <string name="m_install_abi_hint">Tətbiqin doğma kitabxanaları (%1$s) bu sistemə uyğun gəlmir, buna görə işləməyə bilər.</string>
 
-    <string name="catalog_search">ROM axtar</string>
+    <string name="catalog_search">ROM-lar axtar</string>
 
     <string name="catalog_search_hint">Ad, versiya, müəllif, təsvir</string>
 
@@ -803,42 +803,42 @@
 
     <string name="catalog_search_clear">Axtarışı təmizlə</string>
 
-    <string name="catalog_search_empty">Axtarışına uyğun ROM yoxdur.</string>
+    <string name="catalog_search_empty">Axtarışınıza uyğun ROM yoxdur.</string>
 
     <string name="vmf_add_from_device">Cihazdan fayl əlavə et</string>
 
-    <string name="vmf_replace_from_device">Cihazdan dəyişdir</string>
+    <string name="vmf_replace_from_device">Cihazdan əvəz et</string>
 
-    <string name="vmf_replace_confirm_title">Fayl dəyişdirilsin?</string>
+    <string name="vmf_replace_confirm_title">Fayl əvəz edilsin?</string>
 
-    <string name="vmf_replace_confirm">VM-dəki «%1$s» cihazdakı «%2$s» ilə dəyişdirilsin? Köhnə məzmun itiriləcək.</string>
+    <string name="vmf_replace_confirm">Virtual maşındakı „%1$s“ faylı cihazdakı „%2$s“ ilə əvəz edilsin? Köhnə məzmun itirilir.</string>
 
-    <string name="vmf_result_added">Əlavə edildi: %1$d. Tutulmuş ada nömrə verildi.</string>
+    <string name="vmf_result_added">Əlavə edildi: %1$d. Məşğul olan ada nömrə verildi.</string>
 
-    <string name="vmf_result_replaced">«%1$s» dəyişdirildi.</string>
+    <string name="vmf_result_replaced">„%1$s“ əvəz edildi.</string>
 
     <string name="vmf_working_add">Əlavə edilir…</string>
 
-    <string name="vmf_working_replace">Dəyişdirilir…</string>
+    <string name="vmf_working_replace">Əvəz edilir…</string>
 
-    <string name="sk_help_6">⋮ menyusundakı «İkinci ekran rejimi əlavə et» qaba başqa görünüş verir, məsələn açılmış klaviatura və ya açılmış qatlanan cihaz. Redaktə etmək üçün çiplərlə Rejim 1 və Rejim 2 arasında keç, hər birinə «Ekran rejimini dəyiş» düyməsi əlavə et ki, VM onları dəyişə bilsin. Bitirdikdə Saxla düyməsini bas. Bu kömək həmişə yuxarıdakı ? arxasındadır.</string>
+    <string name="sk_help_6">⋮ menyusu › „İkinci ekran rejimi əlavə et“ skinə başqa görünüş verir, məsələn, açıq sürüşən klaviatura və ya açılmış qatlanan telefon. Hər birini redaktə etmək üçün çiplərlə Rejim 1 və Rejim 2 arasında keçin və VM-in onları dəyişə bilməsi üçün hər birinə „Ekran rejimini dəyiş“ düyməsi əlavə edin. Bitirdikdə Yadda saxla düyməsinə toxunun. Bu kömək həmişə yuxarıdakı ? işarəsinin arxasındadır.</string>
 
-    <string name="vmf_replace_not_file">Yalnız adi fayl dəyişdirilə bilər.</string>
+    <string name="vmf_replace_not_file">Yalnız adi fayl əvəz edilə bilər.</string>
 
-    <string name="vi_xperia_play_sub">Xperia Play-in sürüşdürmə açarını qonaqda qeydiyyata alır və naviqasiya panelinə klaviaturanı çıxarıb girən düymə əlavə edir. Çıxarılmış halda üzən qeympad düymələrini qonağa göndərir və proqram təminatı sürüşdürməni açıq görür (ekran kilidi keçilir). Analoq toxunma panelləri simulyasiya olunmur. Yalnız R800 üçün; VM-in tam yenidən işə salınması lazımdır.</string>
+    <string name="vi_xperia_play_sub">Xperia Play-in sürüşən açarını qonaqda qeydiyyatdan keçirir və naviqasiya panelinə düymə əlavə edir; bu düymə düymə dəstini çıxarır və geri çəkir. Çıxarılıb olduqda üzən oyun pultu (D-pad, Xaç, Dairə, Kvadrat, Üçbucaq, L, R, Start, Select, Menu, Play) düymələrini qonağa göndərir və proqram təminatı sürüşən hissənin açıq olduğunu görür (ekran kilidi keçilir). Analoq sensor panelləri emulyasiya olunmur. Yalnız R800 maşını üçün (R800i, R800a, R800at, R800x); virtual maşının tam yenidən başladılması tələb olunur.</string>
 
     <plurals name="catalog_search_results">
         <item quantity="one">%d nəticə</item>
         <item quantity="other">%d nəticə</item>
     </plurals>
 
-    <string name="sk_help_4">⋮ menyusundan "Aparat düyməsi əlavə et" seç: Back, Home, klaviatura, rəqəm klaviaturası, qeympad düyməsi və ya S-Pen açarı. Ekranın altında sarı qutu çıxır: onu şəkildəki düymənin üstünə sürüklə və ölçüsünü dəyiş. Maşında həmin yerə toxunmaq düyməni basır və onun üzən pəncərəsi görünmür. Qutunu seçmək üçün ona toxun, silmək üçün "Seçilmiş düyməni sil".</string>
+    <string name="sk_help_4">⋮ menyusu › „Aparat düyməsi əlavə et“: Geri, Ana ekran, klaviatura, düymə dəsti və ya oyun pultu düyməsini, yaxud S-Pen açarını seçin. Ekranın altında sarı qutu görünür: onu şəkildəki düymənin üzərinə sürüşdürün və ölçüsünü dəyişin. Virtual maşında həmin nöqtəyə toxunmaq düyməni basır və onun üzən pəncərəsi artıq göstərilmir. Qutunu seçmək üçün ona toxunun, silmək üçün „Seçilmiş düyməni sil“ istifadə edin.</string>
 
-    <string name="sk_help_5">Qırmızı LED nöqtəsini telefonun bildiriş işığının yerinə sürüklə. Sürgü nişanı (sağ alt) rəngləri, ekran künclərini, kamera kəsiyini və üstqat şəklini açır.</string>
+    <string name="sk_help_5">Qırmızı LED nöqtəsini telefonun bildiriş işığının olduğu yerə sürüşdürün. Sürüşdürücülər nişanı (sağ altda) rəngləri, ekran künclərini, kamera kəsiyini və üst-üstə qoyulan şəkli açır.</string>
 
-    <string name="vi_xperia_play">Xperia Play sürüşdürməsi və qeympad</string>
+    <string name="vi_xperia_play">Xperia Play sürüşən hissə və oyun pultu</string>
 
-    <string name="vi_xperia_play_toggle">Xperia Play qeympadını çıxar</string>
+    <string name="vi_xperia_play_toggle">Xperia Play oyun pultunu çıxar</string>
 
     <string name="vi_xperia_play_title">Xperia Play</string>
     <string name="vs_vulkan">Vulkan render mühərriki</string>
@@ -846,4 +846,180 @@
     <string name="vs_wifi_emulated_ssid_sub">32 UTF-16 vahidinə qədər və ya bəzi Unicode adları üçün 96 UTF-8 bayt</string>
     <string name="m_sms_sender_hint">Telefon nömrəsi və ya göndərən adı daxil edin. Modemin limitlərini aşan adlar birbaşa qonaq gələnlər qutusuna düşür.</string>
     <string name="m_sms_inbox_saved">SMS qonağın gələnlər qutusuna əlavə edildi</string>
+    <string name="vs_sd">SD kart</string>
+    <string name="vs_sd_off">Söndürülüb (yalnız paylaşılan qovluq)</string>
+    <string name="vs_sd_dir">Host qovluğu</string>
+    <string name="vs_sd_img">Disk obrazı (.img)</string>
+    <string name="vs_sd_sub">Seçdiyiniz ölçüdə, telefondakı qovluqla dəstəklənən yaddaş kartı (defolt olaraq telefonun yaddaşında AEmuPlus-SD). Boş yer heç vaxt telefonun həqiqətən malik olduğundan çox olmur və istifadə olunan = ölçü − boş: telefon 256 GB-dan 254 GB dolu olduqda 16 GB-lıq kart 16 GB-dan 14 GB istifadə olunmuş göstərir. Virtual maşın tam yenidən başladıqdan sonra qüvvəyə minir.</string>
+    <string name="vs_sd_dir_label">Telefondakı qovluq</string>
+    <string name="vs_sd_size">Kart ölçüsü</string>
+    <string name="vs_sd_custom">Fərdi</string>
+    <string name="vs_sd_custom_hint">Fərdi ölçü (GB)</string>
+    <string name="vs_sd_brand">Kart brendi</string>
+    <string name="vs_sd_brand_sub">Kartın bildirdiyi istehsalçı (/sys-də istehsalçı ID-si, OEM ID və məhsul adı).</string>
+    <string name="vs_sd_kind">Kart növü</string>
+    <string name="vs_sd_kind_auto">Ölçüyə görə</string>
+    <string name="vs_sd_kind_sub">SD, SDHC və ya SDXC. Ölçüyə görə: 2 GB-a qədər SD, 32 GB-a qədər SDHC, ondan yuxarı SDXC.</string>
+    <string name="vs_camera_custom">Fərdi kamera xüsusiyyətləri</string>
+    <string name="vs_camera_custom_sub">Söndürülüb: telefonun kameralarının təklif etdiyi hər şey ötürülür. Aktiv: aşağıda hər kameranı təyin edin. Telefonunkundan aşağı dəyər bildirilir və daha az verir; yuxarı dəyər təyin edildiyi kimi bildirilir və telefonun bacardığı maksimumu verir. Boş = telefonun öz dəyəri.</string>
+    <string name="vs_camera_none">Host kamerası tapılmadı (və ya kamera icazəsi hələ verilməyib)</string>
+    <string name="vs_camera_rear">Arxa</string>
+    <string name="vs_camera_front">Ön</string>
+    <string name="vs_camera_summary">%1$s MP-ə qədər foto (%2$s), önizləmə %3$s, video %4$s, %5$d kadr/s, %6$.1f×-ə qədər zoom</string>
+    <string name="vs_camera_photo">Foto ölçüsü (maksimum)</string>
+    <string name="vs_camera_preview">Önizləmə ölçüsü</string>
+    <string name="vs_camera_video">Video ölçüsü</string>
+    <string name="vs_camera_fps">Kadr tezliyi (maksimum)</string>
+    <string name="vs_camera_zoom">Zoom (maksimum)</string>
+    <string name="vs_camera_host_auto">Host (avtomatik)</string>
+    <string name="vs_camera_same_preview">Önizləmə kimi</string>
+    <string name="vs_camera_host_value">Host: %1$s</string>
+    <string name="vs_camera_modules">Kamera modulları</string>
+    <string name="vs_camera_lens">Kamera %1$d · %2$s (host linzası %3$s)</string>
+    <string name="vs_camera_gives">(telefon %1$s verir)</string>
+    <string name="vs_camera_custom_value">Fərdi</string>
+    <string name="vs_camera_host_details">Telefonun kamerası</string>
+    <string name="vs_camera_d_res">Ayırdetmə %1$s MP · maks. ayırdetmə %2$s MP</string>
+    <string name="vs_camera_d_aperture">Diafraqma f/%1$s</string>
+    <string name="vs_camera_d_focal">Fokus məsafəsi %1$s mm (35 mm ekvivalenti %2$s mm)</string>
+    <string name="vs_camera_d_sensor">Sensor %1$s × %2$s mm, diaqonal %3$s mm, piksel ~%4$s µm</string>
+    <string name="vs_camera_d_view">Görüş bucağı %1$s° (D), %2$s° (H) · kəsmə əmsalı %3$s×</string>
+    <string name="vs_camera_d_focus">Fokus rejimləri: %1$s</string>
+    <string name="vs_camera_d_zoom">%1$s×-ə qədər zoom</string>
+    <string name="vs_camera_d_iso">ISO %1$d–%2$d</string>
+    <string name="vs_camera_d_misc">Rəng filtri %1$s · istiqamət %2$d° · flaş %3$s</string>
+    <string name="vs_camera_d_video">%1$s-a qədər video</string>
+    <string name="vs_camera_d_level">Camera2 səviyyəsi: %1$s</string>
+    <string name="vs_camera_d_formats">Qonağa ötürülür: %1$s</string>
+    <string name="vs_camera_d_formats_host">Yalnız telefonda (hələ ötürülmür): %1$s</string>
+    <string name="vs_camera_yes">bəli</string>
+    <string name="vs_camera_no">xeyr</string>
+    <string name="vs_camera_aperture">Diafraqma (f-ədədi)</string>
+    <string name="vs_camera_focal">Fokus məsafəsi (mm)</string>
+    <string name="vs_camera_sensor_w">Sensor eni (mm)</string>
+    <string name="vs_camera_iso_min">ISO, ən aşağı</string>
+    <string name="vs_camera_iso_max">ISO, ən yüksək</string>
+    <string name="vs_camera_cfa">Rəng filtri</string>
+    <string name="vs_camera_orientation">Sensor istiqaməti</string>
+    <string name="vs_camera_flash">Flaş</string>
+    <string name="vs_camera_level">Bildirilən Camera2 aparat səviyyəsi</string>
+    <string name="vs_camera_level_auto">Bu kameranın dəstəklədiyi (məhdud)</string>
+    <string name="vs_camera_focus_modes">Fokus rejimləri</string>
+    <string name="vs_fingerprint">Barmaq izi sensoru</string>
+    <string name="vs_fingerprint_sub">BiometricPrompt və FingerprintManager istifadə edən tətbiqlər üçün qonaqda barmaq izi sensorunu emulyasiya edir.</string>
+    <string name="m_fingerprint">Barmaq izi sensoru</string>
+    <string name="m_fingerprint_hint">Qonaq tətbiqlərində biometrik doğrulama üçün barmaq izi sensoruna toxunmanı simulyasiya edin.</string>
+    <string name="m_fingerprint_id">Barmaq ID-si</string>
+    <string name="m_fingerprint_match">Toxunuş (uyğun)</string>
+    <string name="m_fingerprint_reject">Toxunuş (rədd)</string>
+    <string name="m_fingerprint_enroll">Barmağı qeydiyyatdan keçir</string>
+    <string name="m_fingerprint_remove">Barmaq izlərini təmizlə</string>
+    <string name="m_fingerprint_match_sent">%1$d nömrəli barmaq üçün uyğunluq toxunuşu göndərildi</string>
+    <string name="m_fingerprint_reject_sent">Tanınmayan toxunuş hadisəsi göndərildi</string>
+    <string name="m_fingerprint_enrolled">%1$d nömrəli barmaq qeydiyyatdan keçdi</string>
+    <string name="m_fingerprint_removed">%1$d nömrəli barmaq təmizləndi</string>
+    <string name="vs_scale_1x">1× piksel miqyaslandırması</string>
+    <string name="vs_scale_1x_sub">Virtual maşını konfiqurasiya olunmuş piksel ölçüsündə (1:1 fiziki piksel) uzatmadan göstərir, yalnız pəncərə kiçik olduqda kiçildir. Cihaz skini aktiv olduqda nəzərə alınmır.</string>
+    <string name="m_fold_screen">Qatlanan ekran</string>
+    <string name="m_fold_title">Qatlanan ekranın vəziyyəti</string>
+    <string name="m_fold_unfolded">Açıq (düz)</string>
+    <string name="m_fold_half">Yarım açıq (Flex)</string>
+    <string name="m_fold_closed">Qatlanmış (qapalı)</string>
+    <string name="m_fold_simulated">Qatlanan cihazın vəziyyəti: %1$s</string>
+    <string name="sk_hide_led">LED-i gizlət</string>
+    <string name="sk_show_led">LED-i göstər</string>
+    <string name="vs_sec_all">Hamısı</string>
+    <string name="vs_expand">Menyunu genişləndir</string>
+    <string name="vs_contract">Menyunu yığ</string>
+    <string name="vs_resize">Pəncərənin ölçüsünü dəyişmək üçün sürüşdürün</string>
+    <string name="vs_columns">Sütunlar</string>
+    <string name="vs_col_auto">Avto</string>
+    <string name="vs_col_n">%1$d sütun</string>
+    <string name="m_gps">GPS meneceri</string>
+    <string name="vs_gps">Emulyasiya olunmuş GPS</string>
+    <string name="vs_gps_sub">Qonağa GPS qəbuledicisi verir və ⋮ menyusuna GPS meneceri əlavə edir: virtual maşın işləyərkən koordinatları yazın, xəritədə nöqtə seçin və ya mövqeyi hərəkət etdirin. Tətbiqlər saxta məkan deyil, peyklər və NMEA ilə real GPS siqnalı alır. GPS olmadığını bildirsələr, qonaqda Məkanı aktiv edin. Android 1.0–17.</string>
+    <string name="gps_guest_linked">Qonağın GPS qəbuledicisi qoşulub.</string>
+    <string name="gps_guest_waiting">Qonağın GPS qəbuledicisi gözlənilir (qonaq yükləndikdən sonra qoşulur).</string>
+    <string name="gps_now">Qonaq buradadır: %1$s</string>
+    <string name="gps_lat">Enlik</string>
+    <string name="gps_lon">Uzunluq</string>
+    <string name="gps_alt">Hündürlük (m)</string>
+    <string name="gps_acc">Dəqiqlik (m)</string>
+    <string name="gps_apply">Mövqe təyin et</string>
+    <string name="gps_map">Xəritədə seç</string>
+    <string name="gps_paste">Yapışdır</string>
+    <string name="gps_paste_bad">Mübadilə buferində koordinat yoxdur. „enlik, uzunluq“, dərəcə-dəqiqə-saniyə və ya xəritə linki istifadə edin.</string>
+    <string name="gps_places">Yerlər</string>
+    <string name="gps_signal">GPS siqnalı</string>
+    <string name="gps_signal_sub">Söndürülüb: qonaq mövqe almır, sanki tunel və ya zirzəmidədir.</string>
+    <string name="gps_move">Hərəkət</string>
+    <string name="gps_heading">İstiqamət (°, 0 = şimal)</string>
+    <string name="gps_start">Başlat</string>
+    <string name="gps_stop">Dayandır</string>
+    <string name="gps_moving">Hərəkətdə: istiqamət %1$d°, %2$s km/s</string>
+    <string name="gps_pace_walk">Gəzinti</string>
+    <string name="gps_pace_run">Qaçış</string>
+    <string name="gps_pace_bike">Velosiped</string>
+    <string name="gps_pace_city">Şəhər</string>
+    <string name="gps_pace_highway">Magistral</string>
+    <string name="gps_pace_train">Qatar</string>
+    <string name="gps_err_range">Enlik −90…90, uzunluq −180…180, dəqiqlik 0…5000 m olmalıdır, hündürlük isə rəqəm və ya boş olmalıdır.</string>
+    <string name="gps_err_heading">İstiqamət 0-dan 360-a qədər rəqəmdir.</string>
+    <string name="gps_log">Fəaliyyət</string>
+    <string name="gps_log_empty">Hələlik heç nə yoxdur.</string>
+    <string name="gps_copy">Kopyala</string>
+    <string name="gps_clear">Təmizlə</string>
+    <string name="gps_log_typed">mövqe yazıldı</string>
+    <string name="gps_log_map">xəritədə seçildi</string>
+    <string name="gps_map_title">Məkan seçin</string>
+    <string name="gps_map_hint">Nişan qoymaq üçün xəritəyə toxunun. Mavi: qonağın olduğu yer.</string>
+    <string name="gps_map_picked">Nişan: %1$s</string>
+    <string name="gps_map_use">Bu məkanı istifadə et</string>
+    <string name="gps_map_online">Küçə xəritəsi</string>
+    <string name="gps_map_attr_online">© OpenStreetMap iştirakçıları. Plitələr telefonda keşlənir; konturlar oflayn işləyir.</string>
+    <string name="gps_map_attr_offline">Oflayn konturlar: Natural Earth (ictimai mülkiyyət). Təfərrüat üçün küçə xəritəsini aktiv edin.</string>
+    <string name="m_nfc">NFC meneceri</string>
+    <string name="vs_nfc">Emulyasiya olunmuş NFC</string>
+    <string name="vs_nfc_sub">Qonağa NFC adapteri verir və ⋮ menyusuna NFC meneceri əlavə edir: ona virtual etiketlər və ya telefonun öz oxuyucusunu verin. Android 4.4–13. Növbəti tam yüklənmədə tətbiq olunur.</string>
+    <string name="nfc_mode_emulated">Emulyasiya</string>
+    <string name="nfc_mode_host">Telefonun NFC-si</string>
+    <string name="nfc_mode_emulated_hint">Virtual etiket yaradın, onu qonağın qarşısına tutun və qonağın onunla nə etdiyini izləyin.</string>
+    <string name="nfc_mode_host_hint">Real etiketi telefonun arxasına tutun; qonaq həmin etiketi oxuyur, ona yazır və onunla əlaqə qurur.</string>
+    <string name="nfc_guest_linked">Qonağın NFC xidməti qoşulub.</string>
+    <string name="nfc_guest_waiting">Qonağın NFC xidməti gözlənilir (sistemlə birlikdə başlayır).</string>
+    <string name="nfc_guest_adapter">Qonaqda NFC aktivdir</string>
+    <string name="nfc_host_none">Bu telefonda NFC oxuyucusu yoxdur.</string>
+    <string name="nfc_host_off">Telefonda NFC söndürülüb.</string>
+    <string name="nfc_host_on">Telefonun NFC-si aktivdir: bu pəncərə açıq olduqca etiketlər oxunur.</string>
+    <string name="nfc_open_settings">NFC parametrlərini aç</string>
+    <string name="nfc_allow_writes">Qonağın telefonun etiketlərinə yazmasına icazə ver</string>
+    <string name="nfc_allow_writes_sub">Defolt olaraq söndürülüb: qonaq tətbiqi real kartın üzərinə yaza bilər. Etiketi yalnız oxunan etmək heç vaxt icazə verilmir.</string>
+    <string name="nfc_tag_type">Etiket</string>
+    <string name="nfc_kind_ntag">NTAG215 (Tip 2)</string>
+    <string name="nfc_kind_type4">Tip 4</string>
+    <string name="nfc_kind_isodep">ISO-DEP kartı</string>
+    <string name="nfc_kind_blank">Boş</string>
+    <string name="nfc_c_text">Mətn</string>
+    <string name="nfc_c_url">URL</string>
+    <string name="nfc_c_mime">MIME növü</string>
+    <string name="nfc_c_payload">Yük</string>
+    <string name="nfc_c_hex">Xam NDEF (hex)</string>
+    <string name="nfc_aar">Android tətbiq qeydi (paket)</string>
+    <string name="nfc_aar_hint">İstəyə bağlı: etiket oxunduqda Android bu tətbiqi açır</string>
+    <string name="nfc_script">APDU skripti</string>
+    <string name="nfc_script_hint">əmr prefiksi = cavab, hex, hər sətirdə bir; * qalan hər şeyə cavab verir</string>
+    <string name="nfc_uid">UID (hex)</string>
+    <string name="nfc_uid_hint">Təsadüfi üçün boş buraxın</string>
+    <string name="nfc_err_hex">Hex etibarlı NDEF mesajı deyil.</string>
+    <string name="nfc_err_uid">UID %1$d bayt hex olmalıdır.</string>
+    <string name="nfc_tap">Toxun</string>
+    <string name="nfc_hold">Saxla</string>
+    <string name="nfc_remove">Etiketi çıxar</string>
+    <string name="nfc_beam_out">Beam: qonaqdan göndərməsini xahiş et</string>
+    <string name="nfc_beam_in">Beam: qonağa göndər</string>
+    <string name="nfc_in_range">Əhatə dairəsində: %1$s, UID %2$s</string>
+    <string name="nfc_log">Fəaliyyət</string>
+    <string name="nfc_log_empty">Hələlik heç nə yoxdur. Qonağın çıxışı (etiketə nə yazdığı, göndərdiyi və ya soruşduğu) burada görünür.</string>
+    <string name="nfc_copy">Kopyala</string>
+    <string name="nfc_clear">Təmizlə</string>
 </resources>

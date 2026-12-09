@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">Bawaan</string>
+    <string name="vs_battery_spoof">Baterai</string>
+    <string name="vs_battery_spoof_sub">Apa yang diberitahukan kepada tamu tentang sel baterainya. Level dan status pengisian tetap mengikuti ponsel. Kosong = bawaan. Berlaku setelah VM dimulai ulang sepenuhnya.</string>
+    <string name="vs_battery_tech">Teknologi</string>
+    <string name="vs_battery_capacity">Kapasitas</string>
+    <string name="vs_battery_voltage">Tegangan</string>
+    <string name="vs_battery_temp">Suhu</string>
+    <string name="vs_battery_cycles">Siklus pengisian</string>
+    <string name="vs_battery_spoof_note">Kapasitas masuk ke file sysfs baterai (charge_full_design dan sejenisnya). Aplikasi yang membaca profil daya framework sebagai gantinya tetap menampilkan angka milik firmware.</string>
+    <string name="vs_screen_size">Ukuran layar (diagonal)</string>
+    <string name="vs_screen_size_sub">Mengatur piksel per inci yang dilaporkan layar, dari resolusi. Tidak mengubah resolusi atau setelan Kepadatan. Memerlukan pustaka tampilan engine yang dibangun ulang. Berlaku setelah VM dimulai ulang sepenuhnya.</string>
+    <string name="vs_hdr">Dukungan HDR</string>
+    <string name="vs_hdr_none">Tidak ada</string>
+    <string name="vs_hdr_sub">Jenis HDR yang diklaim layar. Hanya klaim: tidak ada tone mapping. Memerlukan pustaka tampilan engine yang dibangun ulang.</string>
+    <string name="vs_hdr_old">HDR dilaporkan mulai Android 7.0.</string>
+    <string name="vs_spoof_treble">Palsukan Project Treble</string>
+    <string name="vs_spoof_treble_sub">Aplikasi melihat perangkat Treble dengan versi VNDK. Diterapkan setelah boot; tidak ada yang benar-benar dipisah ke partisi vendor.</string>
+    <string name="vs_spoof_sar">Palsukan system-as-root</string>
+    <string name="vs_spoof_sar_sub">Aplikasi melihat tata letak system-as-root. Tidak ada yang di-remount.</string>
+</resources>

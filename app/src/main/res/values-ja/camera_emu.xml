@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_camera_manager">カメラマネージャー</string>
+    <string name="cm_title">カメラマネージャー</string>
+    <string name="cm_tab_cameras">カメラ</string>
+    <string name="cm_tab_media">メディア</string>
+    <string name="cm_tab_log">ログ</string>
+    <string name="cm_close">閉じる</string>
+    <string name="cm_note">各ゲストカメラに何を映すか選択します。カメラはまったく同じ仕様（写真とプレビューのサイズ、フレームレート、ズーム、向き）を報告し続け、映像だけが別のソースから来て、ゲストが要求するサイズに拡大縮小されます。変更はカメラアプリが開いている間でもすぐに反映されます。</string>
+    <string name="cm_no_cameras">このゲストには管理できるカメラがまだありません。カメラ設定をオンにし、スマホにカメラがある状態で起動してください。</string>
+    <string name="cm_camera_title">カメラ %1$d · %2$s</string>
+    <string name="cm_rear">背面</string>
+    <string name="cm_front">前面</string>
+    <string name="cm_reports">報告：写真 %1$s、プレビュー %2$s、%3$d fps、センサー回転 %4$d°</string>
+    <string name="cm_streaming">現在ゲストが使用中</string>
+    <string name="cm_source">映像ソース</string>
+    <string name="cm_source_own">対応するスマホのカメラ</string>
+    <string name="cm_source_lens">スマホのカメラ %1$d · %2$s · %3$s MP</string>
+    <string name="cm_source_image">画像：%1$s</string>
+    <string name="cm_source_video">動画：%1$s</string>
+    <string name="cm_source_pattern">テストパターン</string>
+    <string name="cm_source_missing">（見つかりません）</string>
+    <string name="cm_source_import">画像または動画を追加…</string>
+    <string name="cm_swap">前面と背面を入れ替え</string>
+    <string name="cm_reset">すべてリセット</string>
+    <string name="cm_fit">配置</string>
+    <string name="cm_fit_fill">全体に表示（切り抜き）</string>
+    <string name="cm_fit_fit">全体を収める（黒帯）</string>
+    <string name="cm_rotation">映像を回転</string>
+    <string name="cm_mirror">左右反転</string>
+    <string name="cm_perm_note">スマホのカメラにはカメラの権限が必要です。</string>
+    <string name="cm_grant">許可</string>
+    <string name="cm_swapped_note">別のスマホカメラや反転したカメラで撮った写真は、プレビュー画像のサイズになります。</string>
+    <string name="cm_add_media">画像または動画を追加</string>
+    <string name="cm_media_note">画像と動画はアプリにコピーされます。動画は音声なしでループ再生され、画像は静止したままです。</string>
+    <string name="cm_empty_media">画像や動画はまだありません。追加してから、「カメラ」タブでカメラに割り当ててください。</string>
+    <string name="cm_import_busy">追加中…</string>
+    <string name="cm_import_fail">ファイルを追加できませんでした：%1$s</string>
+    <string name="cm_kind_image">画像</string>
+    <string name="cm_kind_video">動画</string>
+    <string name="cm_used_by">カメラ %1$s が使用中</string>
+    <string name="cm_delete">削除</string>
+    <string name="cm_clear">クリア</string>
+</resources>

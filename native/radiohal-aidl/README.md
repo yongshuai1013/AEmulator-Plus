@@ -13,6 +13,8 @@ version of Android 17) for the same emulated modem: same `/vendor/etc/aemu-radio
   (`aidlmodel.py` is the parser); it holds codes, response signatures and a schema that writes the default value of any
   parcelable, so unimplemented requests still get a correctly framed answer (success with empty values, or
   `REQUEST_NOT_SUPPORTED` for what the emulator cannot do: PIN entry, logical channels / APDU, NV, handover, CDMA SMS, USSD ...).
+* Dual SIM: a second instance started with the argument `2` registers the `/slot2` instances (not IRadioConfig, which stays with the first),
+  reads `aemu-radio2.conf` and listens on `aemu-radio2`; the first instance reports both slots and modems when its file says `slots=2`.
 * Not covered: IRadioIms, IRadioSap, legacy CDMA, more than one data-call interface (all calls share `rmnet0`), host-driven
   network type changes (the host only writes the config at start).
 

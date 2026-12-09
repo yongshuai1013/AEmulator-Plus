@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_camera_manager">Gerenciador de câmeras</string>
+    <string name="cm_title">Gerenciador de câmeras</string>
+    <string name="cm_tab_cameras">Câmeras</string>
+    <string name="cm_tab_media">Mídia</string>
+    <string name="cm_tab_log">Registro</string>
+    <string name="cm_close">Fechar</string>
+    <string name="cm_note">Escolha o que cada câmera do convidado mostra. A câmera continua informando exatamente as mesmas especificações (tamanhos de foto e prévia, taxas de quadros, zoom, orientação); só a imagem vem de outro lugar, redimensionada para o tamanho que o convidado pede. As mudanças se aplicam na hora, mesmo com um app de câmera aberto.</string>
+    <string name="cm_no_cameras">Este convidado ainda não tem câmeras para gerenciar. Inicie-o com a configuração de câmera ativada e uma câmera no celular.</string>
+    <string name="cm_camera_title">Câmera %1$d · %2$s</string>
+    <string name="cm_rear">Traseira</string>
+    <string name="cm_front">Frontal</string>
+    <string name="cm_reports">Informa: fotos %1$s, prévia %2$s, %3$d fps, sensor girado %4$d°</string>
+    <string name="cm_streaming">Em uso pelo convidado agora</string>
+    <string name="cm_source">Imagem de</string>
+    <string name="cm_source_own">A própria câmera do celular</string>
+    <string name="cm_source_lens">Câmera do celular %1$d · %2$s · %3$s MP</string>
+    <string name="cm_source_image">Imagem: %1$s</string>
+    <string name="cm_source_video">Vídeo: %1$s</string>
+    <string name="cm_source_pattern">Padrão de teste</string>
+    <string name="cm_source_missing">(ausente)</string>
+    <string name="cm_source_import">Adicionar uma imagem ou vídeo…</string>
+    <string name="cm_swap">Trocar frontal e traseira</string>
+    <string name="cm_reset">Redefinir tudo</string>
+    <string name="cm_fit">Posicionamento</string>
+    <string name="cm_fit_fill">Preencher (cortar)</string>
+    <string name="cm_fit_fit">Ajustar (barras pretas)</string>
+    <string name="cm_rotation">Girar imagem</string>
+    <string name="cm_mirror">Espelhar da esquerda para a direita</string>
+    <string name="cm_perm_note">Uma câmera do celular precisa da permissão de câmera.</string>
+    <string name="cm_grant">Conceder</string>
+    <string name="cm_swapped_note">Fotos tiradas de outra câmera do celular ou de uma espelhada têm o tamanho da imagem de prévia.</string>
+    <string name="cm_add_media">Adicionar imagem ou vídeo</string>
+    <string name="cm_media_note">Imagens e vídeos são copiados para o app. Um vídeo é reproduzido em loop sem som; uma imagem fica parada.</string>
+    <string name="cm_empty_media">Nenhuma imagem ou vídeo ainda. Adicione um e depois escolha-o para uma câmera na aba Câmeras.</string>
+    <string name="cm_import_busy">Adicionando…</string>
+    <string name="cm_import_fail">Não foi possível adicionar o arquivo: %1$s</string>
+    <string name="cm_kind_image">Imagem</string>
+    <string name="cm_kind_video">Vídeo</string>
+    <string name="cm_used_by">Usado pela câmera %1$s</string>
+    <string name="cm_delete">Excluir</string>
+    <string name="cm_clear">Limpar</string>
+</resources>

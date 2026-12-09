@@ -31,4 +31,13 @@
     <string name="vmf_bad_name">यह नाम अनुमत नहीं है।</string>
     <string name="vmf_exists">इस नाम का आइटम पहले से मौजूद है।</string>
     <string name="vmf_no_space">खाली जगह पर्याप्त नहीं है।</string>
+    <string name="vmf_add_from_device">डिवाइस से फ़ाइल जोड़ें</string>
+    <string name="vmf_replace_from_device">डिवाइस से बदलें</string>
+    <string name="vmf_replace_confirm_title">फ़ाइल बदलें?</string>
+    <string name="vmf_replace_confirm">VM में «%1$s» को डिवाइस के «%2$s» से बदलें? पुरानी सामग्री चली जाएगी।</string>
+    <string name="vmf_working_add">जोड़ा जा रहा है…</string>
+    <string name="vmf_working_replace">बदला जा रहा है…</string>
+    <string name="vmf_result_added">जोड़े गए: %1$d. लिए हुए नाम को संख्या मिली।</string>
+    <string name="vmf_result_replaced">«%1$s» बदला गया।</string>
+    <string name="vmf_replace_not_file">केवल सामान्य फ़ाइल ही बदली जा सकती है।</string>
 </resources>

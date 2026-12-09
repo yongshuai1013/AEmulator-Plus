@@ -59,6 +59,12 @@ object Sdcard {
     private fun choose(ctx: Context, img: GuestImage, log: (String) -> Unit): File? {
         val safe = img.name.replace(Regex("[^\\p{L}\\p{N} ._-]"), "_").take(40).ifBlank { img.id }
         val tries = ArrayList<File>()
+        // Added for AEmulator Plus (2026-12-07): a folder card (VM settings > SD card) is the folder the person chose, by default
+        // <phone storage>/AEmuPlus-SD. If it cannot be written the older per-image folders below are tried, as for any other card.
+        SdCardSpoof.config(img.settings)?.takeIf { it.source == SdSource.DIRECTORY }?.let { cfg ->
+            val chosen = cfg.dir.ifEmpty { runCatching { File(Environment.getExternalStorageDirectory(), SdCardSpoof.DEFAULT_DIR_NAME).path }.getOrDefault("") }
+            if (chosen.isNotEmpty()) tries.add(File(chosen))
+        }
         runCatching {
             if (Environment.getExternalStorageState() == Environment.MEDIA_MOUNTED) {
                 tries.add(File(File(Environment.getExternalStorageDirectory(), "AEmulator"), "$safe (${img.id})"))

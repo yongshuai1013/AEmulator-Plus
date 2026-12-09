@@ -12,16 +12,21 @@ import java.io.File
 object CamcorderProfiles {
     const val WIDTH = 640
     const val HEIGHT = 480
-    /** software encoders under emulation: keep the frame rate and bit rate modest */
+    /** software encoders under emulation: keep the frame rate and bit rate modest (the defaults of the plain 640x480 bridge) */
     const val MAX_FPS = 30
     const val MAX_BITRATE = 3_000_000
+    /** Added for AEmulator Plus, 2026-12-03: the size and rate the profiles are pointed at, the host camera's own when it passes through. */
+    data class Target(val width: Int = WIDTH, val height: Int = HEIGHT, val fps: Int = MAX_FPS) {
+        /** about 0.1 bit per pixel per frame, within what a software encoder keeps up with */
+        val bitrate get() = (width.toLong() * height * fps / 10).coerceIn(64_000L, 40_000_000L).toInt()
+    }
 
     private const val FILE = "system/etc/media_profiles.xml"
     private const val BACKUP = "system/.aemu-parked/system#etc#media_profiles.xml"
     private const val MARKER = "system/.aemu-camcorder-vga"
 
     /** Applies or undoes the change; true when the file changed. */
-    fun configure(root: File, enabled: Boolean): Boolean {
+    fun configure(root: File, enabled: Boolean, target: Target = Target()): Boolean {
         val f = File(root, FILE)
         val backup = File(root, BACKUP)
         val marker = File(root, MARKER)
@@ -34,8 +39,8 @@ object CamcorderProfiles {
         if (!f.isFile) return false
         val current = f.readText()
         // already ours and unchanged since: nothing to do; replaced (e.g. by an OTA): its new content is the original
-        val original = if (marker.isFile && backup.isFile && patch(backup.readText()) == current) backup.readText() else current
-        val patched = patch(original)
+        val original = if (marker.isFile && backup.isFile && patch(backup.readText(), target) == current) backup.readText() else current
+        val patched = patch(original, target)
         if (patched == current) return false
         backup.parentFile?.mkdirs()
         backup.writeText(original)
@@ -45,17 +50,17 @@ object CamcorderProfiles {
     }
 
     /** Every <Video .../> of every <CamcorderProfiles> block: 640x480, frame and bit rate capped. */
-    fun patch(xml: String): String = Regex("<CamcorderProfiles\\b.*?</CamcorderProfiles>", RegexOption.DOT_MATCHES_ALL).replace(xml) { block ->
+    fun patch(xml: String, target: Target = Target()): String = Regex("<CamcorderProfiles\\b.*?</CamcorderProfiles>", RegexOption.DOT_MATCHES_ALL).replace(xml) { block ->
         Regex("<Video\\b[^>]*>").replace(block.value) { v ->
             var tag = v.value
             fun set(name: String, value: (Int?) -> Int) {
                 val a = Regex("\\b$name\\s*=\\s*\"([^\"]*)\"")
                 tag = if (a.containsMatchIn(tag)) a.replace(tag) { "$name=\"${value(it.groupValues[1].trim().toIntOrNull())}\"" } else tag
             }
-            set("width") { WIDTH }
-            set("height") { HEIGHT }
-            set("frameRate") { (it ?: MAX_FPS).coerceIn(1, MAX_FPS) }
-            set("bitRate") { (it ?: MAX_BITRATE).coerceIn(64_000, MAX_BITRATE) }
+            set("width") { target.width }
+            set("height") { target.height }
+            set("frameRate") { (it ?: target.fps).coerceIn(1, target.fps) }
+            set("bitRate") { (it ?: target.bitrate).coerceIn(64_000, target.bitrate) }
             tag
         }
     }

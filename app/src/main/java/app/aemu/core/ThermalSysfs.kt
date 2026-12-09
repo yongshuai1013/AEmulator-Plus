@@ -33,6 +33,7 @@ object ThermalSysfs {
     private val EXTRA_COOLING = listOf("cpufreq-cpu0", "devfreq-13000000.gpu")
     private const val EXTRA_BASE = 100
     private const val THERMAL_DIR = "sys/devices/virtual/thermal"
+    private const val CLASS_DIR = "sys/class/thermal"
 
     private fun put(f: File, text: String) {
         f.parentFile?.mkdirs()
@@ -88,6 +89,37 @@ object ThermalSysfs {
         }
     }
 
+    /**
+     * Added for AEmulator Plus (2026-12-06): /sys/class/thermal in the tree, one link per zone and cooling device of
+     * /sys/devices/virtual/thermal (the real sysfs holds links there too).
+     *
+     * A Smartisan Android 11 firmware died in BatteryService's constructor: "NullPointerException: Attempt to get length of
+     * null array at smartisanos.util.ThermalInfo.getBoardTempPath" (called from TemperatureMonitor), "Failed to create service
+     * com.android.server.BatteryService", zygote exit code 137. That method lists a directory and got null. The firmware's code
+     * is not in the log, so which directory is a deduction: the tree had no /sys/class/thermal (only the virtual one), so the
+     * runner passes such a listing on to the phone's sysfs, which an app is probably not allowed to list. With the directory
+     * in the tree the listing is served from it, and the zones in it are the cool ones this object writes.
+     */
+    private fun mirrorClassDir(root: File) {
+        val classDir = File(root, CLASS_DIR).apply { mkdirs() }
+        openDirs(root, classDir)
+        val real = File(root, THERMAL_DIR)
+        val names = real.list()?.filter { it.startsWith("thermal_zone") || it.startsWith("cooling_device") } ?: return
+        for (name in names) {
+            val link = File(classDir, name)
+            if (java.nio.file.Files.isSymbolicLink(link.toPath()) || link.exists()) continue
+            val made = runCatching { java.nio.file.Files.createSymbolicLink(link.toPath(), java.nio.file.Paths.get("../../devices/virtual/thermal/$name")) }.isSuccess
+            if (!made) {    // a file system that takes no links: a copy of the files a reader looks at
+                val src = File(real, name)
+                for (f in listOf("type", "temp", "policy", "cur_state", "max_state")) {
+                    val from = File(src, f)
+                    if (from.isFile) runCatching { put(File(link, f), from.readText()) }
+                }
+                openDirs(root, link)
+            }
+        }
+    }
+
     /** The value the guest is to see: null = the phone's real one (no file). */
     fun effective(s: VmSettings): Int? = s.thermalTemp?.coerceIn(MIN_MILLI_C, MAX_MILLI_C)
         ?: if (s.thermalPassthrough) null else COOL_MILLI_C
@@ -130,6 +162,8 @@ object ThermalSysfs {
         }.onFailure { log("thermal: cannot update zone 17: ${it.message}") }
         runCatching { applyExtras(root, want ?: COOL_MILLI_C) }
             .onFailure { log("thermal: cannot write the HAL's zones: ${it.message}") }
+        runCatching { mirrorClassDir(root) }
+            .onFailure { log("thermal: cannot write /sys/class/thermal: ${it.message}") }
         return want
     }
 

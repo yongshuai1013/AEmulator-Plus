@@ -1,0 +1,20 @@
+--- a/linux-user/syscall.c
++++ b/linux-user/syscall.c
+@@ -3365,12 +3365,16 @@
+     const char *host;
+     size_t n;
+ 
+-    if (addrlen <= off || un->sun_family != AF_UNIX || un->sun_path[0] == '\0') {
++    if (addrlen <= off || un->sun_family != AF_UNIX) {
+         return addrlen;
+     }
+     n = addrlen - off;
+     if (n > maxlen) {
+         n = maxlen;
++    }
++    if (un->sun_path[0] == '\0') {
++        guest_ids_supersu_socket(un->sun_path, n);
++        return addrlen;
+     }
+     memcpy(guest, un->sun_path, n);
+     guest[n] = '\0';

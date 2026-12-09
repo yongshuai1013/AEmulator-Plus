@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_camera_manager">Камера басқарушысы</string>
+    <string name="cm_title">Камера басқарушысы</string>
+    <string name="cm_tab_cameras">Камералар</string>
+    <string name="cm_tab_media">Медиа</string>
+    <string name="cm_tab_log">Журнал</string>
+    <string name="cm_close">Жабу</string>
+    <string name="cm_note">Қонақтың әр камерасы нені көрсететінін таңдаңыз. Камера бұрынғыдай дәл сол сипаттамаларды хабарлайды (фото мен алдын ала қарау өлшемдері, кадр жиілігі, масштаб, бағдар); тек сурет басқа жерден келеді және қонақ сұраған өлшемге масштабталады. Өзгерістер бірден қолданылады, камера қолданбасы ашық кезде де.</string>
+    <string name="cm_no_cameras">Бұл қонақта басқаратын камера әлі жоқ. Камера параметрі қосулы және телефонда камера бар күйде іске қосыңыз.</string>
+    <string name="cm_camera_title">Камера %1$d · %2$s</string>
+    <string name="cm_rear">Артқы</string>
+    <string name="cm_front">Алдыңғы</string>
+    <string name="cm_reports">Хабарлайды: фотолар %1$s, алдын ала қарау %2$s, %3$d fps, сенсор %4$d°-қа бұрылған</string>
+    <string name="cm_streaming">Қазір қонақ пайдаланып тұр</string>
+    <string name="cm_source">Сурет мына жерден</string>
+    <string name="cm_source_own">Өзінің телефон камерасы</string>
+    <string name="cm_source_lens">Телефон камерасы %1$d · %2$s · %3$s МП</string>
+    <string name="cm_source_image">Сурет: %1$s</string>
+    <string name="cm_source_video">Бейне: %1$s</string>
+    <string name="cm_source_pattern">Сынақ үлгісі</string>
+    <string name="cm_source_missing">(жоқ)</string>
+    <string name="cm_source_import">Сурет немесе бейне қосу…</string>
+    <string name="cm_swap">Алдыңғы және артқы камераны ауыстыру</string>
+    <string name="cm_reset">Барлығын қалпына келтіру</string>
+    <string name="cm_fit">Орналастыру</string>
+    <string name="cm_fit_fill">Толтыру (қиып алу)</string>
+    <string name="cm_fit_fit">Сыйғызу (қара жолақтар)</string>
+    <string name="cm_rotation">Суретті бұру</string>
+    <string name="cm_mirror">Солдан оңға айналы бейнелеу</string>
+    <string name="cm_perm_note">Телефон камерасына камера рұқсаты қажет.</string>
+    <string name="cm_grant">Беру</string>
+    <string name="cm_swapped_note">Басқа телефон камерасымен немесе айналы камерамен түсірілген фотолар алдын ала қарау суретінің өлшемінде болады.</string>
+    <string name="cm_add_media">Сурет немесе бейне қосу</string>
+    <string name="cm_media_note">Суреттер мен бейнелер қолданбаға көшіріледі. Бейне дыбыссыз циклмен ойнатылады; сурет қозғалмай тұрады.</string>
+    <string name="cm_empty_media">Суреттер немесе бейнелер әлі жоқ. Біреуін қосыңыз, сосын «Камералар» қойындысында камераға таңдаңыз.</string>
+    <string name="cm_import_busy">Қосылуда…</string>
+    <string name="cm_import_fail">Файлды қосу мүмкін болмады: %1$s</string>
+    <string name="cm_kind_image">Сурет</string>
+    <string name="cm_kind_video">Бейне</string>
+    <string name="cm_used_by">%1$s камерасы пайдаланады</string>
+    <string name="cm_delete">Жою</string>
+    <string name="cm_clear">Тазалау</string>
+</resources>

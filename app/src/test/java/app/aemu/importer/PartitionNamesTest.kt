@@ -49,7 +49,7 @@ class PartitionNamesTest {
     }
 
     @Test fun vendorImageNames() {
-        for (n in listOf("vendor.img", "vendor.ext4.img", "VENDOR.IMG")) assertTrue(n, PartitionNames.isVendor(n))
+        for (n in listOf("vendor.img", "vendor.ext4.img", "vendor.img.ext4", "vendor.img.ext4.lz4", "vendor.img.lz4", "VENDOR.IMG")) assertTrue(n, PartitionNames.isVendor(n))
         for (n in listOf("vendor", "vendor.xml", "vendor.new.dat", "vendor_config.bin")) assertFalse(n, PartitionNames.isVendor(n))
     }
 

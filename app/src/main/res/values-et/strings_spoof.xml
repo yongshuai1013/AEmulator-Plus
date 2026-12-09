@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">Vaikimisi</string>
+    <string name="vs_battery_spoof">Aku</string>
+    <string name="vs_battery_spoof_sub">Mida külalisele räägitakse tema akuelemendist. Tase ja laadimisolek järgivad endiselt telefoni. Tühi = vaikeväärtus. Jõustub virtuaalmasina täieliku taaskäivitamise järel.</string>
+    <string name="vs_battery_tech">Tehnoloogia</string>
+    <string name="vs_battery_capacity">Mahtuvus</string>
+    <string name="vs_battery_voltage">Pinge</string>
+    <string name="vs_battery_temp">Temperatuur</string>
+    <string name="vs_battery_cycles">Laadimistsüklid</string>
+    <string name="vs_battery_spoof_note">Mahtuvus läheb aku sysfs-failidesse (charge_full_design jms). Rakendused, mis loevad selle asemel raamistiku toiteprofiili, näitavad endiselt püsivara enda näitu.</string>
+    <string name="vs_screen_size">Ekraani suurus (diagonaal)</string>
+    <string name="vs_screen_size_sub">Määrab eraldusvõime põhjal ekraani teatatava pikslite arvu tolli kohta. Ei muuda eraldusvõimet ega Tiheduse sätet. Vajab mootori ümberehitatud ekraaniteeki. Jõustub virtuaalmasina täieliku taaskäivitamise järel.</string>
+    <string name="vs_hdr">HDR-i tugi</string>
+    <string name="vs_hdr_none">Puudub</string>
+    <string name="vs_hdr_sub">HDR-tüübid, mida ekraan väidab toetavat. Ainult väide: tooni kaardistamist ei tehta. Vajab mootori ümberehitatud ekraaniteeki.</string>
+    <string name="vs_hdr_old">HDR-i teatatakse alates Android 7.0-st.</string>
+    <string name="vs_spoof_treble">Võltsi Project Treble</string>
+    <string name="vs_spoof_treble_sub">Rakendused näevad Trebleiga seadet koos VNDK versiooniga. Rakendub pärast käivitust; tegelikult ei eraldata midagi vendori partitsiooni.</string>
+    <string name="vs_spoof_sar">Võltsi system-as-root</string>
+    <string name="vs_spoof_sar_sub">Rakendused näevad system-as-root paigutust. Midagi ei haakita uuesti.</string>
+</resources>

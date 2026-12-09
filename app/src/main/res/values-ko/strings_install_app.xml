@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_install_app">휴대폰에서 앱 설치…</string>
+    <string name="m_install_app_title">이 휴대폰의 앱 선택</string>
+    <string name="m_install_app_sub">이 휴대폰에 이미 설치된 앱의 APK를 시스템으로 복사해 설치합니다.</string>
+    <string name="m_install_app_search">앱 검색</string>
+    <string name="m_install_app_empty">앱을 찾을 수 없음</string>
+    <string name="m_install_app_start">%1$s 설치 중…</string>
+    <string name="m_install_app_done">%1$s 설치됨</string>
+    <string name="m_install_app_no_apk">이 앱의 APK를 읽을 수 없습니다</string>
+    <string name="m_install_obb">게임 데이터 복사 중…</string>
+    <string name="m_install_bundle_empty">이 파일에서 설치 가능한 APK를 찾을 수 없습니다</string>
+    <string name="m_install_bundle_needs_api21">이 파일은 여러 APK로 나뉘어 있어 Android 5.0 이상이 필요합니다</string>
+    <string name="m_install_abi_hint">앱의 네이티브 라이브러리(%1$s)가 이 시스템과 맞지 않아 실행되지 않을 수 있습니다.</string>
+</resources>

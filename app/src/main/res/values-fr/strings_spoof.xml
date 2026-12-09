@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">Par défaut</string>
+    <string name="vs_battery_spoof">Batterie</string>
+    <string name="vs_battery_spoof_sub">Ce qui est indiqué à l\'invité sur sa cellule de batterie. Le niveau et l\'état de charge suivent toujours le téléphone. Vide = valeur par défaut. Prend effet après un redémarrage complet de la VM.</string>
+    <string name="vs_battery_tech">Technologie</string>
+    <string name="vs_battery_capacity">Capacité</string>
+    <string name="vs_battery_voltage">Tension</string>
+    <string name="vs_battery_temp">Température</string>
+    <string name="vs_battery_cycles">Cycles de charge</string>
+    <string name="vs_battery_spoof_note">La capacité est écrite dans les fichiers sysfs de la batterie (charge_full_design et similaires). Les applis qui lisent plutôt le profil d\'alimentation du framework affichent toujours la valeur du firmware.</string>
+    <string name="vs_screen_size">Taille de l\'écran (diagonale)</string>
+    <string name="vs_screen_size_sub">Définit les pixels par pouce déclarés par l\'écran, à partir de la résolution. Ne change ni la résolution ni le réglage de densité. Nécessite la bibliothèque d\'affichage recompilée du moteur. Prend effet après un redémarrage complet de la VM.</string>
+    <string name="vs_hdr">Prise en charge HDR</string>
+    <string name="vs_hdr_none">Aucune</string>
+    <string name="vs_hdr_sub">Les types HDR déclarés par l\'écran. Déclaration uniquement : aucun mappage de tons n\'est effectué. Nécessite la bibliothèque d\'affichage recompilée du moteur.</string>
+    <string name="vs_hdr_old">Le HDR est déclaré à partir d\'Android 7.0.</string>
+    <string name="vs_spoof_treble">Simuler Project Treble</string>
+    <string name="vs_spoof_treble_sub">Les applis voient un appareil Treble avec une version VNDK. Appliqué après le démarrage ; rien n\'est réellement séparé dans une partition vendor.</string>
+    <string name="vs_spoof_sar">Simuler system-as-root</string>
+    <string name="vs_spoof_sar_sub">Les applis voient une disposition system-as-root. Rien n\'est remonté.</string>
+</resources>

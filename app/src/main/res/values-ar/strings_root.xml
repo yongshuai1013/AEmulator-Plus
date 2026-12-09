@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vm_root_method">طريقة الروت</string>
+    <string name="vm_root_none">بلا</string>
+    <string name="vm_root_none_sub">لم يُحدَّد مزوّد روت.</string>
+    <string name="vm_root_magisk">Magisk</string>
+    <string name="vm_root_supersu">SuperSU</string>
+    <string name="vm_root_chainsdd">ChainsDD Superuser</string>
+    <string name="vm_root_restart">احفظ وأعد تشغيل الجهاز الافتراضي بالكامل لتغيير طريقة الروت.</string>
+    <string name="vm_root_magisk_sub">استخدم APK كاملًا لـ Magisk أو فرعًا متوافقًا.</string>
+    <string name="vm_root_supersu_sub">استخدم ملف ZIP لمثبّت SuperSU مع الملفات التنفيذية الخاصة بهذا الضيف وAPK المدير.</string>
+    <string name="vm_root_chainsdd_sub">استخدم ملف ZIP لمثبّت ChainsDD Superuser مع الملف التنفيذي su المطابق وAPK المدير.</string>
+    <string name="vm_root_magisk_unavailable">يتطلب Magisk ضيف Android بمعمارية ARM64 على المحرك الأصلي.</string>
+    <string name="vm_root_supersu_unavailable">يتطلب SuperSU الإصدار Android 4.3–4.4 على المحرك العام أو Android 5.0–7.1 على المحرك الأصلي.</string>
+    <string name="vm_root_chainsdd_unavailable">ChainsDD Superuser متاح لإصدارات Android 1.5–4.2 على المحرك العام مع تفعيل الترجمة.</string>
+    <string name="vm_root_legacy_runner">يتطلب هذا المزوّد مشغّلًا محدّثًا (%1$s).</string>
+    <string name="vm_root_legacy_imported_blocked">استُوردت الحزمة. يتطلب التفعيل وتثبيت المدير مشغّلًا محدّثًا (%1$s).</string>
+    <string name="vm_root_legacy_pending">استُوردت الحزمة. احفظ هذه الطريقة وأعد تشغيل الجهاز الافتراضي بالكامل لتثبيت مديرها.</string>
+    <string name="vm_root_legacy_waiting">في انتظار تثبيت Android لمدير الروت.</string>
+    <string name="vm_root_legacy_manager_installed">ثُبّت المدير في الجهاز الافتراضي. شغّل su -c id في واجهة الجهاز الافتراضي للتحقق من الروت.</string>
+    <string name="vm_root_legacy_setup_failed">فشل إعداد الروت: %1$s</string>
+    <string name="vm_root_pick_apk">اختيار APK الروت</string>
+    <string name="vm_root_replace_apk">استبدال APK الروت</string>
+    <string name="vm_root_pick_zip">اختيار ZIP المثبّت</string>
+    <string name="vm_root_replace_zip">استبدال ZIP المثبّت</string>
+    <string name="vm_root_remove_package">إزالة حزمة الروت</string>
+    <string name="vm_root_importing">جارٍ استيراد حزمة الروت… أوقف كل الأجهزة الافتراضية أولًا.</string>
+    <string name="vm_root_imported">حزمة الروت جاهزة. احفظ هذه الطريقة ثم شغّل الجهاز الافتراضي.</string>
+    <string name="vm_root_shell_hint">اكتب أمرًا لتنفيذه في الجهاز الافتراضي.</string>
+</resources>

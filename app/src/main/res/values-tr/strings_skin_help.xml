@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_help">Yardım</string>
+    <string name="sk_help_next">İleri</string>
+    <string name="sk_help_done">Bitti</string>
+    <string name="sk_help_skip">Atla</string>
+    <string name="sk_help_page">%1$d / %2$d</string>
+    <string name="sk_help_1_t">1. Telefon fotoğrafını ekle</string>
+    <string name="sk_help_1">Sağ alttaki "Yeni PNG ekle"ye dokunun ve bir telefon fotoğrafı seçin. Ekranı saydam PNG en iyi sonucu verir. Uygulama ekranı kendi bulmaya çalışır.</string>
+    <string name="sk_help_2_t">2. Ekranı hizala</string>
+    <string name="sk_help_2">Mavi alan misafir ekranının gösterildiği yerdir. Taşımak için sürükleyin, boyutlandırmak için köşedeki beyaz noktayı sürükleyin. ⋮ menüsündeki "Ekranı otomatik bul" yeniden dener.</string>
+    <string name="sk_help_3_t">3. Çözünürlük ve yoğunluk</string>
+    <string name="sk_help_3">Sol alttaki "Çözünürlük seç"e dokunun ve görseldeki telefonun ekran boyutu ile dpi değerini ayarlayın. Mavi alan boyutlandırırken bu şekli korur. Otomatik değer için dpi\'yi boş bırakın.</string>
+    <string name="sk_help_4_t">4. Görseldeki tuşlar</string>
+    <string name="sk_help_4">⋮ menüsünden "Donanım tuşu ekle"yi seçin: Back, Home, klavye, sayı tuşları, oyun kolu veya S-Pen anahtarı. Ekranın altında sarı bir kutu belirir: görseldeki düğmenin üzerine sürükleyin ve boyutlandırın. VM\'de o noktaya dokunmak tuşa basar ve yüzen penceresi görünmez. Kutuyu seçmek için dokunun, sonra "Seçili tuşu kaldır".</string>
+    <string name="sk_help_5_t">5. LED, çentik ve stil</string>
+    <string name="sk_help_5">Kırmızı LED noktasını telefonun bildirim ışığının olduğu yere sürükleyin. Kaydırıcı simgesi (sağ alt) renkleri, ekran köşelerini, kamera çentiğini ve üst katman görselini açar.</string>
+    <string name="sk_help_6_t">6. İkinci görüntüleme modu (isteğe bağlı)</string>
+    <string name="sk_help_6">⋮ menüsündeki "İkinci görüntüleme modunu ekle" görünüme başka bir görünüm verir; örneğin dışarı kaydırılmış klavye veya açılmış katlanabilir cihaz. Çiplerle Mod 1 ve Mod 2 arasında geçip her birini düzenleyin ve her birine "Görüntüleme modunu değiştir" tuşu ekleyin ki VM geçiş yapabilsin. Bitince Kaydet\'e dokunun. Bu yardım her zaman üstteki ? arkasındadır.</string>
+</resources>

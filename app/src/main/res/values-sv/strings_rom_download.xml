@@ -10,4 +10,13 @@
     <string name="rom_dl_hide">Dölj</string>
     <string name="rom_dl_page">Nedladdningslänk</string>
     <string name="rom_dl_page_text">Denna länk är en webbsida. Tryck för att öppna den i webbläsaren.</string>
+    <string name="catalog_search">Sök ROM:ar</string>
+    <string name="catalog_search_hint">Namn, version, författare, beskrivning</string>
+    <string name="catalog_search_close">Stäng sökningen</string>
+    <string name="catalog_search_clear">Rensa sökningen</string>
+    <string name="catalog_search_empty">Inga ROM:ar matchar din sökning.</string>
+    <plurals name="catalog_search_results">
+        <item quantity="one">%d resultat</item>
+        <item quantity="other">%d resultat</item>
+    </plurals>
 </resources>

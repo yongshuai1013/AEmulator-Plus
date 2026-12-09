@@ -19,8 +19,8 @@
     <string name="nav_left">D-pad ձախ</string>
     <string name="nav_right">D-pad աջ</string>
     <string name="nav_center">D-pad կենտրոն</string>
-    <string name="nav_call">Call</string>
-    <string name="nav_end_call">End call</string>
+    <string name="nav_call">Զանգ</string>
+    <string name="nav_end_call">Ավարտել զանգը</string>
     <string name="nav_trackball">Թրեքբոլ</string>
     <string name="nav_trackball_sub">Սահեցրեք մատը նավիգացիոն վահանակից վերև գտնվող շրջանի վրա՝ գլորելու համար. հպեք՝ ընտրելու համար։</string>
     <string name="nav_dpad_mode">Սլաքների ստեղների ռեժիմ</string>
@@ -50,4 +50,6 @@
     <string name="vi_spen_button">S-Pen կոճակ (Air Command)</string>
     <string name="vi_spen_sub">Գրանցում է հյուրի մեջ S-Pen թվայնացնող (sec_e-pen)՝ հպման էկրանի կողքին, և ավելացնում է երկու կոճակ նավիգացիոն շերտին։ S-Pen ռեժիմ. միացված ժամանակ էկրանի ամեն հպում հյուրին հասնում է որպես S-Pen (ստիլուսի գործիքի տեսակ, ճնշում, սավառնում հպումից անմիջապես առաջ և հետո. միաժամանակ մեկ հպում, առանց մուլտիտաչ), և հյուրընկալողի ստիլուսը նույնպես սավառնում է, և նրա կողային կոճակը աշխատում է։ S-Pen կոճակ. սավառնելիս սեղմումը սեղմում և բաց է թողնում գրչի կողային կոճակը, ինչը բացում է Air Command-ը Samsung-ի որաշարման վրա, որտեղ այն կա։ Պահանջվում է Android 4.0 կամ ավելի նոր և վիրտուալ մեքենայի լրիվ վերագործարկում։</string>
     <string name="vi_spen_toggle">S-Pen ռեժիմ</string>
+    <string name="m_scale_1x_on">Օգտագործել 1× պիքսելի չափ</string>
+    <string name="m_scale_1x_off">Տեղավորել էկրանը պատուհանում</string>
 </resources>

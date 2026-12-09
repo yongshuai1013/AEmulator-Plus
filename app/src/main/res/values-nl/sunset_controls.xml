@@ -49,4 +49,10 @@
     <string name="vi_spen_button">S-Pen-knop (Air Command)</string>
     <string name="vi_spen_sub">Registreert in de gast een S-Pen-digitaliseerder (sec_e-pen) naast het aanraakscherm en voegt twee knoppen toe aan de navigatiebalk. S-Pen-modus: zolang die aan staat, komt elke aanraking van het scherm bij de gast aan als S-Pen (gereedschapstype stylus, druk, hover net voor en na contact; één contact tegelijk, geen multitouch), en een host-stylus zweeft ook en zijn zijknop werkt. S-Pen-knop: een tik drukt de zijknop van de pen in en laat los terwijl ze zweeft, wat Air Command opent op Samsung-firmware die dat heeft. Vereist Android 4.0 of nieuwer en een volledige herstart van de VM.</string>
     <string name="vi_spen_toggle">S-Pen-modus</string>
+    <string name="vi_xperia_play">Xperia Play-schuif en gamepad</string>
+    <string name="vi_xperia_play_sub">Registreert de schuifschakelaar van de Xperia Play in de gast en voegt een knop toe aan de navigatiebalk die het keypad uit- en inschuift. Zolang het uitgeschoven is, stuurt een zwevende gamepad (D-pad, Kruis, Cirkel, Vierkant, Driehoek, L, R, Start, Select, Menu, Play) zijn toetsen naar de gast, en ziet de firmware de schuif open (de toetsvergrendeling wordt overgeslagen). De analoge touchpads worden niet geëmuleerd. Alleen voor een R800-machine (R800i, R800a, R800at, R800x); vereist een volledige herstart van de VM.</string>
+    <string name="vi_xperia_play_toggle">Xperia Play-gamepad uitschuiven</string>
+    <string name="vi_xperia_play_title">Xperia Play</string>
+    <string name="m_scale_1x_on">1×-pixelgrootte gebruiken</string>
+    <string name="m_scale_1x_off">Scherm passend maken in venster</string>
 </resources>

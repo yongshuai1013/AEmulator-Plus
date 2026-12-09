@@ -326,7 +326,7 @@
     <string name="vs_strace">サービスのシステムコールをトレース</string>
     <string name="vs_strace_sub">サービス名をカンマで区切って指定します(例: mediaserver,zygote)。これらのサービスは遅くなり、トレースがそのログに書き込まれます。次回の起動時に適用されます。</string>
     <string name="vs_wifi">Wi-Fiネットワーク</string>
-    <string name="vs_wifi_sub">ホストのインターネットを、イーサネットではなく接続済みのWi-FiネットワークとしてVMに見せます。Android 2.3、4.0〜17（8〜17：実験的）。次回の起動時に適用されます。</string>
+    <string name="vs_wifi_sub">ホストのインターネットを、イーサネットではなく接続済みのWi-FiネットワークとしてVMに見せます。Android 1.0〜17（8〜17：実験的）。次回の起動時に適用されます。</string>
     <string name="vs_wifi_ssid">ネットワーク名(SSID)</string>
     <string name="vs_wifi_ssid_sub">最大32バイト</string>
     <string name="vs_wifi_ssid_error">ネットワーク名は空にできません</string>
@@ -554,7 +554,7 @@
     <string name="vs_soc">ゲストに報告するチップ（SoC）</string>
     <string name="vs_soc_sub">/proc/cpuinfo、/sys/devices/soc0、およびプロパティ ro.board.platform（すべての Android）と ro.soc.model / ro.soc.manufacturer（Android 12 以降）に書き込みます。コア数と CPU 周波数もこれに従います。VM の完全再起動後に反映されます。</string>
     <string name="vs_soc_default">既定（%1$s）</string>
-    <string name="vs_soc_host">本体（このスマホ）</string>
+    <string name="vs_soc_host">既定</string>
     <string name="vs_soc_custom">カスタム</string>
     <string name="vs_soc_preset">プリセット</string>
     <string name="vs_soc_preset_title">チップを選択</string>
@@ -644,181 +644,93 @@
     <string name="vs_wifi_sec_wpa3">WPA3 Personal</string>
     <string name="vs_wifi_std_auto">自動</string>
 
-    <string name="setting_btn_export">エクスポート…</string>
 
-    <string name="setting_btn_import">インポート…</string>
 
-    <string name="setting_btn_browse">参照…</string>
 
-    <string name="setting_btn_reset">リセット…</string>
 
-    <string name="vm_export_sub">このVMを ‎.aessvm‎ ファイルとして保存します。バックアップしたり別の端末へ移したりできます。システム、VMの設定、ユーザーデータを含めるかはあなたが選べます。</string>
 
-    <string name="vm_import_settings_sub">‎.aessvm‎ ファイルからこのVMにVM設定を読み込みます。このVMのファームウェアとデータは変わりません。</string>
 
-    <string name="vmf_browse_sub">このVM内のファイルを見ます。端末へコピーしたり、端末からファイルを追加したり、ファイルやフォルダの作成・名前変更・削除ができます。</string>
 
-    <string name="vm_reset_sub">ゲストのアプリ、アカウント、設定、内部データ（‎/data‎ と ‎/cache‎）を完全に削除します。ファームウェア、VMの設定、共有SDカードフォルダーは残ります。先にVMを終了してください。</string>
 
-    <string name="vmf_import_host">端末からファイルをインポート</string>
 
-    <string name="vmf_importing">ファイルをインポート中…</string>
 
-    <string name="vmf_import_destination">ファイルはVM内の ‎/data/local/tmp‎ にコピーされます。先に実行中のVMをすべて停止してください。</string>
 
-    <string name="vmf_import_done">%1$d件のファイルをインポートしました。</string>
 
-    <string name="vs_skin">画面スキン</string>
 
-    <string name="vs_skin_default">既定のスキン: %1$s</string>
 
-    <string name="vs_skin_size">既定のゲスト画面: %1$d×%2$d</string>
 
-    <string name="vs_resolution_skin_size">スキンの解像度 (%1$d×%2$d)</string>
 
-    <string name="vs_resolution_skin_none">スキンの解像度（このスキンは指定なし）</string>
 
-    <string name="th_vm_title">このVMのスキン</string>
 
-    <string name="th_vm_sub">このVMだけの端末スキンを選ぶか、既定のスキンのままにします。スキンは表示するスマホやタブレットの解像度にゲスト画面を合わせます。</string>
 
-    <string name="th_vm_default">既定のスキン</string>
 
-    <string name="th_vm_default_sub">現在: %1$s（アプリ設定で選択）</string>
 
-    <string name="th_default_hint">これは各VMの既定スキンです。VMは設定で独自のスキンを着用できます。各スキンには、表示する実機のゲスト画面サイズが記載されています。</string>
 
-    <string name="vi_mouse">マウス</string>
 
-    <string name="vi_mouse_sub">エミュレートされたタッチパッドがタッチスクリーンの代わりになります。画面がマウスパッドになります。次回の完全起動時に適用されます。</string>
 
-    <string name="vi_keyboard_sub">エミュレートされたハードウェアキーボードとキーボードボタン（またはスキンが描くキー）。タッチとマウスはそのままです。次回の完全起動時に適用されます。</string>
 
-    <string name="sk_key_mode">表示モードを切り替え</string>
 
-    <string name="sk_key_mode_short">モード</string>
 
-    <string name="sk_key_spen">S-Penスイッチ</string>
 
-    <string name="sk_key_spen_short">S-Pen</string>
 
-    <string name="sk_key_spen_button">S-Penサイドボタン</string>
 
-    <string name="sk_key_spen_button_short">ペンボタン</string>
 
-    <string name="sk_keys_keyboard">キーボードのキー</string>
 
-    <string name="sk_keys_keypad">テンキーのキー</string>
 
-    <string name="sk_keys_gamepad">ゲームパッドのキー（Xperia Play）</string>
 
-    <string name="sk_keys_back">戻る</string>
 
-    <string name="sk_mode_n">モード %1$d</string>
 
-    <string name="sk_mode_add">2つ目の表示モードを追加</string>
 
-    <string name="sk_mode_remove">2つ目の表示モードを削除</string>
 
-    <string name="sk_pad_sub">キーを選び、画像上でそのキーに黄色い枠をドラッグします。その入力方式がマシンの設定で有効な間だけ働き、そのフローティングウィンドウは開きません。</string>
 
-    <string name="sk_help">ヘルプ</string>
 
-    <string name="sk_help_next">次へ</string>
 
-    <string name="sk_help_done">完了</string>
 
-    <string name="sk_help_skip">スキップ</string>
 
-    <string name="sk_help_page">%1$d / %2$d</string>
 
-    <string name="sk_help_1_t">1. スマホの画像を追加</string>
 
-    <string name="sk_help_2_t">2. 画面を合わせる</string>
 
-    <string name="sk_help_3_t">3. 解像度と密度</string>
 
-    <string name="sk_help_4_t">4. 画像上のキー</string>
 
-    <string name="sk_help_5_t">5. LED、切り欠きとスタイル</string>
 
-    <string name="sk_help_6_t">6. 2つ目の表示モード（任意）</string>
 
-    <string name="sk_help_1">右下の「新しいPNGを追加」をタップしてスマホの画像を選びます。画面が透明なPNGが最適です。アプリが画面を自動で探そうとします。</string>
 
-    <string name="sk_help_2">青い部分がゲスト画面の表示位置です。ドラッグで移動、角の白い点をドラッグでサイズ変更します。⋮メニューの「画面を自動で探す」で再試行できます。</string>
 
-    <string name="sk_help_3">左下の「解像度を選択」をタップして、画像のスマホの画面サイズとdpiを設定します。青い部分はサイズ変更中もこの形を保ちます。dpiを空欄にすると自動値になります。</string>
 
-    <string name="fb_title_save">フォルダーに保存</string>
 
-    <string name="fb_file_name">ファイル名</string>
 
-    <string name="fb_replace_title">ファイルを置き換えますか？</string>
 
-    <string name="fb_replace_text">%1$s はこのフォルダーに既にあります。置き換えますか？</string>
 
-    <string name="fb_replace">置き換え</string>
 
-    <string name="fb_not_writable">このフォルダーには書き込めません。別のフォルダーを選んでください。</string>
 
-    <string name="fb_search_truncated">最初の %1$d 件の一致を表示しています。名前をもっと入力すると検索を絞れます。</string>
 
-    <string name="m_install_app">スマホからアプリをインストール…</string>
 
-    <string name="m_install_app_sub">このスマホに既にインストール済みのアプリのAPKをシステムへコピーしてインストールします。</string>
 
-    <string name="m_install_app_title">このスマホからアプリを選択</string>
 
-    <string name="m_install_app_search">アプリを検索</string>
 
-    <string name="m_install_app_empty">アプリが見つかりません</string>
 
-    <string name="m_install_app_done">%1$s をインストールしました</string>
 
-    <string name="m_install_app_start">%1$s をインストール中…</string>
 
-    <string name="m_install_app_no_apk">このアプリのAPKを読み取れません</string>
 
-    <string name="m_install_obb">ゲームデータをコピー中…</string>
 
-    <string name="m_install_bundle_empty">このファイルにインストール可能なAPKが見つかりません</string>
 
-    <string name="m_install_bundle_needs_api21">このファイルは複数のAPKに分割されており、Android 5.0以降が必要です</string>
 
-    <string name="m_install_abi_hint">アプリのネイティブライブラリ（%1$s）がこのシステムと一致しないため、動作しない可能性があります。</string>
 
-    <string name="catalog_search">ROMを検索</string>
 
-    <string name="catalog_search_hint">名前、バージョン、作者、説明</string>
 
-    <string name="catalog_search_close">検索を閉じる</string>
 
-    <string name="catalog_search_clear">検索をクリア</string>
 
-    <string name="catalog_search_empty">検索に一致するROMがありません。</string>
 
-    <string name="vmf_add_from_device">端末からファイルを追加</string>
 
-    <string name="vmf_replace_from_device">端末から置き換え</string>
 
-    <string name="vmf_replace_confirm_title">ファイルを置き換えますか？</string>
 
-    <string name="vmf_replace_confirm">VM内の「%1$s」を端末の「%2$s」で置き換えますか？古い内容は失われます。</string>
 
-    <string name="vmf_result_added">追加: %1$d。使用中の名前には番号が付きました。</string>
 
-    <string name="vmf_result_replaced">「%1$s」を置き換えました。</string>
 
-    <string name="vmf_working_add">追加中…</string>
 
-    <string name="vmf_working_replace">置き換え中…</string>
 
-    <string name="sk_help_6">⋮メニューの「2つ目の表示モードを追加」で、スキンに別の見た目（スライド式キーボードが出た状態や、開いた折りたたみ端末など）を与えます。チップでモード1とモード2を切り替えてそれぞれ編集し、各モードに「表示モードを切り替え」キーを追加するとVMで切り替えられます。終わったら保存を押してください。このヘルプは常に上部の ? の後ろにあります。</string>
 
-    <string name="vmf_replace_not_file">置き換えられるのは通常のファイルだけです。</string>
 
-    <string name="vi_xperia_play_sub">Xperia Playのスライダースイッチをゲストに登録し、ナビゲーションバーにテンキーを出し入れするボタンを追加します。出した状態ではフローティングのゲームパッドがキーをゲストへ送り、ファームウェアはスライダーが開いていると認識します（キーガードは回避）。アナログタッチパッドはエミュレートされません。R800のみ対象で、VMの完全再起動が必要です。</string>
 
     <plurals name="folder_roms">
         <item quantity="one">%1$d ROM</item>
@@ -830,23 +742,190 @@
         <item quantity="other">%1$d ROM</item>
     </plurals>
 
-    <plurals name="catalog_search_results">
-        <item quantity="one">%d件</item>
-        <item quantity="other">%d件</item>
-    </plurals>
 
-    <string name="sk_help_4">⋮メニューで「ハードウェアキーを追加」を選びます：Back、Home、キーボード、テンキー、ゲームパッド、S-Penスイッチ。画面の下に黄色い枠が出ます。画像上のボタンへドラッグしてサイズを合わせます。その位置をVMで触るとキーが押され、フローティングウィンドウは表示されません。枠をタップして選択し、「選択したキーを削除」で消せます。</string>
 
-    <string name="sk_help_5">赤いLEDの点を、スマホの通知ライトの位置へドラッグします。スライダーのアイコン（右下）で色、画面の角、カメラの切り欠き、重ね画像を設定できます。</string>
 
-    <string name="vi_xperia_play">Xperia Playのスライダーとゲームパッド</string>
 
-    <string name="vi_xperia_play_toggle">Xperia Playのゲームパッドを出す</string>
 
-    <string name="vi_xperia_play_title">Xperia Play</string>
     <string name="vs_vulkan">Vulkan レンダラー</string>
     <string name="vs_vulkan_sub">Android 7.0 以降の 64 ビットゲストに、スマートフォンの GPU で動作する Vulkan 1.0 ドライバーを提供します。実験的機能: 実機ではまだテストされていません。次回の起動時に反映されます。</string>
     <string name="vs_wifi_emulated_ssid_sub">UTF-16 で最大 32 単位、または一部の Unicode 名では UTF-8 で 96 バイトまで</string>
     <string name="m_sms_sender_hint">電話番号または送信者名を入力してください。モデムの制限を超える名前は、ゲストの受信トレイに直接届きます。</string>
     <string name="m_sms_inbox_saved">SMS をゲストの受信トレイに追加しました</string>
+    <string name="vs_sd">SD カード</string>
+    <string name="vs_sd_off">オフ（共有フォルダのみ）</string>
+    <string name="vs_sd_dir">ホストのフォルダ</string>
+    <string name="vs_sd_img">ディスクイメージ（.img）</string>
+    <string name="vs_sd_sub">選んだ容量のメモリーカードで、スマホ上のフォルダを使用します（既定はスマホのストレージ内の AEmuPlus-SD）。空き容量はスマホに実際にある分を超えることはなく、使用量 = 容量 − 空き：スマホが 256 GB 中 254 GB 使用済みなら、16 GB のカードは 16 GB 中 14 GB 使用と表示されます。VM の完全な再起動後に有効になります。</string>
+    <string name="vs_sd_dir_label">スマホ上のフォルダ</string>
+    <string name="vs_sd_size">カード容量</string>
+    <string name="vs_sd_custom">カスタム</string>
+    <string name="vs_sd_custom_hint">カスタム容量（GB）</string>
+    <string name="vs_sd_brand">カードのブランド</string>
+    <string name="vs_sd_brand_sub">カードが報告するメーカー（/sys 内のメーカー ID、OEM ID、製品名）。</string>
+    <string name="vs_sd_kind">カードの種類</string>
+    <string name="vs_sd_kind_auto">容量に応じて</string>
+    <string name="vs_sd_kind_sub">SD、SDHC、SDXC。容量に応じて：2 GB まで SD、32 GB まで SDHC、それ以上は SDXC。</string>
+    <string name="vs_camera_custom">カメラ仕様をカスタマイズ</string>
+    <string name="vs_camera_custom_sub">オフ：スマホのカメラが提供するものをすべてそのまま渡します。オン：下で各カメラを設定します。スマホより低い値はそのまま報告され、性能も下がります。スマホより高い値は設定どおり報告され、スマホの最大性能が使われます。空欄 = スマホ本来の値。</string>
+    <string name="vs_camera_none">ホストカメラが見つかりません（またはカメラの権限がまだ付与されていません）</string>
+    <string name="vs_camera_rear">背面</string>
+    <string name="vs_camera_front">前面</string>
+    <string name="vs_camera_summary">写真 最大 %1$s MP（%2$s）、プレビュー %3$s、動画 %4$s、%5$d fps、ズーム 最大 %6$.1f×</string>
+    <string name="vs_camera_photo">写真サイズ（最大）</string>
+    <string name="vs_camera_preview">プレビューサイズ</string>
+    <string name="vs_camera_video">動画サイズ</string>
+    <string name="vs_camera_fps">フレームレート（最大）</string>
+    <string name="vs_camera_zoom">ズーム（最大）</string>
+    <string name="vs_camera_host_auto">ホスト（自動）</string>
+    <string name="vs_camera_same_preview">プレビューと同じ</string>
+    <string name="vs_camera_host_value">ホスト：%1$s</string>
+    <string name="vs_camera_modules">カメラモジュール</string>
+    <string name="vs_camera_lens">カメラ %1$d · %2$s（ホストのレンズ %3$s）</string>
+    <string name="vs_camera_gives">（スマホの値 %1$s）</string>
+    <string name="vs_camera_custom_value">カスタム</string>
+    <string name="vs_camera_host_details">スマホのカメラ</string>
+    <string name="vs_camera_d_res">解像度 %1$s MP · 最大解像度 %2$s MP</string>
+    <string name="vs_camera_d_aperture">絞り f/%1$s</string>
+    <string name="vs_camera_d_focal">焦点距離 %1$s mm（35 mm 換算 %2$s mm）</string>
+    <string name="vs_camera_d_sensor">センサー %1$s × %2$s mm、対角 %3$s mm、画素 約 %4$s µm</string>
+    <string name="vs_camera_d_view">画角 %1$s°（対角）、%2$s°（水平）· クロップ係数 %3$s×</string>
+    <string name="vs_camera_d_focus">フォーカスモード：%1$s</string>
+    <string name="vs_camera_d_zoom">ズーム 最大 %1$s×</string>
+    <string name="vs_camera_d_iso">ISO %1$d–%2$d</string>
+    <string name="vs_camera_d_misc">カラーフィルター %1$s · 向き %2$d° · フラッシュ %3$s</string>
+    <string name="vs_camera_d_video">動画 最大 %1$s</string>
+    <string name="vs_camera_d_level">Camera2 レベル：%1$s</string>
+    <string name="vs_camera_d_formats">ゲストに渡す：%1$s</string>
+    <string name="vs_camera_d_formats_host">スマホのみ（まだ渡されません）：%1$s</string>
+    <string name="vs_camera_yes">はい</string>
+    <string name="vs_camera_no">いいえ</string>
+    <string name="vs_camera_aperture">絞り（F 値）</string>
+    <string name="vs_camera_focal">焦点距離（mm）</string>
+    <string name="vs_camera_sensor_w">センサー幅（mm）</string>
+    <string name="vs_camera_iso_min">ISO 最小</string>
+    <string name="vs_camera_iso_max">ISO 最大</string>
+    <string name="vs_camera_cfa">カラーフィルター</string>
+    <string name="vs_camera_orientation">センサーの向き</string>
+    <string name="vs_camera_flash">フラッシュ</string>
+    <string name="vs_camera_level">報告する Camera2 ハードウェアレベル</string>
+    <string name="vs_camera_level_auto">このカメラが実際に満たすもの（limited）</string>
+    <string name="vs_camera_focus_modes">フォーカスモード</string>
+    <string name="vs_fingerprint">指紋センサー</string>
+    <string name="vs_fingerprint_sub">BiometricPrompt や FingerprintManager を使うアプリ向けに、ゲストで指紋センサーをエミュレートします。</string>
+    <string name="m_fingerprint">指紋センサー</string>
+    <string name="m_fingerprint_hint">ゲストアプリの生体認証のために、指紋センサーへのタッチをシミュレートします。</string>
+    <string name="m_fingerprint_id">指 ID</string>
+    <string name="m_fingerprint_match">タッチ（一致）</string>
+    <string name="m_fingerprint_reject">タッチ（拒否）</string>
+    <string name="m_fingerprint_enroll">指を登録</string>
+    <string name="m_fingerprint_remove">指紋を消去</string>
+    <string name="m_fingerprint_match_sent">指 %1$d の一致タッチを送信しました</string>
+    <string name="m_fingerprint_reject_sent">認識されないタッチを送信しました</string>
+    <string name="m_fingerprint_enrolled">指 %1$d を登録しました</string>
+    <string name="m_fingerprint_removed">指 %1$d を消去しました</string>
+    <string name="vs_scale_1x">1× ピクセルスケーリング</string>
+    <string name="vs_scale_1x_sub">VM を設定されたピクセルサイズ（物理ピクセル 1:1）で引き伸ばさずに表示し、ウィンドウが小さい場合のみ縮小します。デバイススキンが有効な間は無視されます。</string>
+    <string name="m_fold_screen">画面を折りたたむ</string>
+    <string name="m_fold_title">折りたたみ画面の状態</string>
+    <string name="m_fold_unfolded">展開（フラット）</string>
+    <string name="m_fold_half">半開き（Flex）</string>
+    <string name="m_fold_closed">折りたたみ（閉じた状態）</string>
+    <string name="m_fold_simulated">折りたたみ状態：%1$s</string>
+    <string name="sk_hide_led">LED を隠す</string>
+    <string name="sk_show_led">LED を表示</string>
+    <string name="vs_sec_all">すべて</string>
+    <string name="vs_expand">メニューを展開</string>
+    <string name="vs_contract">メニューを折りたたむ</string>
+    <string name="vs_resize">ドラッグしてウィンドウサイズを変更</string>
+    <string name="vs_columns">列</string>
+    <string name="vs_col_auto">自動</string>
+    <string name="vs_col_n">%1$d 列</string>
+    <string name="m_gps">GPS マネージャー</string>
+    <string name="vs_gps">エミュレートされた GPS</string>
+    <string name="vs_gps_sub">ゲストに GPS 受信機を提供し、⋮ メニューに GPS マネージャーを追加します：VM の実行中に座標を入力したり、地図上で地点を選んだり、位置を移動させたりできます。アプリは疑似位置ではなく、衛星と NMEA を伴う本物の GPS 測位を受け取ります。GPS がないと表示される場合は、ゲストで位置情報をオンにしてください。Android 1.0–17。</string>
+    <string name="gps_guest_linked">ゲストの GPS 受信機が接続されました。</string>
+    <string name="gps_guest_waiting">ゲストの GPS 受信機を待っています（ゲストの起動後に接続されます）。</string>
+    <string name="gps_now">ゲストの位置：%1$s</string>
+    <string name="gps_lat">緯度</string>
+    <string name="gps_lon">経度</string>
+    <string name="gps_alt">高度（m）</string>
+    <string name="gps_acc">精度（m）</string>
+    <string name="gps_apply">位置を設定</string>
+    <string name="gps_map">地図で選択</string>
+    <string name="gps_paste">貼り付け</string>
+    <string name="gps_paste_bad">クリップボードに座標がありません。「緯度, 経度」、度分秒、または地図のリンクを使ってください。</string>
+    <string name="gps_places">場所</string>
+    <string name="gps_signal">GPS 信号</string>
+    <string name="gps_signal_sub">オフ：トンネルや地下室のように、ゲストは測位を受け取りません。</string>
+    <string name="gps_move">移動</string>
+    <string name="gps_heading">方位（°、0 = 北）</string>
+    <string name="gps_start">開始</string>
+    <string name="gps_stop">停止</string>
+    <string name="gps_moving">移動中：方位 %1$d°、%2$s km/h</string>
+    <string name="gps_pace_walk">徒歩</string>
+    <string name="gps_pace_run">ランニング</string>
+    <string name="gps_pace_bike">自転車</string>
+    <string name="gps_pace_city">市街地</string>
+    <string name="gps_pace_highway">高速道路</string>
+    <string name="gps_pace_train">電車</string>
+    <string name="gps_err_range">緯度は −90…90、経度は −180…180、精度は 0…5000 m、高度は数値または空欄にしてください。</string>
+    <string name="gps_err_heading">方位は 0〜360 の数値です。</string>
+    <string name="gps_log">アクティビティ</string>
+    <string name="gps_log_empty">まだ何もありません。</string>
+    <string name="gps_copy">コピー</string>
+    <string name="gps_clear">クリア</string>
+    <string name="gps_log_typed">位置を入力</string>
+    <string name="gps_log_map">地図で選択</string>
+    <string name="gps_map_title">場所を選択</string>
+    <string name="gps_map_hint">地図をタップしてピンを置きます。青：ゲストの現在地。</string>
+    <string name="gps_map_picked">ピンの位置：%1$s</string>
+    <string name="gps_map_use">この場所を使用</string>
+    <string name="gps_map_online">道路地図</string>
+    <string name="gps_map_attr_online">© OpenStreetMap 寄稿者。タイルはスマホにキャッシュされます。輪郭はオフラインでも使えます。</string>
+    <string name="gps_map_attr_offline">オフラインの輪郭：Natural Earth（パブリックドメイン）。詳細を見るには道路地図をオンにしてください。</string>
+    <string name="m_nfc">NFC マネージャー</string>
+    <string name="vs_nfc">エミュレートされた NFC</string>
+    <string name="vs_nfc_sub">ゲストに NFC アダプターを提供し、⋮ メニューに NFC マネージャーを追加します：仮想タグやスマホ自身のリーダーを渡せます。Android 4.4–13。次回の完全な起動時に適用されます。</string>
+    <string name="nfc_mode_emulated">エミュレート</string>
+    <string name="nfc_mode_host">スマホの NFC</string>
+    <string name="nfc_mode_emulated_hint">仮想タグを作成してゲストにかざし、ゲストがどう処理するかを確認します。</string>
+    <string name="nfc_mode_host_hint">本物のタグをスマホの背面にかざすと、ゲストがそのタグを読み書きし、通信します。</string>
+    <string name="nfc_guest_linked">ゲストの NFC サービスが接続されました。</string>
+    <string name="nfc_guest_waiting">ゲストの NFC サービスを待っています（システムと一緒に起動します）。</string>
+    <string name="nfc_guest_adapter">ゲストで NFC がオン</string>
+    <string name="nfc_host_none">このスマホには NFC リーダーがありません。</string>
+    <string name="nfc_host_off">スマホの NFC がオフになっています。</string>
+    <string name="nfc_host_on">スマホの NFC がオン：このウィンドウを開いている間タグを読み取ります。</string>
+    <string name="nfc_open_settings">NFC 設定を開く</string>
+    <string name="nfc_allow_writes">ゲストにスマホのタグへの書き込みを許可</string>
+    <string name="nfc_allow_writes_sub">既定ではオフ：ゲストアプリが本物のカードを上書きする可能性があります。タグを読み取り専用にすることは一切許可されません。</string>
+    <string name="nfc_tag_type">タグ</string>
+    <string name="nfc_kind_ntag">NTAG215（Type 2）</string>
+    <string name="nfc_kind_type4">Type 4</string>
+    <string name="nfc_kind_isodep">ISO-DEP カード</string>
+    <string name="nfc_kind_blank">空</string>
+    <string name="nfc_c_text">テキスト</string>
+    <string name="nfc_c_url">URL</string>
+    <string name="nfc_c_mime">MIME タイプ</string>
+    <string name="nfc_c_payload">ペイロード</string>
+    <string name="nfc_c_hex">生 NDEF（16 進）</string>
+    <string name="nfc_aar">Android アプリレコード（パッケージ）</string>
+    <string name="nfc_aar_hint">任意：タグを読み取ると Android がこのアプリを開きます</string>
+    <string name="nfc_script">APDU スクリプト</string>
+    <string name="nfc_script_hint">コマンドの先頭 = 応答、16 進、1 行に 1 つ。* はそれ以外すべてに応答</string>
+    <string name="nfc_uid">UID（16 進）</string>
+    <string name="nfc_uid_hint">空欄でランダム</string>
+    <string name="nfc_err_hex">この 16 進は有効な NDEF メッセージではありません。</string>
+    <string name="nfc_err_uid">UID は %1$d バイトの 16 進である必要があります。</string>
+    <string name="nfc_tap">タップ</string>
+    <string name="nfc_hold">かざし続ける</string>
+    <string name="nfc_remove">タグを外す</string>
+    <string name="nfc_beam_out">Beam：ゲストに送信を依頼</string>
+    <string name="nfc_beam_in">Beam：ゲストに送信</string>
+    <string name="nfc_in_range">範囲内：%1$s、UID %2$s</string>
+    <string name="nfc_log">アクティビティ</string>
+    <string name="nfc_log_empty">まだ何もありません。ゲストの出力（書き込み、送信、タグへの要求内容）がここに表示されます。</string>
+    <string name="nfc_copy">コピー</string>
+    <string name="nfc_clear">クリア</string>
 </resources>

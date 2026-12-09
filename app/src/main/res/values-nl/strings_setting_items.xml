@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setting_btn_export">Exporteren…</string>
+    <string name="setting_btn_import">Importeren…</string>
+    <string name="setting_btn_browse">Bladeren…</string>
+    <string name="setting_btn_reset">Resetten…</string>
+    <string name="vm_export_sub">Sla deze VM op als .aessvm-bestand dat je kunt back-uppen of naar een ander apparaat kunt verplaatsen. Je kiest of het systeem, de VM-instellingen en de gebruikersgegevens worden meegenomen.</string>
+    <string name="vm_import_settings_sub">Laad de VM-instellingen uit een .aessvm-bestand in deze VM. De firmware en gegevens van deze VM worden niet gewijzigd.</string>
+    <string name="vmf_browse_sub">Bekijk de bestanden in deze VM. Kopieer ze naar je apparaat, voeg er bestanden van toe en maak, hernoem of verwijder bestanden en mappen.</string>
+    <string name="vm_reset_sub">Verwijdert permanent apps, accounts, instellingen en interne gegevens van de gast (/data en /cache). Firmware, VM-instellingen en de gedeelde SD-kaartmap blijven behouden. Sluit de VM eerst af.</string>
+</resources>

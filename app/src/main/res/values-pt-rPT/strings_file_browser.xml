@@ -30,4 +30,11 @@
     <string name="fb_search">Pesquisar</string>
     <string name="fb_search_hint">Pesquisar nesta pasta</string>
     <string name="fb_no_matches">Nenhum ficheiro ou pasta corresponde</string>
+    <string name="fb_search_truncated">A mostrar as primeiras %1$d correspondências. Escreva mais do nome para restringir a pesquisa.</string>
+    <string name="fb_title_save">Guardar numa pasta</string>
+    <string name="fb_file_name">Nome do ficheiro</string>
+    <string name="fb_replace_title">Substituir ficheiro?</string>
+    <string name="fb_replace_text">%1$s já existe nesta pasta. Substituir?</string>
+    <string name="fb_replace">Substituir</string>
+    <string name="fb_not_writable">Não é possível escrever nesta pasta. Escolha outra.</string>
 </resources>

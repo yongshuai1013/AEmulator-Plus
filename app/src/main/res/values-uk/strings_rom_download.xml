@@ -10,4 +10,13 @@
     <string name="rom_dl_hide">Сховати</string>
     <string name="rom_dl_page">Посилання на завантаження</string>
     <string name="rom_dl_page_text">Це посилання на веб-сторінку. Торкніться, щоб відкрити її в браузері.</string>
+    <string name="catalog_search">Пошук ROM</string>
+    <string name="catalog_search_hint">Назва, версія, автор, опис</string>
+    <string name="catalog_search_close">Закрити пошук</string>
+    <string name="catalog_search_clear">Очистити пошук</string>
+    <string name="catalog_search_empty">Жоден ROM не відповідає пошуку.</string>
+    <plurals name="catalog_search_results">
+        <item quantity="one">%d результат</item>
+        <item quantity="other">%d результатів</item>
+    </plurals>
 </resources>

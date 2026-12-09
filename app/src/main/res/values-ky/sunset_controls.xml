@@ -18,8 +18,8 @@
     <string name="nav_left">D-pad солго</string>
     <string name="nav_right">D-pad оңго</string>
     <string name="nav_center">D-pad борбор</string>
-    <string name="nav_call">Call</string>
-    <string name="nav_end_call">End call</string>
+    <string name="nav_call">Чалуу</string>
+    <string name="nav_end_call">Чалууну аяктоо</string>
     <string name="nav_trackball">Трекбол</string>
     <string name="nav_trackball_sub">Айландыруу үчүн навигация панелинин үстүндөгү тегеректи сүрүңүз; тандоо үчүн басыңыз.</string>
     <string name="nav_dpad_mode">Жебе баскычтар режими</string>
@@ -49,4 +49,6 @@
     <string name="vi_spen_button">S-Pen баскычы (Air Command)</string>
     <string name="vi_spen_sub">Конокто сенсордук экран менен катар S-Pen цифралагичин (sec_e-pen) каттайт жана навигация тилкесине эки баскыч кошот. S-Pen режими: күйүк турганда экрандагы ар бир тийүү конокко S-Pen катары жетет (стилус курал түрү, басым, тийүү алдында жана кийин калкуу; бир убакта бир тийүү, мультитач жок), хост стилусу да калкыйт жана анын каптал баскычы иштейт. S-Pen баскычы: калкуп турганда басуу калемдин каптал баскычын басып жиберет, бул ошол функциясы бар Samsung firmware-де Air Command ачат. Android 4.0 же жаңыраак жана VMди толук кайра күйгүзүү керек.</string>
     <string name="vi_spen_toggle">S-Pen режими</string>
+    <string name="m_scale_1x_on">1× пиксель өлчөмүн колдонуу</string>
+    <string name="m_scale_1x_off">Экранды терезеге батыруу</string>
 </resources>

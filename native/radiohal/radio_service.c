@@ -25,6 +25,12 @@
 #define NODE_SEC2 2
 #define NODE_CONFIG 3
 static u8 g_nodes[4];
+/* Added for AEmulator Plus (2026-12-07): dual SIM. The service runs once per SIM slot: "aemu-radio" (slot1, the default) and
+ * "aemu-radio2" (started with the argument 2: registers IRadio/slot2, reads aemu-radio2.conf, talks on /dev/socket/aemu-radio2). */
+static int g_slot;
+static const char *g_slot_name = "slot1";
+static const char *g_modem_uuid = "aemu-slot1";
+static const char *g_sock_path = "/dev/socket/aemu-radio";
 
 struct peer { u32 handle; int valid; u64 cookie; };
 static struct peer g_resp = { 0, 0, 1 };
@@ -162,7 +168,7 @@ static void respond(u32 rc, i32 serial, i32 err) {
     case 105: pb_i32(&p, g_i0); pb_empty_vec(&p); break;
     case 118: case 119: {
         static const u32 offs[1] = { 16 };
-        const char *vals[1] = { g_hidl14 ? "aemu-slot1" : "" };
+        const char *vals[1] = { g_hidl14 ? g_modem_uuid : "" };
         i32 *capability = aalloc(40);
 
         if (g_hidl14) capability[2] = supported_raf();
@@ -547,39 +553,55 @@ static void set_response_functions(const struct req *r) {
     ind(1, 1, g_state);
 }
 
+/* number of SIM slots the phone has: 2 when the host runs a second modem (slots=2 in the first instance's file) */
+static int slot_count(void) {
+    return cfg_int("slots") >= 2 ? 2 : 1;
+}
+
 static void pb_sim_slot_status(struct pb *p) {
+    int n = slot_count();
     struct hstr *slots = aalloc(16);
-    u8 *slot = aalloc(48);
-    int present = cfg_int("sim") != 0;
-    const char *iccid = present ? cfg("iccid") : "";
-    const char *atr = present ? "3B00" : "";
-    char *atr_bytes, *iccid_bytes;
+    u8 *slot = aalloc(48 * (u32)n);
+    char *atr_bytes[2], *iccid_bytes[2];
     int vector_parent, slot_parent;
 
     slots->ptr = (u64)(uptr)slot;
-    slots->size = 1;
-    ((i32 *)slot)[0] = present;
-    ((i32 *)slot)[1] = 1;
-    hs_set(slot, 8, atr, &atr_bytes);
-    hs_set(slot, 32, iccid, &iccid_bytes);
+    slots->size = (u32)n;
+    for (int i = 0; i < n; i++) {
+        int present = cfg_int(i == 0 ? "sim" : "sim2") != 0;
+        const char *iccid = present ? cfg(i == 0 ? "iccid" : "iccid2") : "";
+        const char *atr = present ? "3B00" : "";
+
+        ((i32 *)(slot + 48 * i))[0] = present;
+        ((i32 *)(slot + 48 * i))[1] = 1;
+        hs_set(slot + 48 * i, 8, atr, &atr_bytes[i]);
+        hs_set(slot + 48 * i, 32, iccid, &iccid_bytes[i]);
+    }
     vector_parent = pb_ptr(p, slots, 16, -1, 0);
-    slot_parent = pb_ptr(p, slot, 48, vector_parent, 0);
-    pb_ptr(p, atr_bytes, strlen(atr) + 1, slot_parent, 8);
-    pb_ptr(p, iccid_bytes, strlen(iccid) + 1, slot_parent, 32);
+    slot_parent = pb_ptr(p, slot, 48 * (u32)n, vector_parent, 0);
+    for (int i = 0; i < n; i++) {
+        const char *atr_s = cfg_int(i == 0 ? "sim" : "sim2") != 0 ? "3B00" : "";
+        const char *iccid_s = cfg_int(i == 0 ? "sim" : "sim2") != 0 ? cfg(i == 0 ? "iccid" : "iccid2") : "";
+
+        pb_ptr(p, atr_bytes[i], strlen(atr_s) + 1, slot_parent, 48 * (u32)i + 8);
+        pb_ptr(p, iccid_bytes[i], strlen(iccid_s) + 1, slot_parent, 48 * (u32)i + 32);
+    }
 }
 
 static void pb_phone_capability(struct pb *p) {
+    int n = slot_count();
     u8 *capability = aalloc(24);
-    u8 *modems = aalloc(1);
+    u8 *modems = aalloc((u32)n);
     struct hstr *modem_list = (struct hstr *)(capability + 8);
     int parent;
 
     capability[0] = 1;
     capability[1] = 1;
+    for (int i = 0; i < n; i++) modems[i] = (u8)(i + 1);
     modem_list->ptr = (u64)(uptr)modems;
-    modem_list->size = 1;
+    modem_list->size = (u32)n;
     parent = pb_ptr(p, capability, 24, -1, 0);
-    pb_ptr(p, modems, 1, parent, 8);
+    pb_ptr(p, modems, (u32)n, parent, 8);
 }
 
 static void on_config_request(u32 code, const u8 *data, u32 length, const struct req *request) {
@@ -600,9 +622,14 @@ static void on_config_request(u32 code, const u8 *data, u32 length, const struct
     if (!g_config_resp.valid || pos > length || length - pos < 4) return;
     serial = rd32(data, length, pos);
     pos += 4;
-    if (code == 3 && (!arg || arg->length != 16 || !mapping || mapping->length != 4 ||
-        rd32((const u8 *)(uptr)mapping->buffer, 4, 0) != 0)) error = 44;
-    if (code == 5 && (pos >= length || data[pos] != 0)) error = 44;
+    if (code == 3) {
+        int n = slot_count();
+
+        /* only the identity mapping exists: the slots are not switched around */
+        if (!arg || arg->length != 16 || !mapping || mapping->length != 4 * (u32)n) error = 44;
+        else for (int i = 0; i < n; i++) if (rd32((const u8 *)(uptr)mapping->buffer, mapping->length, 4 * (u32)i) != i) error = 44;
+    }
+    if (code == 5 && (pos >= length || data[pos] >= slot_count())) error = 44;
     if (code == 6 && (!arg || arg->length != 1 || *(const u8 *)(uptr)arg->buffer != 1)) error = 44;
 
     pb_init(&response, 1024, 16);
@@ -614,9 +641,11 @@ static void on_config_request(u32 code, const u8 *data, u32 length, const struct
     }
     if (code == 4) pb_phone_capability(&response);
     if (code == 7) {
-        modems = aalloc(1);
-        modems[0] = 1;
-        pb_ptr(&response, modems, 1, -1, 0);
+        int n = slot_count();
+
+        modems = aalloc((u32)n);
+        for (int i = 0; i < n; i++) modems[i] = (u8)(i + 1);
+        pb_ptr(&response, modems, (u32)n, -1, 0);
     }
     send_txn(BC_TRANSACTION, g_config_resp.handle, code - 1, TF_ONE_WAY, &response);
 }
@@ -746,7 +775,7 @@ static void cs_connect(void) {
     struct { u16 family; char path[108]; } sa;
     memset(&sa, 0, sizeof sa);
     sa.family = 1;
-    const char *p = "/dev/socket/aemu-radio";
+    const char *p = g_sock_path;
     for (int i = 0; p[i]; i++) sa.path[i] = p[i];
     int fd = socket(1, 1, 0);
     if (fd < 0) return;
@@ -807,7 +836,14 @@ int main(int argc, char **argv, char **envp) {
     i32 version[2] = { 0, 0 };
     u32 zero = 0;
 
-    (void)argc; (void)argv; (void)envp;
+    (void)envp;
+    if (argc > 1 && argv && argv[1] && argv[1][0] == '2' && !argv[1][1]) {
+        g_slot = 1;
+        g_slot_name = "slot2";
+        g_modem_uuid = "aemu-slot2";
+        g_sock_path = "/dev/socket/aemu-radio2";
+        g_conf_path = CONF_PATH_2;
+    }
     g_fd = open("/dev/hwbinder", O_RDWR | O_CLOEXEC | 04000);
     if (g_fd < 0) { LOG(L_ERR, "cannot open /dev/hwbinder"); return 1; }
     if (ioctl(g_fd, (int)BINDER_VERSION, version) < 0 || version[0] != 8) LOG(L_WARN, "binder protocol version %d (expected 8)", version[0]);
@@ -817,16 +853,17 @@ int main(int argc, char **argv, char **envp) {
     rw(NULL, 0, NULL);
     cfg_load();
     g_hidl14 = cfg_int("hidl14") != 0;
-    if (!register_retry(NODE_RADIO, "slot1", 240)) {
-        LOG(L_ERR, "%s/slot1 was not accepted by hwservicemanager", g_hidl14 ? D_RADIO_14 : D_RADIO);
+    if (!register_retry(NODE_RADIO, g_slot_name, 240)) {
+        LOG(L_ERR, "%s/%s was not accepted by hwservicemanager", g_hidl14 ? D_RADIO_14 : D_RADIO, g_slot_name);
         return 1;
     }
-    LOG(L_INFO, "registered %s/slot1", g_hidl14 ? D_RADIO_14 : D_RADIO);
-    if (g_hidl14 && cfg_int("radio_config")) {
+    LOG(L_INFO, "registered %s/%s", g_hidl14 ? D_RADIO_14 : D_RADIO, g_slot_name);
+    /* the radio config and the Samsung bridge are phone-wide: only the first instance registers them */
+    if (g_slot == 0 && g_hidl14 && cfg_int("radio_config")) {
         if (register_retry(NODE_CONFIG, "default", 3)) LOG(L_INFO, "registered %s/default", D_CONFIG_11);
         else LOG(L_WARN, "%s/default was not accepted by hwservicemanager", D_CONFIG_11);
     }
-    if (cfg_int("secbridge")) {
+    if (g_slot == 0 && cfg_int("secbridge")) {
         if (register_retry(NODE_SEC1, "slot1", 10)) LOG(L_INFO, "registered %s/slot1", D_SEC);
         if (register_retry(NODE_SEC2, "slot2", 10)) LOG(L_INFO, "registered %s/slot2", D_SEC);
     }

@@ -1,11 +1,67 @@
-# Magisk on the native (arm64) engines
+# VM root methods
 
-Settings of a VM › **Root (Magisk)**: pick the full Magisk APK once (tested with v31.1), then switch **Root** on. It
-applies at the next full boot. Only offered for an arm64 firmware with a 64-bit side (`/system/bin/linker64`) on the
-native engine, Android 5.0+ (Magisk's own minimum may be higher: 31.x supports Android 6.0+, so on 5.x expect the
-daemon not to start).
+Choose one method under **VM settings → Root method**, save, then fully restart the VM. Stop all VMs before
+importing or removing a package. Existing VMs with Magisk enabled keep that selection. Changing the selection
+keeps the imported packages available for later boots.
 
-## How it works
+| Method | Availability and behavior |
+| --- | --- |
+| None | The VM starts without a root provider from AEmulator-Plus. |
+| Magisk or compatible fork | Import a full APK on an ARM64 guest with the native engine. The APK must include compatible Magisk binaries and boot scripts. The Android version must also meet the APK's own minimum. Importing another APK replaces the package in this slot. |
+| SuperSU | Import a SuperSU installer ZIP with the manager APK and binaries matching the guest architecture. Available on ARM Android 4.3–4.4 with the universal engine and Android 5.0–7.1 with the updated native runner. |
+| ChainsDD Superuser | Import a ChainsDD installer ZIP on Android 1.5–4.2 with the updated ARM or x86 universal translator. Use the ZIP release that matches the guest's Android version and architecture. |
+
+On the universal engine, SuperSU and ChainsDD share the patched ARM translator. The VM selects it only
+when the selected provider starts. Both the universal and native runners enable SuperSU socket handling
+only while SuperSU is active. With **None** selected, the VM boots without either provider.
+
+For SuperSU, Chainfire hosts the 2.82 SR5 installer ZIP. For ChainsDD on an ARM guest, the GitHub copy of
+`Superuser-3.1.3-arm-signed.zip` matches the checksum listed by Android File Host and contains the manager APK and
+`su`. An x86 guest requires an x86 ChainsDD package. Select the ZIP directly in **Choose installer ZIP**.
+[Chainfire's SuperSU download](https://download.chainfire.eu/1220) · [ChainsDD ARM ZIP on GitHub](https://raw.githubusercontent.com/uygnoey/IM-A870_tool2.0/master/Superuser-3.1.3-arm-signed.zip)
+
+The ChainsDD importer also accepts the installer in a wrapper folder or a repository ZIP with one signed
+ChainsDD installer inside. The 3.1.3 installer uses a manager that requires Android 2.1 (API 7) or later
+because it uses ActionBarSherlock. For earlier guests, use a ChainsDD installer with an older manager.
+
+SuperSU uses the payload under the architecture directory and `common/Superuser.apk` from the installer archive.
+The VM starts the daemon during boot and installs the manager when Android is up. Switching methods restores the
+guest files replaced by SuperSU. [SuperSU upstream release notes](https://chainfire.eu/articles/984/SuperSU_v2.82-SR3_released)
+
+SuperSU on the native engine requires a runner built with the current socket shim. The runner gives the daemon
+a per-VM socket name and translates `SCM_CREDENTIALS`, `SO_PEERCRED` and the corresponding guest process status.
+Rebuild the runner from the repository root with `sh native/guest64/build-zig.sh <tag>` before compiling the app.
+For Android 5.1 and 5.1.1, use tag `22`.
+
+For the latest SuperSU fixes on ARM Android 4.3–4.4, rebuild the QEMU translator and copy the output into the app
+before packaging it:
+
+```sh
+INSTALL=1 bash qemu-x86/qemu/build-zig.sh      # builds with Zig and copies libqemu_aemuplus_{arm,x86}.so into app/src/main/jniLibs/arm64-v8a
+```
+
+ChainsDD uses `system/app/Superuser.apk` and `system/xbin/su` or `system/bin/su` from its installer ZIP. The
+translator gives the selected binary an emulated effective UID of 0 and preserves the caller's real UID for
+ChainsDD's approval flow. The included `libqemu_aemuplus_arm.so` was built from the pinned QEMU 8.2.4 sources with
+the repository's ARM patches, the ChainsDD identity patch and the SuperSU socket patch. It is a static AArch64
+executable with 16 KiB segment alignment. Both providers on universal x86 guests still require a patched
+`libqemu_aemuplus_x86.so` from `qemu-x86/qemu`.
+[ChainsDD manager](https://github.com/ChainsDD/Superuser) · [ChainsDD binary](https://github.com/ChainsDD/su-binary)
+
+After a full boot with ChainsDD selected, **Root method** reports whether the manager was installed. If the guest
+package manager rejects `pm install -f -r` with `unknown option: -f`, AEmulator-Plus retries with `pm install -r`.
+The app appears as **Superuser** inside the guest. In the VM shell, run `su -c id` and approve the request if
+prompted. A result containing `uid=0` confirms guest root.
+
+ChainsDD Superuser, SuperSU and imported Magisk forks still need end-to-end device verification.
+
+In the built-in terminal, run `su` to request a root shell from the selected provider. Over network ADB, run
+`adb shell` and then `su`. A firmware can also ship its own root tools.
+
+KernelSU and APatch require a guest kernel. AEmulator-Plus runs the firmware in userspace.
+[KernelSU architecture](https://kernelsu.org/guide/what-is-kernelsu.html) · [APatch architecture](https://apatch.dev/what-is-apatch.html)
+
+## How Magisk works
 
 The native engine has no kernel and no real init, so Magisk's boot stages are played by the host
 (`MagiskCore.kt`, `GuestVm.kt`):
@@ -46,7 +102,16 @@ including a DenyList one); relative paths and `*at()` calls relative to a direct
 of a path reached only through a symlink other than the one it was made by is not seen under the third spelling.
 **Not run on a device** - the table logic is covered by `native/guest64/tests/vmount_test.sh` (x86 host, real files).
 
-Turning Root off, or **Remove Magisk**, puts the tree back (overlay, links, stand-in tmpfs); modules and `magisk.db` stay.
+Switching away from Magisk or removing its package restores the overlay, links and stand-in tmpfs.
+Modules and `magisk.db` stay.
+
+## Superuser grants after reboot
+
+Magisk checks installed app UIDs before removing stale policies at boot. It reads app directory owners with
+`fstatat` relative to an open directory. The native runner now reports the stored guest UID and GID for those
+lookups when Magisk is active, so the scan can recognize installed apps. This change requires rebuilding
+the native runner for the VM's Android version. Grants already removed from `magisk.db` must be set again.
+[Magisk's policy cleanup](https://github.com/topjohnwu/Magisk/blob/v31.1/native/src/core/su/db.rs)
 
 ## Owner access (mode 000)
 

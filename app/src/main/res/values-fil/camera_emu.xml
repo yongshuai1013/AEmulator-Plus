@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_camera_manager">Tagapamahala ng camera</string>
+    <string name="cm_title">Tagapamahala ng camera</string>
+    <string name="cm_tab_cameras">Mga camera</string>
+    <string name="cm_tab_media">Media</string>
+    <string name="cm_tab_log">Talaan</string>
+    <string name="cm_close">Isara</string>
+    <string name="cm_note">Piliin kung ano ang ipinapakita ng bawat camera ng guest. Patuloy na iniuulat ng camera ang eksaktong parehong specs (laki ng larawan at preview, frame rate, zoom, oryentasyon); sa ibang lugar lang nanggagaling ang larawan, na ini-scale sa laking hinihingi ng guest. Agad na naaaplay ang mga pagbabago, kahit bukas ang isang camera app.</string>
+    <string name="cm_no_cameras">Wala pang camera na mapapamahalaan ang guest na ito. Simulan ito nang naka-on ang setting ng camera at may camera ang telepono.</string>
+    <string name="cm_camera_title">Camera %1$d · %2$s</string>
+    <string name="cm_rear">Likod</string>
+    <string name="cm_front">Harap</string>
+    <string name="cm_reports">Iniuulat: %1$s na larawan, %2$s na preview, %3$d fps, sensor na nakaikot nang %4$d°</string>
+    <string name="cm_streaming">Ginagamit ng guest ngayon</string>
+    <string name="cm_source">Larawan mula sa</string>
+    <string name="cm_source_own">Sarili nitong camera ng telepono</string>
+    <string name="cm_source_lens">Camera ng telepono %1$d · %2$s · %3$s MP</string>
+    <string name="cm_source_image">Larawan: %1$s</string>
+    <string name="cm_source_video">Video: %1$s</string>
+    <string name="cm_source_pattern">Pattern na pansubok</string>
+    <string name="cm_source_missing">(nawawala)</string>
+    <string name="cm_source_import">Magdagdag ng larawan o video…</string>
+    <string name="cm_swap">Ipagpalit ang harap at likod</string>
+    <string name="cm_reset">I-reset lahat</string>
+    <string name="cm_fit">Pagkakalagay</string>
+    <string name="cm_fit_fill">Punuin (i-crop)</string>
+    <string name="cm_fit_fit">Isukat (may itim na bar)</string>
+    <string name="cm_rotation">Iikot ang larawan</string>
+    <string name="cm_mirror">I-mirror mula kaliwa pakanan</string>
+    <string name="cm_perm_note">Kailangan ng camera ng telepono ang pahintulot sa camera.</string>
+    <string name="cm_grant">Magbigay</string>
+    <string name="cm_swapped_note">Ang mga larawang kinuha mula sa ibang camera ng telepono o sa naka-mirror ay kasinlaki ng larawan ng preview.</string>
+    <string name="cm_add_media">Magdagdag ng larawan o video</string>
+    <string name="cm_media_note">Kinokopya sa app ang mga larawan at video. Umuulit ang video nang walang tunog; nananatiling tahimik at hindi gumagalaw ang larawan.</string>
+    <string name="cm_empty_media">Wala pang mga larawan o video. Magdagdag ng isa, pagkatapos ay piliin ito para sa isang camera sa tab na Mga camera.</string>
+    <string name="cm_import_busy">Nagdaragdag…</string>
+    <string name="cm_import_fail">Hindi naidagdag ang file: %1$s</string>
+    <string name="cm_kind_image">Larawan</string>
+    <string name="cm_kind_video">Video</string>
+    <string name="cm_used_by">Ginagamit ng camera %1$s</string>
+    <string name="cm_delete">I-delete</string>
+    <string name="cm_clear">I-clear</string>
+</resources>

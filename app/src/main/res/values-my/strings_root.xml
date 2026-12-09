@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vm_root_method">Root နည်းလမ်း</string>
+    <string name="vm_root_none">မရှိ</string>
+    <string name="vm_root_none_sub">Root ပံ့ပိုးသူ မရွေးထားပါ။</string>
+    <string name="vm_root_magisk">Magisk</string>
+    <string name="vm_root_supersu">SuperSU</string>
+    <string name="vm_root_chainsdd">ChainsDD Superuser</string>
+    <string name="vm_root_restart">root နည်းလမ်း ပြောင်းရန် သိမ်းပြီး VM ကို အပြည့်အဝ ပြန်စပါ။</string>
+    <string name="vm_root_magisk_sub">Magisk APK အပြည့်အစုံ သို့မဟုတ် တွဲဖက်သုံးနိုင်သော ဖောက် (fork) ကို သုံးပါ။</string>
+    <string name="vm_root_supersu_sub">ဤဧည့်သည်အတွက် ဘိုင်နရီများပါသော SuperSU ထည့်သွင်းသူ ZIP နှင့် မန်နေဂျာ APK ကို သုံးပါ။</string>
+    <string name="vm_root_chainsdd_sub">ကိုက်ညီသော su ဘိုင်နရီနှင့် မန်နေဂျာ APK ပါသော ChainsDD Superuser ထည့်သွင်းသူ ZIP ကို သုံးပါ။</string>
+    <string name="vm_root_magisk_unavailable">Magisk သည် မူလအင်ဂျင်ပေါ်ရှိ ARM64 Android ဧည့်သည်ကို လိုအပ်သည်။</string>
+    <string name="vm_root_supersu_unavailable">SuperSU သည် ယူနီဗာဆယ်အင်ဂျင်ပေါ်ရှိ Android 4.3–4.4 သို့မဟုတ် မူလအင်ဂျင်ပေါ်ရှိ Android 5.0–7.1 ကို လိုအပ်သည်။</string>
+    <string name="vm_root_chainsdd_unavailable">ChainsDD Superuser သည် ဘာသာပြန်ခြင်း ဖွင့်ထားသော ယူနီဗာဆယ်အင်ဂျင်ပေါ်ရှိ Android 1.5–4.2 အတွက် ရနိုင်သည်။</string>
+    <string name="vm_root_legacy_runner">ဤပံ့ပိုးသူသည် အပ်ဒိတ်လုပ်ထားသော runner (%1$s) ကို လိုအပ်သည်။</string>
+    <string name="vm_root_legacy_imported_blocked">ပက်ကေ့ချ်ကို တင်သွင်းပြီးပါပြီ။ အသက်သွင်းခြင်းနှင့် မန်နေဂျာ ထည့်သွင်းခြင်းအတွက် အပ်ဒိတ်လုပ်ထားသော runner (%1$s) လိုအပ်သည်။</string>
+    <string name="vm_root_legacy_pending">ပက်ကေ့ချ်ကို တင်သွင်းပြီးပါပြီ။ ၎င်း၏ မန်နေဂျာကို ထည့်သွင်းရန် ဤနည်းလမ်းကို သိမ်းပြီး VM ကို အပြည့်အဝ ပြန်စပါ။</string>
+    <string name="vm_root_legacy_waiting">Android က root မန်နေဂျာ ထည့်သွင်းသည်ကို စောင့်နေသည်။</string>
+    <string name="vm_root_legacy_manager_installed">မန်နေဂျာကို VM တွင် ထည့်သွင်းပြီးပါပြီ။ root ကို စစ်ဆေးရန် VM ရှဲလ်တွင် su -c id ကို လုပ်ဆောင်ပါ။</string>
+    <string name="vm_root_legacy_setup_failed">Root စနစ်ထည့်သွင်းမှု မအောင်မြင်ပါ- %1$s</string>
+    <string name="vm_root_pick_apk">root APK ရွေးရန်</string>
+    <string name="vm_root_replace_apk">root APK အစားထိုးရန်</string>
+    <string name="vm_root_pick_zip">ထည့်သွင်းသူ ZIP ရွေးရန်</string>
+    <string name="vm_root_replace_zip">ထည့်သွင်းသူ ZIP အစားထိုးရန်</string>
+    <string name="vm_root_remove_package">root ပက်ကေ့ချ် ဖယ်ရှားရန်</string>
+    <string name="vm_root_importing">root ပက်ကေ့ချ် တင်သွင်းနေသည်… VM အားလုံးကို အရင်ရပ်ပါ။</string>
+    <string name="vm_root_imported">Root ပက်ကေ့ချ် အဆင်သင့်ဖြစ်ပါပြီ။ ဤနည်းလမ်းကို သိမ်းပြီး VM ကို စတင်ပါ။</string>
+    <string name="vm_root_shell_hint">VM တွင် လုပ်ဆောင်ရန် အမိန့်တစ်ခု ရိုက်ထည့်ပါ။</string>
+</resources>

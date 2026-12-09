@@ -49,4 +49,10 @@
     <string name="vi_spen_button">S-Pen ボタン (Air Command)</string>
     <string name="vi_spen_sub">ゲストに S-Pen デジタイザー (sec_e-pen) をタッチスクリーンと併存させて登録し、ナビゲーションバーに 2 つのボタンを追加します。S-Pen モード: 有効な間、画面へのすべてのタッチが S-Pen としてゲストに届きます (スタイラスのツール種別、筆圧、接触直前・直後のホバー、同時に 1 点のみ、マルチタッチなし)。ホスト側のスタイラスもホバーし、側面ボタンも機能します。S-Pen ボタン: ホバー中のタップでペンの側面ボタンが押下・解放され、対応する Samsung ファームウェアでは Air Command が開きます。Android 4.0 以降と VM の完全再起動が必要です。</string>
     <string name="vi_spen_toggle">S-Pen モード</string>
+    <string name="m_scale_1x_on">1× ピクセルサイズを使用</string>
+    <string name="m_scale_1x_off">画面をウィンドウに合わせる</string>
+    <string name="vi_xperia_play">Xperia Play のスライダーとゲームパッド</string>
+    <string name="vi_xperia_play_sub">Xperia Play のスライダースイッチをゲストに登録し、キーパッドを出し入れするボタンをナビゲーションバーに追加します。出している間はフローティングゲームパッド（十字キー、×、○、□、△、L、R、Start、Select、Menu、Play）がゲストにキーを送り、ファームウェアはスライダーが開いていると認識します（キーガードはスキップされます）。アナログタッチパッドはエミュレートされません。R800 マシン（R800i、R800a、R800at、R800x）専用で、VM の完全な再起動が必要です。</string>
+    <string name="vi_xperia_play_toggle">Xperia Play のゲームパッドを出す</string>
+    <string name="vi_xperia_play_title">Xperia Play</string>
 </resources>

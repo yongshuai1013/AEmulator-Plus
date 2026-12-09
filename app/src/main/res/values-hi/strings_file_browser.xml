@@ -30,4 +30,11 @@
     <string name="fb_search">खोजें</string>
     <string name="fb_search_hint">इस फ़ोल्डर में खोजें</string>
     <string name="fb_no_matches">कोई फ़ाइल या फ़ोल्डर मैच नहीं होता</string>
+    <string name="fb_search_truncated">पहले %1$d मिलान दिखाए जा रहे हैं। खोज सीमित करने के लिए नाम का और अधिक लिखें।</string>
+    <string name="fb_title_save">फ़ोल्डर में सहेजें</string>
+    <string name="fb_file_name">फ़ाइल नाम</string>
+    <string name="fb_replace_title">फ़ाइल बदलें?</string>
+    <string name="fb_replace_text">%1$s इस फ़ोल्डर में पहले से है। बदलें?</string>
+    <string name="fb_replace">बदलें</string>
+    <string name="fb_not_writable">इस फ़ोल्डर में लिखा नहीं जा सकता। कोई दूसरा चुनें।</string>
 </resources>

@@ -212,7 +212,7 @@
     <string name="as_original_row">Original: %1$s</string>
     <string name="sms_default_body">Pozdrav iz AEmulator Plusa</string>
     <string name="theme_original">Izvorna</string>
-    <string name="theme_sunset">Sunset</string>
+    <string name="theme_sunset">Zalazak sunca</string>
     <string name="sim_country_emulator">Emulator</string>
     <string name="catalog_err_invalid_url">Neispravan URL kataloga</string>
     <string name="catalog_err_too_many_redirects">Previše preusmjeravanja</string>

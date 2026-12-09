@@ -31,4 +31,13 @@
     <string name="vmf_bad_name">Det navnet er ikke tillatt.</string>
     <string name="vmf_exists">Et element med det navnet finnes allerede.</string>
     <string name="vmf_no_space">Ikke nok ledig plass.</string>
+    <string name="vmf_add_from_device">Legg til fil fra enheten</string>
+    <string name="vmf_replace_from_device">Erstatt fra enheten</string>
+    <string name="vmf_replace_confirm_title">Erstatte filen?</string>
+    <string name="vmf_replace_confirm">Erstatte «%1$s» i VM-en med «%2$s» fra enheten? Det gamle innholdet går tapt.</string>
+    <string name="vmf_working_add">Legger til…</string>
+    <string name="vmf_working_replace">Erstatter…</string>
+    <string name="vmf_result_added">Lagt til: %1$d. Et navn som var i bruk, fikk et nummer.</string>
+    <string name="vmf_result_replaced">«%1$s» er erstattet.</string>
+    <string name="vmf_replace_not_file">Bare en vanlig fil kan erstattes.</string>
 </resources>

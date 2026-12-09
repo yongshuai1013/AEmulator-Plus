@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_help">Help</string>
+    <string name="sk_help_next">Volgende</string>
+    <string name="sk_help_done">Klaar</string>
+    <string name="sk_help_skip">Overslaan</string>
+    <string name="sk_help_page">%1$d van %2$d</string>
+    <string name="sk_help_1_t">1. Voeg de telefoonafbeelding toe</string>
+    <string name="sk_help_1">Tik op \"Nieuwe PNG toevoegen\" (rechtsonder) en kies een afbeelding van een telefoon. Een PNG met een doorzichtig scherm werkt het best. De app probeert het scherm zelf te vinden.</string>
+    <string name="sk_help_2_t">2. Pas het scherm aan</string>
+    <string name="sk_help_2">In het blauwe vlak wordt het scherm van de gast getoond. Sleep het om het te verplaatsen en sleep een wit hoekpunt om de grootte te wijzigen. \"Scherm automatisch zoeken\" in het ⋮-menu probeert het opnieuw.</string>
+    <string name="sk_help_3_t">3. Resolutie en dichtheid</string>
+    <string name="sk_help_3">Tik op \"Resolutie kiezen\" (linksonder) om de schermgrootte en dpi van de telefoon op de afbeelding in te stellen. Het blauwe vlak houdt die vorm terwijl je het vergroot of verkleint. Laat dpi leeg voor een automatische waarde.</string>
+    <string name="sk_help_4_t">4. Toetsen op de afbeelding</string>
+    <string name="sk_help_4">⋮-menu › \"Hardwaretoets toevoegen\": kies Terug, Home, een toetsenbord-, keypad- of gamepadtoets, of de S-Pen-schakelaar. Er verschijnt een geel vak onder het scherm: sleep het op de knop in de afbeelding en pas de grootte aan. Als je die plek in de VM aanraakt, wordt de toets ingedrukt en verschijnt het zwevende venster ervan niet meer. Tik op een vak om het te selecteren en gebruik dan \"Geselecteerde toets verwijderen\" om het te wissen.</string>
+    <string name="sk_help_5_t">5. LED, uitsparing en stijl</string>
+    <string name="sk_help_5">Sleep de rode LED-stip naar de plek van het meldingslampje van de telefoon. Het schuifregelaarpictogram (rechtsonder) opent kleuren, schermhoeken, de camera-uitsparing en een overlayafbeelding.</string>
+    <string name="sk_help_6_t">6. Tweede weergavemodus (optioneel)</string>
+    <string name="sk_help_6">⋮-menu › \"Tweede weergavemodus toevoegen\" geeft de skin een ander uiterlijk, bijvoorbeeld met een uitgeschoven toetsenbord of een opengevouwen vouwtelefoon. Wissel met de chips tussen Modus 1 en Modus 2 om elk te bewerken, en voeg aan elk een toets \"Weergavemodus wisselen\" toe zodat de VM ertussen kan schakelen. Tik op Opslaan als je klaar bent. Deze hulp staat altijd achter het ? bovenaan.</string>
+</resources>

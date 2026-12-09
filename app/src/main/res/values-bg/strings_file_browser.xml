@@ -30,4 +30,11 @@
     <string name="fb_search">Търсене</string>
     <string name="fb_search_hint">Търсене в тази папка</string>
     <string name="fb_no_matches">Няма съответстващи файлове или папки</string>
+    <string name="fb_search_truncated">Показани са първите %1$d съвпадения. Въведете повече от името, за да стесните търсенето.</string>
+    <string name="fb_title_save">Запази в папка</string>
+    <string name="fb_file_name">Име на файл</string>
+    <string name="fb_replace_title">Да се замени файлът?</string>
+    <string name="fb_replace_text">%1$s вече съществува в тази папка. Да се замени?</string>
+    <string name="fb_replace">Замени</string>
+    <string name="fb_not_writable">Тази папка не е достъпна за запис. Изберете друга.</string>
 </resources>

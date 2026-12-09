@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vmf_import_host">Bestanden van apparaat importeren</string>
+    <string name="vmf_importing">Bestanden importeren…</string>
+    <string name="vmf_import_destination">Bestanden worden naar de VM gekopieerd in /data/local/tmp. Stop eerst alle actieve VM\'s.</string>
+    <string name="vmf_import_done">%1$d bestanden geïmporteerd.</string>
+</resources>

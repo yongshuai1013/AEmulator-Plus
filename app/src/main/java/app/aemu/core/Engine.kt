@@ -49,11 +49,20 @@ fun isGuestElf32(root: java.io.File, program: String?): Boolean {
     return false
 }
 
+/**
+ * The one ARM translator of the universal (KK) and 2.x (GB) engines: QEMU 8.2.4 with the SENSES patches, built from
+ * qemu-x86/ (qemu-x86/qemu/build-android.sh, output copied here). It replaces libqemu_kk / libqemu_gb and their
+ * xperiaplay, 1.0 and pre-1.0 variants (the binary-patched copies of an older build whose source is not available).
+ * The variants' changes live in its source now: read-implies-exec (0098), the second fb0 page (GUEST_FB_FLIP) and
+ * guest-rooted paths (0015). The x86 translator libqemu_aemuplus_x86.so is the same source built for i386.
+ */
+const val ARM_TRANSLATOR = "libqemu_aemuplus_arm.so"
+
 enum class Engine(
     val id: String,
     val title: String,
     val qemu: String,
-    /** same translator with the guest mmap base moved off 0x40000000 (see [QemuFallback]) */
+    /** formerly a variant with the guest mmap base moved off 0x40000000 (see [QemuFallback]); now the same file as [qemu] */
     val qemuXperiaPlay: String,
     val binderd: String,
     val glserverd: String,
@@ -64,8 +73,8 @@ enum class Engine(
     GB(
         id = "gb",
         title = "Fallback for 2.x",
-        qemu = "libqemu_gb.so",
-        qemuXperiaPlay = "libqemu_gb_xperiaplay.so",
+        qemu = ARM_TRANSLATOR,
+        qemuXperiaPlay = ARM_TRANSLATOR,
         binderd = "libbinderd_gb.so",
         glserverd = "libglserverd_gb.so",
         runner = "libdhdrun_gb.so",
@@ -74,8 +83,8 @@ enum class Engine(
     KK(
         id = "kk",
         title = "Universal (2.2–7.x)",
-        qemu = "libqemu_kk.so",
-        qemuXperiaPlay = "libqemu_kk_xperiaplay.so",
+        qemu = ARM_TRANSLATOR,
+        qemuXperiaPlay = ARM_TRANSLATOR,
         binderd = "libbinderd_kk.so",
         glserverd = "libglserverd_kk.so",
         runner = "libdhdrun_kk.so",

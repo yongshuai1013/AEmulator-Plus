@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="vs_hide_menu">Hide menu button</string>
     <string name="vs_hide_menu_sub">Hide the … button. The phone’s Back button or back gesture opens the emulator menu instead of sending Back to Android. Guest navigation buttons still control Android.</string>
     <string name="vs_vibration">Guest vibration</string>
@@ -52,5 +52,7 @@
     <string name="m_resize_screen">Resize screen</string>
     <string name="m_resize_done">Done resizing</string>
     <string name="m_resize_reset">Reset screen size</string>
+    <string name="m_scale_1x_on" tools:ignore="MissingTranslation">Use 1× pixel size</string>
+    <string name="m_scale_1x_off" tools:ignore="MissingTranslation">Fit screen to window</string>
     <string name="vi_resize_hint">Drag a corner of the screen to resize it. Open the menu and tap Done resizing when finished.</string>
 </resources>

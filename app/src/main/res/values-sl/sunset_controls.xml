@@ -18,8 +18,8 @@
     <string name="nav_left">D-pad levo</string>
     <string name="nav_right">D-pad desno</string>
     <string name="nav_center">D-pad sredina</string>
-    <string name="nav_call">Call</string>
-    <string name="nav_end_call">End call</string>
+    <string name="nav_call">Klic</string>
+    <string name="nav_end_call">Končaj klic</string>
     <string name="nav_trackball">Sledilna kroglica</string>
     <string name="nav_trackball_sub">Podrsajte po krogu nad navigacijsko vrstico, da se zavrti; dotaknite se za izbiro.</string>
     <string name="nav_dpad_mode">Način smernih tipk</string>
@@ -49,4 +49,6 @@
     <string name="vi_spen_button">Gumb S-Pen (Air Command)</string>
     <string name="vi_spen_sub">V gosta registrira digitalizator S-Pen (sec_e-pen) ob zaslonu na dotik in doda dva gumba v vrstico za krmarjenje. Način S-Pen: dokler je vklopljen, vsak dotik zaslona pride do gosta kot S-Pen (vrsta orodja stilus, pritisk, lebdenje tik pred in po stiku; en stik naenkrat, brez večdotičnosti), tudi stilus gostitelja lebdi in njegov stranski gumb deluje. Gumb S-Pen: dotik med lebdenjem pritisne in spusti stranski gumb peresa, kar odpre Air Command v vdelani programski opremi Samsung, ki to ima. Zahteva Android 4.0 ali novejši in popoln ponovni zagon VM.</string>
     <string name="vi_spen_toggle">Način S-Pen</string>
+    <string name="m_scale_1x_on">Uporabi velikost pik 1×</string>
+    <string name="m_scale_1x_off">Prilagodi zaslon oknu</string>
 </resources>

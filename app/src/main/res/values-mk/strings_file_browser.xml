@@ -30,4 +30,11 @@
     <string name="fb_search">Пребарај</string>
     <string name="fb_search_hint">Пребарај во оваа папка</string>
     <string name="fb_no_matches">Нема соодветни датотеки или папки</string>
+    <string name="fb_search_truncated">Прикажани се првите %1$d совпаѓања. Внесете повеќе од името за да го стесните пребарувањето.</string>
+    <string name="fb_title_save">Зачувај во папка</string>
+    <string name="fb_file_name">Име на датотека</string>
+    <string name="fb_replace_title">Да се замени датотеката?</string>
+    <string name="fb_replace_text">%1$s веќе постои во оваа папка. Да се замени?</string>
+    <string name="fb_replace">Замени</string>
+    <string name="fb_not_writable">Во оваа папка не може да се запишува. Изберете друга.</string>
 </resources>

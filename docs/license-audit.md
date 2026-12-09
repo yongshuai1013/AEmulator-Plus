@@ -24,7 +24,7 @@ These tracked `app/src/main/jniLibs/arm64-v8a/` binaries lack matching engine
 source/build scripts in this checkout (only `libaemuhost.so` has the
 `native/hostjni` implementation):
 
-- `libqemu_gb.so`, `libqemu_kk.so` — patched QEMU engines;
+- (`libqemu_gb.so`, `libqemu_kk.so` and their variants are gone: the ARM translator is now `libqemu_aemuplus_arm.so`, built from the `qemu-x86/` sources in this checkout);
 - `libbinderd_gb.so`, `libbinderd_kk.so`;
 - `libglserverd_gb.so`, `libglserverd_kk.so`, `libglserverd_kk_mali.so` (one-instruction binary patch of `libglserverd_kk.so`);
 - `libdhdrun_gb.so`, `libdhdrun_kk.so`;

@@ -52,6 +52,7 @@ export NDK="$ANDROID_HOME/ndk/22.1.7171670"
 (cd native/guestshim && sh build.sh)
 (cd native/audiohal && sh build.sh)
 (cd native/camerahal && sh build.sh)
+# host camera for the native engine / Android 2.3 (zig, no NDK): (cd native/camerahal && sh build-zig.sh); (cd native/camerahal-n64 && sh build3-host-zig.sh); (cd native/camerahal-legacy && python3 fetch-headers.py && sh build.sh)
 (cd native/sensorhal && sh build.sh)
 sh native/hwc1fb/build-zig.sh   # needs only `python3 -m pip install ziglang`
 sh native/setupctl/build.sh

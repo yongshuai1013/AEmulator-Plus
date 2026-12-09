@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vm_root_method">Metodă root</string>
+    <string name="vm_root_none">Niciuna</string>
+    <string name="vm_root_none_sub">Niciun furnizor root selectat.</string>
+    <string name="vm_root_magisk">Magisk</string>
+    <string name="vm_root_supersu">SuperSU</string>
+    <string name="vm_root_chainsdd">ChainsDD Superuser</string>
+    <string name="vm_root_restart">Salvați și reporniți complet VM-ul pentru a-i schimba metoda root.</string>
+    <string name="vm_root_magisk_sub">Folosiți un APK Magisk complet sau un fork compatibil.</string>
+    <string name="vm_root_supersu_sub">Folosiți un ZIP de instalare SuperSU cu binarele pentru acest invitat și APK-ul managerului.</string>
+    <string name="vm_root_chainsdd_sub">Folosiți un ZIP de instalare ChainsDD Superuser cu binarul su potrivit și APK-ul managerului.</string>
+    <string name="vm_root_magisk_unavailable">Magisk necesită un invitat Android ARM64 pe motorul nativ.</string>
+    <string name="vm_root_supersu_unavailable">SuperSU necesită Android 4.3–4.4 pe motorul universal sau Android 5.0–7.1 pe motorul nativ.</string>
+    <string name="vm_root_chainsdd_unavailable">ChainsDD Superuser este disponibil pentru Android 1.5–4.2 pe motorul universal cu traducerea activată.</string>
+    <string name="vm_root_legacy_runner">Acest furnizor necesită un runner actualizat (%1$s).</string>
+    <string name="vm_root_legacy_imported_blocked">Pachet importat. Activarea și instalarea managerului necesită un runner actualizat (%1$s).</string>
+    <string name="vm_root_legacy_pending">Pachet importat. Salvați această metodă și reporniți complet VM-ul pentru a-i instala managerul.</string>
+    <string name="vm_root_legacy_waiting">Se așteaptă ca Android să instaleze managerul root.</string>
+    <string name="vm_root_legacy_manager_installed">Manager instalat în VM. Rulați su -c id în shell-ul VM-ului pentru a verifica root.</string>
+    <string name="vm_root_legacy_setup_failed">Configurarea root a eșuat: %1$s</string>
+    <string name="vm_root_pick_apk">Alege APK root</string>
+    <string name="vm_root_replace_apk">Înlocuiește APK root</string>
+    <string name="vm_root_pick_zip">Alege ZIP de instalare</string>
+    <string name="vm_root_replace_zip">Înlocuiește ZIP de instalare</string>
+    <string name="vm_root_remove_package">Elimină pachetul root</string>
+    <string name="vm_root_importing">Se importă pachetul root… Opriți mai întâi toate VM-urile.</string>
+    <string name="vm_root_imported">Pachetul root este gata. Salvați această metodă, apoi porniți VM-ul.</string>
+    <string name="vm_root_shell_hint">Tastați o comandă de rulat în VM.</string>
+</resources>

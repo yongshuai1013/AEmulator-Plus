@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_camera_manager">Менаџер на камери</string>
+    <string name="cm_title">Менаџер на камери</string>
+    <string name="cm_tab_cameras">Камери</string>
+    <string name="cm_tab_media">Медиуми</string>
+    <string name="cm_tab_log">Дневник</string>
+    <string name="cm_close">Затвори</string>
+    <string name="cm_note">Изберете што прикажува секоја камера на гостинот. Камерата продолжува да ги пријавува истите спецификации (големини на фотографии и преглед, брзини на кадри, зумирање, ориентација); само сликата доаѓа од друго место и се скалира на големината што ја бара гостинот. Промените се применуваат веднаш, дури и додека е отворена апликација за камера.</string>
+    <string name="cm_no_cameras">Овој гостин сѐ уште нема камера со која може да се управува. Стартувајте го со вклучена поставка за камера и со камера на телефонот.</string>
+    <string name="cm_camera_title">Камера %1$d · %2$s</string>
+    <string name="cm_rear">Задна</string>
+    <string name="cm_front">Предна</string>
+    <string name="cm_reports">Пријавува: фотографии %1$s, преглед %2$s, %3$d fps, сензор свртен %4$d°</string>
+    <string name="cm_streaming">Моментално го користи гостинот</string>
+    <string name="cm_source">Слика од</string>
+    <string name="cm_source_own">Сопствена камера на телефонот</string>
+    <string name="cm_source_lens">Камера на телефонот %1$d · %2$s · %3$s MP</string>
+    <string name="cm_source_image">Слика: %1$s</string>
+    <string name="cm_source_video">Видео: %1$s</string>
+    <string name="cm_source_pattern">Тест-слика</string>
+    <string name="cm_source_missing">(недостасува)</string>
+    <string name="cm_source_import">Додај слика или видео…</string>
+    <string name="cm_swap">Замени предна и задна</string>
+    <string name="cm_reset">Ресетирај сѐ</string>
+    <string name="cm_fit">Поставување</string>
+    <string name="cm_fit_fill">Пополни (исечи)</string>
+    <string name="cm_fit_fit">Прилагоди (црни ленти)</string>
+    <string name="cm_rotation">Сврти ја сликата</string>
+    <string name="cm_mirror">Огледало од лево кон десно</string>
+    <string name="cm_perm_note">Камерата на телефонот бара дозвола за камера.</string>
+    <string name="cm_grant">Дозволи</string>
+    <string name="cm_swapped_note">Фотографиите направени со друга камера на телефонот или со огледална имаат големина на сликата за преглед.</string>
+    <string name="cm_add_media">Додај слика или видео</string>
+    <string name="cm_media_note">Сликите и видеата се копираат во апликацијата. Видеото се репродуцира во јамка без звук; сликата останува неподвижна.</string>
+    <string name="cm_empty_media">Сѐ уште нема слики или видеа. Додајте едно, па изберете го за камера во табот Камери.</string>
+    <string name="cm_import_busy">Се додава…</string>
+    <string name="cm_import_fail">Датотеката не може да се додаде: %1$s</string>
+    <string name="cm_kind_image">Слика</string>
+    <string name="cm_kind_video">Видео</string>
+    <string name="cm_used_by">Го користи камера %1$s</string>
+    <string name="cm_delete">Избриши</string>
+    <string name="cm_clear">Исчисти</string>
+</resources>

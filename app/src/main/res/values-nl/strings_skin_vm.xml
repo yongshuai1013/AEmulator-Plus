@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_skin">Schermskin</string>
+    <string name="vs_skin_default">Standaardskin: %1$s</string>
+    <string name="vs_skin_size">Standaard gastscherm: %1$d×%2$d</string>
+    <string name="vs_resolution_skin_size">Resolutie van de skin (%1$d×%2$d)</string>
+    <string name="vs_resolution_skin_none">Resolutie van de skin (deze skin noemt er geen)</string>
+    <string name="th_vm_title">Skin voor deze machine</string>
+    <string name="th_vm_sub">Kies een apparaatskin alleen voor deze machine, of laat hem de standaardskin dragen. Een skin zet het gastscherm op de resolutie van de telefoon of tablet die hij toont.</string>
+    <string name="th_vm_default">Standaardskin</string>
+    <string name="th_vm_default_sub">Nu: %1$s (gekozen in de app-instellingen)</string>
+    <string name="th_default_hint">Dit is de standaardskin van elke machine; een machine kan in haar instellingen een eigen skin dragen. Elke skin vermeldt de schermgrootte van het echte apparaat dat hij toont.</string>
+</resources>

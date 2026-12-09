@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vmf_import_host">端末からファイルをインポート</string>
+    <string name="vmf_importing">ファイルをインポート中…</string>
+    <string name="vmf_import_destination">ファイルは VM の /data/local/tmp にコピーされます。先に実行中のすべての VM を停止してください。</string>
+    <string name="vmf_import_done">%1$d 個のファイルをインポートしました。</string>
+</resources>

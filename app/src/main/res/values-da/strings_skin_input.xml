@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vi_mouse">Mus</string>
+    <string name="vi_mouse_sub">En emuleret touchpad erstatter touchskærmen: skærmen bliver til musemåtten. Gælder ved næste fulde opstart.</string>
+    <string name="vi_keyboard_sub">Et emuleret hardwaretastatur og en tastaturknap (eller de taster, et skin tegner). Berøring og mus forbliver som de er. Gælder ved næste fulde opstart.</string>
+    <string name="sk_mode_n">Tilstand %1$d</string>
+    <string name="sk_mode_add">Tilføj en anden visningstilstand</string>
+    <string name="sk_mode_remove">Fjern den anden visningstilstand</string>
+    <string name="sk_key_mode">Skift visningstilstand</string>
+    <string name="sk_key_mode_short">Tilstand</string>
+    <string name="sk_key_spen">S-Pen-kontakt</string>
+    <string name="sk_key_spen_short">S-Pen</string>
+    <string name="sk_key_spen_button">S-Pen-sideknap</string>
+    <string name="sk_key_spen_button_short">Penknap</string>
+    <string name="sk_keys_keyboard">Tastaturtaster</string>
+    <string name="sk_keys_keypad">Tastatursættaster</string>
+    <string name="sk_keys_gamepad">Gamepadtaster (Xperia Play)</string>
+    <string name="sk_keys_back">Tilbage</string>
+    <string name="sk_pad_sub">Vælg en tast, og træk derefter den gule boks hen over den på billedet. Den virker, så længe den inputmetode er slået til i maskinens indstillinger; dens vindue åbnes ikke.</string>
+</resources>

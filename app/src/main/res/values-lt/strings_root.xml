@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vm_root_method">Root metodas</string>
+    <string name="vm_root_none">Nėra</string>
+    <string name="vm_root_none_sub">Root teikėjas nepasirinktas.</string>
+    <string name="vm_root_magisk">Magisk</string>
+    <string name="vm_root_supersu">SuperSU</string>
+    <string name="vm_root_chainsdd">ChainsDD Superuser</string>
+    <string name="vm_root_restart">Išsaugokite ir visiškai iš naujo paleiskite virtualią mašiną, kad pakeistumėte jos root metodą.</string>
+    <string name="vm_root_magisk_sub">Naudokite pilną „Magisk“ APK arba suderinamą atšaką.</string>
+    <string name="vm_root_supersu_sub">Naudokite „SuperSU“ diegimo ZIP su šiam svečiui skirtais dvejetainiais failais ir tvarkytuvės APK.</string>
+    <string name="vm_root_chainsdd_sub">Naudokite „ChainsDD Superuser“ diegimo ZIP su atitinkamu dvejetainiu failu „su“ ir tvarkytuvės APK.</string>
+    <string name="vm_root_magisk_unavailable">„Magisk“ reikia ARM64 „Android“ svečio su savuoju varikliu.</string>
+    <string name="vm_root_supersu_unavailable">„SuperSU“ reikia „Android“ 4.3–4.4 su universaliu varikliu arba „Android“ 5.0–7.1 su savuoju varikliu.</string>
+    <string name="vm_root_chainsdd_unavailable">„ChainsDD Superuser“ galima „Android“ 1.5–4.2 su universaliu varikliu ir įjungtu vertimu.</string>
+    <string name="vm_root_legacy_runner">Šiam teikėjui reikia atnaujintos vykdyklės (%1$s).</string>
+    <string name="vm_root_legacy_imported_blocked">Paketas importuotas. Aktyvavimui ir tvarkytuvės diegimui reikia atnaujintos vykdyklės (%1$s).</string>
+    <string name="vm_root_legacy_pending">Paketas importuotas. Išsaugokite šį metodą ir visiškai iš naujo paleiskite virtualią mašiną, kad įdiegtumėte jos tvarkytuvę.</string>
+    <string name="vm_root_legacy_waiting">Laukiama, kol „Android“ įdiegs root tvarkytuvę.</string>
+    <string name="vm_root_legacy_manager_installed">Tvarkytuvė įdiegta virtualioje mašinoje. Paleiskite „su -c id“ virtualios mašinos apvalkale, kad patikrintumėte root.</string>
+    <string name="vm_root_legacy_setup_failed">Root sąranka nepavyko: %1$s</string>
+    <string name="vm_root_pick_apk">Pasirinkti root APK</string>
+    <string name="vm_root_replace_apk">Pakeisti root APK</string>
+    <string name="vm_root_pick_zip">Pasirinkti diegimo ZIP</string>
+    <string name="vm_root_replace_zip">Pakeisti diegimo ZIP</string>
+    <string name="vm_root_remove_package">Pašalinti root paketą</string>
+    <string name="vm_root_importing">Importuojamas root paketas… Pirmiausia sustabdykite visas virtualias mašinas.</string>
+    <string name="vm_root_imported">Root paketas paruoštas. Išsaugokite šį metodą, tada paleiskite virtualią mašiną.</string>
+    <string name="vm_root_shell_hint">Įveskite komandą, kurią reikia vykdyti virtualioje mašinoje.</string>
+</resources>

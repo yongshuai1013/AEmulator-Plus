@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_camera_manager">Manager cameră</string>
+    <string name="cm_title">Manager cameră</string>
+    <string name="cm_tab_cameras">Camere</string>
+    <string name="cm_tab_media">Media</string>
+    <string name="cm_tab_log">Jurnal</string>
+    <string name="cm_close">Închide</string>
+    <string name="cm_note">Alegeți ce arată fiecare cameră a invitatului. Camera continuă să raporteze exact aceleași specificații (dimensiuni de fotografie și previzualizare, rate de cadre, zoom, orientare); doar imaginea vine din altă parte, scalată la dimensiunea cerută de invitat. Modificările se aplică imediat, inclusiv cât timp o aplicație de cameră este deschisă.</string>
+    <string name="cm_no_cameras">Acest invitat nu are încă nicio cameră de gestionat. Porniți-l cu setarea camerei activată și cu o cameră pe telefon.</string>
+    <string name="cm_camera_title">Camera %1$d · %2$s</string>
+    <string name="cm_rear">Spate</string>
+    <string name="cm_front">Față</string>
+    <string name="cm_reports">Raportează: fotografii %1$s, previzualizare %2$s, %3$d cadre/s, senzor rotit cu %4$d°</string>
+    <string name="cm_streaming">Folosită acum de invitat</string>
+    <string name="cm_source">Imaginea provine de la</string>
+    <string name="cm_source_own">Propria cameră a telefonului</string>
+    <string name="cm_source_lens">Camera telefonului %1$d · %2$s · %3$s MP</string>
+    <string name="cm_source_image">Imagine: %1$s</string>
+    <string name="cm_source_video">Video: %1$s</string>
+    <string name="cm_source_pattern">Model de test</string>
+    <string name="cm_source_missing">(lipsește)</string>
+    <string name="cm_source_import">Adaugă o imagine sau un video…</string>
+    <string name="cm_swap">Schimbă camera frontală cu cea din spate</string>
+    <string name="cm_reset">Resetează tot</string>
+    <string name="cm_fit">Plasare</string>
+    <string name="cm_fit_fill">Umple (decupează)</string>
+    <string name="cm_fit_fit">Potrivește (benzi negre)</string>
+    <string name="cm_rotation">Rotește imaginea</string>
+    <string name="cm_mirror">Oglindește stânga-dreapta</string>
+    <string name="cm_perm_note">O cameră a telefonului necesită permisiunea pentru cameră.</string>
+    <string name="cm_grant">Acordă</string>
+    <string name="cm_swapped_note">Fotografiile făcute cu altă cameră a telefonului sau cu una oglindită au dimensiunea imaginii de previzualizare.</string>
+    <string name="cm_add_media">Adaugă imagine sau video</string>
+    <string name="cm_media_note">Imaginile și videoclipurile sunt copiate în aplicație. Un videoclip rulează în buclă, fără sunet; o imagine rămâne nemișcată.</string>
+    <string name="cm_empty_media">Încă nu există imagini sau videoclipuri. Adăugați unul, apoi alegeți-l pentru o cameră în fila Camere.</string>
+    <string name="cm_import_busy">Se adaugă…</string>
+    <string name="cm_import_fail">Fișierul nu a putut fi adăugat: %1$s</string>
+    <string name="cm_kind_image">Imagine</string>
+    <string name="cm_kind_video">Video</string>
+    <string name="cm_used_by">Folosit de camera %1$s</string>
+    <string name="cm_delete">Șterge</string>
+    <string name="cm_clear">Golește</string>
+</resources>

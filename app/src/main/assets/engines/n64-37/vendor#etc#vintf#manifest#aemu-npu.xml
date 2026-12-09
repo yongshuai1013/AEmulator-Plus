@@ -1,0 +1,12 @@
+<!-- AIDL NPU scheduling HAL, served by /vendor/bin/hw/aemu-npu-scheduling (native/npuhal/npu_service.c). NpuManagerService of system_server
+     (Android 17, mainline module com.android.npumanager) waits for this declared service and throws "Failed to get IScheduling service"
+     without it, which ends system_server and zygote with it (exit 137). The board's own HAL for it (Darwinn) cannot run here: there is no TPU.
+     A fragment named "aemu-" is kept by the fixer; the firmware's own fragments are set aside, so the declaration is not made twice
+     (VINTF refuses duplicates). -->
+<manifest version="1.0" type="device">
+    <hal format="aidl">
+        <name>android.hardware.npu</name>
+        <version>1</version>
+        <fqname>IScheduling/default</fqname>
+    </hal>
+</manifest>

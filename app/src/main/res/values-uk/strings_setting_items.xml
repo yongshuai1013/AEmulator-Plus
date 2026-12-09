@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setting_btn_export">Експорт…</string>
+    <string name="setting_btn_import">Імпорт…</string>
+    <string name="setting_btn_browse">Огляд…</string>
+    <string name="setting_btn_reset">Скинути…</string>
+    <string name="vm_export_sub">Збережіть цю VM як файл ‎.aessvm‎, який можна зберегти як резервну копію або перенести на інший пристрій. Ви самі обираєте, чи включати систему, налаштування VM і дані користувача.</string>
+    <string name="vm_import_settings_sub">Завантажте налаштування VM із файлу ‎.aessvm‎ в цю VM. Прошивка й дані цієї VM не змінюються.</string>
+    <string name="vmf_browse_sub">Перегляньте файли всередині цієї VM. Копіюйте їх на свій пристрій, додавайте файли з нього, створюйте, перейменовуйте та видаляйте файли й папки.</string>
+    <string name="vm_reset_sub">Остаточно видаляє гостьові програми, облікові записи, налаштування та внутрішні дані (‎/data‎ і ‎/cache‎). Прошивка, налаштування VM і спільна тека SD-картки зберігаються. Спершу вимкніть VM.</string>
+</resources>

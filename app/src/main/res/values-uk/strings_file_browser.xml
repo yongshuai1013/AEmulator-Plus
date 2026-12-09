@@ -30,4 +30,11 @@
     <string name="fb_search">Пошук</string>
     <string name="fb_search_hint">Пошук у цій папці</string>
     <string name="fb_no_matches">Нічого не знайдено</string>
+    <string name="fb_search_truncated">Показано перших %1$d збігів. Введіть більше назви, щоб звузити пошук.</string>
+    <string name="fb_title_save">Зберегти в теку</string>
+    <string name="fb_file_name">Ім\'я файлу</string>
+    <string name="fb_replace_title">Замінити файл?</string>
+    <string name="fb_replace_text">%1$s уже є в цій теці. Замінити?</string>
+    <string name="fb_replace">Замінити</string>
+    <string name="fb_not_writable">У цю теку не можна записати. Виберіть іншу.</string>
 </resources>

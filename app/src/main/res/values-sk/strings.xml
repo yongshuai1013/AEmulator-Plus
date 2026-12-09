@@ -153,7 +153,7 @@
     <string name="vs_strace">Sledovať systémové volania služieb</string>
     <string name="vs_strace_sub">Názvy služieb oddelené čiarkami, napr. mediaserver,zygote. Tieto služby spomalí a záznam zapíše do ich záznamov. Použije sa pri ďalšom spustení.</string>
     <string name="vs_wifi">Sieť Wi-Fi</string>
-    <string name="vs_wifi_sub">Zobrazí internet hostiteľa vo VM ako pripojenú sieť Wi-Fi namiesto Ethernetu. Android 2.3, 4.0–17 (8–17: experimentálne). Použije sa pri ďalšom spustení.</string>
+    <string name="vs_wifi_sub">Zobrazí internet hostiteľa vo VM ako pripojenú sieť Wi-Fi namiesto Ethernetu. Android 1.0–17 (8–17: experimentálne). Použije sa pri ďalšom spustení.</string>
     <string name="vs_wifi_ssid">Názov siete (SSID)</string>
     <string name="vs_wifi_ssid_sub">Až 32 bajtov</string>
     <string name="vs_wifi_ssid_error">Názov siete nesmie byť prázdny</string>
@@ -566,7 +566,7 @@
     <string name="vs_soc">Čip (SoC) hlásený hosťovi</string>
     <string name="vs_soc_sub">Zapisuje sa do /proc/cpuinfo a /sys/devices/soc0 a do vlastností ro.board.platform (každá verzia Androidu) a ro.soc.model / ro.soc.manufacturer (Android 12+). Počet jadier a frekvencie CPU sa ním riadia. Prejaví sa po úplnom reštarte virtuálneho stroja.</string>
     <string name="vs_soc_default">Predvolené (%1$s)</string>
-    <string name="vs_soc_host">Toto zariadenie (tento telefón)</string>
+    <string name="vs_soc_host">Predvolené</string>
     <string name="vs_soc_custom">Vlastná</string>
     <string name="vs_soc_preset">Hotová sada</string>
     <string name="vs_soc_preset_title">Vyberte čip</string>
@@ -656,199 +656,278 @@
     <string name="vs_wifi_sec_wpa3">WPA3 Personal</string>
     <string name="vs_wifi_std_auto">Automaticky</string>
 
-    <string name="setting_btn_export">Exportovať…</string>
 
-    <string name="setting_btn_import">Importovať…</string>
 
-    <string name="setting_btn_browse">Prehľadávať…</string>
 
-    <string name="setting_btn_reset">Obnoviť…</string>
 
-    <string name="vm_export_sub">Uložte túto VM ako súbor ‎.aessvm‎, ktorý si môžete zálohovať alebo preniesť na iné zariadenie. Rozhodnete sa, či zahrnúť systém, nastavenia VM a používateľské dáta.</string>
 
-    <string name="vm_import_settings_sub">Načítajte nastavenia VM zo súboru ‎.aessvm‎ do tejto VM. Firmvér a dáta tejto VM sa nemenia.</string>
 
-    <string name="vmf_browse_sub">Prehliadajte súbory vnútri tejto VM. Skopírujte ich do svojho zariadenia, pridajte súbory zo zariadenia a vytvárajte, premenúvajte alebo mazejte súbory a priečinky.</string>
 
-    <string name="vm_reset_sub">Natrvalo odstráni aplikácie hosťa, účty, nastavenia a interné dáta (‎/data‎ a ‎/cache‎). Firmvér, nastavenia VM a zdieľaný priečinok SD karty zostanú. Najprv VM vypnite.</string>
 
-    <string name="vmf_import_host">Importovať súbory zo zariadenia</string>
 
-    <string name="vmf_importing">Importujú sa súbory…</string>
 
-    <string name="vmf_import_destination">Súbory sa skopírujú do VM na ‎/data/local/tmp‎. Najprv zastavte všetky bežiace VM.</string>
 
-    <string name="vmf_import_done">Importovaných súborov: %1$d.</string>
 
-    <string name="vs_skin">Vzhľad obrazovky</string>
 
-    <string name="vs_skin_default">Predvolený vzhľad: %1$s</string>
 
-    <string name="vs_skin_size">Predvolená obrazovka hosťa: %1$d×%2$d</string>
 
-    <string name="vs_resolution_skin_size">Rozlíšenie vzhľadu (%1$d×%2$d)</string>
 
-    <string name="vs_resolution_skin_none">Rozlíšenie vzhľadu (tento vzhľad neuvádza žiadne)</string>
 
-    <string name="th_vm_title">Vzhľad pre túto VM</string>
 
-    <string name="th_vm_sub">Vyberte vzhľad zariadenia len pre túto VM, alebo ponechajte predvolený. Vzhľad nastaví obrazovku hosťa na rozlíšenie telefónu či tabletu, ktorý zobrazuje.</string>
 
-    <string name="th_vm_default">Predvolený vzhľad</string>
 
-    <string name="th_vm_default_sub">Teraz: %1$s (zvolené v nastaveniach aplikácie)</string>
 
-    <string name="th_default_hint">Toto je predvolený vzhľad každej VM; VM môže mať vo svojich nastaveniach vlastný vzhľad. Každý vzhľad uvádza veľkosť obrazovky hosťa skutočného zariadenia, ktoré zobrazuje.</string>
 
-    <string name="vi_mouse">Myš</string>
 
-    <string name="vi_mouse_sub">Emulovaná dotyková plocha nahradí dotykovú obrazovku: obrazovka sa stane podložkou myši. Prejaví sa pri najbližšom plnom spustení.</string>
 
-    <string name="vi_keyboard_sub">Emulovaná hardvérová klávesnica a tlačidlo klávesnice (alebo klávesy, ktoré vzhľad kreslí). Dotyk a myš zostávajú ako sú. Prejaví sa pri najbližšom plnom spustení.</string>
 
-    <string name="sk_key_mode">Prepnúť režim zobrazenia</string>
 
-    <string name="sk_key_mode_short">Režim</string>
 
-    <string name="sk_key_spen">Prepínač S-Pen</string>
 
-    <string name="sk_key_spen_short">S-Pen</string>
 
-    <string name="sk_key_spen_button">Bočné tlačidlo S-Pen</string>
 
-    <string name="sk_key_spen_button_short">Tlačidlo piera</string>
 
-    <string name="sk_keys_keyboard">Klávesy klávesnice</string>
 
-    <string name="sk_keys_keypad">Klávesy numerickej klávesnice</string>
 
-    <string name="sk_keys_gamepad">Klávesy gamepadu (Xperia Play)</string>
 
-    <string name="sk_keys_back">Späť</string>
 
-    <string name="sk_mode_n">Režim %1$d</string>
 
-    <string name="sk_mode_add">Pridať druhý režim zobrazenia</string>
 
-    <string name="sk_mode_remove">Odstrániť druhý režim zobrazenia</string>
 
-    <string name="sk_pad_sub">Vyberte klávesu a potom pretiahnite žltý rámček na ňu v obrázku. Funguje, kým je tento spôsob zadávania zapnutý v nastaveniach stroja; jeho plávajúce okno sa neotvorí.</string>
 
-    <string name="sk_help">Pomoc</string>
 
-    <string name="sk_help_next">Ďalej</string>
 
-    <string name="sk_help_done">Hotovo</string>
 
-    <string name="sk_help_skip">Preskočiť</string>
 
-    <string name="sk_help_page">%1$d z %2$d</string>
 
-    <string name="sk_help_1_t">1. Pridajte obrázok telefónu</string>
 
-    <string name="sk_help_2_t">2. Upravte obrazovku</string>
 
-    <string name="sk_help_3_t">3. Rozlíšenie a hustota</string>
 
-    <string name="sk_help_4_t">4. Klávesy na obrázku</string>
 
-    <string name="sk_help_5_t">5. LED, výrez a štýl</string>
 
-    <string name="sk_help_6_t">6. Druhý režim zobrazenia (voliteľné)</string>
 
-    <string name="sk_help_1">Klepnite na „Pridať nový PNG“ (vpravo dole) a vyberte obrázok telefónu. Najlepšie funguje PNG s priehľadnou obrazovkou. App sa obrazovku snaží nájsť sám.</string>
 
-    <string name="sk_help_2">Modrá oblasť je miesto, kde sa zobrazuje obrazovka hosťa. Potiahnutím ju posuniete, potiahnutím bieleho bodu v rohu zmeníte veľkosť. „Nájsť obrazovku automaticky“ v ponuke ⋮ to skúsi znova.</string>
 
-    <string name="sk_help_3">Klepnite na „Vybrať rozlíšenie“ (vľavo dole) a nastavte veľkosť obrazovky a dpi, aké mal telefón na obrázku. Modrá oblasť si tento tvar pri zmene veľkosti drží. Pre automatickú hodnotu nechajte dpi prázdne.</string>
 
-    <string name="fb_title_save">Uložiť do priečinka</string>
 
-    <string name="fb_file_name">Názov súboru</string>
 
-    <string name="fb_replace_title">Nahradiť súbor?</string>
 
-    <string name="fb_replace_text">%1$s už v tomto priečinku existuje. Nahradiť?</string>
 
-    <string name="fb_replace">Nahradiť</string>
 
-    <string name="fb_not_writable">Do tohto priečinka sa nedá zapisovať. Vyberte iný.</string>
 
-    <string name="fb_search_truncated">Zobrazených prvých %1$d zhôd. Napíšte viac z názvu na zúženie hľadania.</string>
 
-    <string name="m_install_app">Nainštalovať aplikáciu z telefónu…</string>
 
-    <string name="m_install_app_sub">Skopírujte APK aplikácie už nainštalovanej v tomto telefóne do systému a nainštalujte ju.</string>
 
-    <string name="m_install_app_title">Vyberte aplikáciu z tohto telefónu</string>
 
-    <string name="m_install_app_search">Hľadať aplikácie</string>
 
-    <string name="m_install_app_empty">Nenašli sa žiadne aplikácie</string>
 
-    <string name="m_install_app_done">%1$s nainštalované</string>
 
-    <string name="m_install_app_start">Inštalácia %1$s…</string>
 
-    <string name="m_install_app_no_apk">APK tejto aplikácie sa nedá prečítať</string>
 
-    <string name="m_install_obb">Kopírujú sa dáta hry…</string>
 
-    <string name="m_install_bundle_empty">V tomto súbore nie je APK na inštaláciu</string>
 
-    <string name="m_install_bundle_needs_api21">Tento súbor je rozdelený do niekoľkých APK a vyžaduje Android 5.0 alebo novší</string>
 
-    <string name="m_install_abi_hint">Natívne knižnice aplikácie (%1$s) nezodpovedajú tomuto systému, preto nemusí bežať.</string>
 
-    <string name="catalog_search">Hľadať ROM</string>
 
-    <string name="catalog_search_hint">Názov, verzia, autor, popis</string>
 
-    <string name="catalog_search_close">Zavrieť hľadanie</string>
 
-    <string name="catalog_search_clear">Vymazať hľadanie</string>
 
-    <string name="catalog_search_empty">Žiadna ROM nezodpovedá hľadaniu.</string>
 
-    <string name="vmf_add_from_device">Pridať súbor zo zariadenia</string>
 
-    <string name="vmf_replace_from_device">Nahradiť zo zariadenia</string>
 
-    <string name="vmf_replace_confirm_title">Nahradiť súbor?</string>
 
-    <string name="vmf_replace_confirm">Nahradiť „%1$s“ vo VM súborom „%2$s“ zo zariadenia? Starý obsah sa stratí.</string>
 
-    <string name="vmf_result_added">Pridané: %1$d. Obsadený názov dostal číslo.</string>
 
-    <string name="vmf_result_replaced">Nahradené: „%1$s“.</string>
 
-    <string name="vmf_working_add">Pridávanie…</string>
 
-    <string name="vmf_working_replace">Nahrádzanie…</string>
 
-    <string name="sk_help_6">„Pridať druhý režim zobrazenia“ v ponuke ⋮ dá vzhľadu iný vzhľad, napríklad vysunutú klávesnicu alebo otvorený skladací prístroj. Prepínajte medzi Režimom 1 a Režimom 2 pomocou štítkov, aby ste upravili každý, a pridajte každému klávesu „Prepnúť režim zobrazenia“, aby VM mohol prepínať. Po dokončení klepnite na Uložiť. Táto pomoc je vždy za ? hore.</string>
 
-    <string name="vmf_replace_not_file">Nahradiť možno len bežný súbor.</string>
 
-    <string name="vi_xperia_play_sub">Zaregistruje prepínač posúvača Xperia Play v hosťovi a pridá do navigačnej lišty tlačidlo, ktoré vysúva a zasúva numerickú klávesnicu. Kým je vysunutá, plávajúci gamepad posiela svoje klávesy hosťovi a firmvér vidí posúvač otvorený (zámok obrazovky sa obchádza). Analógové dotykové plochy sa neemulujú. Len pre R800; vyžaduje plný reštart VM.</string>
 
-    <plurals name="catalog_search_results">
-        <item quantity="one">%d výsledok</item>
-        <item quantity="other">%d výsledkov</item>
-    </plurals>
 
-    <string name="sk_help_4">V ponuke ⋮ zvoľte „Pridať hardvérovú klávesu“: Back, Home, klávesnicu, numerickú klávesnicu, gamepad alebo prepínač S-Pen. Pod obrazovkou sa objaví žltý rámik: pretiahnite ho na tlačidlo v obrázku a zmeňte veľkosť. Dotyk tohto miesta vo VM stlačí klávesu a jej plávajúce okno sa nezobrazí. Klepnutím rámik vyberte, potom „Odstrániť vybranú klávesu“.</string>
 
-    <string name="sk_help_5">Potiahnite červenú LED bodku tam, kde je kontrolka oznámení telefónu. Ikona posúvačov (vpravo dole) otvorí farby, rohy obrazovky, výrez fotoaparátu a obrázok prekrytia.</string>
 
-    <string name="vi_xperia_play">Posuvník a gamepad Xperia Play</string>
 
-    <string name="vi_xperia_play_toggle">Vysunúť gamepad Xperia Play</string>
 
-    <string name="vi_xperia_play_title">Xperia Play</string>
     <string name="vs_vulkan">Vykresľovač Vulkan</string>
     <string name="vs_vulkan_sub">Poskytuje 64-bitovým hosťom Android 7.0+ ovládač Vulkan 1.0, ktorý beží na GPU telefónu. Experimentálne: zatiaľ netestované na skutočnom telefóne. Prejaví sa pri ďalšom spustení.</string>
     <string name="vs_wifi_emulated_ssid_sub">Až 32 jednotiek UTF-16 alebo 96 bajtov UTF-8 pri niektorých názvoch v Unicode</string>
     <string name="m_sms_sender_hint">Zadajte telefónne číslo alebo meno odosielateľa. Mená presahujúce limity modemu idú priamo do doručenej pošty hosťa.</string>
     <string name="m_sms_inbox_saved">SMS pridaná do doručenej pošty hosťa</string>
+    <string name="vs_sd">Karta SD</string>
+    <string name="vs_sd_off">Vypnuté (iba zdieľaný priečinok)</string>
+    <string name="vs_sd_dir">Priečinok hostiteľa</string>
+    <string name="vs_sd_img">Obraz disku (.img)</string>
+    <string name="vs_sd_sub">Pamäťová karta zvolenej veľkosti uložená v priečinku v telefóne (predvolene AEmuPlus-SD v úložisku telefónu). Voľné miesto nikdy nie je väčšie, než koľko telefón skutočne má, a použité = veľkosť − voľné: keď je telefón plný z 254 z 256 GB, karta 16 GB ukazuje 14 z 16 GB použitých. Prejaví sa po úplnom reštarte VM.</string>
+    <string name="vs_sd_dir_label">Priečinok v telefóne</string>
+    <string name="vs_sd_size">Veľkosť karty</string>
+    <string name="vs_sd_custom">Vlastné</string>
+    <string name="vs_sd_custom_hint">Vlastná veľkosť (GB)</string>
+    <string name="vs_sd_brand">Značka karty</string>
+    <string name="vs_sd_brand_sub">Výrobca, ktorého karta hlási (ID výrobcu, OEM ID a názov produktu v /sys).</string>
+    <string name="vs_sd_kind">Typ karty</string>
+    <string name="vs_sd_kind_auto">Podľa veľkosti</string>
+    <string name="vs_sd_kind_sub">SD, SDHC alebo SDXC. Podľa veľkosti: SD do 2 GB, SDHC do 32 GB, SDXC nad to.</string>
+    <string name="vs_camera_custom">Vlastné parametre kamery</string>
+    <string name="vs_camera_custom_sub">Vypnuté: odovzdáva sa všetko, čo kamery telefónu ponúkajú. Zapnuté: nastavte každú kameru nižšie. Hodnota nižšia než pri telefóne sa nahlási a dáva menej; vyššia sa nahlási, ako je nastavená, a dáva maximum, čo telefón zvládne. Prázdne = vlastná hodnota telefónu.</string>
+    <string name="vs_camera_none">Kamera hostiteľa sa nenašla (alebo ešte nebolo udelené povolenie na kameru)</string>
+    <string name="vs_camera_rear">Zadná</string>
+    <string name="vs_camera_front">Predná</string>
+    <string name="vs_camera_summary">Fotky do %1$s Mpx (%2$s), ukážka %3$s, video %4$s, %5$d sn./s, zoom do %6$.1f×</string>
+    <string name="vs_camera_photo">Veľkosť fotky (do)</string>
+    <string name="vs_camera_preview">Veľkosť ukážky</string>
+    <string name="vs_camera_video">Veľkosť videa</string>
+    <string name="vs_camera_fps">Snímková frekvencia (do)</string>
+    <string name="vs_camera_zoom">Zoom (do)</string>
+    <string name="vs_camera_host_auto">Hostiteľ (auto)</string>
+    <string name="vs_camera_same_preview">Ako ukážka</string>
+    <string name="vs_camera_host_value">Hostiteľ: %1$s</string>
+    <string name="vs_camera_modules">Moduly kamery</string>
+    <string name="vs_camera_lens">Kamera %1$d · %2$s (objektív hostiteľa %3$s)</string>
+    <string name="vs_camera_gives">(telefón dáva %1$s)</string>
+    <string name="vs_camera_custom_value">Vlastné</string>
+    <string name="vs_camera_host_details">Kamera telefónu</string>
+    <string name="vs_camera_d_res">Rozlíšenie %1$s Mpx · max. rozlíšenie %2$s Mpx</string>
+    <string name="vs_camera_d_aperture">Clona f/%1$s</string>
+    <string name="vs_camera_d_focal">Ohnisková vzdialenosť %1$s mm (ekvivalent 35 mm: %2$s mm)</string>
+    <string name="vs_camera_d_sensor">Senzor %1$s × %2$s mm, uhlopriečka %3$s mm, pixel ~%4$s µm</string>
+    <string name="vs_camera_d_view">Zorný uhol %1$s° (diag.), %2$s° (vod.) · crop faktor %3$s×</string>
+    <string name="vs_camera_d_focus">Režimy zaostrovania: %1$s</string>
+    <string name="vs_camera_d_zoom">Zoom do %1$s×</string>
+    <string name="vs_camera_d_iso">ISO %1$d–%2$d</string>
+    <string name="vs_camera_d_misc">Farebný filter %1$s · orientácia %2$d° · blesk %3$s</string>
+    <string name="vs_camera_d_video">Video do %1$s</string>
+    <string name="vs_camera_d_level">Úroveň Camera2: %1$s</string>
+    <string name="vs_camera_d_formats">Odovzdané hosťovanému systému: %1$s</string>
+    <string name="vs_camera_d_formats_host">Iba v telefóne (zatiaľ neodovzdané): %1$s</string>
+    <string name="vs_camera_yes">áno</string>
+    <string name="vs_camera_no">nie</string>
+    <string name="vs_camera_aperture">Clona (clonové číslo)</string>
+    <string name="vs_camera_focal">Ohnisková vzdialenosť (mm)</string>
+    <string name="vs_camera_sensor_w">Šírka senzora (mm)</string>
+    <string name="vs_camera_iso_min">ISO, najnižšie</string>
+    <string name="vs_camera_iso_max">ISO, najvyššie</string>
+    <string name="vs_camera_cfa">Farebný filter</string>
+    <string name="vs_camera_orientation">Orientácia senzora</string>
+    <string name="vs_camera_flash">Blesk</string>
+    <string name="vs_camera_level">Nahlásená hardvérová úroveň Camera2</string>
+    <string name="vs_camera_level_auto">Čo táto kamera rešpektuje (obmedzene)</string>
+    <string name="vs_camera_focus_modes">Režimy zaostrovania</string>
+    <string name="vs_fingerprint">Snímač odtlačkov prstov</string>
+    <string name="vs_fingerprint_sub">Emuluje v hosťovanom systéme snímač odtlačkov prstov pre aplikácie používajúce BiometricPrompt a FingerprintManager.</string>
+    <string name="m_fingerprint">Snímač odtlačkov prstov</string>
+    <string name="m_fingerprint_hint">Simulujte dotyk snímača odtlačkov prstov pre biometrické overenie v aplikáciách hosťovaného systému.</string>
+    <string name="m_fingerprint_id">ID prsta</string>
+    <string name="m_fingerprint_match">Dotyk (zhoda)</string>
+    <string name="m_fingerprint_reject">Dotyk (zamietnutie)</string>
+    <string name="m_fingerprint_enroll">Zaregistrovať prst</string>
+    <string name="m_fingerprint_remove">Vymazať odtlačky prstov</string>
+    <string name="m_fingerprint_match_sent">Odoslaný dotyk so zhodou pre prst %1$d</string>
+    <string name="m_fingerprint_reject_sent">Odoslaná udalosť nerozpoznaného dotyku</string>
+    <string name="m_fingerprint_enrolled">Zaregistrovaný prst %1$d</string>
+    <string name="m_fingerprint_removed">Vymazaný prst %1$d</string>
+    <string name="vs_scale_1x">Škálovanie pixelov 1×</string>
+    <string name="vs_scale_1x_sub">Zobrazí VM v nastavenej veľkosti pixelov (fyzické pixely 1:1) bez roztiahnutia, zmenší iba vtedy, ak je okno menšie. Ignoruje sa, kým je aktívny skin zariadenia.</string>
+    <string name="m_fold_screen">Skladací displej</string>
+    <string name="m_fold_title">Poloha skladacieho displeja</string>
+    <string name="m_fold_unfolded">Rozložený (plochý)</string>
+    <string name="m_fold_half">Polootvorený (Flex)</string>
+    <string name="m_fold_closed">Zložený (zatvorený)</string>
+    <string name="m_fold_simulated">Poloha skladacieho zariadenia: %1$s</string>
+    <string name="sk_hide_led">Skryť LED</string>
+    <string name="sk_show_led">Zobraziť LED</string>
+    <string name="vs_sec_all">Všetko</string>
+    <string name="vs_expand">Rozbaliť ponuku</string>
+    <string name="vs_contract">Zbaliť ponuku</string>
+    <string name="vs_resize">Potiahnutím zmeníte veľkosť okna</string>
+    <string name="vs_columns">Stĺpce</string>
+    <string name="vs_col_auto">Auto</string>
+    <string name="vs_col_n">Stĺpcov: %1$d</string>
+    <string name="m_gps">Správca GPS</string>
+    <string name="vs_gps">Emulovaná GPS</string>
+    <string name="vs_gps_sub">Poskytne hosťovanému systému prijímač GPS a pridá do ponuky ⋮ správcu GPS: za chodu VM zadávajte súradnice, vyberte bod na mape alebo nechajte polohu pohybovať sa. Aplikácie dostanú skutočnú GPS polohu so satelitmi a NMEA, nie falošnú polohu. Ak hlásia, že GPS nie je, zapnite v hosťovanom systéme Polohu. Android 1.0 – 17.</string>
+    <string name="gps_guest_linked">Prijímač GPS hosťovaného systému je pripojený.</string>
+    <string name="gps_guest_waiting">Čaká sa na prijímač GPS hosťovaného systému (pripojí sa po spustení systému).</string>
+    <string name="gps_now">Hosťovaný systém je na pozícii %1$s</string>
+    <string name="gps_lat">Zemepisná šírka</string>
+    <string name="gps_lon">Zemepisná dĺžka</string>
+    <string name="gps_alt">Nadmorská výška (m)</string>
+    <string name="gps_acc">Presnosť (m)</string>
+    <string name="gps_apply">Nastaviť polohu</string>
+    <string name="gps_map">Vybrať na mape</string>
+    <string name="gps_paste">Prilepiť</string>
+    <string name="gps_paste_bad">Schránka neobsahuje súradnice. Použite „šírka, dĺžka“, stupne-minúty-sekundy alebo odkaz na mapu.</string>
+    <string name="gps_places">Miesta</string>
+    <string name="gps_signal">Signál GPS</string>
+    <string name="gps_signal_sub">Vypnuté: hosťovaný systém nedostáva žiadne polohy, ako v tuneli alebo v pivnici.</string>
+    <string name="gps_move">Pohyb</string>
+    <string name="gps_heading">Smer (°, 0 = sever)</string>
+    <string name="gps_start">Spustiť</string>
+    <string name="gps_stop">Zastaviť</string>
+    <string name="gps_moving">Pohyb: smer %1$d°, %2$s km/h</string>
+    <string name="gps_pace_walk">Chôdza</string>
+    <string name="gps_pace_run">Beh</string>
+    <string name="gps_pace_bike">Bicykel</string>
+    <string name="gps_pace_city">Mesto</string>
+    <string name="gps_pace_highway">Diaľnica</string>
+    <string name="gps_pace_train">Vlak</string>
+    <string name="gps_err_range">Šírka musí byť −90…90, dĺžka −180…180, presnosť 0…5000 m, výška číslo alebo prázdne.</string>
+    <string name="gps_err_heading">Smer je číslo od 0 do 360.</string>
+    <string name="gps_log">Aktivita</string>
+    <string name="gps_log_empty">Zatiaľ nič.</string>
+    <string name="gps_copy">Kopírovať</string>
+    <string name="gps_clear">Vymazať</string>
+    <string name="gps_log_typed">poloha zadaná</string>
+    <string name="gps_log_map">vybrané na mape</string>
+    <string name="gps_map_title">Vyberte polohu</string>
+    <string name="gps_map_hint">Klepnutím na mapu umiestnite špendlík. Modrá: kde je hosťovaný systém.</string>
+    <string name="gps_map_picked">Špendlík na pozícii %1$s</string>
+    <string name="gps_map_use">Použiť túto polohu</string>
+    <string name="gps_map_online">Mapa ulíc</string>
+    <string name="gps_map_attr_online">© prispievatelia OpenStreetMap. Dlaždice sa ukladajú do vyrovnávacej pamäte v telefóne; obrysy fungujú offline.</string>
+    <string name="gps_map_attr_offline">Offline obrysy: Natural Earth (verejná doména). Pre detaily zapnite mapu ulíc.</string>
+    <string name="m_nfc">Správca NFC</string>
+    <string name="vs_nfc">Emulované NFC</string>
+    <string name="vs_nfc_sub">Poskytne hosťovanému systému adaptér NFC a pridá do ponuky ⋮ správcu NFC: podávajte mu virtuálne štítky alebo vlastnú čítačku telefónu. Android 4.4 – 13. Uplatní sa pri ďalšom úplnom štarte.</string>
+    <string name="nfc_mode_emulated">Emulované</string>
+    <string name="nfc_mode_host">NFC telefónu</string>
+    <string name="nfc_mode_emulated_hint">Zostavte virtuálny štítok, priložte ho k hosťovanému systému a sledujte, čo s ním urobí.</string>
+    <string name="nfc_mode_host_hint">Priložte skutočný štítok k zadnej strane telefónu; hosťovaný systém ho číta, zapisuje naň a komunikuje s ním.</string>
+    <string name="nfc_guest_linked">Služba NFC hosťovaného systému je pripojená.</string>
+    <string name="nfc_guest_waiting">Čaká sa na službu NFC hosťovaného systému (spúšťa sa so systémom).</string>
+    <string name="nfc_guest_adapter">NFC v hosťovanom systéme zapnuté</string>
+    <string name="nfc_host_none">Tento telefón nemá čítačku NFC.</string>
+    <string name="nfc_host_off">NFC je v telefóne vypnuté.</string>
+    <string name="nfc_host_on">NFC telefónu je zapnuté: štítky sa čítajú, kým je toto okno otvorené.</string>
+    <string name="nfc_open_settings">Otvoriť nastavenia NFC</string>
+    <string name="nfc_allow_writes">Nechať hosťovaný systém zapisovať na štítky telefónu</string>
+    <string name="nfc_allow_writes_sub">V predvolenom stave vypnuté: aplikácia hosťovaného systému by mohla prepísať skutočnú kartu. Nastavenie štítka iba na čítanie nie je nikdy povolené.</string>
+    <string name="nfc_tag_type">Štítok</string>
+    <string name="nfc_kind_ntag">NTAG215 (typ 2)</string>
+    <string name="nfc_kind_type4">Typ 4</string>
+    <string name="nfc_kind_isodep">Karta ISO-DEP</string>
+    <string name="nfc_kind_blank">Prázdny</string>
+    <string name="nfc_c_text">Text</string>
+    <string name="nfc_c_url">URL</string>
+    <string name="nfc_c_mime">Typ MIME</string>
+    <string name="nfc_c_payload">Obsah</string>
+    <string name="nfc_c_hex">Surové NDEF (hex)</string>
+    <string name="nfc_aar">Záznam aplikácie Android (balík)</string>
+    <string name="nfc_aar_hint">Voliteľné: Android po prečítaní štítka otvorí túto aplikáciu</string>
+    <string name="nfc_script">Skript APDU</string>
+    <string name="nfc_script_hint">predpona príkazu = odpoveď, hex, jedno na riadok; * odpovedá na všetko ostatné</string>
+    <string name="nfc_uid">UID (hex)</string>
+    <string name="nfc_uid_hint">Pre náhodné nechajte prázdne</string>
+    <string name="nfc_err_hex">Tento hex nie je platná správa NDEF.</string>
+    <string name="nfc_err_uid">UID musí mať %1$d bajtov hex.</string>
+    <string name="nfc_tap">Klepnúť</string>
+    <string name="nfc_hold">Pridržať</string>
+    <string name="nfc_remove">Odstrániť štítok</string>
+    <string name="nfc_beam_out">Beam: vyzvať hosťovaný systém na odoslanie</string>
+    <string name="nfc_beam_in">Beam: odoslať hosťovanému systému</string>
+    <string name="nfc_in_range">V dosahu: %1$s, UID %2$s</string>
+    <string name="nfc_log">Aktivita</string>
+    <string name="nfc_log_empty">Zatiaľ nič. Tu sa zobrazuje výstup hosťovaného systému (čo zapisuje, odosiela alebo sa pýta štítka).</string>
+    <string name="nfc_copy">Kopírovať</string>
+    <string name="nfc_clear">Vymazať</string>
 </resources>

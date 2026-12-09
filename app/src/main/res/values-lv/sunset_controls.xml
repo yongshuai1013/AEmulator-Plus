@@ -18,8 +18,8 @@
     <string name="nav_left">D-pad pa kreisi</string>
     <string name="nav_right">D-pad pa labi</string>
     <string name="nav_center">D-pad centrs</string>
-    <string name="nav_call">Call</string>
-    <string name="nav_end_call">End call</string>
+    <string name="nav_call">Zvanīt</string>
+    <string name="nav_end_call">Beigt zvanu</string>
     <string name="nav_trackball">Trekbumba</string>
     <string name="nav_trackball_sub">Velciet pa apli virs navigācijas joslas, lai ritinātu; pieskarieties, lai izvēlētos.</string>
     <string name="nav_dpad_mode">Bultiņu taustiņu režīms</string>
@@ -49,4 +49,6 @@
     <string name="vi_spen_button">S-Pen poga (Air Command)</string>
     <string name="vi_spen_sub">Reģistrē viesī S-Pen digitalizatoru (sec_e-pen) līdzās skārienekrānam un pievieno divas pogas navigācijas joslai. S-Pen režīms: kamēr tas ir ieslēgts, katrs ekrāna pieskāriens nonāk viesī kā S-Pen (rīka tips zīmulis, spiediens, lidojums tieši pirms un pēc saskares; viens kontakts vienlaikus, bez vairāku punktu skāriena), un saimnieka zīmulis arī lido un tā sānu poga darbojas. S-Pen poga: pieskāriens lidojuma laikā nospiež un atlaiž zīmuļa sānu pogu, kas atver Air Command Samsung programmatūrā, kur tā ir. Nepieciešams Android 4.0 vai jaunāks un pilnīga VM pārstartēšana.</string>
     <string name="vi_spen_toggle">S-Pen režīms</string>
+    <string name="m_scale_1x_on">Izmantot 1× pikseļa izmēru</string>
+    <string name="m_scale_1x_off">Pielāgot ekrānu logam</string>
 </resources>

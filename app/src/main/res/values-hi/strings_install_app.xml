@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_install_app">फ़ोन से ऐप इंस्टॉल करें…</string>
+    <string name="m_install_app_title">इस फ़ोन से एक ऐप चुनें</string>
+    <string name="m_install_app_sub">इस फ़ोन पर पहले से इंस्टॉल ऐप का APK सिस्टम में कॉपी करके इंस्टॉल करें।</string>
+    <string name="m_install_app_search">ऐप खोजें</string>
+    <string name="m_install_app_empty">कोई ऐप नहीं मिला</string>
+    <string name="m_install_app_start">%1$s इंस्टॉल हो रहा है…</string>
+    <string name="m_install_app_done">%1$s इंस्टॉल हो गया</string>
+    <string name="m_install_app_no_apk">इस ऐप का APK पढ़ा नहीं जा सकता</string>
+    <string name="m_install_obb">गेम डेटा कॉपी हो रहा है…</string>
+    <string name="m_install_bundle_empty">इस फ़ाइल में कोई इंस्टॉल-योग्य APK नहीं मिला</string>
+    <string name="m_install_bundle_needs_api21">यह फ़ाइल कई APK में बँटी है और Android 5.0 या नया चाहती है</string>
+    <string name="m_install_abi_hint">ऐप की नेटिव लाइब्रेरी (%1$s) इस सिस्टम से मेल नहीं खातीं, इसलिए यह शायद न चले।</string>
+</resources>

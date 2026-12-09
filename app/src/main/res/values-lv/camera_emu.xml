@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_camera_manager">Kameru pārvaldnieks</string>
+    <string name="cm_title">Kameru pārvaldnieks</string>
+    <string name="cm_tab_cameras">Kameras</string>
+    <string name="cm_tab_media">Multivide</string>
+    <string name="cm_tab_log">Žurnāls</string>
+    <string name="cm_close">Aizvērt</string>
+    <string name="cm_note">Izvēlieties, ko rāda katra viesa kamera. Kamera joprojām ziņo tieši tās pašas specifikācijas (fotoattēlu un priekšskatījuma izmērus, kadru nomaiņas ātrumu, tālummaiņu, orientāciju); tikai attēls tiek ņemts no citurienes un mērogots līdz izmēram, ko pieprasa viesis. Izmaiņas stājas spēkā uzreiz, arī tad, kad kameras lietotne ir atvērta.</string>
+    <string name="cm_no_cameras">Šim viesim vēl nav kameras, ko pārvaldīt. Palaidiet to ar ieslēgtu kameras iestatījumu un tālruņa kameru.</string>
+    <string name="cm_camera_title">Kamera %1$d · %2$s</string>
+    <string name="cm_rear">Aizmugures</string>
+    <string name="cm_front">Priekšējā</string>
+    <string name="cm_reports">Ziņo: fotoattēli %1$s, priekšskatījums %2$s, %3$d kadri/s, sensors pagriezts par %4$d°</string>
+    <string name="cm_streaming">Šobrīd izmanto viesis</string>
+    <string name="cm_source">Attēla avots</string>
+    <string name="cm_source_own">Tās pašas tālruņa kamera</string>
+    <string name="cm_source_lens">Tālruņa kamera %1$d · %2$s · %3$s MP</string>
+    <string name="cm_source_image">Attēls: %1$s</string>
+    <string name="cm_source_video">Video: %1$s</string>
+    <string name="cm_source_pattern">Testa attēls</string>
+    <string name="cm_source_missing">(trūkst)</string>
+    <string name="cm_source_import">Pievienot attēlu vai video…</string>
+    <string name="cm_swap">Apmainīt priekšējo un aizmugures</string>
+    <string name="cm_reset">Atiestatīt visu</string>
+    <string name="cm_fit">Izvietojums</string>
+    <string name="cm_fit_fill">Aizpildīt (apgriezt)</string>
+    <string name="cm_fit_fit">Ietilpināt (melnas joslas)</string>
+    <string name="cm_rotation">Pagriezt attēlu</string>
+    <string name="cm_mirror">Spogulis no kreisās uz labo</string>
+    <string name="cm_perm_note">Tālruņa kamerai nepieciešama kameras atļauja.</string>
+    <string name="cm_grant">Piešķirt</string>
+    <string name="cm_swapped_note">Fotoattēli, kas uzņemti ar citu tālruņa kameru vai spoguļotu kameru, ir priekšskatījuma attēla izmēra.</string>
+    <string name="cm_add_media">Pievienot attēlu vai video</string>
+    <string name="cm_media_note">Attēli un video tiek nokopēti lietotnē. Video tiek atskaņots ciklā bez skaņas; attēls paliek nekustīgs.</string>
+    <string name="cm_empty_media">Attēlu vai video vēl nav. Pievienojiet vienu, pēc tam izvēlieties to kamerai cilnē Kameras.</string>
+    <string name="cm_import_busy">Pievieno…</string>
+    <string name="cm_import_fail">Neizdevās pievienot failu: %1$s</string>
+    <string name="cm_kind_image">Attēls</string>
+    <string name="cm_kind_video">Video</string>
+    <string name="cm_used_by">Izmanto kamera %1$s</string>
+    <string name="cm_delete">Dzēst</string>
+    <string name="cm_clear">Notīrīt</string>
+</resources>

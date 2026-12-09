@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vi_mouse">Maus</string>
+    <string name="vi_mouse_sub">Ein emuliertes Touchpad ersetzt den Touchscreen: Der Bildschirm wird zum Mauspad. Gilt ab dem nächsten vollständigen Start.</string>
+    <string name="vi_keyboard_sub">Eine emulierte Hardwaretastatur und eine Tastatur-Schaltfläche (oder die Tasten, die ein Skin zeichnet). Touch und Maus bleiben unverändert. Gilt ab dem nächsten vollständigen Start.</string>
+    <string name="sk_mode_n">Modus %1$d</string>
+    <string name="sk_mode_add">Zweiten Anzeigemodus hinzufügen</string>
+    <string name="sk_mode_remove">Zweiten Anzeigemodus entfernen</string>
+    <string name="sk_key_mode">Anzeigemodus wechseln</string>
+    <string name="sk_key_mode_short">Modus</string>
+    <string name="sk_key_spen">S-Pen-Schalter</string>
+    <string name="sk_key_spen_short">S-Pen</string>
+    <string name="sk_key_spen_button">S-Pen-Seitentaste</string>
+    <string name="sk_key_spen_button_short">Stifttaste</string>
+    <string name="sk_keys_keyboard">Tastaturtasten</string>
+    <string name="sk_keys_keypad">Tastenfeldtasten</string>
+    <string name="sk_keys_gamepad">Gamepad-Tasten (Xperia Play)</string>
+    <string name="sk_keys_back">Zurück</string>
+    <string name="sk_pad_sub">Wähle eine Taste und ziehe dann das gelbe Feld im Bild darauf. Sie funktioniert, solange diese Eingabemethode in den Einstellungen der Maschine aktiviert ist; ihr Fenster öffnet sich nicht.</string>
+</resources>

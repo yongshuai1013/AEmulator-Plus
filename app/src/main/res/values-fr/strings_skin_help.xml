@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_help">Aide</string>
+    <string name="sk_help_next">Suivant</string>
+    <string name="sk_help_done">Terminé</string>
+    <string name="sk_help_skip">Passer</string>
+    <string name="sk_help_page">%1$d sur %2$d</string>
+    <string name="sk_help_1_t">1. Ajouter l’image du téléphone</string>
+    <string name="sk_help_1">Touchez « Ajouter un nouveau PNG » (en bas à droite) et choisissez une image de téléphone. Un PNG avec un écran transparent donne les meilleurs résultats. L’appli essaie de trouver l’écran toute seule.</string>
+    <string name="sk_help_2_t">2. Ajuster l’écran</string>
+    <string name="sk_help_2">La zone bleue est l’endroit où s’affiche l’écran du système. Faites-la glisser pour la déplacer, et faites glisser un point blanc d’angle pour la redimensionner. « Trouver l’écran automatiquement » dans le menu ⋮ réessaie.</string>
+    <string name="sk_help_3_t">3. Résolution et densité</string>
+    <string name="sk_help_3">Touchez « Choisir la résolution » (en bas à gauche) pour définir la taille d’écran et les dpi du téléphone de l’image. La zone bleue garde cette forme pendant le redimensionnement. Laissez dpi vide pour une valeur automatique.</string>
+    <string name="sk_help_4_t">4. Touches sur l’image</string>
+    <string name="sk_help_4">Menu ⋮ › « Ajouter une touche physique » : choisissez Retour, Accueil, une touche de clavier, de pavé ou de manette, ou le commutateur S-Pen. Un cadre jaune apparaît sous l’écran : faites-le glisser sur le bouton de l’image et redimensionnez-le. Toucher cet endroit dans la VM appuie sur la touche, et sa fenêtre flottante ne s’affiche plus. Touchez un cadre pour le sélectionner, puis utilisez « Supprimer la touche sélectionnée » pour l’effacer.</string>
+    <string name="sk_help_5_t">5. LED, découpe et style</string>
+    <string name="sk_help_5">Faites glisser le point LED rouge à l’emplacement du voyant de notification du téléphone. L’icône des curseurs (en bas à droite) ouvre les couleurs, les coins de l’écran, la découpe de la caméra et une image en superposition.</string>
+    <string name="sk_help_6_t">6. Second mode d’affichage (facultatif)</string>
+    <string name="sk_help_6">Menu ⋮ › « Ajouter un second mode d’affichage » donne au skin un autre aspect, par exemple clavier coulissant ouvert ou pliable déplié. Passez du Mode 1 au Mode 2 avec les puces pour modifier chacun, et ajoutez à chacun une touche « Changer de mode d’affichage » pour que la VM puisse basculer. Touchez Enregistrer quand vous avez fini. Cette aide est toujours derrière le ? en haut.</string>
+</resources>

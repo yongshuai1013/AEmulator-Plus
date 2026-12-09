@@ -19,8 +19,8 @@
     <string name="nav_left">D-pad sola</string>
     <string name="nav_right">D-pad sağa</string>
     <string name="nav_center">D-pad mərkəz</string>
-    <string name="nav_call">Call</string>
-    <string name="nav_end_call">End call</string>
+    <string name="nav_call">Zəng</string>
+    <string name="nav_end_call">Zəngi bitir</string>
     <string name="nav_trackball">Trekbol</string>
     <string name="nav_trackball_sub">Fırlatmaq üçün naviqasiya panelinin üstündəki dairəni sürüşdürün; seçmək üçün toxunun.</string>
     <string name="nav_dpad_mode">Ox düymələri rejimi</string>
@@ -50,4 +50,6 @@
     <string name="vi_spen_button">S-Pen düyməsi (Air Command)</string>
     <string name="vi_spen_sub">Qonaqda toxunma ekranla yanaşı S-Pen rəqəmsallaşdırıcısını (sec_e-pen) qeydiyyata alır və naviqasiya zolağına iki düymə əlavə edir. S-Pen rejimi: aktiv olduqda ekrandakı hər toxunuş qonağa S-Pen kimi çatır (stilus alət növü, təzyiq, toxunuşdan dərhal əvvəl və sonra havada qalma; bir dəfəyə bir təmas, multi-touch yoxdur), host stilusu da havada qalır və yan düyməsi işləyir. S-Pen düyməsi: havada qalmada toxunuş qələmin yan düyməsini basıb buraxır, bu da bu funksiyaya malik Samsung firmware-də Air Command-ı açır. Android 4.0 və ya daha yeni və VM-in tam yenidən işə salınması tələb olunur.</string>
     <string name="vi_spen_toggle">S-Pen rejimi</string>
+    <string name="m_scale_1x_on">1× piksel ölçüsündən istifadə et</string>
+    <string name="m_scale_1x_off">Ekranı pəncərəyə sığdır</string>
 </resources>

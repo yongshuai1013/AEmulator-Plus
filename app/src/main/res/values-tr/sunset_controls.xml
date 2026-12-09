@@ -49,4 +49,10 @@
     <string name="vi_spen_button">S-Pen düğmesi (Air Command)</string>
     <string name="vi_spen_sub">Konuğa dokunmatik ekranın yanında bir S-Pen dijitalleştiricisi (sec_e-pen) kaydeder ve gezinme çubuğuna iki düğme ekler. S-Pen modu: açıkken ekrandaki her dokunuş konuğa S-Pen olarak ulaşır (stylus araç türü, basınç, temas öncesi ve sonrası havada durma; aynı anda tek temas, çoklu dokunma yok) ve ana makine kalemi de havada durur ve yan düğmesi çalışır. S-Pen düğmesi: havadayken dokunma, kalemin yan düğmesini basıp bırakır; bu da bu özelliğe sahip Samsung yazılımında Air Command\'ı açar. Android 4.0 veya üstü ve VM\'in tam yeniden başlatılması gerekir.</string>
     <string name="vi_spen_toggle">S-Pen modu</string>
+    <string name="vi_xperia_play">Xperia Play kaydırıcısı ve oyun kolu</string>
+    <string name="vi_xperia_play_sub">Xperia Play kaydırıcı anahtarını misafirde kaydeder ve gezinme çubuğuna sayı tuş takımını çıkarıp sokan bir düğme ekler. Dışarıdayken yüzen bir oyun kolu tuşlarını misafire gönderir ve yazılım kaydırıcıyı açık görür (kilit ekranı atlanır). Analog dokunmatik yüzeyler taklit edilmez. Yalnızca R800 için; VM\'in tam yeniden başlatılması gerekir.</string>
+    <string name="vi_xperia_play_toggle">Xperia Play oyun kolunu aç</string>
+    <string name="vi_xperia_play_title">Xperia Play</string>
+    <string name="m_scale_1x_on">1× piksel boyutunu kullan</string>
+    <string name="m_scale_1x_off">Pencereye sığdır</string>
 </resources>

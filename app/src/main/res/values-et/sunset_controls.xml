@@ -18,8 +18,8 @@
     <string name="nav_left">D-pad vasakule</string>
     <string name="nav_right">D-pad paremale</string>
     <string name="nav_center">D-pad keskele</string>
-    <string name="nav_call">Call</string>
-    <string name="nav_end_call">End call</string>
+    <string name="nav_call">Helista</string>
+    <string name="nav_end_call">Lõpeta kõne</string>
     <string name="nav_trackball">Hiirekuul</string>
     <string name="nav_trackball_sub">Libistage ringi navigeerimisriba kohal, et kerida; puudutage, et valida.</string>
     <string name="nav_dpad_mode">Nooleklahvide režiim</string>
@@ -49,4 +49,6 @@
     <string name="vi_spen_button">S-Pen nupp (Air Command)</string>
     <string name="vi_spen_sub">Registreerib külalisse S-Pen-digitaatori (sec_e-pen) puuteekraani kõrvale ja lisab navigatsiooniribale kaks nuppu. S-Pen režiim: kui see on sees, jõuab iga puudutus ekraanil külaliseni S-Penina (tööriista tüüp pliiats, surve, hõljumine vahetult enne ja pärast kontakti; üks kontakt korraga, multi-touch puudub) ning hosti pliiats hõljub samuti ja selle külgnupp töötab. S-Pen nupp: hõljumise ajal puudutades vajutatakse ja vabastatakse pliiatsi külgnupp, mis avab Air Commandi Samsungi püsivaral, kus see olemas on. Nõuab Android 4.0 või uuemat ja VM-i täielikku taaskäivitust.</string>
     <string name="vi_spen_toggle">S-Pen režiim</string>
+    <string name="m_scale_1x_on">Kasuta 1× pikslisuurust</string>
+    <string name="m_scale_1x_off">Sobita ekraan aknaga</string>
 </resources>

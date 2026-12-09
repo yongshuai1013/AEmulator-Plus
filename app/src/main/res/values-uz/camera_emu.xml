@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_camera_manager">Kamera menejeri</string>
+    <string name="cm_title">Kamera menejeri</string>
+    <string name="cm_tab_cameras">Kameralar</string>
+    <string name="cm_tab_media">Media</string>
+    <string name="cm_tab_log">Jurnal</string>
+    <string name="cm_close">Yopish</string>
+    <string name="cm_note">Mehmon tizimning har bir kamerasi nimani koʻrsatishini tanlang. Kamera aynan oʻsha xususiyatlarni bildirishda davom etadi (surat va oldindan koʻrish oʻlchamlari, kadr chastotasi, zum, yoʻnalish); faqat tasvir boshqa joydan keladi va mehmon tizim soʻragan oʻlchamga moslanadi. Oʻzgarishlar kamera ilovasi ochiq turganda ham darhol qoʻllanadi.</string>
+    <string name="cm_no_cameras">Bu mehmon tizimda hozircha boshqariladigan kamera yoʻq. Kamera sozlamasi yoqilgan va telefonda kamera bor holda ishga tushiring.</string>
+    <string name="cm_camera_title">Kamera %1$d · %2$s</string>
+    <string name="cm_rear">Orqa</string>
+    <string name="cm_front">Old</string>
+    <string name="cm_reports">Bildiradi: %1$s surat, %2$s oldindan koʻrish, %3$d fps, datchik %4$d° burilgan</string>
+    <string name="cm_streaming">Hozir mehmon tizim foydalanmoqda</string>
+    <string name="cm_source">Tasvir manbai</string>
+    <string name="cm_source_own">Telefonning oʻz mos kamerasi</string>
+    <string name="cm_source_lens">Telefon kamerasi %1$d · %2$s · %3$s MP</string>
+    <string name="cm_source_image">Rasm: %1$s</string>
+    <string name="cm_source_video">Video: %1$s</string>
+    <string name="cm_source_pattern">Sinov namunasi</string>
+    <string name="cm_source_missing">(topilmadi)</string>
+    <string name="cm_source_import">Rasm yoki video qoʻshish…</string>
+    <string name="cm_swap">Old va orqa kameralarni almashtirish</string>
+    <string name="cm_reset">Hammasini tiklash</string>
+    <string name="cm_fit">Joylashtirish</string>
+    <string name="cm_fit_fill">Toʻldirish (qirqib)</string>
+    <string name="cm_fit_fit">Sigʻdirish (qora chiziqlar)</string>
+    <string name="cm_rotation">Tasvirni burish</string>
+    <string name="cm_mirror">Chapdan oʻngga akslantirish</string>
+    <string name="cm_perm_note">Telefon kamerasi uchun kamera ruxsati kerak.</string>
+    <string name="cm_grant">Ruxsat berish</string>
+    <string name="cm_swapped_note">Telefonning boshqa yoki akslantirilgan kamerasidan olingan suratlar oldindan koʻrish tasviri oʻlchamida boʻladi.</string>
+    <string name="cm_add_media">Rasm yoki video qoʻshish</string>
+    <string name="cm_media_note">Rasm va videolar ilovaga nusxalanadi. Video ovozsiz takrorlanib ijro etiladi; rasm qimirlamaydi.</string>
+    <string name="cm_empty_media">Hozircha rasm yoki video yoʻq. Birini qoʻshing, soʻng Kameralar yorligʻida uni kamera uchun tanlang.</string>
+    <string name="cm_import_busy">Qoʻshilmoqda…</string>
+    <string name="cm_import_fail">Faylni qoʻshib boʻlmadi: %1$s</string>
+    <string name="cm_kind_image">Rasm</string>
+    <string name="cm_kind_video">Video</string>
+    <string name="cm_used_by">%1$s kamera foydalanmoqda</string>
+    <string name="cm_delete">Oʻchirish</string>
+    <string name="cm_clear">Tozalash</string>
+</resources>

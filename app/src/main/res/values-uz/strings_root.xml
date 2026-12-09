@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vm_root_method">Root usuli</string>
+    <string name="vm_root_none">Yoʻq</string>
+    <string name="vm_root_none_sub">Root provayderi tanlanmagan.</string>
+    <string name="vm_root_magisk">Magisk</string>
+    <string name="vm_root_supersu">SuperSU</string>
+    <string name="vm_root_chainsdd">ChainsDD Superuser</string>
+    <string name="vm_root_restart">Root usulini oʻzgartirish uchun saqlang va VM ni toʻliq qayta ishga tushiring.</string>
+    <string name="vm_root_magisk_sub">Toʻliq Magisk APK yoki mos fork ishlating.</string>
+    <string name="vm_root_supersu_sub">Shu mehmon tizimga mos binar fayllari bor SuperSU oʻrnatuvchi ZIP va menejer APK ishlating.</string>
+    <string name="vm_root_chainsdd_sub">Mos su binar fayli va menejer APK bilan ChainsDD Superuser oʻrnatuvchi ZIP ishlating.</string>
+    <string name="vm_root_magisk_unavailable">Magisk uchun nativ dvigatelda ARM64 Android mehmon tizimi kerak.</string>
+    <string name="vm_root_supersu_unavailable">SuperSU uchun universal dvigatelda Android 4.3–4.4 yoki nativ dvigatelda Android 5.0–7.1 kerak.</string>
+    <string name="vm_root_chainsdd_unavailable">ChainsDD Superuser universal dvigatelda translyatsiya yoqilganda Android 1.5–4.2 uchun mavjud.</string>
+    <string name="vm_root_legacy_runner">Bu provayder uchun yangilangan runner kerak (%1$s).</string>
+    <string name="vm_root_legacy_imported_blocked">Paket import qilindi. Faollashtirish va menejerni oʻrnatish uchun yangilangan runner kerak (%1$s).</string>
+    <string name="vm_root_legacy_pending">Paket import qilindi. Menejerini oʻrnatish uchun shu usulni saqlang va VM ni toʻliq qayta ishga tushiring.</string>
+    <string name="vm_root_legacy_waiting">Android root menejerini oʻrnatishi kutilmoqda.</string>
+    <string name="vm_root_legacy_manager_installed">Menejer VM ga oʻrnatildi. Rootni tekshirish uchun VM shell ichida su -c id buyrugʻini bajaring.</string>
+    <string name="vm_root_legacy_setup_failed">Rootni sozlash amalga oshmadi: %1$s</string>
+    <string name="vm_root_pick_apk">Root APK tanlash</string>
+    <string name="vm_root_replace_apk">Root APK ni almashtirish</string>
+    <string name="vm_root_pick_zip">Oʻrnatuvchi ZIP tanlash</string>
+    <string name="vm_root_replace_zip">Oʻrnatuvchi ZIP ni almashtirish</string>
+    <string name="vm_root_remove_package">Root paketini olib tashlash</string>
+    <string name="vm_root_importing">Root paketi import qilinmoqda… Avval barcha VM larni toʻxtating.</string>
+    <string name="vm_root_imported">Root paketi tayyor. Shu usulni saqlang, soʻng VM ni ishga tushiring.</string>
+    <string name="vm_root_shell_hint">VM da bajarish uchun buyruq kiriting.</string>
+</resources>

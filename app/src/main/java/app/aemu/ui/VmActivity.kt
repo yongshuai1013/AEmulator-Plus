@@ -1,4 +1,5 @@
-/* Modified for AEmulator Plus, 2026-11-25: Xperia Play slider button and gamepad window.
+/* Modified for AEmulator Plus, 2026-12-05: Bluetooth manager menu entry (emulated Bluetooth).
+ * Modified for AEmulator Plus, 2026-11-25: Xperia Play slider button and gamepad window.
  * Modified for AEmulator Plus, 2026-11-09: two machines on one tab (split screen).
  * Modified for AEmulator Plus, 2026-11-09: several machines at once (one process slot each), one window with a tab bar.
  * Modified for AEmulator Sunset through 2026-10-03: natural-edge controls, cutout and
@@ -37,6 +38,7 @@ import app.aemu.core.NavControls
 import app.aemu.core.HeldNavKeys
 import app.aemu.core.VmUiPolicy
 import app.aemu.core.TrackballMotion
+import app.aemu.core.FoldState
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.verticalScroll
@@ -48,6 +50,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.rounded.BatteryStd
+import androidx.compose.material.icons.rounded.PhotoCamera
 import androidx.compose.material.icons.rounded.Cast
 import androidx.compose.material.icons.rounded.VerticalAlignBottom
 import androidx.compose.ui.layout.boundsInRoot
@@ -60,6 +63,7 @@ import androidx.compose.material.icons.rounded.Thermostat
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.ContentPaste
 import androidx.compose.material.icons.rounded.Keyboard
+import androidx.compose.material.icons.rounded.LocationOn
 import androidx.compose.material.icons.rounded.RestartAlt
 import androidx.compose.material.icons.rounded.Cast
 import androidx.compose.material.icons.rounded.Screenshot
@@ -68,6 +72,7 @@ import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Sms
 import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material.icons.rounded.Call
+import androidx.compose.material.icons.rounded.Fingerprint
 import androidx.compose.material.icons.rounded.Lan
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Gamepad
@@ -79,6 +84,15 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
+import android.view.ViewParent
+import android.view.Window
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.window.DialogWindowProvider
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.IntOffset
@@ -138,7 +152,9 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Bluetooth
 import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.material.icons.rounded.Nfc
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.KeyboardArrowLeft
 import androidx.compose.material.icons.rounded.KeyboardArrowRight
@@ -198,6 +214,8 @@ import app.aemu.core.DisplayGeometry
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.material.icons.rounded.ScreenRotation
 import androidx.compose.material.icons.rounded.AspectRatio
+import androidx.compose.material.icons.rounded.FitScreen
+import androidx.compose.material.icons.rounded.ZoomInMap
 
 /** Каждый процесс :vm / :vmN держит ровно одну машину (у каждой машины свой процесс, см. VmSlots). */
 object VmHost {
@@ -303,6 +321,8 @@ open class VmActivity : ComponentActivity() {
     private var updateGuestLayout: (() -> Unit)? = null
     /** Guest screen placed by the person (corner dragging), as fractions of the free area; null = automatic fit */
     private var userFrac by mutableStateOf<app.aemu.core.DisplayGeometry.Frac?>(null)
+    private var scale1x by mutableStateOf(false)
+    private var lastStoredScale1x = false
     private var resizeMode by mutableStateOf(false)
     private var resizeOverlay: ScreenResizeOverlay? = null
     /** Camera, microphone and Bluetooth are requested together so the VM boots once, after the person has answered. */
@@ -320,6 +340,7 @@ open class VmActivity : ComponentActivity() {
             if (bluetooth.isNotEmpty()) {
                 val granted = bluetooth.values.all { it }
                 vm.log("bluetooth: host permission ${if (granted) "granted" else "denied"}")
+                vm.btEmu?.store?.log("phone Bluetooth permission ${if (granted) "granted" else "denied"}")   // refreshes the manager's phone list
                 if (!granted) toast(getString(R.string.bluetooth_permission_denied))
             }
             bootIfStopped()
@@ -406,6 +427,8 @@ open class VmActivity : ComponentActivity() {
         registerTabCloseReceiver()
         val s = vm.settings
         userFrac = loadScreenFrac(vm.img.id)
+        scale1x = s.scale1x
+        lastStoredScale1x = s.scale1x
         loadNavFloat(vm.img.id)
         showLed = s.showLed
         if (s.keepScreenOn) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
@@ -508,9 +531,18 @@ open class VmActivity : ComponentActivity() {
             visibility = if (resizeMode) View.VISIBLE else View.GONE
             onResize = { r, finished ->
                 val area = this.area
+                if (scale1x) scale1x = false
                 userFrac = app.aemu.core.DisplayGeometry.fractions(area, r)
                 updateGuestLayout?.invoke()
-                if (finished) saveScreenFrac(vm.img.id)
+                if (finished) {
+                    saveScreenFrac(vm.img.id)
+                    if (lastStoredScale1x) {
+                        lastStoredScale1x = false
+                        val ctx = applicationContext
+                        val id = vm.img.id
+                        thread { ImageStore.update(ctx, id) { it.copy(settings = it.settings.copy(scale1x = false)) } }
+                    }
+                }
             }
         }
         root.addView(resizeOverlay, FrameLayout.LayoutParams(-1, -1))
@@ -603,11 +635,16 @@ open class VmActivity : ComponentActivity() {
             val minW = maxOf((96 * resources.displayMetrics.density).toInt(), area.width / 5)
             val minH = maxOf((96 * resources.displayMetrics.density).toInt(), area.height / 5)
             val frac = userFrac
-            val fit = if (frac != null) DisplayGeometry.place(area, frac, minW, minH)
-                else DisplayGeometry.fit(rw, rh, gw, gh, controlsHeightPx, controlsTurns, s.hostResolution)
+            val fit = when {
+                scale1x -> DisplayGeometry.fit(rw, rh, gw, gh, controlsHeightPx, controlsTurns, s.hostResolution, scale1x = true)
+                frac != null -> DisplayGeometry.place(area, frac, minW, minH)
+                else -> DisplayGeometry.fit(rw, rh, gw, gh, controlsHeightPx, controlsTurns, s.hostResolution)
+            }
+            val overlayMinW = minOf(minW, fit.width)
+            val overlayMinH = minOf(minH, fit.height)
             resizeOverlay?.let { o ->
-                if (o.area != area || o.screen != fit || o.minWidth != minW || o.minHeight != minH) {
-                    o.area = area; o.screen = fit; o.minWidth = minW; o.minHeight = minH; o.invalidate()
+                if (o.area != area || o.screen != fit || o.minWidth != overlayMinW || o.minHeight != overlayMinH) {
+                    o.area = area; o.screen = fit; o.minWidth = overlayMinW; o.minHeight = overlayMinH; o.invalidate()
                 }
             }
             val w = fit.width
@@ -665,7 +702,7 @@ open class VmActivity : ComponentActivity() {
             if (s.microphone && vm.microphoneSupported &&
                 checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) != android.content.pm.PackageManager.PERMISSION_GRANTED)
                 add(android.Manifest.permission.RECORD_AUDIO)
-            if (s.bluetooth && vm.bluetoothSupported) addAll(BluetoothPermissions.missing(this@VmActivity))
+            if (vm.bluetoothWantsHostPermission) addAll(BluetoothPermissions.missing(this@VmActivity))
         }
         if (needed.isNotEmpty() && (vm.state == GuestVm.State.STOPPED || vm.state == GuestVm.State.FAILED)) {
             hostPermissions.launch(needed.toTypedArray())
@@ -695,12 +732,26 @@ open class VmActivity : ComponentActivity() {
         applyTabBar()
         applyVmTheme()
         applyCutoutBarrier()
+        if (::vm.isInitialized) {
+            val storedScale1x = runCatching { ImageStore.get(this, vm.img.id)?.settings?.scale1x }.getOrNull()
+            if (storedScale1x != null && storedScale1x != lastStoredScale1x) {
+                lastStoredScale1x = storedScale1x
+                scale1x = storedScale1x
+                if (storedScale1x) {
+                    if (resizeMode) applyResizeMode(false)
+                    if (userFrac != null) { userFrac = null; saveScreenFrac(vm.img.id) }
+                }
+                updateGuestLayout?.invoke()
+            }
+        }
         if (::vm.isInitialized && guestOnTexture) texSurface?.let { if (it.isValid && vm.surface == null) vm.surface = it }
         orientationListener?.enable()
+        if (::vm.isInitialized && vm.nfcActive) vm.nfc.attach(this)
         if (::vm.isInitialized) { vm.cameraVisible(true); vm.micVisible(true); vm.motionVisible(true); if (vm.engine == Engine.N64) vm.sensors.resume(true) }
     }
 
     override fun onPause() {
+        if (::vm.isInitialized && vm.nfcActive) vm.nfc.detach(this)
         captureThumbnail()
         orientationListener?.disable()
         heldNavKeys.releaseAll()
@@ -735,6 +786,21 @@ open class VmActivity : ComponentActivity() {
     private fun rotateScreen() {
         if (!vm.simulateRotation()) toast(getString(R.string.m_rotate_failed))
         else toast(getString(R.string.m_rotate_simulated))
+    }
+
+    private fun simulateFold(targetState: FoldState? = null) {
+        if (!::vm.isInitialized) return
+        val newFold = vm.simulateFold(targetState)
+        if (vmTheme.skinAlt != null) {
+            skinMode = if (newFold == FoldState.FOLDED) 1 else 0
+            applyVmTheme()
+        }
+        val label = when (newFold) {
+            FoldState.UNFOLDED -> getString(R.string.m_fold_unfolded)
+            FoldState.HALF_OPENED -> getString(R.string.m_fold_half)
+            FoldState.FOLDED -> getString(R.string.m_fold_closed)
+        }
+        toast(getString(R.string.m_fold_simulated, label))
     }
 
     private fun applyCutoutBarrier() {
@@ -958,7 +1024,7 @@ open class VmActivity : ComponentActivity() {
         }
     }
 
-    private enum class Dlg { NONE, SMS, CALL, WEA, BATTERY, ADB, SHELL, ACTIVITIES, DEVICE, THERMAL, NETDEBUG, INSTALL_APP }
+    private enum class Dlg { NONE, NFC, GPS, SMS, CALL, WEA, BATTERY, FINGERPRINT, ADB, SHELL, ACTIVITIES, DEVICE, THERMAL, NETDEBUG, INSTALL_APP, BLUETOOTH, CAMERA }
 
     // position of the floating menu button; only lasts until the emulator is started again (see resetMenuOffset)
     private var menuOffset by mutableStateOf(Offset.Zero)
@@ -1050,6 +1116,20 @@ open class VmActivity : ComponentActivity() {
         resizeMode = on
         resizeOverlay?.visibility = if (on) View.VISIBLE else View.GONE
         if (on) { updateGuestLayout?.invoke(); toast(getString(R.string.vi_resize_hint)) }
+    }
+
+    private fun applyScale1x(on: Boolean) {
+        if (!::vm.isInitialized) return
+        scale1x = on
+        lastStoredScale1x = on
+        if (on) {
+            if (resizeMode) applyResizeMode(false)
+            if (userFrac != null) { userFrac = null; saveScreenFrac(vm.img.id) }
+        }
+        val ctx = applicationContext
+        val id = vm.img.id
+        thread { ImageStore.update(ctx, id) { it.copy(settings = it.settings.copy(scale1x = on)) } }
+        updateGuestLayout?.invoke()
     }
 
     /** The key of the saved screen rectangle: one per window orientation (portrait keeps the plain id, so saved ones stay valid). */
@@ -1175,6 +1255,10 @@ open class VmActivity : ComponentActivity() {
         heldNavKeys.releaseAll()
         skinMode = 1 - skinMode
         applyVmTheme()
+        if (::vm.isInitialized) {
+            val targetFold = if (skinMode == 1) FoldState.FOLDED else FoldState.UNFOLDED
+            simulateFold(targetFold)
+        }
     }
 
     /** Reads the selected VM theme: the bar follows [vmTheme]; the frame (colour or picture) and screen corners are set here. */
@@ -1434,7 +1518,10 @@ open class VmActivity : ComponentActivity() {
         var from by remember { mutableStateOf("+10000000000") }
         var body by remember { mutableStateOf(getString(R.string.sms_default_body)) }
         AlertDialog(onDismissRequest = onDone,
-            title = { Text(stringResource(R.string.m_sms)) },
+            title = {
+                VmDialogWindowConfig()
+                Text(stringResource(R.string.m_sms))
+            },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(from, { from = it },
@@ -1476,7 +1563,10 @@ open class VmActivity : ComponentActivity() {
         var edited by remember { mutableStateOf(false) }   // once the text is the user's own, picking another class leaves it alone
         var open by remember { mutableStateOf(false) }
         AlertDialog(onDismissRequest = onDone,
-            title = { Text(stringResource(R.string.m_wea)) },
+            title = {
+                VmDialogWindowConfig()
+                Text(stringResource(R.string.m_wea))
+            },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -1515,7 +1605,10 @@ open class VmActivity : ComponentActivity() {
             }
         }
         AlertDialog(onDismissRequest = onDone,
-            title = { Text(stringResource(R.string.m_device)) },
+            title = {
+                VmDialogWindowConfig()
+                Text(stringResource(R.string.m_device))
+            },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -1549,6 +1642,35 @@ open class VmActivity : ComponentActivity() {
                             guestAsync("settings put $ns stay_on_while_plugged_in ${if (v) 7 else 0}; svc power stayon ${if (v) "true" else "false"}")
                         })
                     }
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(stringResource(R.string.m_fold_title), Modifier.weight(1f))
+                        var foldOpen by remember { mutableStateOf(false) }
+                        var currentFold by remember { mutableStateOf(vm.foldState) }
+                        Box {
+                            TextButton(onClick = { foldOpen = true }) {
+                                Text(when (currentFold) {
+                                    FoldState.UNFOLDED -> stringResource(R.string.m_fold_unfolded)
+                                    FoldState.HALF_OPENED -> stringResource(R.string.m_fold_half)
+                                    FoldState.FOLDED -> stringResource(R.string.m_fold_closed)
+                                })
+                            }
+                            DropdownMenu(expanded = foldOpen, onDismissRequest = { foldOpen = false }) {
+                                FoldState.entries.forEach { e ->
+                                    DropdownMenuItem(text = {
+                                        Text(when (e) {
+                                            FoldState.UNFOLDED -> stringResource(R.string.m_fold_unfolded)
+                                            FoldState.HALF_OPENED -> stringResource(R.string.m_fold_half)
+                                            FoldState.FOLDED -> stringResource(R.string.m_fold_closed)
+                                        })
+                                    }, onClick = {
+                                        foldOpen = false
+                                        currentFold = e
+                                        simulateFold(e)
+                                    })
+                                }
+                            }
+                        }
+                    }
                 }
             },
             confirmButton = { Button(onClick = onDone) { Text(stringResource(R.string.close)) } })
@@ -1558,7 +1680,10 @@ open class VmActivity : ComponentActivity() {
     private fun AdbDialog(onDone: () -> Unit) {
         var on by remember { mutableStateOf(vm.adb.running) }
         AlertDialog(onDismissRequest = onDone,
-            title = { Text(stringResource(R.string.m_adb)) },
+            title = {
+                VmDialogWindowConfig()
+                Text(stringResource(R.string.m_adb))
+            },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -1588,6 +1713,7 @@ open class VmActivity : ComponentActivity() {
         }
         androidx.compose.ui.window.Dialog(onDismissRequest = onDone,
             properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)) {
+            VmDialogWindowConfig()
             Surface(Modifier.fillMaxWidth(0.96f).fillMaxHeight(0.85f).imePadding(),
                 shape = MaterialTheme.shapes.extraLarge, tonalElevation = 6.dp) {
                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -1599,7 +1725,7 @@ open class VmActivity : ComponentActivity() {
                     }
                     Surface(Modifier.weight(1f).fillMaxWidth(), color = Color(0xFF101010), shape = MaterialTheme.shapes.medium) {
                         SelectionContainer {
-                            Text(shellOut.ifEmpty { stringResource(R.string.m_shell_hint) },
+                            Text(shellOut.ifEmpty { stringResource(R.string.vm_root_shell_hint) },
                                 Modifier.verticalScroll(scroll).padding(8.dp),
                                 color = Color(0xFFD0D0D0), fontSize = 12.sp, lineHeight = 15.sp,
                                 fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace)
@@ -1620,7 +1746,10 @@ open class VmActivity : ComponentActivity() {
     private fun CallDialog(onDone: () -> Unit) {
         var from by remember { mutableStateOf("+10000000000") }
         AlertDialog(onDismissRequest = onDone,
-            title = { Text(stringResource(R.string.m_call)) },
+            title = {
+                VmDialogWindowConfig()
+                Text(stringResource(R.string.m_call))
+            },
             text = { OutlinedTextField(from, { from = it }, label = { Text(stringResource(R.string.m_sms_from)) }, singleLine = true) },
             confirmButton = { Button(onClick = {
                 if (!vm.ril.ring(from.trim())) toast(getString(R.string.m_failed))
@@ -1643,7 +1772,10 @@ open class VmActivity : ComponentActivity() {
         }
         val dim = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
         AlertDialog(onDismissRequest = onDone,
-            title = { Text(stringResource(R.string.m_battery)) },
+            title = {
+                VmDialogWindowConfig()
+                Text(stringResource(R.string.m_battery))
+            },
             text = {
                 Column {
                     Text("${level.toInt()}%")
@@ -1673,6 +1805,88 @@ open class VmActivity : ComponentActivity() {
                 onDone()
             }) { Text(stringResource(R.string.m_apply)) } },
             dismissButton = { OutlinedButton(onClick = { vm.resetBattery(); onDone() }) { Text(stringResource(R.string.m_reset)) } })
+    }
+
+    @Composable
+    private fun FingerprintDialog(onDone: () -> Unit) {
+        var fingerId by remember { mutableStateOf("1") }
+        var statusMsg by remember { mutableStateOf<String?>(null) }
+        AlertDialog(onDismissRequest = onDone,
+            title = {
+                VmDialogWindowConfig()
+                Text(stringResource(R.string.m_fingerprint))
+            },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(stringResource(R.string.m_fingerprint_hint), style = MaterialTheme.typography.bodySmall)
+                    OutlinedTextField(
+                        value = fingerId,
+                        onValueChange = { fingerId = it.filter { c -> c.isDigit() } },
+                        label = { Text(stringResource(R.string.m_fingerprint_id)) },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Button(
+                            modifier = Modifier.weight(1f),
+                            onClick = {
+                                val fid = fingerId.toIntOrNull() ?: 1
+                                vm.fingerprint.touch(fid) { ok ->
+                                    runOnUiThread {
+                                        statusMsg = if (ok) getString(R.string.m_fingerprint_match_sent, fid) else getString(R.string.m_failed)
+                                    }
+                                }
+                            }
+                        ) { Text(stringResource(R.string.m_fingerprint_match)) }
+
+                        OutlinedButton(
+                            modifier = Modifier.weight(1f),
+                            onClick = {
+                                vm.fingerprint.touchReject { ok ->
+                                    runOnUiThread {
+                                        statusMsg = if (ok) getString(R.string.m_fingerprint_reject_sent) else getString(R.string.m_failed)
+                                    }
+                                }
+                            }
+                        ) { Text(stringResource(R.string.m_fingerprint_reject)) }
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        TextButton(
+                            modifier = Modifier.weight(1f),
+                            onClick = {
+                                val fid = fingerId.toIntOrNull() ?: 1
+                                vm.fingerprint.enroll(fid) { ok ->
+                                    runOnUiThread {
+                                        statusMsg = if (ok) getString(R.string.m_fingerprint_enrolled, fid) else getString(R.string.m_failed)
+                                    }
+                                }
+                            }
+                        ) { Text(stringResource(R.string.m_fingerprint_enroll)) }
+
+                        TextButton(
+                            modifier = Modifier.weight(1f),
+                            onClick = {
+                                val fid = fingerId.toIntOrNull() ?: 1
+                                vm.fingerprint.remove(fid) { ok ->
+                                    runOnUiThread {
+                                        statusMsg = if (ok) getString(R.string.m_fingerprint_removed, fid) else getString(R.string.m_failed)
+                                    }
+                                }
+                            }
+                        ) { Text(stringResource(R.string.m_fingerprint_remove)) }
+                    }
+                    statusMsg?.let { msg ->
+                        Text(msg, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+                    }
+                }
+            },
+            confirmButton = { Button(onClick = onDone) { Text(stringResource(R.string.close)) } })
     }
 
     private fun rebootVm(recovery: Boolean = false) {
@@ -1738,7 +1952,10 @@ open class VmActivity : ComponentActivity() {
         when (ui) {
             is OtaUi.Working -> AlertDialog(
                 onDismissRequest = {},
-                title = { Text(stringResource(R.string.ota_auto_title)) },
+                title = {
+                    VmDialogWindowConfig()
+                    Text(stringResource(R.string.ota_auto_title))
+                },
                 text = {
                     Column {
                         Text(ui.text)
@@ -1750,7 +1967,10 @@ open class VmActivity : ComponentActivity() {
             )
             is OtaUi.Failed -> AlertDialog(
                 onDismissRequest = {},
-                title = { Text(stringResource(R.string.ota_auto_failed_title)) },
+                title = {
+                    VmDialogWindowConfig()
+                    Text(stringResource(R.string.ota_auto_failed_title))
+                },
                 text = { Text(stringResource(R.string.ota_auto_failed, ui.message)) },
                 // nothing was changed: start the system as it is (the request is dropped, or it would be tried again at every start)...
                 confirmButton = { TextButton(onClick = {
@@ -1775,9 +1995,23 @@ open class VmActivity : ComponentActivity() {
 
     @Composable
     private fun Overlay() {
+        CompositionLocalProvider(LocalPanePos provides panePos) {
         var menu by ::menuOpen
         var dialog by remember { mutableStateOf(Dlg.NONE) }
         val apkPicker = rememberSingleFilePicker { uri -> if (uri != null) installApk(uri) }
+        val density = LocalDensity.current
+        val maxMenuHeightDp = remember(panePos) {
+            if (panePos != null) {
+                val real = android.graphics.Point()
+                windowManager.defaultDisplay.getRealSize(real)
+                val gap = (2 * density.density).toInt().coerceAtLeast(2)
+                val (_, h) = SplitLayout.paneSize(panePos, real.x, real.y, gap)
+                val paneH = if (h == SplitLayout.MATCH) real.y else h
+                ((paneH - 32) / density.density).dp.coerceAtLeast(120.dp)
+            } else {
+                Dp.Unspecified
+            }
+        }
         // recovery is "running" too, but has no Android behind am/pm/settings
         val running = state == GuestVm.State.RUNNING && !vm.recoveryMode
         // shell and adb only need the guest's adbd, which is up long before the boot is over
@@ -1884,7 +2118,7 @@ open class VmActivity : ComponentActivity() {
         val gamepadLookShown = skinKeys.any { (a, _) -> a is SkinAction.Pad && a.group == PadGroup.GAMEPAD }
         LaunchedEffect(skinGamepad, gamepadLookShown, extraPlay) { if (skinGamepad && extraPlay) sliderOut = gamepadLookShown }
         Box(Modifier.fillMaxSize()) {
-            led?.takeIf { it.lit && showLed }?.let { l ->
+            led?.takeIf { it.lit && showLed && !vmTheme.inMode(skinMode).let { it.isSkin && it.skinLedHidden } }?.let { l ->
                 // on a device skin the LED sits where the skin puts it; otherwise it stays above the screen, top centre
                 val spot = skinLayout?.led
                 LedIndicator(l, Modifier.align(if (spot != null) Alignment.TopStart else Alignment.TopCenter), spot)
@@ -1974,7 +2208,8 @@ open class VmActivity : ComponentActivity() {
                     // Keep a stable, non-interactive dropdown anchor when the button is hidden.
                     Spacer(Modifier.size(1.dp))
                 }
-                DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                DropdownMenu(expanded = menu, onDismissRequest = { menu = false },
+                    modifier = if (maxMenuHeightDp != Dp.Unspecified) Modifier.heightIn(max = maxMenuHeightDp) else Modifier) {
                     DropdownMenuItem(text = { Text(stringResource(R.string.log)) }, leadingIcon = { Icon(Icons.Rounded.Terminal, null) },
                         onClick = { menu = false; showLog = true })
                     if (tabBarHidden && panePos != 'B') DropdownMenuItem(text = { Text(stringResource(R.string.m_multitask)) }, leadingIcon = { Icon(Icons.Rounded.Apps, null) },
@@ -2004,10 +2239,16 @@ open class VmActivity : ComponentActivity() {
                     if (!vm.settings.motionSensors) DropdownMenuItem(text = { Text(stringResource(R.string.m_rotate_screen)) }, leadingIcon = { Icon(Icons.Rounded.ScreenRotation, null) },
                         enabled = running && vm.img.api in 9..25 && !vm.img.sensorsOff && !vm.recoveryMode && !vm.nativeUi,
                         onClick = { menu = false; rotateScreen() })
+                    DropdownMenuItem(text = { Text(stringResource(R.string.m_fold_screen)) }, leadingIcon = { Icon(Icons.Rounded.PhoneAndroid, null) },
+                        enabled = running && !vm.recoveryMode && !vm.nativeUi,
+                        onClick = { menu = false; simulateFold() })
                     DropdownMenuItem(text = { Text(stringResource(if (resizeMode) R.string.m_resize_done else R.string.m_resize_screen)) },
                         leadingIcon = { Icon(Icons.Rounded.AspectRatio, null) },
                         enabled = skinLayout == null, onClick = { menu = false; applyResizeMode(!resizeMode) })
-                    if (userFrac != null) DropdownMenuItem(text = { Text(stringResource(R.string.m_resize_reset)) },
+                    DropdownMenuItem(text = { Text(stringResource(if (scale1x) R.string.m_scale_1x_off else R.string.m_scale_1x_on)) },
+                        leadingIcon = { Icon(if (scale1x) Icons.Rounded.FitScreen else Icons.Rounded.ZoomInMap, null) },
+                        enabled = skinLayout == null, onClick = { menu = false; applyScale1x(!scale1x) })
+                    if (userFrac != null && !scale1x) DropdownMenuItem(text = { Text(stringResource(R.string.m_resize_reset)) },
                         leadingIcon = { Icon(Icons.Rounded.RestartAlt, null) },
                         onClick = { menu = false; userFrac = null; saveScreenFrac(vm.img.id); updateGuestLayout?.invoke() })
                     // long-press Menu makes 2.x–4.x call InputMethodManager.toggleSoftInput: the firmware's own keyboard
@@ -2023,12 +2264,22 @@ open class VmActivity : ComponentActivity() {
                         enabled = running, onClick = { menu = false; pasteToGuest() })
                     DropdownMenuItem(text = { Text(stringResource(R.string.m_sms)) }, leadingIcon = { Icon(Icons.Rounded.Sms, null) },
                         enabled = running, onClick = { menu = false; dialog = Dlg.SMS })
+                    if (vm.nfcActive) DropdownMenuItem(text = { Text(stringResource(R.string.m_nfc)) }, leadingIcon = { Icon(Icons.Rounded.Nfc, null) },
+                        enabled = running, onClick = { menu = false; dialog = Dlg.NFC })
+                    if (vm.gpsActive) DropdownMenuItem(text = { Text(stringResource(R.string.m_gps)) }, leadingIcon = { Icon(Icons.Rounded.LocationOn, null) },
+                        enabled = running, onClick = { menu = false; dialog = Dlg.GPS })
                     DropdownMenuItem(text = { Text(stringResource(R.string.m_call)) }, leadingIcon = { Icon(Icons.Rounded.Call, null) },
                         enabled = running, onClick = { menu = false; dialog = Dlg.CALL })
                     DropdownMenuItem(text = { Text(stringResource(R.string.m_wea)) }, leadingIcon = { Icon(Icons.Rounded.Warning, null) },
                         enabled = running && vm.img.api >= 17, onClick = { menu = false; dialog = Dlg.WEA })   // CMAS exists since 4.2
                     DropdownMenuItem(text = { Text(stringResource(R.string.m_battery)) }, leadingIcon = { Icon(Icons.Rounded.BatteryStd, null) },
                         enabled = running, onClick = { menu = false; dialog = Dlg.BATTERY })   // all APIs: <17 uses the sysfs nodes + a uevent (2.3+), before 2.3 only at the next start
+                    DropdownMenuItem(text = { Text(stringResource(R.string.m_fingerprint)) }, leadingIcon = { Icon(Icons.Rounded.Fingerprint, null) },
+                        enabled = running && vm.img.api >= 23, onClick = { menu = false; dialog = Dlg.FINGERPRINT })
+                    if (vm.btManagerAvailable) DropdownMenuItem(text = { Text(stringResource(R.string.m_bt_manager)) }, leadingIcon = { Icon(Icons.Rounded.Bluetooth, null) },
+                        enabled = running && vm.btEmu != null, onClick = { menu = false; dialog = Dlg.BLUETOOTH })
+                    if (vm.cameraManagerAvailable) DropdownMenuItem(text = { Text(stringResource(R.string.m_camera_manager)) }, leadingIcon = { Icon(Icons.Rounded.PhotoCamera, null) },
+                        enabled = running, onClick = { menu = false; dialog = Dlg.CAMERA })
                     DropdownMenuItem(text = { Text(stringResource(R.string.m_install_apk)) }, leadingIcon = { Icon(Icons.Rounded.InstallMobile, null) },
                         enabled = running, onClick = { menu = false; apkPicker.launch() })
                     DropdownMenuItem(text = { Text(stringResource(R.string.m_install_app)) }, leadingIcon = { Icon(Icons.Rounded.PhoneAndroid, null) },
@@ -2085,10 +2336,17 @@ open class VmActivity : ComponentActivity() {
             OtaInstallDialog()
 
             when (dialog) {
+                Dlg.NFC -> NfcManagerDialog(vm) { dialog = Dlg.NONE }
+                Dlg.GPS -> GpsManagerDialog(vm) { dialog = Dlg.NONE }
                 Dlg.SMS -> SmsDialog { dialog = Dlg.NONE }
                 Dlg.CALL -> CallDialog { dialog = Dlg.NONE }
                 Dlg.WEA -> WeaDialog { dialog = Dlg.NONE }
                 Dlg.BATTERY -> BatteryDialog { dialog = Dlg.NONE }
+                Dlg.FINGERPRINT -> FingerprintDialog { dialog = Dlg.NONE }
+                Dlg.BLUETOOTH -> vm.btEmu?.let { emu ->
+                    BluetoothManagerDialog(emu, { hostPermissions.launch(BluetoothPermissions.required().toTypedArray()) }) { dialog = Dlg.NONE }
+                }
+                Dlg.CAMERA -> CameraManagerDialog(vm, { askCamera.launch(android.Manifest.permission.CAMERA) }) { dialog = Dlg.NONE }
                 Dlg.ADB -> AdbDialog { dialog = Dlg.NONE }
                 Dlg.SHELL -> ShellDialog { dialog = Dlg.NONE }
                 Dlg.ACTIVITIES -> ActivityLauncherDialog(vm) { dialog = Dlg.NONE }
@@ -2279,6 +2537,7 @@ open class VmActivity : ComponentActivity() {
                     }
                 }
             }
+        }
         }
     }
 
@@ -2527,3 +2786,57 @@ open class VmActivity : ComponentActivity() {
         }
     }
 }
+
+val LocalPanePos = staticCompositionLocalOf<Char?> { null }
+
+@Composable
+fun VmDialogWindowConfig(panePos: Char? = LocalPanePos.current) {
+    val view = LocalView.current
+    DisposableEffect(view, panePos) {
+        val window = findDialogWindow(view)
+        if (window != null) {
+            val dm = view.resources.displayMetrics
+            val density = dm.density
+            val screenW = dm.widthPixels
+            val screenH = dm.heightPixels
+            val gap = (2 * density).toInt().coerceAtLeast(2)
+            val (paneW, paneH) = app.aemu.core.SplitLayout.paneSize(panePos, screenW, screenH, gap)
+            val realW = if (paneW == app.aemu.core.SplitLayout.MATCH) screenW else paneW
+            val realH = if (paneH == app.aemu.core.SplitLayout.MATCH) screenH else paneH
+
+            when (panePos) {
+                'T' -> {
+                    window.setGravity(Gravity.TOP or Gravity.CENTER_HORIZONTAL)
+                    window.setLayout(WindowManager.LayoutParams.MATCH_PARENT, realH)
+                }
+                'B' -> {
+                    window.setGravity(Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL)
+                    window.setLayout(WindowManager.LayoutParams.MATCH_PARENT, realH)
+                }
+                'L' -> {
+                    window.setGravity(Gravity.LEFT or Gravity.CENTER_VERTICAL)
+                    window.setLayout(realW, WindowManager.LayoutParams.MATCH_PARENT)
+                }
+                'R' -> {
+                    window.setGravity(Gravity.RIGHT or Gravity.CENTER_VERTICAL)
+                    window.setLayout(realW, WindowManager.LayoutParams.MATCH_PARENT)
+                }
+                else -> {
+                    window.setGravity(Gravity.CENTER)
+                    window.setLayout(WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.WRAP_CONTENT)
+                }
+            }
+        }
+        onDispose {}
+    }
+}
+
+private fun findDialogWindow(view: View): Window? {
+    var p: ViewParent? = view.parent
+    while (p != null) {
+        if (p is DialogWindowProvider) return p.window
+        p = p.parent
+    }
+    return null
+}
+

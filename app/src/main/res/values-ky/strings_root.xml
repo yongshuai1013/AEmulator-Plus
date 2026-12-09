@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vm_root_method">Root ыкмасы</string>
+    <string name="vm_root_none">Жок</string>
+    <string name="vm_root_none_sub">Root провайдери тандалган жок.</string>
+    <string name="vm_root_magisk">Magisk</string>
+    <string name="vm_root_supersu">SuperSU</string>
+    <string name="vm_root_chainsdd">ChainsDD Superuser</string>
+    <string name="vm_root_restart">Root ыкмасын өзгөртүү үчүн VMди сактап, толугу менен кайра иштетиңиз.</string>
+    <string name="vm_root_magisk_sub">Толук Magisk APK\'сын же шайкеш форкту колдонуңуз.</string>
+    <string name="vm_root_supersu_sub">Ушул конок үчүн экилик файлдары жана башкаргыч APK\'сы бар SuperSU орноткучунун ZIP\'ин колдонуңуз.</string>
+    <string name="vm_root_chainsdd_sub">Шайкеш su экилик файлы жана башкаргыч APK\'сы бар ChainsDD Superuser орноткучунун ZIP\'ин колдонуңуз.</string>
+    <string name="vm_root_magisk_unavailable">Magisk үчүн жергиликтүү кыймылдаткычта ARM64 Android конок керек.</string>
+    <string name="vm_root_supersu_unavailable">SuperSU үчүн универсалдуу кыймылдаткычта Android 4.3–4.4 же жергиликтүү кыймылдаткычта Android 5.0–7.1 керек.</string>
+    <string name="vm_root_chainsdd_unavailable">ChainsDD Superuser которуу күйгүзүлгөн универсалдуу кыймылдаткычта Android 1.5–4.2 үчүн жеткиликтүү.</string>
+    <string name="vm_root_legacy_runner">Бул провайдер үчүн жаңыртылган runner керек (%1$s).</string>
+    <string name="vm_root_legacy_imported_blocked">Пакет импорттолду. Активдештирүү жана башкаргычты орнотуу үчүн жаңыртылган runner керек (%1$s).</string>
+    <string name="vm_root_legacy_pending">Пакет импорттолду. Башкаргычын орнотуу үчүн бул ыкманы сактап, VMди толугу менен кайра иштетиңиз.</string>
+    <string name="vm_root_legacy_waiting">Android root башкаргычты орнотуусу күтүлүүдө.</string>
+    <string name="vm_root_legacy_manager_installed">Башкаргыч VMге орнотулду. Root\'ту текшерүү үчүн VM shell\'инде su -c id аткарыңыз.</string>
+    <string name="vm_root_legacy_setup_failed">Root\'ту орнотуу ишке ашкан жок: %1$s</string>
+    <string name="vm_root_pick_apk">Root APK тандоо</string>
+    <string name="vm_root_replace_apk">Root APK\'ны алмаштыруу</string>
+    <string name="vm_root_pick_zip">Орноткуч ZIP тандоо</string>
+    <string name="vm_root_replace_zip">Орноткуч ZIP\'ти алмаштыруу</string>
+    <string name="vm_root_remove_package">Root пакетин өчүрүү</string>
+    <string name="vm_root_importing">Root пакети импорттолууда… Адегенде бардык VM-дерди токтотуңуз.</string>
+    <string name="vm_root_imported">Root пакети даяр. Бул ыкманы сактап, андан кийин VMди иштетиңиз.</string>
+    <string name="vm_root_shell_hint">VMде аткарыла турган буйрукту териңиз.</string>
+</resources>

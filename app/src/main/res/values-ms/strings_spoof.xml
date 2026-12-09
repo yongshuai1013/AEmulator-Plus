@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">Lalai</string>
+    <string name="vs_battery_spoof">Bateri</string>
+    <string name="vs_battery_spoof_sub">Apa yang diberitahu kepada tetamu tentang sel bateri-nya. Tahap dan keadaan pengecasan masih mengikut telefon. Kosong = lalai. Berkuat kuasa selepas mula semula penuh VM.</string>
+    <string name="vs_battery_tech">Teknologi</string>
+    <string name="vs_battery_capacity">Kapasiti</string>
+    <string name="vs_battery_voltage">Voltan</string>
+    <string name="vs_battery_temp">Suhu</string>
+    <string name="vs_battery_cycles">Kitaran pengecasan</string>
+    <string name="vs_battery_spoof_note">Kapasiti dihantar ke fail sysfs bateri (charge_full_design dan seumpamanya). Apl yang membaca profil kuasa rangka kerja sebaliknya masih menunjukkan angka firmware sendiri.</string>
+    <string name="vs_screen_size">Saiz skrin (pepenjuru)</string>
+    <string name="vs_screen_size_sub">Menetapkan piksel per inci yang dilaporkan paparan, daripada resolusi. Tidak mengubah resolusi atau tetapan Ketumpatan. Memerlukan pustaka paparan enjin yang dibina semula. Berkuat kuasa selepas mula semula penuh VM.</string>
+    <string name="vs_hdr">Sokongan HDR</string>
+    <string name="vs_hdr_none">Tiada</string>
+    <string name="vs_hdr_sub">Jenis HDR yang didakwa oleh paparan. Hanya dakwaan: tiada pemetaan ton dibuat. Memerlukan pustaka paparan enjin yang dibina semula.</string>
+    <string name="vs_hdr_old">HDR dilaporkan dari Android 7.0.</string>
+    <string name="vs_spoof_treble">Palsukan Project Treble</string>
+    <string name="vs_spoof_treble_sub">Apl melihat peranti Treble dengan versi VNDK. Dikenakan selepas but; tiada apa-apa yang benar-benar dipecahkan ke partition vendor.</string>
+    <string name="vs_spoof_sar">Palsukan system-as-root</string>
+    <string name="vs_spoof_sar_sub">Apl melihat susun atur system-as-root. Tiada apa-apa dipasang semula.</string>
+</resources>

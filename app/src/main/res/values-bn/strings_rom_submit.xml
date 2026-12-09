@@ -3,7 +3,7 @@
     <string name="catalog_err_bad_json">ক্যাটালগটি সঠিক ROM তালিকা নয়।</string>
     <string name="catalog_err_too_many_roms">ক্যাটালগে 10000-এর বেশি ROM আছে।</string>
     <string name="catalog_submitted_by">%1$s পাঠিয়েছেন</string>
-    <string name="catalog_tested_on">Emulator %1$s</string>
+    <string name="catalog_tested_on">এমুলেটর %1$s</string>
     <string name="submit_action">ROM পাঠান</string>
     <string name="submit_another">আরেকটি পাঠান</string>
     <string name="submit_bad_size">একটি সংখ্যা লিখুন, 0 বা তার বেশি</string>

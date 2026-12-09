@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vm_root_method">रूट तरीका</string>
+    <string name="vm_root_none">कोई नहीं</string>
+    <string name="vm_root_none_sub">कोई रूट प्रदाता नहीं चुना गया।</string>
+    <string name="vm_root_magisk">Magisk</string>
+    <string name="vm_root_supersu">SuperSU</string>
+    <string name="vm_root_chainsdd">ChainsDD Superuser</string>
+    <string name="vm_root_restart">रूट तरीका बदलने के लिए VM को सहेजें और पूरी तरह रीस्टार्ट करें।</string>
+    <string name="vm_root_magisk_sub">पूरा Magisk APK या कोई संगत फ़ोर्क उपयोग करें।</string>
+    <string name="vm_root_supersu_sub">इस गेस्ट के लिए बाइनरी वाला SuperSU इंस्टॉलर ZIP और मैनेजर APK उपयोग करें।</string>
+    <string name="vm_root_chainsdd_sub">मेल खाती su बाइनरी वाला ChainsDD Superuser इंस्टॉलर ZIP और मैनेजर APK उपयोग करें।</string>
+    <string name="vm_root_magisk_unavailable">Magisk के लिए नेटिव इंजन पर ARM64 Android गेस्ट ज़रूरी है।</string>
+    <string name="vm_root_supersu_unavailable">SuperSU के लिए यूनिवर्सल इंजन पर Android 4.3–4.4 या नेटिव इंजन पर Android 5.0–7.1 ज़रूरी है।</string>
+    <string name="vm_root_chainsdd_unavailable">ChainsDD Superuser यूनिवर्सल इंजन पर अनुवाद चालू होने पर Android 1.5–4.2 के लिए उपलब्ध है।</string>
+    <string name="vm_root_legacy_runner">इस प्रदाता के लिए अपडेटेड रनर (%1$s) ज़रूरी है।</string>
+    <string name="vm_root_legacy_imported_blocked">पैकेज इम्पोर्ट हो गया। सक्रियण और मैनेजर इंस्टॉलेशन के लिए अपडेटेड रनर (%1$s) ज़रूरी है।</string>
+    <string name="vm_root_legacy_pending">पैकेज इम्पोर्ट हो गया। इस तरीके को सहेजें और इसका मैनेजर इंस्टॉल करने के लिए VM को पूरी तरह रीस्टार्ट करें।</string>
+    <string name="vm_root_legacy_waiting">Android के रूट मैनेजर इंस्टॉल करने की प्रतीक्षा है।</string>
+    <string name="vm_root_legacy_manager_installed">मैनेजर VM में इंस्टॉल हो गया। रूट जाँचने के लिए VM शेल में su -c id चलाएँ।</string>
+    <string name="vm_root_legacy_setup_failed">रूट सेटअप विफल: %1$s</string>
+    <string name="vm_root_pick_apk">रूट APK चुनें</string>
+    <string name="vm_root_replace_apk">रूट APK बदलें</string>
+    <string name="vm_root_pick_zip">इंस्टॉलर ZIP चुनें</string>
+    <string name="vm_root_replace_zip">इंस्टॉलर ZIP बदलें</string>
+    <string name="vm_root_remove_package">रूट पैकेज हटाएँ</string>
+    <string name="vm_root_importing">रूट पैकेज इम्पोर्ट हो रहा है… पहले सभी VM रोकें।</string>
+    <string name="vm_root_imported">रूट पैकेज तैयार है। इस तरीके को सहेजें, फिर VM शुरू करें।</string>
+    <string name="vm_root_shell_hint">VM में चलाने के लिए कमांड टाइप करें।</string>
+</resources>

@@ -19,8 +19,8 @@
     <string name="nav_left">D-pad vinstri</string>
     <string name="nav_right">D-pad hægri</string>
     <string name="nav_center">D-pad miðja</string>
-    <string name="nav_call">Call</string>
-    <string name="nav_end_call">End call</string>
+    <string name="nav_call">Hringja</string>
+    <string name="nav_end_call">Slíta símtali</string>
     <string name="nav_trackball">Stýrikúla</string>
     <string name="nav_trackball_sub">Strjúktu um hringinn fyrir ofan leiðsagnarstikuna til að rúlla; ýttu til að velja.</string>
     <string name="nav_dpad_mode">Örvatakkahamur</string>
@@ -50,4 +50,6 @@
     <string name="vi_spen_button">S-Pen hnappur (Air Command)</string>
     <string name="vi_spen_sub">Skráir S-Pen stafrænisvæði (sec_e-pen) í gestinn við hlið snertiskjásins og bætir tveimur hnöppum við stýristikuna. S-Pen stilling: meðan hún er virk berst hver snerting á skjánum til gestsins sem S-Pen (verkfæragerð stíll, þrýstingur, sveifla rétt fyrir og eftir snertingu; ein snerting í einu, engin fjörsnerting), og stíll hýsilsins sveiflar líka og hliðarhnappur hans virkar. S-Pen hnappur: bank tryggir og sleppir hliðarhnappi pennans meðan hann sveiflar, sem opnar Air Command í Samsung fastbúnaði sem hefur það. Krefst Android 4.0 eða nýrra og fullrar endurræsingar sýndarvélarinnar.</string>
     <string name="vi_spen_toggle">S-Pen stilling</string>
+    <string name="m_scale_1x_on">Nota 1× dílastærð</string>
+    <string name="m_scale_1x_off">Laga skjá að glugga</string>
 </resources>

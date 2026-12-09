@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_help">Hjælp</string>
+    <string name="sk_help_next">Næste</string>
+    <string name="sk_help_done">Færdig</string>
+    <string name="sk_help_skip">Spring over</string>
+    <string name="sk_help_page">%1$d af %2$d</string>
+    <string name="sk_help_1_t">1. Tilføj telefonbilledet</string>
+    <string name="sk_help_1">Tryk på \"Tilføj ny PNG\" (nederst til højre), og vælg et billede af en telefon. En PNG med gennemsigtig skærm virker bedst. Appen forsøger selv at finde skærmen.</string>
+    <string name="sk_help_2_t">2. Tilpas skærmen</string>
+    <string name="sk_help_2">Det blå område er der, hvor gæstens skærm vises. Træk det for at flytte det, og træk en hvid hjørneprik for at ændre størrelsen. \"Find skærm automatisk\" i ⋮-menuen prøver igen.</string>
+    <string name="sk_help_3_t">3. Opløsning og tæthed</string>
+    <string name="sk_help_3">Tryk på \"Vælg opløsning\" (nederst til venstre) for at angive skærmstørrelsen og den dpi, telefonen på billedet havde. Det blå område bevarer den form, mens du ændrer størrelsen. Lad dpi være tom for en automatisk værdi.</string>
+    <string name="sk_help_4_t">4. Taster på billedet</string>
+    <string name="sk_help_4">⋮-menuen › \"Tilføj en hardwaretast\": vælg Tilbage, Hjem, en tastatur-, tastatursæt- eller gamepadtast eller S-Pen-kontakten. En gul boks vises under skærmen: træk den hen over knappen på billedet, og tilpas størrelsen. Når du rører det sted i VM\'en, trykkes tasten, og dens flydende vindue vises ikke længere. Tryk på en boks for at vælge den, og brug derefter \"Fjern valgt tast\" for at slette den.</string>
+    <string name="sk_help_5_t">5. LED, udskæring og stil</string>
+    <string name="sk_help_5">Træk den røde LED-prik hen til telefonens notifikationslys. Skyderikonet (nederst til højre) åbner farver, skærmhjørner, kameraudskæringen og et overlejringsbillede.</string>
+    <string name="sk_help_6_t">6. Anden visningstilstand (valgfri)</string>
+    <string name="sk_help_6">⋮-menuen › \"Tilføj en anden visningstilstand\" giver skinnet et andet udseende, for eksempel med et udskudt tastatur eller en foldbar foldet ud. Skift mellem Tilstand 1 og Tilstand 2 med chippene for at redigere hver af dem, og tilføj en \"Skift visningstilstand\"-tast til hver, så VM\'en kan skifte mellem dem. Tryk på Gem, når du er færdig. Denne hjælp findes altid bag ? øverst.</string>
+</resources>

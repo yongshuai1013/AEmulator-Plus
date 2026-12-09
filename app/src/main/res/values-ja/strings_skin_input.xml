@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vi_mouse">マウス</string>
+    <string name="vi_mouse_sub">エミュレートされたタッチパッドがタッチスクリーンの代わりになり、画面がマウスパッドになります。次回の完全起動時に適用されます。</string>
+    <string name="vi_keyboard_sub">エミュレートされたハードウェアキーボードとキーボードボタン（またはスキンが描くキー）。タッチとマウスはそのままです。次回の完全起動時に適用されます。</string>
+    <string name="sk_mode_n">モード %1$d</string>
+    <string name="sk_mode_add">2 つ目の表示モードを追加</string>
+    <string name="sk_mode_remove">2 つ目の表示モードを削除</string>
+    <string name="sk_key_mode">表示モードを切替</string>
+    <string name="sk_key_mode_short">モード</string>
+    <string name="sk_key_spen">S ペンスイッチ</string>
+    <string name="sk_key_spen_short">S ペン</string>
+    <string name="sk_key_spen_button">S ペンのサイドボタン</string>
+    <string name="sk_key_spen_button_short">ペンボタン</string>
+    <string name="sk_keys_keyboard">キーボードのキー</string>
+    <string name="sk_keys_keypad">キーパッドのキー</string>
+    <string name="sk_keys_gamepad">ゲームパッドのキー（Xperia Play）</string>
+    <string name="sk_keys_back">戻る</string>
+    <string name="sk_pad_sub">キーを選んでから、黄色の枠を画像上のそのキーにドラッグします。マシンの設定でその入力方法がオンの間は機能し、そのウィンドウは開きません。</string>
+</resources>

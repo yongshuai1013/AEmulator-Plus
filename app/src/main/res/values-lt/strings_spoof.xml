@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">Numatytasis</string>
+    <string name="vs_battery_spoof">Akumuliatorius</string>
+    <string name="vs_battery_spoof_sub">Ką svečiui sakoma apie jo akumuliatoriaus elementą. Lygis ir įkrovimo būsena ir toliau seka telefoną. Tuščia = numatytasis. Įsigalioja visiškai iš naujo paleidus virtualią mašiną.</string>
+    <string name="vs_battery_tech">Technologija</string>
+    <string name="vs_battery_capacity">Talpa</string>
+    <string name="vs_battery_voltage">Įtampa</string>
+    <string name="vs_battery_temp">Temperatūra</string>
+    <string name="vs_battery_cycles">Įkrovimo ciklai</string>
+    <string name="vs_battery_spoof_note">Talpa siunčiama į akumuliatoriaus sysfs failus (charge_full_design ir pan.). Programos, kurios skaito sistemos energijos profilį, vis tiek rodo programinės įrangos paties skaičių.</string>
+    <string name="vs_screen_size">Ekrano dydis (įstrižainė)</string>
+    <string name="vs_screen_size_sub">Nustato ekrano praneštą pikselių skaičių colyje pagal skiriamąją gebą. Nekeičia skiriamosios gebos ar tankio nustatymo. Reikia variklio perkompiliuotos ekrano bibliotekos. Įsigalioja visiškai iš naujo paleidus virtualią mašiną.</string>
+    <string name="vs_hdr">HDR palaikymas</string>
+    <string name="vs_hdr_none">Nėra</string>
+    <string name="vs_hdr_sub">HDR tipai, kuriuos ekranas teigia palaikantis. Tik teiginys: nieko neatliekamas tonų atvaizdavimas. Reikia variklio perkompiliuotos ekrano bibliotekos.</string>
+    <string name="vs_hdr_old">HDR pranešamas nuo „Android“ 7.0.</string>
+    <string name="vs_spoof_treble">Apsimesti „Project Treble“</string>
+    <string name="vs_spoof_treble_sub">Programos mato „Treble“ įrenginį su VNDK versija. Taikoma po paleidimo; niekas iš tikrųjų nėra išskaidoma į tiekėjo skaidinį.</string>
+    <string name="vs_spoof_sar">Apsimesti system-as-root</string>
+    <string name="vs_spoof_sar_sub">Programos mato system-as-root išdėstymą. Niekas iš naujo neprijungiama.</string>
+</resources>

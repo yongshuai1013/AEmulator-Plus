@@ -31,4 +31,13 @@
     <string name="vmf_bad_name">Det navn er ikke tilladt.</string>
     <string name="vmf_exists">Et element med det navn findes allerede.</string>
     <string name="vmf_no_space">Ikke nok ledig plads.</string>
+    <string name="vmf_add_from_device">Tilføj fil fra enheden</string>
+    <string name="vmf_replace_from_device">Erstat fra enheden</string>
+    <string name="vmf_replace_confirm_title">Erstat fil?</string>
+    <string name="vmf_replace_confirm">Erstat \"%1$s\" i VM\'en med \"%2$s\" fra enheden? Det gamle indhold går tabt.</string>
+    <string name="vmf_working_add">Tilføjer…</string>
+    <string name="vmf_working_replace">Erstatter…</string>
+    <string name="vmf_result_added">Tilføjet: %1$d. Et navn, der allerede var i brug, fik et nummer.</string>
+    <string name="vmf_result_replaced">\"%1$s\" erstattet.</string>
+    <string name="vmf_replace_not_file">Kun en almindelig fil kan erstattes.</string>
 </resources>

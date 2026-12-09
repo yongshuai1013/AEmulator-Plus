@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_camera_manager">Pengurus kamera</string>
+    <string name="cm_title">Pengurus kamera</string>
+    <string name="cm_tab_cameras">Kamera</string>
+    <string name="cm_tab_media">Media</string>
+    <string name="cm_tab_log">Log</string>
+    <string name="cm_close">Tutup</string>
+    <string name="cm_note">Pilih apa yang ditunjukkan oleh setiap kamera tetamu. Kamera terus melaporkan spesifikasi yang sama sepenuhnya (saiz foto dan pratonton, kadar bingkai, zum, orientasi); hanya gambar datang dari tempat lain, diskalakan kepada saiz yang diminta oleh tetamu. Perubahan berkuat kuasa serta-merta, juga semasa apl kamera dibuka.</string>
+    <string name="cm_no_cameras">Tetamu ini belum mempunyai kamera untuk diurus. Mulakannya dengan tetapan kamera dihidupkan dan kamera pada telefon.</string>
+    <string name="cm_camera_title">Kamera %1$d · %2$s</string>
+    <string name="cm_rear">Belakang</string>
+    <string name="cm_front">Depan</string>
+    <string name="cm_reports">Melaporkan: foto %1$s, pratonton %2$s, %3$d fps, penderia diputar %4$d°</string>
+    <string name="cm_streaming">Sedang digunakan oleh tetamu</string>
+    <string name="cm_source">Gambar daripada</string>
+    <string name="cm_source_own">Kamera telefonnya sendiri</string>
+    <string name="cm_source_lens">Kamera telefon %1$d · %2$s · %3$s MP</string>
+    <string name="cm_source_image">Imej: %1$s</string>
+    <string name="cm_source_video">Video: %1$s</string>
+    <string name="cm_source_pattern">Corak ujian</string>
+    <string name="cm_source_missing">(hilang)</string>
+    <string name="cm_source_import">Tambah gambar atau video…</string>
+    <string name="cm_swap">Tukar kamera depan dan belakang</string>
+    <string name="cm_reset">Set semula semua</string>
+    <string name="cm_fit">Penempatan</string>
+    <string name="cm_fit_fill">Isi (pangkas)</string>
+    <string name="cm_fit_fit">Muat (jalur hitam)</string>
+    <string name="cm_rotation">Putar gambar</string>
+    <string name="cm_mirror">Cermin kiri ke kanan</string>
+    <string name="cm_perm_note">Kamera telefon memerlukan kebenaran kamera.</string>
+    <string name="cm_grant">Beri</string>
+    <string name="cm_swapped_note">Foto yang diambil daripada kamera telefon lain atau yang dicerminkan adalah sebesar gambar pratonton.</string>
+    <string name="cm_add_media">Tambah gambar atau video</string>
+    <string name="cm_media_note">Gambar dan video disalin ke dalam apl. Video dimainkan berulang tanpa bunyi; gambar kekal pegun.</string>
+    <string name="cm_empty_media">Belum ada gambar atau video. Tambah satu, kemudian pilihnya untuk kamera pada tab Kamera.</string>
+    <string name="cm_import_busy">Menambah…</string>
+    <string name="cm_import_fail">Tidak dapat menambah fail: %1$s</string>
+    <string name="cm_kind_image">Imej</string>
+    <string name="cm_kind_video">Video</string>
+    <string name="cm_used_by">Digunakan oleh kamera %1$s</string>
+    <string name="cm_delete">Padam</string>
+    <string name="cm_clear">Kosongkan</string>
+</resources>

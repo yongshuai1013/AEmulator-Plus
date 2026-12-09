@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_camera_manager">Տեսախցիկի կառավարիչ</string>
+    <string name="cm_title">Տեսախցիկի կառավարիչ</string>
+    <string name="cm_tab_cameras">Տեսախցիկներ</string>
+    <string name="cm_tab_media">Մեդիա</string>
+    <string name="cm_tab_log">Մատյան</string>
+    <string name="cm_close">Փակել</string>
+    <string name="cm_note">Ընտրեք, թե ինչ է ցույց տալիս հյուրի յուրաքանչյուր տեսախցիկ։ Տեսախցիկը շարունակում է հայտնել նույն բնութագրերը (լուսանկարի և նախադիտման չափեր, կադրերի հաճախականություն, մասշտաբ, կողմնորոշում). միայն պատկերն է գալիս այլ տեղից՝ մասշտաբավորված այն չափին, որ հյուրը խնդրում է։ Փոփոխությունները կիրառվում են անմիջապես, նաև տեսախցիկի հավելվածի բաց ժամանակ։</string>
+    <string name="cm_no_cameras">Այս հյուրը դեռ կառավարելու տեսախցիկ չունի։ Գործարկեք այն՝ տեսախցիկի կարգավորումը միացրած և հեռախոսի տեսախցիկով։</string>
+    <string name="cm_camera_title">Տեսախցիկ %1$d · %2$s</string>
+    <string name="cm_rear">Հետևի</string>
+    <string name="cm_front">Առջևի</string>
+    <string name="cm_reports">Հայտնում է. լուսանկարներ %1$s, նախադիտում %2$s, %3$d fps, սենսորը պտտված է %4$d°-ով</string>
+    <string name="cm_streaming">Հիմա օգտագործվում է հյուրի կողմից</string>
+    <string name="cm_source">Պատկերը՝</string>
+    <string name="cm_source_own">Իր սեփական հեռախոսի տեսախցիկից</string>
+    <string name="cm_source_lens">Հեռախոսի տեսախցիկ %1$d · %2$s · %3$s ՄՊ</string>
+    <string name="cm_source_image">Պատկեր. %1$s</string>
+    <string name="cm_source_video">Տեսանյութ. %1$s</string>
+    <string name="cm_source_pattern">Փորձնական պատկեր</string>
+    <string name="cm_source_missing">(բացակայում է)</string>
+    <string name="cm_source_import">Ավելացնել պատկեր կամ տեսանյութ…</string>
+    <string name="cm_swap">Փոխել առջևի և հետևի տեսախցիկները</string>
+    <string name="cm_reset">Վերականգնել բոլորը</string>
+    <string name="cm_fit">Տեղադրում</string>
+    <string name="cm_fit_fill">Լցնել (կտրել)</string>
+    <string name="cm_fit_fit">Տեղավորել (սև շերտեր)</string>
+    <string name="cm_rotation">Պտտել պատկերը</string>
+    <string name="cm_mirror">Հայելային շրջում ձախից աջ</string>
+    <string name="cm_perm_note">Հեռախոսի տեսախցիկը պահանջում է տեսախցիկի թույլտվություն։</string>
+    <string name="cm_grant">Տրամադրել</string>
+    <string name="cm_swapped_note">Մեկ այլ հեռախոսի տեսախցիկից կամ հայելային տեսախցիկից արված լուսանկարները նախադիտման պատկերի չափի են։</string>
+    <string name="cm_add_media">Ավելացնել պատկեր կամ տեսանյութ</string>
+    <string name="cm_media_note">Պատկերներն ու տեսանյութերը պատճենվում են հավելվածի մեջ։ Տեսանյութը կրկնվում է առանց ձայնի. պատկերը մնում է անշարժ։</string>
+    <string name="cm_empty_media">Պատկերներ կամ տեսանյութեր դեռ չկան։ Ավելացրեք մեկը, ապա ընտրեք այն տեսախցիկի համար «Տեսախցիկներ» ներդիրում։</string>
+    <string name="cm_import_busy">Ավելացվում է…</string>
+    <string name="cm_import_fail">Չհաջողվեց ավելացնել ֆայլը. %1$s</string>
+    <string name="cm_kind_image">Պատկեր</string>
+    <string name="cm_kind_video">Տեսանյութ</string>
+    <string name="cm_used_by">Օգտագործում է տեսախցիկ %1$s</string>
+    <string name="cm_delete">Ջնջել</string>
+    <string name="cm_clear">Մաքրել</string>
+</resources>

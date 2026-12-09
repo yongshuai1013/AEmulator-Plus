@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">پیش‌فرض</string>
+    <string name="vs_battery_spoof">باتری</string>
+    <string name="vs_battery_spoof_sub">آنچه درباره سلول باتری‌اش به مهمان گفته می‌شود. سطح شارژ و وضعیت شارژ همچنان از گوشی پیروی می‌کنند. خالی = پیش‌فرض. پس از راه‌اندازی مجدد کامل ماشین مجازی اعمال می‌شود.</string>
+    <string name="vs_battery_tech">فناوری</string>
+    <string name="vs_battery_capacity">ظرفیت</string>
+    <string name="vs_battery_voltage">ولتاژ</string>
+    <string name="vs_battery_temp">دما</string>
+    <string name="vs_battery_cycles">چرخه‌های شارژ</string>
+    <string name="vs_battery_spoof_note">ظرفیت به فایل‌های sysfs باتری (charge_full_design و مانند آن) می‌رود. برنامه‌هایی که به‌جای آن پروفایل توان فریم‌ورک را می‌خوانند، همچنان عدد خود فرم‌ویر را نشان می‌دهند.</string>
+    <string name="vs_screen_size">اندازه صفحه (قطر)</string>
+    <string name="vs_screen_size_sub">تعداد پیکسل در هر اینچ را که نمایشگر اعلام می‌کند بر اساس وضوح تنظیم می‌کند. وضوح یا تنظیم چگالی را تغییر نمی‌دهد. به کتابخانه نمایشگر بازسازی‌شده موتور نیاز دارد. پس از راه‌اندازی مجدد کامل ماشین مجازی اعمال می‌شود.</string>
+    <string name="vs_hdr">پشتیبانی از HDR</string>
+    <string name="vs_hdr_none">هیچ</string>
+    <string name="vs_hdr_sub">انواع HDR که نمایشگر ادعا می‌کند. فقط ادعا: هیچ تون‌مپینگی انجام نمی‌شود. به کتابخانه نمایشگر بازسازی‌شده موتور نیاز دارد.</string>
+    <string name="vs_hdr_old">HDR از Android 7.0 به بعد گزارش می‌شود.</string>
+    <string name="vs_spoof_treble">جعل Project Treble</string>
+    <string name="vs_spoof_treble_sub">برنامه‌ها یک دستگاه Treble با نسخه VNDK می‌بینند. پس از بوت اعمال می‌شود؛ در واقع چیزی به پارتیشن vendor تقسیم نمی‌شود.</string>
+    <string name="vs_spoof_sar">جعل system-as-root</string>
+    <string name="vs_spoof_sar_sub">برنامه‌ها یک چیدمان system-as-root می‌بینند. چیزی دوباره مانت نمی‌شود.</string>
+</resources>

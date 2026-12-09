@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_help">Ajuda</string>
+    <string name="sk_help_next">Seguinte</string>
+    <string name="sk_help_done">Concluído</string>
+    <string name="sk_help_skip">Ignorar</string>
+    <string name="sk_help_page">%1$d de %2$d</string>
+    <string name="sk_help_1_t">1. Adicione a imagem do telemóvel</string>
+    <string name="sk_help_1">Toque em \"Adicionar novo PNG\" (canto inferior direito) e escolha uma imagem de um telemóvel. Um PNG com o ecrã transparente funciona melhor. A aplicação tenta encontrar o ecrã sozinha.</string>
+    <string name="sk_help_2_t">2. Ajuste o ecrã</string>
+    <string name="sk_help_2">A área azul é onde o ecrã do convidado é mostrado. Arraste-a para a mover e arraste um ponto branco de canto para a redimensionar. \"Encontrar ecrã automaticamente\" no menu ⋮ tenta novamente.</string>
+    <string name="sk_help_3_t">3. Resolução e densidade</string>
+    <string name="sk_help_3">Toque em \"Escolher resolução\" (canto inferior esquerdo) para definir o tamanho do ecrã e o dpi que o telemóvel da imagem tinha. A área azul mantém essa forma enquanto a redimensiona. Deixe o dpi vazio para um valor automático.</string>
+    <string name="sk_help_4_t">4. Teclas na imagem</string>
+    <string name="sk_help_4">Menu ⋮ › \"Adicionar uma tecla física\": escolha Voltar, Início, uma tecla de teclado, teclado numérico ou gamepad, ou o interruptor da S-Pen. Aparece uma caixa amarela por baixo do ecrã: arraste-a para cima do botão na imagem e redimensione-a. Tocar nesse ponto na VM prime a tecla, e a sua janela flutuante deixa de aparecer. Toque numa caixa para a selecionar e depois use \"Remover tecla selecionada\" para a eliminar.</string>
+    <string name="sk_help_5_t">5. LED, recorte e estilo</string>
+    <string name="sk_help_5">Arraste o ponto vermelho do LED para onde fica a luz de notificação do telemóvel. O ícone dos controlos deslizantes (canto inferior direito) abre as cores, os cantos do ecrã, o recorte da câmara e uma imagem sobreposta.</string>
+    <string name="sk_help_6_t">6. Segundo modo de ecrã (opcional)</string>
+    <string name="sk_help_6">Menu ⋮ › \"Adicionar um segundo modo de ecrã\" dá à skin outro aspeto, por exemplo com um teclado deslizante aberto ou um dobrável desdobrado. Alterne entre Modo 1 e Modo 2 com os chips para editar cada um, e adicione a cada um uma tecla \"Mudar modo de ecrã\" para que a VM os possa alternar. Toque em Guardar quando terminar. Esta ajuda está sempre atrás do ? no topo.</string>
+</resources>

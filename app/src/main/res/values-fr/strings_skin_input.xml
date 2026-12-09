@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vi_mouse">Souris</string>
+    <string name="vi_mouse_sub">Un pavé tactile émulé remplace l’écran tactile : l’écran devient le tapis de souris. S’applique au prochain démarrage complet.</string>
+    <string name="vi_keyboard_sub">Un clavier physique émulé et un bouton clavier (ou les touches dessinées par un skin). Le tactile et la souris restent inchangés. S’applique au prochain démarrage complet.</string>
+    <string name="sk_mode_n">Mode %1$d</string>
+    <string name="sk_mode_add">Ajouter un second mode d’affichage</string>
+    <string name="sk_mode_remove">Supprimer le second mode d’affichage</string>
+    <string name="sk_key_mode">Changer de mode d’affichage</string>
+    <string name="sk_key_mode_short">Mode</string>
+    <string name="sk_key_spen">Commutateur S-Pen</string>
+    <string name="sk_key_spen_short">S-Pen</string>
+    <string name="sk_key_spen_button">Bouton latéral du S-Pen</string>
+    <string name="sk_key_spen_button_short">Btn stylet</string>
+    <string name="sk_keys_keyboard">Touches du clavier</string>
+    <string name="sk_keys_keypad">Touches du pavé</string>
+    <string name="sk_keys_gamepad">Touches de manette (Xperia Play)</string>
+    <string name="sk_keys_back">Retour</string>
+    <string name="sk_pad_sub">Choisissez une touche, puis faites glisser le cadre jaune dessus dans l’image. Elle fonctionne tant que cette méthode de saisie est activée dans les paramètres de la machine ; sa fenêtre ne s’ouvre pas.</string>
+</resources>

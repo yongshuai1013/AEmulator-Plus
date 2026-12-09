@@ -18,8 +18,8 @@
     <string name="nav_left">D-pad doľava</string>
     <string name="nav_right">D-pad doprava</string>
     <string name="nav_center">D-pad stred</string>
-    <string name="nav_call">Call</string>
-    <string name="nav_end_call">End call</string>
+    <string name="nav_call">Volať</string>
+    <string name="nav_end_call">Ukončiť hovor</string>
     <string name="nav_trackball">Trackball</string>
     <string name="nav_trackball_sub">Potiahnutím kruhu nad navigačnou lištou ho zakotúľate; klepnutím vyberiete.</string>
     <string name="nav_dpad_mode">Režim šípok</string>
@@ -49,4 +49,10 @@
     <string name="vi_spen_button">Tlačidlo S-Pen (Air Command)</string>
     <string name="vi_spen_sub">Zaregistruje v hosťovi digitalizátor S-Pen (sec_e-pen) vedľa dotykovej obrazovky a pridá do navigačnej lišty dve tlačidlá. Režim S-Pen: kým je zapnutý, každý dotyk obrazovky dorazí hosťovi ako S-Pen (typ nástroja stylus, tlak, vznášanie tesne pred a po kontakte; jeden kontakt naraz, žiadny multitouch), a stylus hostiteľa sa tiež vznáša a jeho bočné tlačidlo funguje. Tlačidlo S-Pen: klepnutie stlačí a uvoľní bočné tlačidlo pera počas vznášania, čo otvorí Air Command vo firmware Samsung, ktorý to má. Vyžaduje Android 4.0 alebo novší a úplné reštartovanie VM.</string>
     <string name="vi_spen_toggle">Režim S-Pen</string>
+    <string name="vi_xperia_play">Posuvník a gamepad Xperia Play</string>
+    <string name="vi_xperia_play_sub">Zaregistruje prepínač posúvača Xperia Play v hosťovi a pridá do navigačnej lišty tlačidlo, ktoré vysúva a zasúva numerickú klávesnicu. Kým je vysunutá, plávajúci gamepad posiela svoje klávesy hosťovi a firmvér vidí posúvač otvorený (zámok obrazovky sa obchádza). Analógové dotykové plochy sa neemulujú. Len pre R800; vyžaduje plný reštart VM.</string>
+    <string name="vi_xperia_play_toggle">Vysunúť gamepad Xperia Play</string>
+    <string name="vi_xperia_play_title">Xperia Play</string>
+    <string name="m_scale_1x_on">Použiť veľkosť pixelu 1×</string>
+    <string name="m_scale_1x_off">Prispôsobiť obrazovku oknu</string>
 </resources>

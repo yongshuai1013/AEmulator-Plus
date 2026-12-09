@@ -25,7 +25,10 @@ object RamSpoof {
      * [GuestVm] pins them: init scripts and the firmware's own prop files set ro.boot.* / ro.vendor.* again and the app's
      * value was lost, so apps saw the firmware's default instead of the chosen type.
      */
-    fun props(type: RamType?): Map<String, String> = if (type == null) emptyMap() else linkedMapOf(
+    fun props(type: RamType?, ramMb: Int = 0): Map<String, String> = if (type == null) emptyMap() else linkedMapOf(
+        // Added 2026-12-06: ro.boot.hardware.ddr is "<size>,<maker>,<type>" on phones that report it (Inware and similar apps read
+        // exactly this one and show "<maker> <size> <type>"). Without a known amount only the type is left out of the string.
+        *(if (ramMb > 0) arrayOf("ro.boot.hardware.ddr" to "${(ramMb + 1023) / 1024}GB,Samsung,${type.label}") else emptyArray()),
         "ro.boot.ddr_type" to type.label,
         "ro.boot.ddrtype" to type.label,
         "ro.boot.dram_type" to type.label,

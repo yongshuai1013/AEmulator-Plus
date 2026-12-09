@@ -337,3 +337,165 @@ is the same as before. Nothing was run on a device or in qemu.
   `native/vkbridge/tests/run-desktop.sh --m32` (new) runs the desktop suite with the driver and the test application built as 32-bit programs against the 64-bit host: all pass. The Kotlin was not
   compiled with Gradle (no Android toolchain here); the arm32 driver was only built and its call sites read in the assembly; nothing was run on a device or in qemu.
 
+- **2026-12-05, host camera on the native arm64 engine and on Android 2.3.** The host camera (CAM2 passthrough: the phone's real
+  sizes, frame rates, zoom, flash, focus, real Camera2 stills, the machine's custom camera spec) was only for the universal engine,
+  Android 4.0-7.1. Now: (1) `native/camerahal` is 64-bit safe (pointer-sized reserved words, `camera_info` of module API 2.4,
+  `open_legacy`/`set_callbacks`/`set_torch_mode`) and `build-zig.sh` builds `camera.aemu_host64.so` (module 1.0, Android 5-7.0),
+  `camera.aemu_host64_24.so` (module 2.4, Android 8-10) and `camera.aemu_host_24.so` (arm32, 7.1) with zig, no NDK;
+  (2) `native/camerahal-n64/camera_hal3_host.c` (new, built on `camera_hal3.c`) is a HAL 3.3 for Android 11-17 whose static
+  characteristics, stream sizes, frame rates, zoom (`SCALER_CROP_REGION`), flash, AF trigger, exposure compensation and BLOB stills come from
+  the host; `build3-host-zig.sh` builds `camera.aemu_host3.so` and `camera.aemu_host3_notags.so` (kernel 37); (3) `native/camerahal-legacy`
+  (new, C++ against the AOSP 2.3.7 headers fetched by `fetch-headers.py`) builds `libcamera.aemu.so`, the stock-2.3 `HAL_*` camera
+  for API 9-10; (4) `core/CameraSupport.kt` (new) decides where it applies; `TreeFixer` installs the right file as
+  `camera.aemu_host.so` (native engine, selected by `ro.hardware.camera=aemu_host`) or over `system/lib/libcamera.so` (2.3, the original is
+  kept and restored); `GuestVm`/`SettingsSheet` offer the setting and the spec picker there; `CameraSpec` tells HAL 3 the sensor size
+  (`aemu-sensor-mm`). Everything is behind the machine's Host camera setting (off by default): with it off nothing changes. Checked: all
+  HALs compile and link with zig with only bionic imports (LIBC-versioned for the 64-bit ones); the HAL1 host smoke test passes
+  with the 64-bit layout asserts; the policy code compiled with kotlinc and its checks ran on the JVM. NOT done: Gradle build, any run on a
+  device or in qemu with a real firmware (the HAL 3 metadata, the 2.3 C++ ABI and the gralloc layouts are untested); camcorder
+  profiles (`media_profiles.xml`) are not adjusted on the native engine; Android 1.x-2.2, 3.x and HTC/Samsung/Qualcomm 2.3 camera interfaces have no host camera.
+
+- **2026-12-05, native engine camera HAL per Android release (3.2 / 3.3 / 3.4).** No new passthrough features: the host HAL 3
+  (`native/camerahal-n64/camera_hal3_host.c`) is built for three declared device versions (`-DCAM_HAL3_VERSION=0x302/0x303/0x304`,
+  default 3.3 unchanged: the rebuilt `camera.aemu_host3.so` and `camera.aemu_host3_notags.so` are byte-identical to the shipped ones).
+  The AOSP `camera3.h` of android-8.0.0_r1, 8.1.0_r1 and 9.0.0_r1 show the same layout for 3.2 - 3.4 (physical-camera fields are 3.5), so only
+  `common.version` and `camera_info.device_version` differ. New assets `camera.aemu_host3_32.so`, `camera.aemu_host3_34.so`,
+  `camera.aemu_host3_34_notags.so`. `CameraSupport.nativePlacements` now gives Android 8.0 the 3.2 HAL and 8.1 the 3.3 HAL (before: HAL1 module 2.4);
+  HAL1 stays for 5.x - 7.x. **3.4 is not selected for any release yet**: no engine tree has `camera.device@3.4-impl.so` and the shipped
+  providers only load device 3.2 / 3.3, so `TreeFixer` picks 3.4 only when the tree has that library (`has34Impl`); until then 9 - 10 keep HAL1
+  and 11 - 17 the 3.3 HAL. `TreeFixer` also replaces an earlier file of ours instead of parking it as if it were the firmware's.
+  Checked: zig builds of all five variants, each binary holds only its own version constant (device template and `camera_info`);
+  `CameraSupportTest` (updated, plus a check that every selectable file is a shipped asset) compiled with kotlinc against stubs and ran on the JVM: all pass.
+  NOT done: Gradle build, `TreeFixer.kt` compile, any run on a device or in qemu (the 8.0 / 8.1 HAL 3 paths and the 3.4 device are untested),
+  `camera.device@3.4-impl.so` / `android.hardware.camera.device@3.4` for the engine trees (AOSP-built, needs the AOSP tree).
+
+- **2026-12-05, camera device 3.4 stack for the native engine (Android 9 - 17).** New assets `engines/camera34/`: `camera.device@3.2-impl.so`,
+  `camera.device@3.3-impl.so`, `camera.device@3.4-impl.so`, `android.hardware.camera.device@3.4.so` and `android.hardware.camera.provider@2.4-impl.so`,
+  built from the AOSP source of android-9.0.0_r1 (hardware/interfaces camera, libhidl, libfmq, libhwbinder, libhardware, system/media, libc++/libc++abi,
+  bionic headers; Apache-2.0) by `native/camera-device34/build.sh` (clang 18 + lld, `aarch64-linux-android28`, `-fno-rtti` like the shipped libraries,
+  HIDL code from a `hidl-gen` built from system/tools/hidl 9.0.0_r1). The shipped 3.2 / 3.3 libraries are from an older source release (their
+  `ResultBatcher::registerBatch` has another signature than the 9.0 3.4 session needs), so the three device libraries are one set, not mixed with the
+  shipped ones. Local changes: the provider (`native/camera-device34/CameraProvider.cpp.diff`) drops the external USB provider and offers a 3.4 HAL as
+  `device@3.4` (stock 9.0 only does that for a 3.5 HAL and shows a 3.4 HAL as 3.3), and `hidl/ConcurrentMap.h` `setLocked` takes a const key (stock 9.0 does not
+  compile with current clang). `TreeFixer.installCamera34Stack` installs the set when the host camera is on, the release is 9 - 17 and the tree has the engine's
+  own provider and `camera.device@3.3-impl.so`; the originals are parked (`.host-camera34`) and put back when it is turned off. With the set in place
+  `has34Impl` is true and `nativePlacements` gives 9 - 17 the 3.4 HAL (before: HAL1 module 2.4 for 9 and 10, the 3.3 HAL for 11 - 17).
+  Checked: all sources compile and link; every undefined symbol of the five libraries resolves in the shipped `aemu-vndk` libraries or in the set itself
+  (libc, liblog and libsync come from the firmware); the constructor and `HIDL_FETCH_ICameraProvider` exports have the names the shipped libraries use.
+  NOT done: Gradle build and test run, any run on a device or in qemu (the 3.4 device, the 9.0 libraries on Android 9 - 17 and the headers from an
+  8.1 libutils / current clang against the 9.0 libc++ are untested), builds for 32-bit guests, `camera.device@3.4-external-impl` (USB cameras).
+- **2026-12-05, emulated Bluetooth with a Bluetooth manager.** New VM setting `bluetoothEmulated` (VM settings › Emulated Bluetooth) and
+  a **Bluetooth manager** entry in the ⋮ menu while it is on. New files: `core/BtEmuModel.kt`, `BtEmuStore.kt` (per-VM JSON store),
+  `BtEmuFakeSource.kt` (fake devices: scan, GATT, RFCOMM, pairing), `BtEmuMesh.kt` (VM-to-VM over abstract local sockets, uid-checked),
+  `BtEmuBackend.kt` (the adapter the guest sees: fake devices + other VMs + only the phone devices on the host list),
+  `ui/BluetoothManagerDialog.kt`, `res/values/bt_emu.xml`, `docs/emulated-bluetooth.md`, `test/.../BtEmuTest.kt`. Modified:
+  `BluetoothSession.kt` (`BtBackend.attachEvents`/`visible`, defaults keep the host backend unchanged), `BluetoothBridge.kt` (modes),
+  `GuestImage.kt`, `GuestVm.kt`, `ui/VmActivity.kt`, `ui/SettingsSheet.kt`, `app/build.gradle.kts` (test dependency `org.json`).
+  Checked: the core files and `BluetoothBridge.kt` compile with kotlinc against `android.jar`; `BtEmuTest` (22 tests, the real session and
+  wire protocol, two VMs over an in-memory transport) and the existing `BluetoothBridgeTest` pass on the JVM. NOT done: Gradle build,
+  compiling `BluetoothManagerDialog.kt`, `VmActivity.kt`, `SettingsSheet.kt` and `GuestVm.kt` (Compose and the rest of the app were not
+  available), any run on a device, the abstract sockets between real `:vm` processes, translations.
+
+- **2026-12-05, generic guest Bluetooth client for Android 4.1-7.1.** New `app/guest-bt-any` (`AnyBinder`, `AnyCore`, `AnyUtil`, `AnyBtService`, `build.sh`)
+  and the asset `engines/kk/aemu-bt-any.jar`, installed by `TreeFixer` and started by `GuestVm` on API 16-18 and 21-25 (19-20 keep the typed
+  `aemu-bt.jar`). Classic Bluetooth only; no BLE there. `bluetoothSupported` and the settings toggles now cover API 16-25 instead of 9-25, because
+  nothing below 4.1 ever had a client. Checked: the jar builds (javac + dalvik-exchange); on a JVM, `MarshalTest` runs the aidl-generated Proxy of AOSP
+  4.1.2, 4.2.2, 4.3, 4.4w, 5.0, 5.1.1, 6.0.1, 7.0.0 and 7.1.2 against `AnyBinder` (every method of IBluetooth and IBluetoothManager, arguments,
+  results and defaults), and `BroadcastArgsTest` checks the activity-manager call for each. NOT done: running it in any guest, vendor frameworks that
+  differ from AOSP, BLE on 4.1-4.3 and 5.0-7.1, serial on 4.1.
+
+## 2026-12-05 — Emulated NFC (AEmulator Plus)
+Added `app/guest-nfc/` (guest NFC service; its `aidl/` files are copies of AOSP `frameworks/base/core/java/android/nfc`, Apache-2.0, tags in `aidl/SOURCES.txt`),
+`NfcProtocol.kt`, `NfcTags.kt`, `NfcHostTag.kt`, `NfcBridge.kt`, `NfcEmu.kt`, `ui/NfcManagerDialog.kt`, `docs/emulated-nfc.md`; modified `GuestImage.kt`,
+`GuestVm.kt`, `TreeFixer.kt`, `DiagExport.kt`, `GuestLog.kt`, `VmActivity.kt`, `SettingsSheet.kt`, `AndroidManifest.xml`, `res/values/strings.xml`. GPL-3.0.
+
+## 2026-12-06 — Emulated GPS (AEmulator Plus)
+Added `native/gnsshal/` (an emulated GNSS receiver in C: `gnss_core.h`, the legacy `gps.default.so` module `gps_hal.c`, the HIDL service `gnss_hidl_service.c` and the AIDL service `gnss_aidl_service.c`, Zig build scripts,
+host tests with fakes of libbinder_ndk and the hwbinder kernel), `GpsEmu.kt`, `GpsProtocol.kt`, `GpsBridge.kt`, `ui/GpsManagerDialog.kt`, `ui/GpsMap.kt`, `tools/gen-world-map.py`, `docs/emulated-gps.md`,
+tests `GpsGeoTest.kt`, `GpsProtocolTest.kt`, `GpsSettingsTest.kt`, the assets `engines/common*/gps.aemu_host*.so`, `engines/gnss-hal*/` and `gps/world.bin` (country outlines generated from Natural Earth
+`ne_50m_admin_0_countries`, public domain); modified `GuestImage.kt`, `GuestVm.kt`, `TreeFixer.kt`, `VmActivity.kt`, `SettingsSheet.kt`, `res/values/strings.xml`, `README.md`.
+The HIDL service includes `native/radiohal/radio_binder.h`. The service interfaces follow AOSP `hardware/interfaces/gnss` (Apache-2.0: HIDL 1.0 to 2.1, AIDL version 2) and `hardware/libhardware/include/hardware/gps.h` (Apache-2.0);
+only the transaction codes, struct layouts and the interface version hash are taken from them.
+The map picker can fetch OpenStreetMap tiles (© OpenStreetMap contributors, ODbL data; tile usage policy followed). GPL-3.0. Not run on a booted guest, see `docs/emulated-gps.md`.
+
+## 2026-12-06 — Vulkan bridge: flicker of animated windows (textures filled from a half-drawn buffer)
+Modified `native/vkbridge/guest.c` (`ahb_hash`, `ahbrec.sig` / `watch_until`, `ahb_upload_ex`, `ahb_refresh`: a texture's buffer is compared with the pixels its last fill sent for one second and filled
+again when they differ, because the gralloc's write count moves when a buffer is locked, before it is drawn), `native/vkbridge/tests/e2e.c` (new case), `native/vkbridge/STATUS.md`; rebuilt the four
+guest drivers `app/src/main/assets/engines/vulkan/{arm64,x86_64,arm32,x86}/system#lib*#hw#vulkan.default.so` from that source (`build-guest-zig.sh all`). GPL-3.0.
+
+## 2026-12-06 — Vulkan bridge: GL-bridge frames fetched without holding the driver's lock (SurfaceFlinger stall)
+Modified `native/vkbridge/guest.c` (`ahb_refresh`, `ahb_gl_fetch`, `ahb_host_fetch`, `ahb_put_rows`, perf counter `PF_FETCH`: the round trip to the GL host for a texture's newer frame is made with the
+driver's lock released, bounded to 300 ms, with a backoff after a slow or failed one), `native/vkbridge/tests/e2e.c` (GL host stand-in, new case), `native/vkbridge/tests/run-desktop.sh` (`AEMU_GL_SOCKET` for the
+test build), `native/vkbridge/STATUS.md`; rebuilt the four guest drivers `app/src/main/assets/engines/vulkan/{arm64,x86_64,arm32,x86}/system#lib*#hw#vulkan.default.so` from that source. GPL-3.0.
+
+- **2026-12-06, camera manager.** New **Camera manager** entry in the ⋮ menu while the VM's camera setting is on: each guest camera can be fed
+  by its own phone camera, another phone camera (front/rear swapped), an imported image or video, or a test pattern, while the reported
+  camera specs stay unchanged. New files: `core/CameraEmuStore.kt`, `CameraEmuFrames.kt`, `CameraEmuFeed.kt`, `CameraEmuImport.kt`,
+  `ui/CameraManagerDialog.kt`, `res/values/camera_emu.xml`, `docs/emulated-camera.md`, `test/.../CameraEmuTest.kt`. Modified:
+  `HostCameraBridge.kt` (routes, live source swap, static feed), `GuestVm.kt`, `ImageStore.kt` (cleanup), `ui/VmActivity.kt`.
+  Checked: the new core files and `HostCameraBridge.kt` compile with kotlinc against `android.jar` (API 34) and `CameraEmuTest` (17 tests) passes
+  on the JVM; the Compose dialog, the app build and a real device run were not checked here.
+
+## 2026-12-07 — Kernel capability layer for the native engine, Android 12+ (AEmulator Plus)
+Added `native/guest64/kfeat.h` (capabilities found by trying, in a forked child, kept per kernel build in `dev/.aemu-kfeat`; a stand-in for
+the read-only mask of an ashmem region on a kernel without `F_SEAL_FUTURE_WRITE`; the release uname() shows when the phone's kernel is lower than the common kernel of the guest's Android release: 4.19.100-master for 12-13, 5.4.100-master for 14-15, 5.10.100-master for 16, 6.1.100-master for 17, and a kernel of the settings spoofer always wins), `native/guest64/tests/kfeat_test.{c,sh}`,
+`tools/patch_guest64_kfeat.py`, `docs/kernel-features.md`. Modified `native/guest64/{31,33,34,35,36,37}/run64.c` (by that script) and
+`DiagExport.kt`, `HostKernel.kt`, `TreeFixer.kt`; rebuilt `app/src/main/jniLibs/arm64-v8a/libaemu64_{31,33,34,35,36,37}.so` with zig (`build-zig.sh`). A kernel that has the feature runs the code it ran before. Checked: all six runners build with zig; the host test passes under
+qemu-aarch64 (including the forced "missing" mode and the release rules); a built runner starts, probes and caches under qemu-aarch64.
+NOT done: running on a phone (the uname trap, a kernel without the seal), an Android boot, compiling the Kotlin changes; the libraries are zig builds, not the NDK builds they replace. GPL-3.0.
+
+
+## 2026-12-07 — MADV_WIPEONFORK, clone3 and close_range stand-ins for phones with an older kernel (AEmulator Plus)
+
+Every guest program died in libc start-up on a phone with a 3.18 kernel (`arc4random data MADV_WIPEONFORK failed: Invalid argument`, then
+`aemu64: fatal signal 6` in linkerconfig, servicemanager, zygote, ...): bionic's `arc4random` asks for `madvise(MADV_WIPEONFORK)` on its state page
+and aborts when the kernel answers EINVAL (`libc/upstream-openbsd/android/include/arc4random.h`, android17-release). `native/guest64/kfeat.h`
+has three new capabilities, found like the others by trying them in a forked child; a phone that has one is never touched:
+- `wipe_on_fork` (accepted, and a forked child sees the page zeroed). Without it the runner's seccomp filter sends madvise advice 18/19 to the
+  trap handler, which keeps the ranges (`kf_madvise_wipe`), and sends every fork-style `clone` (no `CLONE_VM`) there too: `kf_fork` makes the
+  call and zeroes the ranges in the child, as the kernel would. bionic's `_rs_forkdetect` is empty, so answering "ok" alone would have left a
+  forked child with its parent's random stream. Threads, vfork and posix_spawn (`CLONE_VM`) are not trapped.
+- `close_range`: `posix_spawn(POSIX_SPAWN_CLOEXEC_DEFAULT)` exits 127 when it fails. Stand-in: the descriptors are listed from `/proc/self/fd`
+  and get close-on-exec, or are closed through the runner's own close handler. `CLOSE_RANGE_UNSHARE` is not done.
+- `clone3`: bionic's public `clone3()` has no fallback. Where the probe says ENOSYS (a kernel before 5.3, or an app policy that answers so), a
+  plain fork-style call is made with `clone`; a new stack, `CLONE_VM`, `CLONE_PIDFD`, `CLONE_INTO_CGROUP`, `CLONE_CLEAR_SIGHAND` and `set_tid`
+  still answer ENOSYS, as before.
+Changed: `native/guest64/kfeat.h`, `native/guest64/{31,33,34,35,36,37}/run64.c` (31, 33 and 34 had no madvise rule in the filter and got one; the
+filter array grew from 160/192 to 224 entries, the longest filter is about 145), `native/guest64/tests/kfeat_test.c`; rebuilt
+`app/src/main/jniLibs/arm64-v8a/libaemu64_{31,33,34,35,36,37}.so` with `sh native/guest64/build-zig.sh <tag>`. An old `dev/.aemu-kfeat` is ignored
+and probed again. Tested: `sh native/guest64/tests/kfeat_test.sh` and `sigsys_stack_test.sh` under qemu-aarch64 (probes, forced-missing paths,
+fork wipe in a real child, clone3 argument handling, close_range, cache upgrade). The seccomp filter and trap handlers were compiled but not run on
+a 3.18 phone. Runners 21-30 do not use `kfeat.h` and were not changed.
+
+- **2026-12-07, second SIM slot on Android 8 and newer (dual SIM).** The "Dual SIM" setting only did anything on Android 4.4-7.1 (a second RIL
+  socket, `rild2`); on 8 and newer the guest got one `IRadio/slot1`, one Phone and no second SIM. `native/radiohal/radio_service.c` / `radio_emit.h`
+  (HIDL, Android 8-13) and `native/radiohal-aidl/radio_aidl_service.c` (AIDL, Android 14+): the service runs once per slot; started with the
+  argument `2` it registers the `slot2` instances, reads `/vendor/etc/aemu-radio2.conf` and talks on `/dev/socket/aemu-radio2`; the radio config
+  service (first instance only) reports two slots / modems when the first file says `slots=2` (second card in `sim2=`, `iccid2=`, `ef_iccid2=`).
+  `native/radiohal-aidl/tests`: a two-slot scenario (`up2.conf`, `SLOTS=2`). `radio-hal` assets rebuilt (both HIDL file names now carry the same
+  program). `TreeFixer.kt`: the radio declarations list `slot2`, a second init service `aemu-radio2`, `aemu-radio2.conf`. `Stubs.kt` (`RilStub`): a HAL
+  socket and a `halConfig` per slot. `GuestVm.kt`: the second modem is created on Android 4.4 and newer, and the telephony properties carry
+  the real slot count (2) instead of 1 on Android 10+.
+
+## 2026-12-08: zygote exit 137 on MediaTek firmware (NativeCheck "not mtk"), dpfd log flood
+
+- `SocProfile.kt` (`firmwareChipId`), `SocPresetTable.kt` (new MT6589 row), `TreeFixer.kt`: a VM whose SoC setting is on its default now reports the
+  MediaTek chip a MediaTek firmware is built for (from `ro.mediatek.platform` / `ro.board.platform` and the `*.mtNNNN.so` HAL names) instead of the phone's
+  own chip. MediaTek's `NativeCheck.checkMtk` threw "error - not mtk", the settings provider did not start, system_server died and zygote exited with 137
+  (BLU Life One, MT6589). A chip chosen in the VM settings (a preset or the custom chip) is always used as it is.
+- `SettingsSheet.kt`, `SocProfile.kt`, `GuestImage.kt`, `strings` (all locales): the SoC setting's "Host" entry is now called "Default" and stores the blank default;
+  an older stored "host" is read as Default. Default is what the firmware needs (see above), else the phone's own chip. The phone's own chip can no longer be forced on a MediaTek firmware.
+- `InitPlan.kt`: `dpfd` (MediaTek display-processor daemon) is skipped like `mdpd`: it retried a missing MDP ioctl with no pause (1.1 million log lines, 176 MB of dev/log/main).
+- Not built with Gradle and not run on a device or in qemu.
+
+## 2026-12-08: zygote crash on 1.x/2.x guests with Bluetooth off
+
+`GuestVm.startService` now gives the zygote of the qemu engines `DBUS_FATAL_WARNINGS=0` (as `DHD_ENV_DBUS_FATAL_WARNINGS`). The
+framework's own Bluetooth service has no D-Bus daemon to reach; libdbus' failed check called `abort()` in system_server and zygote
+exited with 137. Bluetooth stays an optional VM setting (off by default). Not built with Gradle and not run on a device.
+
+## 2026-12-08: Project Treble / system-as-root spoofing, binder descriptor fix
+
+- `TrebleSpoof.kt` (new), `GuestImage.kt`, `GuestVm.kt`, `TreeFixer.kt`, `SettingsSheet.kt`, `strings`: two optional VM settings for Android 8.1+ images.
+- `native/guest64/26..37/bclient.c`: a closed binder descriptor is removed from the runner's table. The `libaemu64_*.so` binaries need rebuilding.
+

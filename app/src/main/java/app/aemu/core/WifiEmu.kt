@@ -64,9 +64,22 @@ object WifiEmu {
     /** Firmware of 4.0 - 7.1 that runs on the 64-bit engine (arm64 or x86-64 builds) gets the same service. */
     const val N64_MIN_API = 14
 
+    /**
+     * Added for AEmulator Plus, 2026-12-07: Android 1.0 - 2.2 (API 1 - 8) and Honeycomb 3.x (API 11 - 13) on the universal engine,
+     * handled like Gingerbread: ConnectivityService of every one of those releases (checked in the 1.6, 2.1, 2.2, 2.3 and 3.2 sources)
+     * creates the framework's WifiService and registers "wifi" itself, so the name is left to it and the state is published as
+     * broadcasts (guest-wifi LegacyWifi). API 1 is included because the jar is already installed there (only aemu-stubs / sensorhub are skipped) and this service registers
+     * no Binder name, it only broadcasts; the stubs the API 1 skip is about register placeholder names. The guest jar avoids Build.VERSION.SDK_INT and String.isEmpty, which 1.5 / 2.2 lack.
+     */
+    const val EARLY_MIN_API = 1
+    const val EARLY_MAX_API = 8
+    const val HONEYCOMB_MIN_API = 11
+    const val HONEYCOMB_MAX_API = 13
+
     /** Guests with the Wi-Fi service (the engines that have the guest services). */
     fun supported(engine: Engine, api: Int, recovery: Boolean, nativeUi: Boolean) =
-        ((engine == Engine.KK && (api in MIN_API..MAX_API || api in GINGERBREAD_MIN_API..GINGERBREAD_MAX_API)) ||
+        ((engine == Engine.KK && (api in MIN_API..MAX_API || api in GINGERBREAD_MIN_API..GINGERBREAD_MAX_API ||
+            api in EARLY_MIN_API..EARLY_MAX_API || api in HONEYCOMB_MIN_API..HONEYCOMB_MAX_API)) ||
             (engine == Engine.N64 && api in N64_MIN_API..TREBLE_MAX_API)) && !recovery && !nativeUi
 
     /**

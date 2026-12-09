@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vi_mouse">Fare</string>
+    <string name="vi_mouse_sub">Emüle edilen dokunmatik yüzey dokunmatik ekranın yerini alır: ekran fare altlığı olur. Bir sonraki tam açılışta geçerli olur.</string>
+    <string name="vi_keyboard_sub">Emüle edilen donanım klavyesi ve bir klavye düğmesi (veya bir görünümün çizdiği tuşlar). Dokunma ve fare olduğu gibi kalır. Bir sonraki tam açılışta geçerli olur.</string>
+    <string name="sk_mode_n">Mod %1$d</string>
+    <string name="sk_mode_add">İkinci görüntüleme modunu ekle</string>
+    <string name="sk_mode_remove">İkinci görüntüleme modunu kaldır</string>
+    <string name="sk_key_mode">Görüntüleme modunu değiştir</string>
+    <string name="sk_key_mode_short">Mod</string>
+    <string name="sk_key_spen">S-Pen anahtarı</string>
+    <string name="sk_key_spen_short">S-Pen</string>
+    <string name="sk_key_spen_button">S-Pen yan düğmesi</string>
+    <string name="sk_key_spen_button_short">Kalem düğmesi</string>
+    <string name="sk_keys_keyboard">Klavye tuşları</string>
+    <string name="sk_keys_keypad">Sayı tuşları</string>
+    <string name="sk_keys_gamepad">Oyun kolu tuşları (Xperia Play)</string>
+    <string name="sk_keys_back">Geri</string>
+    <string name="sk_pad_sub">Bir tuş seçin, sonra görselde sarı kutuyu onun üzerine sürükleyin. Makinenin ayarlarında o giriş yöntemi açıkken çalışır; yüzen penceresi açılmaz.</string>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_camera_manager">Камера башкаргыч</string>
+    <string name="cm_title">Камера башкаргыч</string>
+    <string name="cm_tab_cameras">Камералар</string>
+    <string name="cm_tab_media">Медиа</string>
+    <string name="cm_tab_log">Журнал</string>
+    <string name="cm_close">Жабуу</string>
+    <string name="cm_note">Коноктун ар бир камерасы эмнени көрсөтөөрүн тандаңыз. Камера мурункудай эле так ошол мүнөздөмөлөрдү билдирет (сүрөт жана алдын ала көрүү өлчөмдөрү, кадр жыштыгы, масштаб, багыт); сүрөт гана башка жактан келет жана конок суранган өлчөмгө чейин масштабдалат. Өзгөртүүлөр дароо колдонулат, камера колдонмосу ачык болгондо да.</string>
+    <string name="cm_no_cameras">Бул конокто башкара турган камера али жок. Аны камера жөндөөсү күйгүзүлгөн жана телефондо камера бар абалда иштетиңиз.</string>
+    <string name="cm_camera_title">Камера %1$d · %2$s</string>
+    <string name="cm_rear">Арткы</string>
+    <string name="cm_front">Алдыңкы</string>
+    <string name="cm_reports">Билдирет: сүрөттөр %1$s, алдын ала көрүү %2$s, %3$d fps, сенсор %4$d°ка бурулган</string>
+    <string name="cm_streaming">Азыр конок колдонуп жатат</string>
+    <string name="cm_source">Сүрөт булагы</string>
+    <string name="cm_source_own">Өзүнүн телефон камерасы</string>
+    <string name="cm_source_lens">Телефон камерасы %1$d · %2$s · %3$s МП</string>
+    <string name="cm_source_image">Сүрөт: %1$s</string>
+    <string name="cm_source_video">Видео: %1$s</string>
+    <string name="cm_source_pattern">Сынак үлгүсү</string>
+    <string name="cm_source_missing">(жок)</string>
+    <string name="cm_source_import">Сүрөт же видео кошуу…</string>
+    <string name="cm_swap">Алдыңкы жана арткы камераны алмаштыруу</string>
+    <string name="cm_reset">Баарын баштапкы абалга келтирүү</string>
+    <string name="cm_fit">Жайгаштыруу</string>
+    <string name="cm_fit_fill">Толтуруу (кесүү)</string>
+    <string name="cm_fit_fit">Батыруу (кара тилкелер)</string>
+    <string name="cm_rotation">Сүрөттү буруу</string>
+    <string name="cm_mirror">Солдон оңго күзгүлөө</string>
+    <string name="cm_perm_note">Телефон камерасына камера уруксаты керек.</string>
+    <string name="cm_grant">Берүү</string>
+    <string name="cm_swapped_note">Башка телефон камерасы же күзгүлөнгөн камера менен тартылган сүрөттөр алдын ала көрүү сүрөтүнүн өлчөмүндө болот.</string>
+    <string name="cm_add_media">Сүрөт же видео кошуу</string>
+    <string name="cm_media_note">Сүрөттөр жана видеолор колдонмого көчүрүлөт. Видео үнсүз циклдүү ойнотулат; сүрөт кыймылсыз турат.</string>
+    <string name="cm_empty_media">Сүрөттөр же видеолор али жок. Бирөөнү кошуп, андан кийин «Камералар» өтмөгүндө камера үчүн тандаңыз.</string>
+    <string name="cm_import_busy">Кошулууда…</string>
+    <string name="cm_import_fail">Файлды кошууга болгон жок: %1$s</string>
+    <string name="cm_kind_image">Сүрөт</string>
+    <string name="cm_kind_video">Видео</string>
+    <string name="cm_used_by">%1$s камерасы колдонот</string>
+    <string name="cm_delete">Жок кылуу</string>
+    <string name="cm_clear">Тазалоо</string>
+</resources>

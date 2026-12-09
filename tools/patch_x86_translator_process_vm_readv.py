@@ -2,7 +2,7 @@
 
 Why: x86 / x86-64 Android needs process_vm_readv to boot (syscall 310 on x86-64, 347 on i386). User-mode QEMU has no case for it in
 do_syscall1, so the guest gets -ENOSYS ("Function not implemented") and never gets past it. ARM Android does not make the call, and
-the ARM translators (libqemu_arm.so, libqemu_kk*.so) are not touched. Neither is libqemu_kk_i386.so, the patched x86-32 translator of
+the ARM translators (libqemu_arm.so, libqemu_kk*.so) are not touched. Neither is libqemu_aemuplus_x86.so, the patched x86-32 translator of
 the Android 1-7 engine (kk). Only the two translators of the native engine are changed here.
 
 What: do_syscall1 dispatches through a jump table (ldrsw/adr/add/br) indexed by the guest syscall number (by number - 1 on i386); the

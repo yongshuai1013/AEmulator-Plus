@@ -326,7 +326,7 @@
     <string name="vs_strace">Rastrear llamadas al sistema de los servicios</string>
     <string name="vs_strace_sub">Nombres de servicios separados por comas, p. ej. mediaserver,zygote. Ralentiza esos servicios y escribe el rastreo en sus registros. Se aplica en el próximo arranque.</string>
     <string name="vs_wifi">Red Wi-Fi</string>
-    <string name="vs_wifi_sub">Muestra a la VM el internet del anfitrión como una red Wi-Fi conectada en lugar de Ethernet. Android 2.3, 4.0–17 (8–17: experimental). Se aplica en el próximo arranque.</string>
+    <string name="vs_wifi_sub">Muestra a la VM el internet del anfitrión como una red Wi-Fi conectada en lugar de Ethernet. Android 1.0–17 (8–17: experimental). Se aplica en el próximo arranque.</string>
     <string name="vs_wifi_ssid">Nombre de la red (SSID)</string>
     <string name="vs_wifi_ssid_sub">Hasta 32 bytes</string>
     <string name="vs_wifi_ssid_error">El nombre de la red no puede estar vacío</string>
@@ -554,7 +554,7 @@
     <string name="vs_soc">Chip (SoC) declarado al invitado</string>
     <string name="vs_soc_sub">Se escribe en /proc/cpuinfo y /sys/devices/soc0, y en las propiedades ro.board.platform (todas las versiones de Android) y ro.soc.model / ro.soc.manufacturer (Android 12+). El número de núcleos y las frecuencias de CPU dependen de él. Se aplica tras un reinicio completo de la máquina virtual.</string>
     <string name="vs_soc_default">Predeterminado (%1$s)</string>
-    <string name="vs_soc_host">Este dispositivo (este teléfono)</string>
+    <string name="vs_soc_host">Predeterminado</string>
     <string name="vs_soc_custom">Personalizado</string>
     <string name="vs_soc_preset">Conjunto listo</string>
     <string name="vs_soc_preset_title">Elige un chip</string>
@@ -644,181 +644,93 @@
     <string name="vs_wifi_sec_wpa3">WPA3 Personal</string>
     <string name="vs_wifi_std_auto">Automática</string>
 
-    <string name="setting_btn_export">Exportar…</string>
 
-    <string name="setting_btn_import">Importar…</string>
 
-    <string name="setting_btn_browse">Examinar…</string>
 
-    <string name="setting_btn_reset">Restablecer…</string>
 
-    <string name="vm_export_sub">Guarda esta VM como un archivo ‎.aessvm‎ que puedes respaldar o llevar a otro dispositivo. Tú eliges si incluir el sistema, los ajustes de la VM y los datos de usuario.</string>
 
-    <string name="vm_import_settings_sub">Carga los ajustes de la VM desde un archivo ‎.aessvm‎ en esta VM. El firmware y los datos de esta VM no cambian.</string>
 
-    <string name="vmf_browse_sub">Examina los archivos dentro de esta VM. Cópialos a tu dispositivo, añade archivos desde él y crea, renombra o borra archivos y carpetas.</string>
 
-    <string name="vm_reset_sub">Borra de forma permanente las apps del invitado, las cuentas, los ajustes y los datos internos (‎/data‎ y ‎/cache‎). El firmware, los ajustes de la VM y la carpeta compartida de la tarjeta SD se conservan. Apaga la VM primero.</string>
 
-    <string name="vmf_import_host">Importar archivos del dispositivo</string>
 
-    <string name="vmf_importing">Importando archivos…</string>
 
-    <string name="vmf_import_destination">Los archivos se copian a la VM en ‎/data/local/tmp‎. Detén primero todas las VM en ejecución.</string>
 
-    <string name="vmf_import_done">Se importaron %1$d archivos.</string>
 
-    <string name="vs_skin">Aspecto de pantalla</string>
 
-    <string name="vs_skin_default">Aspecto predeterminado: %1$s</string>
 
-    <string name="vs_skin_size">Pantalla predeterminada del invitado: %1$d×%2$d</string>
 
-    <string name="vs_resolution_skin_size">Resolución del aspecto (%1$d×%2$d)</string>
 
-    <string name="vs_resolution_skin_none">Resolución del aspecto (este aspecto no indica ninguna)</string>
 
-    <string name="th_vm_title">Aspecto para esta VM</string>
 
-    <string name="th_vm_sub">Elige un aspecto de dispositivo solo para esta VM o deja el predeterminado. El aspecto ajusta la pantalla del invitado a la resolución del teléfono o tablet que representa.</string>
 
-    <string name="th_vm_default">Aspecto predeterminado</string>
 
-    <string name="th_vm_default_sub">Ahora: %1$s (elegido en los ajustes de la app)</string>
 
-    <string name="th_default_hint">Este es el aspecto predeterminado de cada VM; una VM puede llevar su propio aspecto en sus ajustes. Cada aspecto indica el tamaño de pantalla del invitado del dispositivo real que representa.</string>
 
-    <string name="vi_mouse">Ratón</string>
 
-    <string name="vi_mouse_sub">Un touchpad emulado sustituye la pantalla táctil: la pantalla pasa a ser la alfombrilla del ratón. Se aplica en el siguiente arranque completo.</string>
 
-    <string name="vi_keyboard_sub">Un teclado físico emulado y un botón de teclado (o las teclas que dibuja un aspecto). El toque y el ratón siguen igual. Se aplica en el siguiente arranque completo.</string>
 
-    <string name="sk_key_mode">Cambiar modo de visualización</string>
 
-    <string name="sk_key_mode_short">Modo</string>
 
-    <string name="sk_key_spen">Interruptor S-Pen</string>
 
-    <string name="sk_key_spen_short">S-Pen</string>
 
-    <string name="sk_key_spen_button">Botón lateral S-Pen</string>
 
-    <string name="sk_key_spen_button_short">Botón lápiz</string>
 
-    <string name="sk_keys_keyboard">Teclas del teclado</string>
 
-    <string name="sk_keys_keypad">Teclas del teclado numérico</string>
 
-    <string name="sk_keys_gamepad">Teclas del mando (Xperia Play)</string>
 
-    <string name="sk_keys_back">Atrás</string>
 
-    <string name="sk_mode_n">Modo %1$d</string>
 
-    <string name="sk_mode_add">Añadir un segundo modo de visualización</string>
 
-    <string name="sk_mode_remove">Quitar el segundo modo de visualización</string>
 
-    <string name="sk_pad_sub">Elige una tecla y luego arrastra el cuadro amarillo sobre ella en la imagen. Funciona mientras ese método de entrada esté activo en los ajustes de la máquina; su ventana flotante no se abre.</string>
 
-    <string name="sk_help">Ayuda</string>
 
-    <string name="sk_help_next">Siguiente</string>
 
-    <string name="sk_help_done">Listo</string>
 
-    <string name="sk_help_skip">Omitir</string>
 
-    <string name="sk_help_page">%1$d de %2$d</string>
 
-    <string name="sk_help_1_t">1. Añade la foto del teléfono</string>
 
-    <string name="sk_help_2_t">2. Ajusta la pantalla</string>
 
-    <string name="sk_help_3_t">3. Resolución y densidad</string>
 
-    <string name="sk_help_4_t">4. Teclas en la imagen</string>
 
-    <string name="sk_help_5_t">5. LED, recorte y estilo</string>
 
-    <string name="sk_help_6_t">6. Segundo modo de visualización (opcional)</string>
 
-    <string name="sk_help_1">Toca "Añadir PNG nuevo" (abajo a la derecha) y elige una foto de un teléfono. Un PNG con pantalla transparente funciona mejor. La app intenta encontrar la pantalla por sí sola.</string>
 
-    <string name="sk_help_2">La zona azul es donde se muestra la pantalla del invitado. Arrástrala para moverla y arrastra un punto blanco de esquina para cambiar el tamaño. "Buscar pantalla automáticamente" en el menú ⋮ lo intenta de nuevo.</string>
 
-    <string name="sk_help_3">Toca "Elegir resolución" (abajo a la izquierda) y define el tamaño de pantalla y los dpi que tenía el teléfono de la imagen. La zona azul mantiene esa forma al redimensionar. Deja los dpi vacíos para un valor automático.</string>
 
-    <string name="fb_title_save">Guardar en una carpeta</string>
 
-    <string name="fb_file_name">Nombre del archivo</string>
 
-    <string name="fb_replace_title">¿Reemplazar el archivo?</string>
 
-    <string name="fb_replace_text">%1$s ya existe en esta carpeta. ¿Reemplazar?</string>
 
-    <string name="fb_replace">Reemplazar</string>
 
-    <string name="fb_not_writable">No se puede escribir en esta carpeta. Elige otra.</string>
 
-    <string name="fb_search_truncated">Se muestran las primeras %1$d coincidencias. Escribe más del nombre para acotar la búsqueda.</string>
 
-    <string name="m_install_app">Instalar app desde el teléfono…</string>
 
-    <string name="m_install_app_sub">Copia el APK de una app ya instalada en este teléfono al sistema e instálala.</string>
 
-    <string name="m_install_app_title">Elige una app de este teléfono</string>
 
-    <string name="m_install_app_search">Buscar apps</string>
 
-    <string name="m_install_app_empty">No se encontraron apps</string>
 
-    <string name="m_install_app_done">%1$s instalada</string>
 
-    <string name="m_install_app_start">Instalando %1$s…</string>
 
-    <string name="m_install_app_no_apk">No se puede leer el APK de esta app</string>
 
-    <string name="m_install_obb">Copiando los datos del juego…</string>
 
-    <string name="m_install_bundle_empty">No se encontró un APK instalable en este archivo</string>
 
-    <string name="m_install_bundle_needs_api21">Este archivo está dividido en varios APK y requiere Android 5.0 o posterior</string>
 
-    <string name="m_install_abi_hint">Las bibliotecas nativas de la app (%1$s) no coinciden con este sistema, así que puede que no funcione.</string>
 
-    <string name="catalog_search">Buscar ROM</string>
 
-    <string name="catalog_search_hint">Nombre, versión, autor, descripción</string>
 
-    <string name="catalog_search_close">Cerrar búsqueda</string>
 
-    <string name="catalog_search_clear">Borrar búsqueda</string>
 
-    <string name="catalog_search_empty">Ningún ROM coincide con la búsqueda.</string>
 
-    <string name="vmf_add_from_device">Añadir archivo del dispositivo</string>
 
-    <string name="vmf_replace_from_device">Reemplazar desde el dispositivo</string>
 
-    <string name="vmf_replace_confirm_title">¿Reemplazar el archivo?</string>
 
-    <string name="vmf_replace_confirm">¿Reemplazar «%1$s» en la VM con «%2$s» del dispositivo? El contenido anterior se pierde.</string>
 
-    <string name="vmf_result_added">Añadidos: %1$d. Un nombre ocupado recibió un número.</string>
 
-    <string name="vmf_result_replaced">Se reemplazó «%1$s».</string>
 
-    <string name="vmf_working_add">Añadiendo…</string>
 
-    <string name="vmf_working_replace">Reemplazando…</string>
 
-    <string name="sk_help_6">«Añadir un segundo modo de visualización» en el menú ⋮ da al aspecto otra apariencia, por ejemplo un teclado deslizado o un plegable abierto. Cambia entre Modo 1 y Modo 2 con las fichas para editar cada uno, y añade a cada uno una tecla «Cambiar modo de visualización» para que la VM pueda alternarlos. Toca Guardar al terminar. Esta ayuda siempre está tras el ? de arriba.</string>
 
-    <string name="vmf_replace_not_file">Solo se puede reemplazar un archivo normal.</string>
 
-    <string name="vi_xperia_play_sub">Registra el interruptor del deslizador del Xperia Play en el invitado y añade un botón en la barra de navegación que saca y mete el teclado numérico. Mientras está fuera, un mando flotante envía sus teclas al invitado y el firmware ve el deslizador abierto (se salta el bloqueo). Los touchpads analógicos no se emulan. Solo para R800; requiere reiniciar la VM por completo.</string>
 
     <plurals name="folder_roms">
         <item quantity="one">%1$d ROM</item>
@@ -830,23 +742,190 @@
         <item quantity="other">%1$d ROM</item>
     </plurals>
 
-    <plurals name="catalog_search_results">
-        <item quantity="one">%d resultado</item>
-        <item quantity="other">%d resultados</item>
-    </plurals>
 
-    <string name="sk_help_4">En el menú ⋮ elige "Añadir una tecla física": Back, Home, teclado, teclado numérico, mando o interruptor S-Pen. Bajo la pantalla aparece un cuadro amarillo: arrástralo sobre el botón de la imagen y ajusta el tamaño. Tocar ese punto en la VM pulsa la tecla y su ventana flotante no aparece. Toca un cuadro para seleccionarlo y usa "Quitar la tecla seleccionada" para borrarla.</string>
 
-    <string name="sk_help_5">Arrastra el punto LED rojo hasta donde está el piloto de notificaciones del teléfono. El icono de controles (abajo a la derecha) abre colores, esquinas de pantalla, el recorte de cámara y una imagen superpuesta.</string>
 
-    <string name="vi_xperia_play">Deslizador y mando de Xperia Play</string>
 
-    <string name="vi_xperia_play_toggle">Sacar el mando del Xperia Play</string>
 
-    <string name="vi_xperia_play_title">Xperia Play</string>
     <string name="vs_vulkan">Renderizador Vulkan</string>
     <string name="vs_vulkan_sub">Da a los invitados Android 7.0+ de 64 bits un controlador Vulkan 1.0 que se ejecuta en la GPU del teléfono. Experimental: aún no probado en un teléfono real. Se aplica en el próximo inicio.</string>
     <string name="vs_wifi_emulated_ssid_sub">Hasta 32 unidades UTF-16, o 96 bytes UTF-8 en algunos nombres Unicode</string>
     <string name="m_sms_sender_hint">Introduce un número de teléfono o un nombre de remitente. Los nombres que superan los límites del módem van directamente a la bandeja de entrada del invitado.</string>
     <string name="m_sms_inbox_saved">SMS añadido a la bandeja de entrada del invitado</string>
+    <string name="vs_sd">Tarjeta SD</string>
+    <string name="vs_sd_off">Desactivada (solo carpeta compartida)</string>
+    <string name="vs_sd_dir">Carpeta del host</string>
+    <string name="vs_sd_img">Imagen de disco (.img)</string>
+    <string name="vs_sd_sub">Una tarjeta de memoria del tamaño que elijas, respaldada por una carpeta del teléfono (por defecto AEmuPlus-SD en el almacenamiento del teléfono). El espacio libre nunca supera el que realmente tiene el teléfono, y usado = tamaño − libre: con el teléfono lleno en 254 de 256 GB, una tarjeta de 16 GB muestra 14 de 16 GB usados. Se aplica tras reiniciar la VM por completo.</string>
+    <string name="vs_sd_dir_label">Carpeta en el teléfono</string>
+    <string name="vs_sd_size">Tamaño de la tarjeta</string>
+    <string name="vs_sd_custom">Personalizado</string>
+    <string name="vs_sd_custom_hint">Tamaño personalizado (GB)</string>
+    <string name="vs_sd_brand">Marca de la tarjeta</string>
+    <string name="vs_sd_brand_sub">El fabricante que informa la tarjeta (ID de fabricante, ID de OEM y nombre de producto en /sys).</string>
+    <string name="vs_sd_kind">Tipo de tarjeta</string>
+    <string name="vs_sd_kind_auto">Según el tamaño</string>
+    <string name="vs_sd_kind_sub">SD, SDHC o SDXC. Según el tamaño: SD hasta 2 GB, SDHC hasta 32 GB, SDXC por encima.</string>
+    <string name="vs_camera_custom">Especificaciones de cámara personalizadas</string>
+    <string name="vs_camera_custom_sub">Desactivado: se transmite todo lo que ofrecen las cámaras del teléfono. Activado: configura cada cámara abajo. Un valor inferior al del teléfono se informa y da menos; uno superior se informa tal cual y da lo máximo que puede el teléfono. Vacío = el del teléfono.</string>
+    <string name="vs_camera_none">No se encontró ninguna cámara del host (o aún no se ha concedido el permiso de cámara)</string>
+    <string name="vs_camera_rear">Trasera</string>
+    <string name="vs_camera_front">Frontal</string>
+    <string name="vs_camera_summary">Fotos de hasta %1$s MP (%2$s), vista previa %3$s, vídeo %4$s, %5$d fps, zoom de hasta %6$.1f×</string>
+    <string name="vs_camera_photo">Tamaño de foto (hasta)</string>
+    <string name="vs_camera_preview">Tamaño de vista previa</string>
+    <string name="vs_camera_video">Tamaño de vídeo</string>
+    <string name="vs_camera_fps">Fotogramas por segundo (hasta)</string>
+    <string name="vs_camera_zoom">Zoom (hasta)</string>
+    <string name="vs_camera_host_auto">Host (automático)</string>
+    <string name="vs_camera_same_preview">Igual que la vista previa</string>
+    <string name="vs_camera_host_value">Host: %1$s</string>
+    <string name="vs_camera_modules">Módulos de cámara</string>
+    <string name="vs_camera_lens">Cámara %1$d · %2$s (lente del host %3$s)</string>
+    <string name="vs_camera_gives">(el teléfono da %1$s)</string>
+    <string name="vs_camera_custom_value">Personalizado</string>
+    <string name="vs_camera_host_details">Cámara del teléfono</string>
+    <string name="vs_camera_d_res">Resolución %1$s MP · resolución máx. %2$s MP</string>
+    <string name="vs_camera_d_aperture">Apertura f/%1$s</string>
+    <string name="vs_camera_d_focal">Distancia focal %1$s mm (equivalente a 35 mm: %2$s mm)</string>
+    <string name="vs_camera_d_sensor">Sensor %1$s × %2$s mm, diagonal %3$s mm, píxel ~%4$s µm</string>
+    <string name="vs_camera_d_view">Ángulo de visión %1$s° (D), %2$s° (H) · factor de recorte %3$s×</string>
+    <string name="vs_camera_d_focus">Modos de enfoque: %1$s</string>
+    <string name="vs_camera_d_zoom">Zoom de hasta %1$s×</string>
+    <string name="vs_camera_d_iso">ISO %1$d–%2$d</string>
+    <string name="vs_camera_d_misc">Filtro de color %1$s · orientación %2$d° · flash %3$s</string>
+    <string name="vs_camera_d_video">Vídeo de hasta %1$s</string>
+    <string name="vs_camera_d_level">Nivel Camera2: %1$s</string>
+    <string name="vs_camera_d_formats">Transmitido al invitado: %1$s</string>
+    <string name="vs_camera_d_formats_host">Solo en el teléfono (aún no se transmite): %1$s</string>
+    <string name="vs_camera_yes">sí</string>
+    <string name="vs_camera_no">no</string>
+    <string name="vs_camera_aperture">Apertura (número f)</string>
+    <string name="vs_camera_focal">Distancia focal (mm)</string>
+    <string name="vs_camera_sensor_w">Ancho del sensor (mm)</string>
+    <string name="vs_camera_iso_min">ISO, mínimo</string>
+    <string name="vs_camera_iso_max">ISO, máximo</string>
+    <string name="vs_camera_cfa">Filtro de color</string>
+    <string name="vs_camera_orientation">Orientación del sensor</string>
+    <string name="vs_camera_flash">Flash</string>
+    <string name="vs_camera_level">Nivel de hardware Camera2 informado</string>
+    <string name="vs_camera_level_auto">Lo que esta cámara respeta (limited)</string>
+    <string name="vs_camera_focus_modes">Modos de enfoque</string>
+    <string name="vs_fingerprint">Sensor de huellas</string>
+    <string name="vs_fingerprint_sub">Emula un sensor de huellas en el invitado para apps con BiometricPrompt y FingerprintManager.</string>
+    <string name="m_fingerprint">Sensor de huellas</string>
+    <string name="m_fingerprint_hint">Simula tocar el sensor de huellas para la autenticación biométrica en las apps del invitado.</string>
+    <string name="m_fingerprint_id">ID del dedo</string>
+    <string name="m_fingerprint_match">Tocar (coincide)</string>
+    <string name="m_fingerprint_reject">Tocar (rechazar)</string>
+    <string name="m_fingerprint_enroll">Registrar dedo</string>
+    <string name="m_fingerprint_remove">Borrar huellas</string>
+    <string name="m_fingerprint_match_sent">Toque coincidente enviado para el dedo %1$d</string>
+    <string name="m_fingerprint_reject_sent">Toque no reconocido enviado</string>
+    <string name="m_fingerprint_enrolled">Dedo %1$d registrado</string>
+    <string name="m_fingerprint_removed">Dedo %1$d borrado</string>
+    <string name="vs_scale_1x">Escalado de píxeles 1×</string>
+    <string name="vs_scale_1x_sub">Muestra la VM a su tamaño de píxel configurado (1:1 píxeles físicos) sin estirarla, reduciéndola solo si la ventana es más pequeña. Se ignora mientras haya un skin de dispositivo activo.</string>
+    <string name="m_fold_screen">Plegar pantalla</string>
+    <string name="m_fold_title">Postura de la pantalla plegable</string>
+    <string name="m_fold_unfolded">Desplegada (plana)</string>
+    <string name="m_fold_half">Medio abierta (Flex)</string>
+    <string name="m_fold_closed">Plegada (cerrada)</string>
+    <string name="m_fold_simulated">Postura plegable: %1$s</string>
+    <string name="sk_hide_led">Ocultar LED</string>
+    <string name="sk_show_led">Mostrar LED</string>
+    <string name="vs_sec_all">Todo</string>
+    <string name="vs_expand">Expandir menú</string>
+    <string name="vs_contract">Contraer menú</string>
+    <string name="vs_resize">Arrastra para cambiar el tamaño de la ventana</string>
+    <string name="vs_columns">Columnas</string>
+    <string name="vs_col_auto">Auto</string>
+    <string name="vs_col_n">%1$d col.</string>
+    <string name="m_gps">Gestor de GPS</string>
+    <string name="vs_gps">GPS emulado</string>
+    <string name="vs_gps_sub">Da al invitado un receptor GPS y añade un gestor de GPS al menú ⋮: escribe coordenadas, elige un punto en un mapa o deja que la posición se mueva mientras la VM se ejecuta. Las apps reciben una posición GPS real con satélites y NMEA, no una ubicación simulada. Si indican que no hay GPS, activa la ubicación en el invitado. Android 1.0–17.</string>
+    <string name="gps_guest_linked">Receptor GPS del invitado conectado.</string>
+    <string name="gps_guest_waiting">Esperando al receptor GPS del invitado (se conecta cuando el invitado ha arrancado).</string>
+    <string name="gps_now">El invitado está en %1$s</string>
+    <string name="gps_lat">Latitud</string>
+    <string name="gps_lon">Longitud</string>
+    <string name="gps_alt">Altitud (m)</string>
+    <string name="gps_acc">Precisión (m)</string>
+    <string name="gps_apply">Fijar posición</string>
+    <string name="gps_map">Elegir en el mapa</string>
+    <string name="gps_paste">Pegar</string>
+    <string name="gps_paste_bad">El portapapeles no contiene coordenadas. Usa «lat, lon», grados-minutos-segundos o un enlace de mapa.</string>
+    <string name="gps_places">Lugares</string>
+    <string name="gps_signal">Señal GPS</string>
+    <string name="gps_signal_sub">Desactivado: el invitado no recibe posiciones, como en un túnel o un sótano.</string>
+    <string name="gps_move">Mover</string>
+    <string name="gps_heading">Rumbo (°, 0 = norte)</string>
+    <string name="gps_start">Iniciar</string>
+    <string name="gps_stop">Detener</string>
+    <string name="gps_moving">En movimiento: rumbo %1$d°, %2$s km/h</string>
+    <string name="gps_pace_walk">Caminar</string>
+    <string name="gps_pace_run">Correr</string>
+    <string name="gps_pace_bike">Bicicleta</string>
+    <string name="gps_pace_city">Ciudad</string>
+    <string name="gps_pace_highway">Autopista</string>
+    <string name="gps_pace_train">Tren</string>
+    <string name="gps_err_range">La latitud debe estar entre −90 y 90, la longitud entre −180 y 180, la precisión entre 0 y 5000 m, y la altitud debe ser un número o estar vacía.</string>
+    <string name="gps_err_heading">El rumbo es un número de 0 a 360.</string>
+    <string name="gps_log">Actividad</string>
+    <string name="gps_log_empty">Nada todavía.</string>
+    <string name="gps_copy">Copiar</string>
+    <string name="gps_clear">Borrar</string>
+    <string name="gps_log_typed">posición escrita</string>
+    <string name="gps_log_map">elegida en el mapa</string>
+    <string name="gps_map_title">Elegir una ubicación</string>
+    <string name="gps_map_hint">Toca el mapa para colocar un marcador. Azul: dónde está el invitado.</string>
+    <string name="gps_map_picked">Marcador en %1$s</string>
+    <string name="gps_map_use">Usar esta ubicación</string>
+    <string name="gps_map_online">Mapa de calles</string>
+    <string name="gps_map_attr_online">© Colaboradores de OpenStreetMap. Las teselas se guardan en caché en el teléfono; los contornos funcionan sin conexión.</string>
+    <string name="gps_map_attr_offline">Contornos sin conexión: Natural Earth (dominio público). Activa el mapa de calles para ver más detalle.</string>
+    <string name="m_nfc">Gestor de NFC</string>
+    <string name="vs_nfc">NFC emulado</string>
+    <string name="vs_nfc_sub">Da al invitado un adaptador NFC y añade un gestor de NFC al menú ⋮: proporciónale etiquetas virtuales o el lector del propio teléfono. Android 4.4–13. Se aplica en el siguiente arranque completo.</string>
+    <string name="nfc_mode_emulated">Emulado</string>
+    <string name="nfc_mode_host">NFC del teléfono</string>
+    <string name="nfc_mode_emulated_hint">Crea una etiqueta virtual, acércala al invitado y observa qué hace con ella.</string>
+    <string name="nfc_mode_host_hint">Acerca una etiqueta real a la parte trasera del teléfono; el invitado lee, escribe y se comunica con esa etiqueta.</string>
+    <string name="nfc_guest_linked">Servicio NFC del invitado conectado.</string>
+    <string name="nfc_guest_waiting">Esperando al servicio NFC del invitado (se inicia con el sistema).</string>
+    <string name="nfc_guest_adapter">NFC activado en el invitado</string>
+    <string name="nfc_host_none">Este teléfono no tiene lector NFC.</string>
+    <string name="nfc_host_off">El NFC está desactivado en el teléfono.</string>
+    <string name="nfc_host_on">NFC del teléfono activado: las etiquetas se leen mientras esta ventana esté abierta.</string>
+    <string name="nfc_open_settings">Abrir ajustes de NFC</string>
+    <string name="nfc_allow_writes">Permitir que el invitado escriba en las etiquetas del teléfono</string>
+    <string name="nfc_allow_writes_sub">Desactivado por defecto: una app del invitado podría sobrescribir una tarjeta real. Nunca se permite hacer una etiqueta de solo lectura.</string>
+    <string name="nfc_tag_type">Etiqueta</string>
+    <string name="nfc_kind_ntag">NTAG215 (Tipo 2)</string>
+    <string name="nfc_kind_type4">Tipo 4</string>
+    <string name="nfc_kind_isodep">Tarjeta ISO-DEP</string>
+    <string name="nfc_kind_blank">Vacía</string>
+    <string name="nfc_c_text">Texto</string>
+    <string name="nfc_c_url">URL</string>
+    <string name="nfc_c_mime">Tipo MIME</string>
+    <string name="nfc_c_payload">Contenido</string>
+    <string name="nfc_c_hex">NDEF en bruto (hex)</string>
+    <string name="nfc_aar">Registro de app Android (paquete)</string>
+    <string name="nfc_aar_hint">Opcional: Android abre esta app cuando se lee la etiqueta</string>
+    <string name="nfc_script">Script APDU</string>
+    <string name="nfc_script_hint">prefijo de comando = respuesta, hex, una por línea; * responde a todo lo demás</string>
+    <string name="nfc_uid">UID (hex)</string>
+    <string name="nfc_uid_hint">Déjalo vacío para uno aleatorio</string>
+    <string name="nfc_err_hex">El hex no es un mensaje NDEF válido.</string>
+    <string name="nfc_err_uid">El UID debe tener %1$d bytes en hex.</string>
+    <string name="nfc_tap">Tocar</string>
+    <string name="nfc_hold">Mantener</string>
+    <string name="nfc_remove">Quitar etiqueta</string>
+    <string name="nfc_beam_out">Beam: pedir al invitado que envíe</string>
+    <string name="nfc_beam_in">Beam: enviar al invitado</string>
+    <string name="nfc_in_range">En alcance: %1$s, UID %2$s</string>
+    <string name="nfc_log">Actividad</string>
+    <string name="nfc_log_empty">Nada todavía. Aquí aparece la salida del invitado (lo que escribe, envía o pide a la etiqueta).</string>
+    <string name="nfc_copy">Copiar</string>
+    <string name="nfc_clear">Borrar</string>
 </resources>

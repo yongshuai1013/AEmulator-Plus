@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">Standard</string>
+    <string name="vs_battery_spoof">Batteri</string>
+    <string name="vs_battery_spoof_sub">Vad gästen får veta om sin battericell. Nivån och laddningsstatusen följer fortfarande telefonen. Tomt = standard. Gäller efter en fullständig omstart av VM:en.</string>
+    <string name="vs_battery_tech">Teknik</string>
+    <string name="vs_battery_capacity">Kapacitet</string>
+    <string name="vs_battery_voltage">Spänning</string>
+    <string name="vs_battery_temp">Temperatur</string>
+    <string name="vs_battery_cycles">Laddningscykler</string>
+    <string name="vs_battery_spoof_note">Kapaciteten skrivs till batteriets sysfs-filer (charge_full_design och liknande). Appar som i stället läser ramverkets energiprofil visar fortfarande firmwarens egen siffra.</string>
+    <string name="vs_screen_size">Skärmstorlek (diagonal)</string>
+    <string name="vs_screen_size_sub">Anger de pixlar per tum som skärmen rapporterar, utifrån upplösningen. Ändrar inte upplösningen eller densitetsinställningen. Kräver motorns ombyggda skärmbibliotek. Gäller efter en fullständig omstart av VM:en.</string>
+    <string name="vs_hdr">HDR-stöd</string>
+    <string name="vs_hdr_none">Inget</string>
+    <string name="vs_hdr_sub">De HDR-typer som skärmen påstår sig stödja. Bara påståendet: ingen tonmappning görs. Kräver motorns ombyggda skärmbibliotek.</string>
+    <string name="vs_hdr_old">HDR rapporteras från Android 7.0.</string>
+    <string name="vs_spoof_treble">Fejka Project Treble</string>
+    <string name="vs_spoof_treble_sub">Appar ser en Treble-enhet med en VNDK-version. Tillämpas efter start; inget delas egentligen upp i en vendor-partition.</string>
+    <string name="vs_spoof_sar">Fejka system-as-root</string>
+    <string name="vs_spoof_sar_sub">Appar ser en system-as-root-struktur. Inget monteras om.</string>
+</resources>

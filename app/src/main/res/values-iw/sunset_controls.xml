@@ -18,8 +18,8 @@
     <string name="nav_left">D-pad שמאלה</string>
     <string name="nav_right">D-pad ימינה</string>
     <string name="nav_center">D-pad מרכז</string>
-    <string name="nav_call">Call</string>
-    <string name="nav_end_call">End call</string>
+    <string name="nav_call">שיחה</string>
+    <string name="nav_end_call">סיום שיחה</string>
     <string name="nav_trackball">טראקבול</string>
     <string name="nav_trackball_sub">החלק על העיגול שמעל סרגל הניווט כדי לגלגל; הקש כדי לבחור.</string>
     <string name="nav_dpad_mode">מצב מקשי חצים</string>
@@ -49,4 +49,6 @@
     <string name="vi_spen_button">כפתור S-Pen (Air Command)</string>
     <string name="vi_spen_sub">רושם באורח דיגיטייזר S-Pen (sec_e-pen) לצד מסך המגע ומוסיף שני כפתורים לשורת הניווט. מצב S-Pen: כל עוד הוא פועל, כל נגיעה במסך מגיעה לאורח כ-S-Pen (סוג כלי עט, לחץ, ריחוף ממש לפני ואחרי המגע; מגע אחד בכל פעם, בלי ריבוי מגע), ועט של המארח מרחף גם הוא והכפתור הצדי שלו עובד. כפתור S-Pen: הקשה לוחצת ומשחררת את הכפתור הצדי של העט בזמן ריחוף, מה שפותח את Air Command בקושחת Samsung שיש בה. דורש אנדרואיד 4.0 ואילך והפעלה מחדש מלאה של המכונה הווירטואלית.</string>
     <string name="vi_spen_toggle">מצב S-Pen</string>
+    <string name="m_scale_1x_on">שימוש בגודל פיקסל 1×</string>
+    <string name="m_scale_1x_off">התאמת המסך לחלון</string>
 </resources>

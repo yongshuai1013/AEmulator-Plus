@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vi_mouse">Myš</string>
+    <string name="vi_mouse_sub">Emulovaná dotyková plocha nahradí dotykovú obrazovku: obrazovka sa stane podložkou myši. Prejaví sa pri najbližšom plnom spustení.</string>
+    <string name="vi_keyboard_sub">Emulovaná hardvérová klávesnica a tlačidlo klávesnice (alebo klávesy, ktoré vzhľad kreslí). Dotyk a myš zostávajú ako sú. Prejaví sa pri najbližšom plnom spustení.</string>
+    <string name="sk_mode_n">Režim %1$d</string>
+    <string name="sk_mode_add">Pridať druhý režim zobrazenia</string>
+    <string name="sk_mode_remove">Odstrániť druhý režim zobrazenia</string>
+    <string name="sk_key_mode">Prepnúť režim zobrazenia</string>
+    <string name="sk_key_mode_short">Režim</string>
+    <string name="sk_key_spen">Prepínač S-Pen</string>
+    <string name="sk_key_spen_short">S-Pen</string>
+    <string name="sk_key_spen_button">Bočné tlačidlo S-Pen</string>
+    <string name="sk_key_spen_button_short">Tlačidlo piera</string>
+    <string name="sk_keys_keyboard">Klávesy klávesnice</string>
+    <string name="sk_keys_keypad">Klávesy numerickej klávesnice</string>
+    <string name="sk_keys_gamepad">Klávesy gamepadu (Xperia Play)</string>
+    <string name="sk_keys_back">Späť</string>
+    <string name="sk_pad_sub">Vyberte klávesu a potom pretiahnite žltý rámček na ňu v obrázku. Funguje, kým je tento spôsob zadávania zapnutý v nastaveniach stroja; jeho plávajúce okno sa neotvorí.</string>
+</resources>

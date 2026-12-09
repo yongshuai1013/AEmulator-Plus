@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_help">Nápověda</string>
+    <string name="sk_help_next">Další</string>
+    <string name="sk_help_done">Hotovo</string>
+    <string name="sk_help_skip">Přeskočit</string>
+    <string name="sk_help_page">%1$d z %2$d</string>
+    <string name="sk_help_1_t">1. Přidejte obrázek telefonu</string>
+    <string name="sk_help_1">Klepněte na „Přidat nový PNG“ (vpravo dole) a vyberte obrázek telefonu. Nejlépe funguje PNG s průhlednou obrazovkou. App se obrazovku snaží najít sám.</string>
+    <string name="sk_help_2_t">2. Sesaďte obrazovku</string>
+    <string name="sk_help_2">Modrá plocha je místo, kde se zobrazuje obrazovka hosta. Přetažením ji posunete, tažením bílého bodu v rohu změníte velikost. „Najít obrazovku automaticky“ v menu ⋮ to zkusí znovu.</string>
+    <string name="sk_help_3_t">3. Rozlišení a hustota</string>
+    <string name="sk_help_3">Klepněte na „Vybrat rozlišení“ (vlevo dole) a nastavte velikost obrazovky a dpi, které telefon na obrázku měl. Modrá plocha si tento tvar při změně velikosti drží. Pro automatickou hodnotu nechte dpi prázdné.</string>
+    <string name="sk_help_4_t">4. Klávesy na obrázku</string>
+    <string name="sk_help_4">V nabídce ⋮ zvolte „Přidat hardwarovou klávesu“: Back, Home, klávesnici, numerickou klávesnici, gamepad nebo přepínač S-Pen. Pod obrazovkou se objeví žlutý rámeček: přetáhněte ho na tlačítko v obrázku a změňte velikost. Dotyk tohoto místa ve VM stiskne klávesu a její plovoucí okno se nezobrazuje. Klepnutím rámeček vyberte, pak „Odebrat vybranou klávesu“.</string>
+    <string name="sk_help_5_t">5. LED, výřez a styl</string>
+    <string name="sk_help_5">Přetáhněte červenou LED tečku tam, kde je u telefonu kontrolka oznámení. Ikona posuvníků (vpravo dole) otevře barvy, rohy obrazovky, výřez fotoaparátu a obrázek překryvu.</string>
+    <string name="sk_help_6_t">6. Druhý režim zobrazení (volitelné)</string>
+    <string name="sk_help_6">„Přidat druhý režim zobrazení“ v nabídce ⋮ dá vzhledu jiný look, např. vysunutou klávesnici nebo otevřený ohebný přístroj. Přepínejte mezi Režimem 1 a Režimem 2 pomocí štítků pro úpravu každého a přidejte každému klávesu „Přepnout režim zobrazení“, aby VM mohl přepínat. Až skončíte, klepněte na Uložit. Tato nápověda je vždy za ? nahoře.</string>
+</resources>

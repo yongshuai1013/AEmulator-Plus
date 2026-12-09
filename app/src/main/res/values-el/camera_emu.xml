@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_camera_manager">Διαχειριστής κάμερας</string>
+    <string name="cm_title">Διαχειριστής κάμερας</string>
+    <string name="cm_tab_cameras">Κάμερες</string>
+    <string name="cm_tab_media">Πολυμέσα</string>
+    <string name="cm_tab_log">Καταγραφή</string>
+    <string name="cm_close">Κλείσιμο</string>
+    <string name="cm_note">Επιλέξτε τι εμφανίζει κάθε κάμερα του επισκέπτη. Η κάμερα συνεχίζει να δηλώνει ακριβώς τις ίδιες προδιαγραφές (μεγέθη φωτογραφίας και προεπισκόπησης, ρυθμούς καρέ, ζουμ, προσανατολισμό)· μόνο η εικόνα προέρχεται από αλλού, κλιμακωμένη στο μέγεθος που ζητά ο επισκέπτης. Οι αλλαγές εφαρμόζονται αμέσως, ακόμη και όταν είναι ανοιχτή μια εφαρμογή κάμερας.</string>
+    <string name="cm_no_cameras">Αυτός ο επισκέπτης δεν έχει ακόμη κάμερα για διαχείριση. Ξεκινήστε τον με ενεργή τη ρύθμιση κάμερας και μια κάμερα στο τηλέφωνο.</string>
+    <string name="cm_camera_title">Κάμερα %1$d · %2$s</string>
+    <string name="cm_rear">Πίσω</string>
+    <string name="cm_front">Μπροστινή</string>
+    <string name="cm_reports">Δηλώνει: %1$s φωτογραφίες, %2$s προεπισκόπηση, %3$d fps, αισθητήρας περιστραμμένος κατά %4$d°</string>
+    <string name="cm_streaming">Σε χρήση από τον επισκέπτη τώρα</string>
+    <string name="cm_source">Εικόνα από</string>
+    <string name="cm_source_own">Τη δική της κάμερα τηλεφώνου</string>
+    <string name="cm_source_lens">Κάμερα τηλεφώνου %1$d · %2$s · %3$s MP</string>
+    <string name="cm_source_image">Εικόνα: %1$s</string>
+    <string name="cm_source_video">Βίντεο: %1$s</string>
+    <string name="cm_source_pattern">Δοκιμαστικό μοτίβο</string>
+    <string name="cm_source_missing">(λείπει)</string>
+    <string name="cm_source_import">Προσθήκη εικόνας ή βίντεο…</string>
+    <string name="cm_swap">Εναλλαγή μπροστινής και πίσω</string>
+    <string name="cm_reset">Επαναφορά όλων</string>
+    <string name="cm_fit">Τοποθέτηση</string>
+    <string name="cm_fit_fill">Γέμισμα (περικοπή)</string>
+    <string name="cm_fit_fit">Προσαρμογή (μαύρες λωρίδες)</string>
+    <string name="cm_rotation">Περιστροφή εικόνας</string>
+    <string name="cm_mirror">Καθρέφτης αριστερά προς δεξιά</string>
+    <string name="cm_perm_note">Μια κάμερα τηλεφώνου χρειάζεται την άδεια κάμερας.</string>
+    <string name="cm_grant">Παραχώρηση</string>
+    <string name="cm_swapped_note">Οι φωτογραφίες από άλλη κάμερα του τηλεφώνου ή από καθρεφτισμένη έχουν το μέγεθος της εικόνας προεπισκόπησης.</string>
+    <string name="cm_add_media">Προσθήκη εικόνας ή βίντεο</string>
+    <string name="cm_media_note">Οι εικόνες και τα βίντεο αντιγράφονται στην εφαρμογή. Ένα βίντεο παίζει σε επανάληψη χωρίς ήχο· μια εικόνα μένει ακίνητη.</string>
+    <string name="cm_empty_media">Δεν υπάρχουν ακόμη εικόνες ή βίντεο. Προσθέστε ένα και μετά επιλέξτε το για μια κάμερα στην καρτέλα Κάμερες.</string>
+    <string name="cm_import_busy">Προσθήκη…</string>
+    <string name="cm_import_fail">Δεν ήταν δυνατή η προσθήκη του αρχείου: %1$s</string>
+    <string name="cm_kind_image">Εικόνα</string>
+    <string name="cm_kind_video">Βίντεο</string>
+    <string name="cm_used_by">Χρησιμοποιείται από την κάμερα %1$s</string>
+    <string name="cm_delete">Διαγραφή</string>
+    <string name="cm_clear">Εκκαθάριση</string>
+</resources>

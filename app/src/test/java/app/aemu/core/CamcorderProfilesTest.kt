@@ -60,3 +60,21 @@ class CamcorderProfilesTest {
         assertEquals(updated, f.readText())
     }
 }
+
+/** Added for AEmulator Plus, 2026-12-03: the profiles follow the host camera's own video size and rate. */
+class CamcorderProfilesTargetTest {
+    private val xml = """<MediaSettings><CamcorderProfiles cameraId="0">
+        <EncoderProfile quality="1080p" fileFormat="mp4" duration="30"><Video codec="h264" bitRate="17000000" width="1920" height="1080" frameRate="30" /></EncoderProfile>
+        </CamcorderProfiles></MediaSettings>"""
+    @Test fun pointsProfilesAtTheHostVideoSize() {
+        val out = CamcorderProfiles.patch(xml, CamcorderProfiles.Target(3840, 2160, 60))
+        assertTrue(out, out.contains("width=\"3840\"") && out.contains("height=\"2160\""))
+        // the rate is capped at the host's, the bit rate at what the size needs (never above the profile's own)
+        assertTrue(out, out.contains("frameRate=\"30\""))
+        assertTrue(out, out.contains("bitRate=\"17000000\""))   // 4K60 would allow more: a profile's own lower rate stays
+    }
+    @Test fun defaultTargetIsTheOldVga() {
+        val out = CamcorderProfiles.patch(xml)
+        assertTrue(out, out.contains("width=\"640\"") && out.contains("height=\"480\"") && out.contains("frameRate=\"30\""))
+    }
+}

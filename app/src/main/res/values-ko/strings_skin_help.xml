@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_help">도움말</string>
+    <string name="sk_help_next">다음</string>
+    <string name="sk_help_done">완료</string>
+    <string name="sk_help_skip">건너뛰기</string>
+    <string name="sk_help_page">%1$d / %2$d</string>
+    <string name="sk_help_1_t">1. 휴대폰 이미지 추가</string>
+    <string name="sk_help_1">\"새 PNG 추가\"(오른쪽 아래)를 탭하고 휴대폰 이미지를 고르세요. 화면 부분이 투명한 PNG가 가장 좋습니다. 앱이 화면을 스스로 찾아봅니다.</string>
+    <string name="sk_help_2_t">2. 화면 맞추기</string>
+    <string name="sk_help_2">파란 영역에 게스트 화면이 표시됩니다. 드래그해서 옮기고, 흰색 모서리 점을 드래그해서 크기를 바꾸세요. ⋮ 메뉴의 \"화면 자동 찾기\"로 다시 시도할 수 있습니다.</string>
+    <string name="sk_help_3_t">3. 해상도와 밀도</string>
+    <string name="sk_help_3">\"해상도 선택\"(왼쪽 아래)을 탭해 이미지 속 휴대폰의 화면 크기와 dpi를 설정하세요. 크기를 바꾸는 동안 파란 영역은 그 비율을 유지합니다. dpi를 비워 두면 자동 값이 사용됩니다.</string>
+    <string name="sk_help_4_t">4. 이미지 위의 키</string>
+    <string name="sk_help_4">⋮ 메뉴 › \"하드웨어 키 추가\": 뒤로, 홈, 키보드·키패드·게임패드 키 또는 S펜 스위치를 고르세요. 화면 아래에 노란 상자가 나타나면 이미지 속 버튼 위로 끌어다 놓고 크기를 맞추세요. VM에서 그 부분을 터치하면 키가 눌리고, 해당 플로팅 창은 더 이상 표시되지 않습니다. 상자를 탭해 선택한 뒤 \"선택한 키 제거\"로 삭제할 수 있습니다.</string>
+    <string name="sk_help_5_t">5. LED, 컷아웃, 스타일</string>
+    <string name="sk_help_5">빨간 LED 점을 휴대폰의 알림 표시등 위치로 끌어다 놓으세요. 슬라이더 아이콘(오른쪽 아래)에서 색상, 화면 모서리, 카메라 컷아웃, 오버레이 이미지를 설정할 수 있습니다.</string>
+    <string name="sk_help_6_t">6. 두 번째 디스플레이 모드(선택)</string>
+    <string name="sk_help_6">⋮ 메뉴 › \"두 번째 디스플레이 모드 추가\"로 스킨에 다른 모습을 더할 수 있습니다. 예를 들어 슬라이드 키보드를 연 상태나 폴더블을 펼친 상태입니다. 칩으로 모드 1과 모드 2를 전환해 각각 편집하고, VM이 전환할 수 있도록 각 모드에 \"디스플레이 모드 전환\" 키를 추가하세요. 다 되면 저장을 탭하세요. 이 도움말은 항상 위쪽의 ?에서 볼 수 있습니다.</string>
+</resources>

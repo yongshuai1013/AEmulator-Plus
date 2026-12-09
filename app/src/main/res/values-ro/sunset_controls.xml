@@ -18,8 +18,8 @@
     <string name="nav_left">D-pad stânga</string>
     <string name="nav_right">D-pad dreapta</string>
     <string name="nav_center">D-pad centru</string>
-    <string name="nav_call">Call</string>
-    <string name="nav_end_call">End call</string>
+    <string name="nav_call">Apel</string>
+    <string name="nav_end_call">Închide apelul</string>
     <string name="nav_trackball">Trackball</string>
     <string name="nav_trackball_sub">Glisează pe cercul de deasupra barei de navigare pentru a derula; atinge pentru a selecta.</string>
     <string name="nav_dpad_mode">Mod taste săgeți</string>
@@ -49,4 +49,6 @@
     <string name="vi_spen_button">Buton S-Pen (Air Command)</string>
     <string name="vi_spen_sub">Înregistrează în invitat un digitizator S-Pen (sec_e-pen) lângă ecranul tactil și adaugă două butoane în bara de navigare. Mod S-Pen: cât timp este activ, fiecare atingere a ecranului ajunge la invitat ca S-Pen (tip de instrument stilus, presiune, hover imediat înainte și după contact; un contact o dată, fără multi-touch), iar un stilus de pe host face hover și butonul lui lateral funcționează. Buton S-Pen: o atingere apasă și eliberează butonul lateral al peniței în timpul hover-ului, ceea ce deschide Air Command pe un firmware Samsung care îl are. Necesită Android 4.0 sau mai nou și o repornire completă a VM-ului.</string>
     <string name="vi_spen_toggle">Mod S-Pen</string>
+    <string name="m_scale_1x_on">Folosește dimensiunea pixelilor 1×</string>
+    <string name="m_scale_1x_off">Potrivește ecranul în fereastră</string>
 </resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">Zadano</string>
+    <string name="vs_battery_spoof">Baterija</string>
+    <string name="vs_battery_spoof_sub">Što se gostu govori o njegovoj bateriji. Razina i stanje punjenja i dalje prate telefon. Prazno = zadano. Stupa na snagu nakon potpunog ponovnog pokretanja virtualnog stroja.</string>
+    <string name="vs_battery_tech">Tehnologija</string>
+    <string name="vs_battery_capacity">Kapacitet</string>
+    <string name="vs_battery_voltage">Napon</string>
+    <string name="vs_battery_temp">Temperatura</string>
+    <string name="vs_battery_cycles">Ciklusi punjenja</string>
+    <string name="vs_battery_spoof_note">Kapacitet ide u sysfs datoteke baterije (charge_full_design i slično). Aplikacije koje umjesto toga čitaju profil napajanja frameworka i dalje prikazuju vrijednost samog firmvera.</string>
+    <string name="vs_screen_size">Veličina zaslona (dijagonala)</string>
+    <string name="vs_screen_size_sub">Postavlja broj piksela po inču koji zaslon prijavljuje, na temelju razlučivosti. Ne mijenja razlučivost ni postavku gustoće. Treba ponovno izgrađenu biblioteku zaslona pogona. Stupa na snagu nakon potpunog ponovnog pokretanja virtualnog stroja.</string>
+    <string name="vs_hdr">HDR podrška</string>
+    <string name="vs_hdr_none">Nema</string>
+    <string name="vs_hdr_sub">HDR vrste koje zaslon tvrdi da podržava. Samo tvrdnja: ništa se ne mapira tonski. Treba ponovno izgrađenu biblioteku zaslona pogona.</string>
+    <string name="vs_hdr_old">HDR se prijavljuje od Androida 7.0.</string>
+    <string name="vs_spoof_treble">Lažiraj Project Treble</string>
+    <string name="vs_spoof_treble_sub">Aplikacije vide Treble uređaj s VNDK verzijom. Primjenjuje se nakon pokretanja; ništa se zapravo ne dijeli u vendor particiju.</string>
+    <string name="vs_spoof_sar">Lažiraj system-as-root</string>
+    <string name="vs_spoof_sar_sub">Aplikacije vide system-as-root raspored. Ništa se ne montira ponovno.</string>
+</resources>

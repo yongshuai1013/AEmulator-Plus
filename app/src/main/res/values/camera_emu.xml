@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added for AEmulator Plus, 2026-12-06: the camera manager (what each guest camera is fed with). English only for now; other languages fall back to it. -->
+<resources>
+    <string name="m_camera_manager">Camera manager</string>
+    <string name="cm_title">Camera manager</string>
+    <string name="cm_tab_cameras">Cameras</string>
+    <string name="cm_tab_media">Media</string>
+    <string name="cm_tab_log">Log</string>
+    <string name="cm_close">Close</string>
+    <string name="cm_note">Choose what each guest camera shows. The camera keeps reporting exactly the same specs (photo and preview sizes, frame rates, zoom, orientation); only the picture comes from elsewhere, scaled to the size the guest asks for. Changes apply at once, also while a camera app is open.</string>
+    <string name="cm_no_cameras">This guest has no camera to manage yet. Start it with the camera setting on and a camera on the phone.</string>
+    <string name="cm_camera_title">Camera %1$d · %2$s</string>
+    <string name="cm_rear">Rear</string>
+    <string name="cm_front">Front</string>
+    <string name="cm_reports">Reports: %1$s photos, %2$s preview, %3$d fps, sensor turned %4$d°</string>
+    <string name="cm_streaming">In use by the guest now</string>
+    <string name="cm_source">Picture from</string>
+    <string name="cm_source_own">Its own phone camera</string>
+    <string name="cm_source_lens">Phone camera %1$d · %2$s · %3$s MP</string>
+    <string name="cm_source_image">Image: %1$s</string>
+    <string name="cm_source_video">Video: %1$s</string>
+    <string name="cm_source_pattern">Test pattern</string>
+    <string name="cm_source_missing">(missing)</string>
+    <string name="cm_source_import">Add a picture or video…</string>
+    <string name="cm_swap">Swap front and rear</string>
+    <string name="cm_reset">Reset all</string>
+    <string name="cm_fit">Placement</string>
+    <string name="cm_fit_fill">Fill (crop)</string>
+    <string name="cm_fit_fit">Fit (black bars)</string>
+    <string name="cm_rotation">Turn picture</string>
+    <string name="cm_mirror">Mirror left to right</string>
+    <string name="cm_perm_note">A phone camera needs the camera permission.</string>
+    <string name="cm_grant">Grant</string>
+    <string name="cm_swapped_note">Photos taken from another phone camera or a mirrored one are the size of the preview picture.</string>
+    <string name="cm_add_media">Add picture or video</string>
+    <string name="cm_media_note">Pictures and videos are copied into the app. A video plays in a loop without sound; a picture stays still.</string>
+    <string name="cm_empty_media">No pictures or videos yet. Add one, then choose it for a camera on the Cameras tab.</string>
+    <string name="cm_import_busy">Adding…</string>
+    <string name="cm_import_fail">Could not add the file: %1$s</string>
+    <string name="cm_kind_image">Image</string>
+    <string name="cm_kind_video">Video</string>
+    <string name="cm_used_by">Used by camera %1$s</string>
+    <string name="cm_delete">Delete</string>
+    <string name="cm_clear">Clear</string>
+</resources>

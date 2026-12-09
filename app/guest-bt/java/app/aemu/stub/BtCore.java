@@ -322,13 +322,19 @@ final class BtCore extends IBluetooth.Stub implements BtHost.Listener {
         return true;
     }
 
+    private volatile String cachedAddress;
+
+    /** Runs on the service's single binder thread: ask the host briefly, remember the answer, never wait the full 15 s. */
     @Override public String getAddress() {
-        BtHost.Result res = host.request(BtHost.OP_ADAPTER_INFO, new byte[0]);
+        String known = cachedAddress;
+        if (known != null) return known;
+        BtHost.Result res = host.request(BtHost.OP_ADAPTER_INFO, new byte[0], 2000);
         if (res.ok()) {
             try {
                 BtHost.Rd r = new BtHost.Rd(res.data);
                 r.u8(); r.string();
-                return r.string();
+                String a = r.string();
+                if (a != null && a.length() > 0) { cachedAddress = a; return a; }
             } catch (RuntimeException ignored) { }
         }
         return "02:00:00:00:00:00";
@@ -459,6 +465,8 @@ final class BtCore extends IBluetooth.Stub implements BtHost.Listener {
         int before = bondOf(addr);
         if (before == BOND_NONE) return false;
         synchronized (lock) { removed.add(addr); bonding.remove(addr); }
+        // an emulated adapter owns its pairings and drops them too (the other VM hears of it); a phone never takes this
+        if (has(BtHost.CAP_BOND_REMOVE)) host.request(BtHost.OP_BOND_REMOVE, new BtHost.Wr().string(addr).build(), 5000);
         bondBroadcast(addr, BOND_NONE, before);
         return true;
     }

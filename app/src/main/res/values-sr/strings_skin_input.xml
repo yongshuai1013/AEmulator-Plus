@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vi_mouse">Миш</string>
+    <string name="vi_mouse_sub">Емулирана тачплоча замењује екран осетљив на додир: екран постаје подлога за миша. Примењује се при следећем пуном подизању.</string>
+    <string name="vi_keyboard_sub">Емулирана хардверска тастатура и дугме тастатуре (или тастере које изглед црта). Додир и миш остају какви јесу. Примењује се при следећем пуном подизању.</string>
+    <string name="sk_mode_n">Режим %1$d</string>
+    <string name="sk_mode_add">Додај други режим приказа</string>
+    <string name="sk_mode_remove">Уклони други режим приказа</string>
+    <string name="sk_key_mode">Промени режим приказа</string>
+    <string name="sk_key_mode_short">Режим</string>
+    <string name="sk_key_spen">S-Pen прекидач</string>
+    <string name="sk_key_spen_short">S-Pen</string>
+    <string name="sk_key_spen_button">S-Pen бочни дугме</string>
+    <string name="sk_key_spen_button_short">Дугме оловке</string>
+    <string name="sk_keys_keyboard">Тастере тастатуре</string>
+    <string name="sk_keys_keypad">Тастере нумеричке тастатуре</string>
+    <string name="sk_keys_gamepad">Тастере гејмпада (Xperia Play)</string>
+    <string name="sk_keys_back">Назад</string>
+    <string name="sk_pad_sub">Изабери тастер, затим превуци жути оквир на њега на слици. Ради док је тај начин уноса укључен у подешавањима машине; његов лебдећи прозор се не отвара.</string>
+</resources>

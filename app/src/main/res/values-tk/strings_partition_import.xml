@@ -11,6 +11,6 @@
     <string name="vm_import_partition_have">%1$s (bu VM-de eýýäm bar)</string>
     <string name="vm_import_partition_headline">Bölüm keşbini şu VM-e import et</string>
     <string name="vm_import_partition_sub">Boot, recovery (asyl, TWRP, OrangeFox ýa-da CWM), OEM, vendor, odm, product ýa-da system_ext. Görnüşi faýldan okalýar; okap bolmasa, sizden soralýar. Diňe recovery bar bolanyny çalyşýar; VM-iň galan bölegi üýtgemeýär. ⋮ menýusyndan recovery-e gaýtadan ýükläň.</string>
-    <string name="vm_import_partition_button">Import…</string>
+    <string name="vm_import_partition_button">Import et…</string>
     <string name="vm_import_recovery_done">Recovery import edildi. Ulanmak üçin ⋮ menýusyndan recovery-e gaýtadan ýükläň.</string>
 </resources>

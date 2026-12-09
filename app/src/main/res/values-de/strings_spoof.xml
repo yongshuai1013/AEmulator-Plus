@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">Standard</string>
+    <string name="vs_battery_spoof">Akku</string>
+    <string name="vs_battery_spoof_sub">Was dem Gast über seine Akkuzelle mitgeteilt wird. Ladestand und Ladezustand folgen weiterhin dem Telefon. Leer = Standard. Wirksam nach einem vollständigen VM-Neustart.</string>
+    <string name="vs_battery_tech">Technologie</string>
+    <string name="vs_battery_capacity">Kapazität</string>
+    <string name="vs_battery_voltage">Spannung</string>
+    <string name="vs_battery_temp">Temperatur</string>
+    <string name="vs_battery_cycles">Ladezyklen</string>
+    <string name="vs_battery_spoof_note">Die Kapazität wird in die sysfs-Dateien des Akkus geschrieben (charge_full_design und ähnliche). Apps, die stattdessen das Power-Profil des Frameworks lesen, zeigen weiterhin den Wert der Firmware.</string>
+    <string name="vs_screen_size">Bildschirmgröße (Diagonale)</string>
+    <string name="vs_screen_size_sub">Legt anhand der Auflösung die Pixel pro Zoll fest, die das Display meldet. Ändert weder die Auflösung noch die Dichte-Einstellung. Erfordert die neu gebaute Display-Bibliothek der Engine. Wirksam nach einem vollständigen VM-Neustart.</string>
+    <string name="vs_hdr">HDR-Unterstützung</string>
+    <string name="vs_hdr_none">Keine</string>
+    <string name="vs_hdr_sub">Die HDR-Typen, die das Display angibt. Nur die Angabe: Es findet kein Tone Mapping statt. Erfordert die neu gebaute Display-Bibliothek der Engine.</string>
+    <string name="vs_hdr_old">HDR wird ab Android 7.0 gemeldet.</string>
+    <string name="vs_spoof_treble">Project Treble vortäuschen</string>
+    <string name="vs_spoof_treble_sub">Apps sehen ein Treble-Gerät mit VNDK-Version. Wird nach dem Start angewendet; es wird nichts wirklich in eine Vendor-Partition aufgeteilt.</string>
+    <string name="vs_spoof_sar">System-as-root vortäuschen</string>
+    <string name="vs_spoof_sar_sub">Apps sehen ein System-as-root-Layout. Es wird nichts neu eingehängt.</string>
+</resources>

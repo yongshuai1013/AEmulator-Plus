@@ -1,0 +1,39 @@
+Режим «Xperia Play»: GUEST_MMAP_BASE переносит начало гостевых mmap (и стек) с 0x40000000 (приложение ставит 0x20000000).
+
+Симптом. Линкер Android 2.x кладёт библиотеку без метки предкомпоновки ровно по
+адресу 0x40000000 и падает, если там не оказалось именно её:
+
+  alloc_mem_region: OOPS: cannot map library 'libashmemshim.so'. no vspace available.
+
+Причина. Стек гостя — первое отображение без подсказки адреса, а они начинаются с
+task_unmapped_base = 0x40000000 (arm/target_mman.h): стек занимает то место, которое
+линкер считает своим. Прежде это решал второй экземпляр транслятора («xperiaplay»,
+правкой одного байта двоичного файла: база 0x20000000 вместо 0x40000000 — и в task_unmapped_base, и в mmap_next_start; elf_et_dyn_base не менялась), теперь это режим того же файла.
+
+Решение. Если задана GUEST_MMAP_BASE (число, 0x… допускается), task_unmapped_base
+берёт это значение (по странице вниз, при reserved_va — только если оно внутри).
+Без переменной ничего не меняется. Приложение по умолчанию запускает гостя без неё и
+переключает образ на 0x20000000 (маркер qemu.xperiaplay), только если гость сообщил
+«no vspace available».
+
+--- a/linux-user/main.c
++++ b/linux-user/main.c
+@@ -987,6 +987,18 @@
+         /* 32-bit host: pick something medium size. */
+         task_unmapped_base = 0x10000000;
+     }
++    /*
++     * GUEST_MMAP_BASE=0x20000000: "Xperia Play" mode (patch 0110): the stack and every hint-less mmap start here.
++     */
++    {
++        const char *mb = getenv("GUEST_MMAP_BASE");
++        if (mb && *mb) {
++            unsigned long long v = strtoull(mb, NULL, 0);
++            if (v && v < UINT32_MAX && (!reserved_va || v < reserved_va)) {
++                task_unmapped_base = TARGET_PAGE_ALIGN((abi_ulong)v);
++            }
++        }
++    }
+     mmap_next_start = task_unmapped_base;
+ 
+     /* Similarly for elf_et_dyn_base. */

@@ -142,7 +142,7 @@
     <string name="vs_strace">Prati sistemske pozive servisa</string>
     <string name="vs_strace_sub">Nazivi servisa odvojeni zarezima, npr. mediaserver,zygote. Usporava te servise i upisuje trag u njihove dnevnike. Primjenjuje se pri sljedećem pokretanju.</string>
     <string name="vs_wifi">Wi-Fi mreža</string>
-    <string name="vs_wifi_sub">Prikazuje internet domaćina virtuelnoj mašini kao povezanu Wi-Fi mrežu umjesto Etherneta. Android 2.3, 4.0–17 (8–17: eksperimentalno). Primjenjuje se pri sljedećem pokretanju.</string>
+    <string name="vs_wifi_sub">Prikazuje internet domaćina virtuelnoj mašini kao povezanu Wi-Fi mrežu umjesto Etherneta. Android 1.0–17 (8–17: eksperimentalno). Primjenjuje se pri sljedećem pokretanju.</string>
     <string name="vs_wifi_ssid">Naziv mreže (SSID)</string>
     <string name="vs_wifi_ssid_sub">Do 32 bajta</string>
     <string name="vs_wifi_ssid_error">Naziv mreže ne smije biti prazan</string>
@@ -564,7 +564,7 @@
     <string name="vs_soc">Čip (SoC) koji gost vidi</string>
     <string name="vs_soc_sub">Upisuje se u /proc/cpuinfo i /sys/devices/soc0 te u svojstva ro.board.platform (svaka verzija Androida) i ro.soc.model / ro.soc.manufacturer (Android 12+). Broj jezgri i frekvencije CPU-a slijede ga. Primjenjuje se nakon punog ponovnog pokretanja virtualne mašine.</string>
     <string name="vs_soc_default">Zadano (%1$s)</string>
-    <string name="vs_soc_host">Ovaj uređaj (ovaj telefon)</string>
+    <string name="vs_soc_host">Zadano</string>
     <string name="vs_soc_custom">Vlastito</string>
     <string name="vs_soc_preset">Gotov set</string>
     <string name="vs_soc_preset_title">Odaberite čip</string>
@@ -660,49 +660,49 @@
 
     <string name="setting_btn_browse">Pregledaj…</string>
 
-    <string name="setting_btn_reset">Resetuj…</string>
+    <string name="setting_btn_reset">Poništi…</string>
 
-    <string name="vm_export_sub">Sačuvaj ovu VM kao ‎.aessvm‎ datoteku koju možeš sačuvati kao sigurnosnu kopiju ili premjestiti na drugi uređaj. Ti odlučuješ da li ćeš uključiti sistem, postavke VM-a i korisničke podatke.</string>
+    <string name="vm_export_sub">Sačuvajte ovu virtuelnu mašinu kao .aessvm datoteku koju možete sigurnosno kopirati ili premjestiti na drugi uređaj. Vi birate hoće li uključiti sistem, postavke virtuelne mašine i korisničke podatke.</string>
 
-    <string name="vm_import_settings_sub">Učitaj postavke VM-a iz ‎.aessvm‎ datoteke u ovaj VM. Firmver i podaci ovog VM-a se ne mijenjaju.</string>
+    <string name="vm_import_settings_sub">Učitajte postavke virtuelne mašine iz .aessvm datoteke u ovu virtuelnu mašinu. Firmver i podaci ove virtuelne mašine se ne mijenjaju.</string>
 
-    <string name="vmf_browse_sub">Pregledaj datoteke unutar ovog VM-a. Kopiraj ih na svoj uređaj, dodaj datoteke s uređaja i kreiraj, preimenuj ili obriši datoteke i foldere.</string>
+    <string name="vmf_browse_sub">Pregledajte datoteke unutar ove virtuelne mašine. Kopirajte ih na svoj uređaj, dodajte datoteke s njega te kreirajte, preimenujte ili brišite datoteke i fascikle.</string>
 
-    <string name="vm_reset_sub">Trajno briše aplikacije gosta, račune, postavke i interne podatke (‎/data‎ i ‎/cache‎). Firmver, postavke VM-a i dijeljeni folder SD kartice ostaju. Prvo isključi VM.</string>
+    <string name="vm_reset_sub">Trajno briše aplikacije gosta, račune, postavke i interne podatke (/data i /cache). Firmver, postavke virtuelne mašine i zajednički folder SD kartice se zadržavaju. Prvo isključite virtuelnu mašinu.</string>
 
     <string name="vmf_import_host">Uvezi datoteke s uređaja</string>
 
-    <string name="vmf_importing">Uvozim datoteke…</string>
+    <string name="vmf_importing">Uvoz datoteka…</string>
 
-    <string name="vmf_import_destination">Datoteke se kopiraju u VM u ‎/data/local/tmp‎. Prvo zaustavi sve VM-ove koji rade.</string>
+    <string name="vmf_import_destination">Datoteke se kopiraju u virtuelnu mašinu u /data/local/tmp. Prvo zaustavite sve pokrenute virtuelne mašine.</string>
 
     <string name="vmf_import_done">Uvezeno datoteka: %1$d.</string>
 
-    <string name="vs_skin">Izgled ekrana</string>
+    <string name="vs_skin">Skin ekrana</string>
 
-    <string name="vs_skin_default">Zadani izgled: %1$s</string>
+    <string name="vs_skin_default">Zadani skin: %1$s</string>
 
     <string name="vs_skin_size">Zadani ekran gosta: %1$d×%2$d</string>
 
-    <string name="vs_resolution_skin_size">Rezolucija izgleda (%1$d×%2$d)</string>
+    <string name="vs_resolution_skin_size">Rezolucija skina (%1$d×%2$d)</string>
 
-    <string name="vs_resolution_skin_none">Rezolucija izgleda (ovaj izgled ne navodi nijednu)</string>
+    <string name="vs_resolution_skin_none">Rezolucija skina (ovaj skin ne navodi nijednu)</string>
 
-    <string name="th_vm_title">Izgled za ovaj VM</string>
+    <string name="th_vm_title">Skin za ovu mašinu</string>
 
-    <string name="th_vm_sub">Izaberi izgled uređaja samo za ovaj VM ili ostavi podrazumevani. Izgled postavlja ekran gosta na rezoluciju telefona ili tableta koji predstavlja.</string>
+    <string name="th_vm_sub">Odaberite skin uređaja samo za ovu mašinu ili neka nosi zadani skin. Skin postavlja ekran gosta na rezoluciju telefona ili tableta koji prikazuje.</string>
 
-    <string name="th_vm_default">Zadani izgled</string>
+    <string name="th_vm_default">Zadani skin</string>
 
-    <string name="th_vm_default_sub">Sada: %1$s (izabrano u postavkama aplikacije)</string>
+    <string name="th_vm_default_sub">Sada: %1$s (odabrano u postavkama aplikacije)</string>
 
-    <string name="th_default_hint">Ovo je zadani izgled svakog VM-a; VM može nositi vlastiti izgled u svojim postavkama. Svaki izgled navodi veličinu ekrana gosta stvarnog uređaja koji predstavlja.</string>
+    <string name="th_default_hint">Ovo je zadani skin svake mašine; mašina u svojim postavkama može nositi vlastiti skin. Svaki skin navodi veličinu ekrana gosta stvarnog uređaja koji prikazuje.</string>
 
     <string name="vi_mouse">Miš</string>
 
-    <string name="vi_mouse_sub">Emulirana dodirna ploča zamjenjuje dodirni zaslon: zaslon postaje podloga miša. Primjenjuje se pri sljedećem punom podizanju.</string>
+    <string name="vi_mouse_sub">Emulirani touchpad zamjenjuje ekran osjetljiv na dodir: ekran postaje podloga za miš. Primjenjuje se pri sljedećem punom pokretanju.</string>
 
-    <string name="vi_keyboard_sub">Emulirana hardverska tipkovnica i gumb tipkovnice (ili tipke koje izgled crta). Dodir i miš ostaju kakvi jesu. Primjenjuje se pri sljedećem punom podizanju.</string>
+    <string name="vi_keyboard_sub">Emulirana hardverska tastatura i dugme tastature (ili tipke koje skin crta). Dodir i miš ostaju kakvi jesu. Primjenjuje se pri sljedećem punom pokretanju.</string>
 
     <string name="sk_key_mode">Promijeni način prikaza</string>
 
@@ -712,17 +712,17 @@
 
     <string name="sk_key_spen_short">S-Pen</string>
 
-    <string name="sk_key_spen_button">S-Pen bočni gumb</string>
+    <string name="sk_key_spen_button">S-Pen bočno dugme</string>
 
-    <string name="sk_key_spen_button_short">Tipka olovke</string>
+    <string name="sk_key_spen_button_short">Dugme pera</string>
 
-    <string name="sk_keys_keyboard">Tipke tipkovnice</string>
+    <string name="sk_keys_keyboard">Tipke tastature</string>
 
-    <string name="sk_keys_keypad">Tipke numeričke tipkovnice</string>
+    <string name="sk_keys_keypad">Tipke numeričke tastature</string>
 
-    <string name="sk_keys_gamepad">Tipke gamepada (Xperia Play)</string>
+    <string name="sk_keys_gamepad">Tipke gejmpeda (Xperia Play)</string>
 
-    <string name="sk_keys_back">Natrag</string>
+    <string name="sk_keys_back">Nazad</string>
 
     <string name="sk_mode_n">Režim %1$d</string>
 
@@ -730,75 +730,75 @@
 
     <string name="sk_mode_remove">Ukloni drugi način prikaza</string>
 
-    <string name="sk_pad_sub">Izaberi tipku, zatim povuci žuti okvir na nju na slici. Radi dok je taj način unosa uključen u postavkama mašine; njegov lebdeći prozor se ne otvara.</string>
+    <string name="sk_pad_sub">Odaberite tipku, pa na slici povucite žutu kutiju na nju. Radi dok je taj način unosa uključen u postavkama mašine; njen se prozor ne otvara.</string>
 
     <string name="sk_help">Pomoć</string>
 
-    <string name="sk_help_next">Sljedeće</string>
+    <string name="sk_help_next">Dalje</string>
 
-    <string name="sk_help_done">Završi</string>
+    <string name="sk_help_done">Gotovo</string>
 
     <string name="sk_help_skip">Preskoči</string>
 
     <string name="sk_help_page">%1$d od %2$d</string>
 
-    <string name="sk_help_1_t">1. Dodaj sliku telefona</string>
+    <string name="sk_help_1_t">1. Dodajte sliku telefona</string>
 
-    <string name="sk_help_2_t">2. Namjesti ekran</string>
+    <string name="sk_help_2_t">2. Prilagodite ekran</string>
 
-    <string name="sk_help_3_t">3. Rezolucija i gustoća</string>
+    <string name="sk_help_3_t">3. Rezolucija i gustina</string>
 
     <string name="sk_help_4_t">4. Tipke na slici</string>
 
     <string name="sk_help_5_t">5. LED, izrez i stil</string>
 
-    <string name="sk_help_6_t">6. Drugi način prikaza (neobavezno)</string>
+    <string name="sk_help_6_t">6. Drugi način prikaza (opcionalno)</string>
 
-    <string name="sk_help_1">Dodirni "Dodaj novi PNG" (dole desno) i odaberi sliku telefona. Najbolje radi PNG s prozirnim zaslonom. Aplikacija sama pokušava pronaći zaslon.</string>
+    <string name="sk_help_1">Dodirnite „Dodaj novi PNG” (dolje desno) i odaberite sliku telefona. Najbolje radi PNG s prozirnim ekranom. Aplikacija sama pokušava pronaći ekran.</string>
 
-    <string name="sk_help_2">Plavo područje je mjesto gdje se prikazuje ekran gosta. Povuci ga da ga pomakneš, povuci bijelu točku u kutu za promjenu veličine. "Nađi zaslon automatski" u izborniku ⋮ pokušava ponovno.</string>
+    <string name="sk_help_2">Plava oblast je mjesto gdje se prikazuje ekran gosta. Povucite je da je pomjerite, povucite bijelu tačku na uglu da joj promijenite veličinu. „Automatski pronađi ekran” u meniju ⋮ pokušava ponovo.</string>
 
-    <string name="sk_help_3">Dodirni "Odaberi rezoluciju" (dole lijevo) i postavi veličinu zaslona i dpi koje je telefon na slici imao. Plavo područje zadržava taj oblik dok mijenjaš veličinu. Ostavi dpi prazno za automatsku vrijednost.</string>
+    <string name="sk_help_3">Dodirnite „Odaberi rezoluciju” (dolje lijevo) da postavite veličinu ekrana i dpi koje je imao telefon na slici. Plava oblast zadržava taj oblik dok joj mijenjate veličinu. Ostavite dpi prazno za automatsku vrijednost.</string>
 
-    <string name="fb_title_save">Sačuvaj u mapu</string>
+    <string name="fb_title_save">Sačuvaj u folder</string>
 
     <string name="fb_file_name">Naziv datoteke</string>
 
     <string name="fb_replace_title">Zamijeniti datoteku?</string>
 
-    <string name="fb_replace_text">%1$s već postoji u ovoj mapi. Zamijeniti?</string>
+    <string name="fb_replace_text">%1$s već postoji u ovom folderu. Zamijeniti je?</string>
 
     <string name="fb_replace">Zamijeni</string>
 
-    <string name="fb_not_writable">U ovu mapu nije moguće pisati. Odaberi drugu.</string>
+    <string name="fb_not_writable">U ovaj folder nije moguće pisati. Odaberite drugi.</string>
 
-    <string name="fb_search_truncated">Prikazano je prvih %1$d podudaranja. Upiši više naziva da suziš pretragu.</string>
+    <string name="fb_search_truncated">Prikazano je prvih %1$d podudaranja. Upišite više naziva da suzite pretragu.</string>
 
     <string name="m_install_app">Instaliraj aplikaciju s telefona…</string>
 
-    <string name="m_install_app_sub">Kopiraj APK aplikacije koja je već instalirana na ovom telefonu u sustav i instaliraj je.</string>
+    <string name="m_install_app_sub">Kopirajte APK aplikacije koja je već instalirana na ovom telefonu u sistem i instalirajte je.</string>
 
-    <string name="m_install_app_title">Odaberi aplikaciju s ovog telefona</string>
+    <string name="m_install_app_title">Odaberite aplikaciju s ovog telefona</string>
 
-    <string name="m_install_app_search">Pretraži aplikacije</string>
+    <string name="m_install_app_search">Traži aplikacije</string>
 
-    <string name="m_install_app_empty">Nema pronađenih aplikacija</string>
+    <string name="m_install_app_empty">Nije pronađena nijedna aplikacija</string>
 
-    <string name="m_install_app_done">%1$s instaliran</string>
+    <string name="m_install_app_done">%1$s je instalirana</string>
 
-    <string name="m_install_app_start">Instaliranje %1$s…</string>
+    <string name="m_install_app_start">Instaliranje aplikacije %1$s…</string>
 
-    <string name="m_install_app_no_apk">APK ove aplikacije se ne može pročitati</string>
+    <string name="m_install_app_no_apk">APK ove aplikacije nije moguće pročitati</string>
 
     <string name="m_install_obb">Kopiranje podataka igre…</string>
 
-    <string name="m_install_bundle_empty">U ovoj datoteci nema APK-a za instalaciju</string>
+    <string name="m_install_bundle_empty">U ovoj datoteci nije pronađen APK koji se može instalirati</string>
 
-    <string name="m_install_bundle_needs_api21">Ova je datoteka podijeljena u više APK-ova i traži Android 5.0 ili noviji</string>
+    <string name="m_install_bundle_needs_api21">Ova datoteka je podijeljena na više APK-ova, za šta je potreban Android 5.0 ili noviji</string>
 
-    <string name="m_install_abi_hint">Native biblioteke aplikacije (%1$s) ne odgovaraju ovom sustavu pa se možda neće pokrenuti.</string>
+    <string name="m_install_abi_hint">Izvorne biblioteke aplikacije (%1$s) ne odgovaraju ovom sistemu, pa možda neće raditi.</string>
 
-    <string name="catalog_search">Pretraži ROM-ove</string>
+    <string name="catalog_search">Traži ROM-ove</string>
 
     <string name="catalog_search_hint">Naziv, verzija, autor, opis</string>
 
@@ -806,7 +806,7 @@
 
     <string name="catalog_search_clear">Očisti pretragu</string>
 
-    <string name="catalog_search_empty">Nijedan ROM ne odgovara pretrazi.</string>
+    <string name="catalog_search_empty">Nijedan ROM ne odgovara vašoj pretrazi.</string>
 
     <string name="vmf_add_from_device">Dodaj datoteku s uređaja</string>
 
@@ -814,34 +814,35 @@
 
     <string name="vmf_replace_confirm_title">Zamijeniti datoteku?</string>
 
-    <string name="vmf_replace_confirm">Zamijeniti «%1$s» u VM-u s «%2$s» s uređaja? Stari sadržaj se gubi.</string>
+    <string name="vmf_replace_confirm">Zamijeniti „%1$s” u virtuelnoj mašini datotekom „%2$s” s uređaja? Stari sadržaj bit će izgubljen.</string>
 
-    <string name="vmf_result_added">Dodano: %1$d. Zauzeto ime dobilo je broj.</string>
+    <string name="vmf_result_added">Dodano: %1$d. Zauzeti naziv dobio je broj.</string>
 
-    <string name="vmf_result_replaced">Zamijenjeno: «%1$s».</string>
+    <string name="vmf_result_replaced">Zamijenjeno: „%1$s”.</string>
 
     <string name="vmf_working_add">Dodavanje…</string>
 
-    <string name="vmf_working_replace">Zamjenjivanje…</string>
+    <string name="vmf_working_replace">Zamjena…</string>
 
-    <string name="sk_help_6">«Dodaj drugi način prikaza» u izborniku ⋮ daje izgledu drugi izgled, primjerice izvučenu tipkovnicu ili otvoreni preklopni uređaj. Prebacuj između Načina 1 i Načina 2 pomoću čipova da urediš svaki, i dodaj tipku «Promijeni način prikaza» svakome da bi VM mogao prebacivati. Kad završiš, dodirni Spremi. Ova je pomoć uvijek iza ? na vrhu.</string>
+    <string name="sk_help_6">Meni ⋮ › „Dodaj drugi način prikaza” daje skinu drugi izgled, na primjer otvorenu izvlačnu tastaturu ili raširen sklopivi telefon. Prebacujte se između Načina 1 i Načina 2 pomoću čipova da uredite svaki, i svakom dodajte tipku „Promijeni način prikaza” kako bi ih virtuelna mašina mogla prebacivati. Kada završite, dodirnite Sačuvaj. Ova pomoć je uvijek iza znaka ? na vrhu.</string>
 
-    <string name="vmf_replace_not_file">Zamijeniti se može samo obična datoteka.</string>
+    <string name="vmf_replace_not_file">Može se zamijeniti samo obična datoteka.</string>
 
-    <string name="vi_xperia_play_sub">Registrira prekidač klizača Xperia Play u gostu i dodaje gumb u navigacijsku traku koji izvlači i uvlači numeričku tipkovnicu. Dok je izvučena, lebdeći gamepad šalje svoje tipke gostu i firmver vidi klizač otvorenim (zaključavanje se preskače). Analogne dodirne ploče se ne emuliraju. Samo za R800 stroj; traži puni restart VM-a.</string>
+    <string name="vi_xperia_play_sub">Registruje klizač Xperia Playa u gostu i dodaje dugme u navigacijsku traku koje izvlači i uvlači tastaturu. Dok je izvučena, plutajući gejmped (D-pad, Križić, Krug, Kvadrat, Trougao, L, R, Start, Select, Menu, Play) šalje svoje tipke gostu, a firmver vidi otvoren klizač (zaključani ekran se zaobilazi). Analogni touchpadovi nisu emulirani. Samo za R800 mašinu (R800i, R800a, R800at, R800x); potrebno je puno ponovno pokretanje virtuelne mašine.</string>
 
     <plurals name="catalog_search_results">
         <item quantity="one">%d rezultat</item>
+        <item quantity="few">%d rezultata</item>
         <item quantity="other">%d rezultata</item>
     </plurals>
 
-    <string name="sk_help_4">Iz izbornika ⋮ odaberi "Dodaj hardversku tipku": Back, Home, tipkovnicu, numeričku tipkovnicu, gamepad ili prekidač S-Pen. Ispod zaslona pojavljuje se žuti okvir: povuci ga na tipku na slici i promijeni veličinu. Dodir te točke u VM-u pritišće tipku, a njezin lebdeći prozor se ne prikazuje. Dodirni okvir da ga odabereš, pa "Ukloni odabranu tipku" za brisanje.</string>
+    <string name="sk_help_4">Meni ⋮ › „Dodaj hardversku tipku”: odaberite Nazad, Početna, tipku tastature, numeričke tastature ili gejmpeda ili S-Pen prekidač. Ispod ekrana se pojavljuje žuta kutija: povucite je na dugme na slici i promijenite joj veličinu. Dodir te tačke u virtuelnoj mašini pritišće tipku, a njen plutajući prozor se više ne prikazuje. Dodirnite kutiju da je odaberete, a zatim „Ukloni odabranu tipku” da je izbrišete.</string>
 
-    <string name="sk_help_5">Povuci crvenu LED točku tamo gdje je svjetlo obavijesti telefona. Ikona klizača (dole desno) otvara boje, kutove zaslona, izrez kamere i sliku preklopa.</string>
+    <string name="sk_help_5">Povucite crvenu LED tačku na mjesto gdje telefon ima svjetlo za obavještenja. Ikona klizača (dolje desno) otvara boje, uglove ekrana, izrez za kameru i sliku preklapanja.</string>
 
-    <string name="vi_xperia_play">Klizač i gamepad Xperia Play</string>
+    <string name="vi_xperia_play">Xperia Play klizač i gejmped</string>
 
-    <string name="vi_xperia_play_toggle">Izvuci gamepad Xperia Play</string>
+    <string name="vi_xperia_play_toggle">Izvuci Xperia Play gejmped</string>
 
     <string name="vi_xperia_play_title">Xperia Play</string>
     <string name="vs_vulkan">Vulkan renderer</string>
@@ -849,4 +850,180 @@
     <string name="vs_wifi_emulated_ssid_sub">Do 32 UTF-16 jedinice ili 96 UTF-8 bajtova za neka Unicode imena</string>
     <string name="m_sms_sender_hint">Unesite broj telefona ili ime pošiljaoca. Imena koja prelaze ograničenja modema idu direktno u prijemno sanduče gosta.</string>
     <string name="m_sms_inbox_saved">SMS dodan u prijemno sanduče gosta</string>
+    <string name="vs_sd">SD kartica</string>
+    <string name="vs_sd_off">Isključeno (samo zajednički folder)</string>
+    <string name="vs_sd_dir">Folder domaćina</string>
+    <string name="vs_sd_img">Slika diska (.img)</string>
+    <string name="vs_sd_sub">Memorijska kartica odabrane veličine, pohranjena u folderu na telefonu (zadano AEmuPlus-SD u pohrani telefona). Slobodan prostor nikad nije veći nego što telefon zaista ima, a zauzeto = veličina − slobodno: kada je telefon pun 254 od 256 GB, kartica od 16 GB prikazuje 14 od 16 GB zauzeto. Stupa na snagu nakon punog ponovnog pokretanja virtuelne mašine.</string>
+    <string name="vs_sd_dir_label">Folder na telefonu</string>
+    <string name="vs_sd_size">Veličina kartice</string>
+    <string name="vs_sd_custom">Prilagođeno</string>
+    <string name="vs_sd_custom_hint">Prilagođena veličina (GB)</string>
+    <string name="vs_sd_brand">Marka kartice</string>
+    <string name="vs_sd_brand_sub">Proizvođač kojeg kartica prijavljuje (ID proizvođača, OEM ID i naziv proizvoda u /sys).</string>
+    <string name="vs_sd_kind">Vrsta kartice</string>
+    <string name="vs_sd_kind_auto">Prema veličini</string>
+    <string name="vs_sd_kind_sub">SD, SDHC ili SDXC. Prema veličini: SD do 2 GB, SDHC do 32 GB, SDXC iznad.</string>
+    <string name="vs_camera_custom">Prilagođene specifikacije kamere</string>
+    <string name="vs_camera_custom_sub">Isključeno: prosljeđuje se sve što kamere telefona nude. Uključeno: postavite svaku kameru u nastavku. Vrijednost ispod one telefona prijavljuje se i daje manje; vrijednost iznad prijavljuje se kako je postavljena i daje najviše što telefon može. Prazno = vlastito telefona.</string>
+    <string name="vs_camera_none">Nije pronađena kamera domaćina (ili dozvola za kameru još nije odobrena)</string>
+    <string name="vs_camera_rear">Stražnja</string>
+    <string name="vs_camera_front">Prednja</string>
+    <string name="vs_camera_summary">Fotografije do %1$s MP (%2$s), pregled %3$s, video %4$s, %5$d fps, zum do %6$.1f×</string>
+    <string name="vs_camera_photo">Veličina fotografije (do)</string>
+    <string name="vs_camera_preview">Veličina pregleda</string>
+    <string name="vs_camera_video">Veličina videa</string>
+    <string name="vs_camera_fps">Broj sličica u sekundi (do)</string>
+    <string name="vs_camera_zoom">Zum (do)</string>
+    <string name="vs_camera_host_auto">Domaćin (automatski)</string>
+    <string name="vs_camera_same_preview">Kao pregled</string>
+    <string name="vs_camera_host_value">Domaćin: %1$s</string>
+    <string name="vs_camera_modules">Moduli kamere</string>
+    <string name="vs_camera_lens">Kamera %1$d · %2$s (sočivo domaćina %3$s)</string>
+    <string name="vs_camera_gives">(telefon daje %1$s)</string>
+    <string name="vs_camera_custom_value">Prilagođeno</string>
+    <string name="vs_camera_host_details">Kamera telefona</string>
+    <string name="vs_camera_d_res">Rezolucija %1$s MP · maks. rezolucija %2$s MP</string>
+    <string name="vs_camera_d_aperture">Otvor blende f/%1$s</string>
+    <string name="vs_camera_d_focal">Žižna daljina %1$s mm (ekvivalent 35 mm: %2$s mm)</string>
+    <string name="vs_camera_d_sensor">Senzor %1$s × %2$s mm, dijagonala %3$s mm, piksel ~%4$s µm</string>
+    <string name="vs_camera_d_view">Ugao gledanja %1$s° (D), %2$s° (H) · crop faktor %3$s×</string>
+    <string name="vs_camera_d_focus">Načini fokusa: %1$s</string>
+    <string name="vs_camera_d_zoom">Zum do %1$s×</string>
+    <string name="vs_camera_d_iso">ISO %1$d–%2$d</string>
+    <string name="vs_camera_d_misc">Filter boje %1$s · orijentacija %2$d° · blic %3$s</string>
+    <string name="vs_camera_d_video">Video do %1$s</string>
+    <string name="vs_camera_d_level">Camera2 nivo: %1$s</string>
+    <string name="vs_camera_d_formats">Prosljeđeno gostu: %1$s</string>
+    <string name="vs_camera_d_formats_host">Samo na telefonu (još se ne prosljeđuje): %1$s</string>
+    <string name="vs_camera_yes">da</string>
+    <string name="vs_camera_no">ne</string>
+    <string name="vs_camera_aperture">Otvor blende (f-broj)</string>
+    <string name="vs_camera_focal">Žižna daljina (mm)</string>
+    <string name="vs_camera_sensor_w">Širina senzora (mm)</string>
+    <string name="vs_camera_iso_min">ISO, najniži</string>
+    <string name="vs_camera_iso_max">ISO, najviši</string>
+    <string name="vs_camera_cfa">Filter boje</string>
+    <string name="vs_camera_orientation">Orijentacija senzora</string>
+    <string name="vs_camera_flash">Blic</string>
+    <string name="vs_camera_level">Prijavljeni Camera2 hardverski nivo</string>
+    <string name="vs_camera_level_auto">Šta ova kamera podržava (ograničen)</string>
+    <string name="vs_camera_focus_modes">Načini fokusa</string>
+    <string name="vs_fingerprint">Senzor otiska prsta</string>
+    <string name="vs_fingerprint_sub">Emulira senzor otiska prsta u gostu za aplikacije koje koriste BiometricPrompt i FingerprintManager.</string>
+    <string name="m_fingerprint">Senzor otiska prsta</string>
+    <string name="m_fingerprint_hint">Simulirajte dodir senzora otiska prsta za biometrijsku provjeru u aplikacijama gosta.</string>
+    <string name="m_fingerprint_id">ID prsta</string>
+    <string name="m_fingerprint_match">Dodir (podudaranje)</string>
+    <string name="m_fingerprint_reject">Dodir (odbijanje)</string>
+    <string name="m_fingerprint_enroll">Registruj prst</string>
+    <string name="m_fingerprint_remove">Izbriši otiske prstiju</string>
+    <string name="m_fingerprint_match_sent">Poslan dodir podudaranja za prst %1$d</string>
+    <string name="m_fingerprint_reject_sent">Poslan događaj neprepoznatog dodira</string>
+    <string name="m_fingerprint_enrolled">Registrovan prst %1$d</string>
+    <string name="m_fingerprint_removed">Izbrisan prst %1$d</string>
+    <string name="vs_scale_1x">Skaliranje piksela 1×</string>
+    <string name="vs_scale_1x_sub">Prikaz virtuelne mašine u konfigurisanoj veličini piksela (1:1 fizički pikseli) bez razvlačenja, smanjuje se samo ako je prozor manji. Zanemaruje se dok je aktivan skin uređaja.</string>
+    <string name="m_fold_screen">Sklopivi ekran</string>
+    <string name="m_fold_title">Položaj sklopivog ekrana</string>
+    <string name="m_fold_unfolded">Raširen (ravan)</string>
+    <string name="m_fold_half">Napola otvoren (Flex)</string>
+    <string name="m_fold_closed">Sklopljen (zatvoren)</string>
+    <string name="m_fold_simulated">Položaj sklopivog uređaja: %1$s</string>
+    <string name="sk_hide_led">Sakrij LED</string>
+    <string name="sk_show_led">Prikaži LED</string>
+    <string name="vs_sec_all">Sve</string>
+    <string name="vs_expand">Proširi meni</string>
+    <string name="vs_contract">Skupi meni</string>
+    <string name="vs_resize">Povucite za promjenu veličine prozora</string>
+    <string name="vs_columns">Kolone</string>
+    <string name="vs_col_auto">Automatski</string>
+    <string name="vs_col_n">%1$d kol.</string>
+    <string name="m_gps">GPS menadžer</string>
+    <string name="vs_gps">Emulirani GPS</string>
+    <string name="vs_gps_sub">Daje gostu GPS prijemnik i dodaje GPS menadžer u meni ⋮: upišite koordinate, odaberite tačku na mapi ili pustite da se pozicija pomijera dok virtuelna mašina radi. Aplikacije dobijaju pravi GPS signal sa satelitima i NMEA, a ne lažnu lokaciju. Ako javljaju da nema GPS-a, uključite Lokaciju u gostu. Android 1.0–17.</string>
+    <string name="gps_guest_linked">GPS prijemnik gosta je povezan.</string>
+    <string name="gps_guest_waiting">Čeka se GPS prijemnik gosta (povezuje se nakon pokretanja gosta).</string>
+    <string name="gps_now">Gost se nalazi na %1$s</string>
+    <string name="gps_lat">Geografska širina</string>
+    <string name="gps_lon">Geografska dužina</string>
+    <string name="gps_alt">Nadmorska visina (m)</string>
+    <string name="gps_acc">Tačnost (m)</string>
+    <string name="gps_apply">Postavi poziciju</string>
+    <string name="gps_map">Odaberi na mapi</string>
+    <string name="gps_paste">Zalijepi</string>
+    <string name="gps_paste_bad">Međuspremnik ne sadrži koordinate. Koristite „lat, lon”, stepene-minute-sekunde ili link mape.</string>
+    <string name="gps_places">Mjesta</string>
+    <string name="gps_signal">GPS signal</string>
+    <string name="gps_signal_sub">Isključeno: gost ne dobija pozicije, kao u tunelu ili podrumu.</string>
+    <string name="gps_move">Kretanje</string>
+    <string name="gps_heading">Smjer (°, 0 = sjever)</string>
+    <string name="gps_start">Pokreni</string>
+    <string name="gps_stop">Zaustavi</string>
+    <string name="gps_moving">Kretanje: smjer %1$d°, %2$s km/h</string>
+    <string name="gps_pace_walk">Hodanje</string>
+    <string name="gps_pace_run">Trčanje</string>
+    <string name="gps_pace_bike">Bicikl</string>
+    <string name="gps_pace_city">Grad</string>
+    <string name="gps_pace_highway">Autoput</string>
+    <string name="gps_pace_train">Voz</string>
+    <string name="gps_err_range">Širina mora biti −90…90, dužina −180…180, tačnost 0…5000 m, a nadmorska visina broj ili prazno.</string>
+    <string name="gps_err_heading">Smjer je broj od 0 do 360.</string>
+    <string name="gps_log">Aktivnost</string>
+    <string name="gps_log_empty">Još ništa.</string>
+    <string name="gps_copy">Kopiraj</string>
+    <string name="gps_clear">Očisti</string>
+    <string name="gps_log_typed">pozicija upisana</string>
+    <string name="gps_log_map">odabrano na mapi</string>
+    <string name="gps_map_title">Odaberite lokaciju</string>
+    <string name="gps_map_hint">Dodirnite mapu da postavite pribadaču. Plavo: gdje se gost nalazi.</string>
+    <string name="gps_map_picked">Pribadača na %1$s</string>
+    <string name="gps_map_use">Koristi ovu lokaciju</string>
+    <string name="gps_map_online">Mapa ulica</string>
+    <string name="gps_map_attr_online">© saradnici OpenStreetMapa. Pločice se keširaju na telefonu; obrisi rade bez interneta.</string>
+    <string name="gps_map_attr_offline">Obrisi bez interneta: Natural Earth (javno dobro). Uključite mapu ulica za detalje.</string>
+    <string name="m_nfc">NFC menadžer</string>
+    <string name="vs_nfc">Emulirani NFC</string>
+    <string name="vs_nfc_sub">Daje gostu NFC adapter i dodaje NFC menadžer u meni ⋮: hranite ga virtuelnim oznakama ili vlastitim čitačem telefona. Android 4.4–13. Primjenjuje se pri sljedećem punom pokretanju.</string>
+    <string name="nfc_mode_emulated">Emulirano</string>
+    <string name="nfc_mode_host">NFC telefona</string>
+    <string name="nfc_mode_emulated_hint">Sastavite virtuelnu oznaku, prinesite je gostu i posmatrajte šta gost radi s njom.</string>
+    <string name="nfc_mode_host_hint">Prislonite pravu oznaku na zadnju stranu telefona; gost čita, piše i komunicira s tom oznakom.</string>
+    <string name="nfc_guest_linked">NFC usluga gosta je povezana.</string>
+    <string name="nfc_guest_waiting">Čeka se NFC usluga gosta (pokreće se sa sistemom).</string>
+    <string name="nfc_guest_adapter">NFC uključen u gostu</string>
+    <string name="nfc_host_none">Ovaj telefon nema NFC čitač.</string>
+    <string name="nfc_host_off">NFC je isključen na telefonu.</string>
+    <string name="nfc_host_on">NFC telefona je uključen: oznake se čitaju dok je ovaj prozor otvoren.</string>
+    <string name="nfc_open_settings">Otvori NFC postavke</string>
+    <string name="nfc_allow_writes">Dozvoli gostu pisanje na oznake telefona</string>
+    <string name="nfc_allow_writes_sub">Zadano isključeno: aplikacija gosta mogla bi prebrisati pravu karticu. Oznaku nikada nije dozvoljeno učiniti samo za čitanje.</string>
+    <string name="nfc_tag_type">Oznaka</string>
+    <string name="nfc_kind_ntag">NTAG215 (tip 2)</string>
+    <string name="nfc_kind_type4">Tip 4</string>
+    <string name="nfc_kind_isodep">ISO-DEP kartica</string>
+    <string name="nfc_kind_blank">Prazna</string>
+    <string name="nfc_c_text">Tekst</string>
+    <string name="nfc_c_url">URL</string>
+    <string name="nfc_c_mime">MIME tip</string>
+    <string name="nfc_c_payload">Sadržaj</string>
+    <string name="nfc_c_hex">Sirovi NDEF (hex)</string>
+    <string name="nfc_aar">Android zapis aplikacije (paket)</string>
+    <string name="nfc_aar_hint">Opcionalno: Android otvara ovu aplikaciju kada se oznaka pročita</string>
+    <string name="nfc_script">APDU skripta</string>
+    <string name="nfc_script_hint">prefiks naredbe = odgovor, hex, jedno po redu; * odgovara na sve ostalo</string>
+    <string name="nfc_uid">UID (hex)</string>
+    <string name="nfc_uid_hint">Ostavite prazno za nasumični</string>
+    <string name="nfc_err_hex">Hex nije važeća NDEF poruka.</string>
+    <string name="nfc_err_uid">UID mora biti %1$d bajtova hexa.</string>
+    <string name="nfc_tap">Dodir</string>
+    <string name="nfc_hold">Zadrži</string>
+    <string name="nfc_remove">Ukloni oznaku</string>
+    <string name="nfc_beam_out">Beam: zatraži od gosta slanje</string>
+    <string name="nfc_beam_in">Beam: pošalji gostu</string>
+    <string name="nfc_in_range">U dometu: %1$s, UID %2$s</string>
+    <string name="nfc_log">Aktivnost</string>
+    <string name="nfc_log_empty">Još ništa. Ovdje se pojavljuje izlaz gosta (šta piše, šalje ili pita oznaku).</string>
+    <string name="nfc_copy">Kopiraj</string>
+    <string name="nfc_clear">Očisti</string>
 </resources>

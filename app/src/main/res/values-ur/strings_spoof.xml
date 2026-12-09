@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vs_spoof_default">ڈیفالٹ</string>
+    <string name="vs_battery_spoof">بیٹری</string>
+    <string name="vs_battery_spoof_sub">مہمان سسٹم کو اس کے بیٹری سیل کے بارے میں کیا بتایا جائے۔ سطح اور چارجنگ کی حالت پھر بھی فون کے مطابق رہتی ہے۔ خالی = ڈیفالٹ۔ VM کے مکمل ری اسٹارٹ کے بعد نافذ ہوتا ہے۔</string>
+    <string name="vs_battery_tech">ٹیکنالوجی</string>
+    <string name="vs_battery_capacity">گنجائش</string>
+    <string name="vs_battery_voltage">وولٹیج</string>
+    <string name="vs_battery_temp">درجہ حرارت</string>
+    <string name="vs_battery_cycles">چارج سائیکلز</string>
+    <string name="vs_battery_spoof_note">گنجائش بیٹری کی sysfs فائلوں (charge_full_design وغیرہ) میں جاتی ہے۔ جو ایپس اس کے بجائے فریم ورک کا پاور پروفائل پڑھتی ہیں وہ اب بھی فرم ویئر کا اپنا عدد دکھاتی ہیں۔</string>
+    <string name="vs_screen_size">اسکرین کا سائز (ترچھا)</string>
+    <string name="vs_screen_size_sub">ریزولوشن کی بنیاد پر ڈسپلے کے بتائے جانے والے پکسلز فی انچ مقرر کرتا ہے۔ ریزولوشن یا ڈینسٹی کی ترتیب نہیں بدلتا۔ انجن کی دوبارہ بنائی گئی ڈسپلے لائبریری درکار ہے۔ VM کے مکمل ری اسٹارٹ کے بعد نافذ ہوتا ہے۔</string>
+    <string name="vs_hdr">HDR سپورٹ</string>
+    <string name="vs_hdr_none">کوئی نہیں</string>
+    <string name="vs_hdr_sub">وہ HDR اقسام جن کا ڈسپلے دعویٰ کرتا ہے۔ صرف دعویٰ: کوئی ٹون میپنگ نہیں ہوتی۔ انجن کی دوبارہ بنائی گئی ڈسپلے لائبریری درکار ہے۔</string>
+    <string name="vs_hdr_old">HDR کی اطلاع Android 7.0 سے دی جاتی ہے۔</string>
+    <string name="vs_spoof_treble">Project Treble کی نقل ظاہر کریں</string>
+    <string name="vs_spoof_treble_sub">ایپس کو VNDK ورژن والا Treble آلہ نظر آتا ہے۔ بوٹ کے بعد لاگو ہوتا ہے؛ حقیقت میں کوئی چیز وینڈر پارٹیشن میں الگ نہیں کی جاتی۔</string>
+    <string name="vs_spoof_sar">system-as-root کی نقل ظاہر کریں</string>
+    <string name="vs_spoof_sar_sub">ایپس کو system-as-root ترتیب نظر آتی ہے۔ کچھ بھی دوبارہ ماؤنٹ نہیں ہوتا۔</string>
+</resources>

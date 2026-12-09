@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_camera_manager">Menaxheri i kamerave</string>
+    <string name="cm_title">Menaxheri i kamerave</string>
+    <string name="cm_tab_cameras">Kamerat</string>
+    <string name="cm_tab_media">Media</string>
+    <string name="cm_tab_log">Regjistri</string>
+    <string name="cm_close">Mbyll</string>
+    <string name="cm_note">Zgjidhni çfarë shfaq çdo kamerë e mysafirit. Kamera vazhdon të raportojë saktësisht të njëjtat specifikime (madhësitë e fotove dhe të pamjes paraprake, shpejtësitë e kuadrove, zmadhimin, orientimin); vetëm imazhi vjen nga diku tjetër, i shkallëzuar sipas madhësisë që kërkon mysafiri. Ndryshimet zbatohen menjëherë, edhe kur një aplikacion kamere është i hapur.</string>
+    <string name="cm_no_cameras">Ky mysafir nuk ka ende kamerë për të menaxhuar. Nisni me cilësimin e kamerës të ndezur dhe me një kamerë në telefon.</string>
+    <string name="cm_camera_title">Kamera %1$d · %2$s</string>
+    <string name="cm_rear">E pasme</string>
+    <string name="cm_front">E përparme</string>
+    <string name="cm_reports">Raporton: foto %1$s, pamje paraprake %2$s, %3$d fps, sensori i rrotulluar %4$d°</string>
+    <string name="cm_streaming">Po përdoret tani nga mysafiri</string>
+    <string name="cm_source">Imazhi nga</string>
+    <string name="cm_source_own">Kamera e vet e telefonit</string>
+    <string name="cm_source_lens">Kamera e telefonit %1$d · %2$s · %3$s MP</string>
+    <string name="cm_source_image">Imazh: %1$s</string>
+    <string name="cm_source_video">Video: %1$s</string>
+    <string name="cm_source_pattern">Model testimi</string>
+    <string name="cm_source_missing">(mungon)</string>
+    <string name="cm_source_import">Shto një imazh ose video…</string>
+    <string name="cm_swap">Këmbe kamerën e përparme me të pasmen</string>
+    <string name="cm_reset">Rivendos të gjitha</string>
+    <string name="cm_fit">Vendosja</string>
+    <string name="cm_fit_fill">Mbushe (priti)</string>
+    <string name="cm_fit_fit">Përshtate (shirita të zinj)</string>
+    <string name="cm_rotation">Rrotulloje imazhin</string>
+    <string name="cm_mirror">Pasqyro nga e majta në të djathtë</string>
+    <string name="cm_perm_note">Një kamerë telefoni kërkon lejen e kamerës.</string>
+    <string name="cm_grant">Jep</string>
+    <string name="cm_swapped_note">Fotot e bëra nga një kamerë tjetër e telefonit ose një e pasqyruar kanë madhësinë e imazhit të pamjes paraprake.</string>
+    <string name="cm_add_media">Shto imazh ose video</string>
+    <string name="cm_media_note">Imazhet dhe videot kopjohen në aplikacion. Një video luhet në cikël pa zë; një imazh qëndron i palëvizshëm.</string>
+    <string name="cm_empty_media">Ende nuk ka imazhe ose video. Shtoni një, pastaj zgjidheni për një kamerë te skeda Kamerat.</string>
+    <string name="cm_import_busy">Po shtohet…</string>
+    <string name="cm_import_fail">Skedari nuk u shtua dot: %1$s</string>
+    <string name="cm_kind_image">Imazh</string>
+    <string name="cm_kind_video">Video</string>
+    <string name="cm_used_by">Përdoret nga kamera %1$s</string>
+    <string name="cm_delete">Fshi</string>
+    <string name="cm_clear">Pastro</string>
+</resources>

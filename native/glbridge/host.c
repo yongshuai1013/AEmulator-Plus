@@ -979,30 +979,57 @@ static void swap(int w, int h) {
 /* ---- a frame in the layout of the guest's window buffer ----
  * The pixels are read back as RGBA, bottom row first; each row goes out top row first as the buffer wants it. */
 struct lay { int bpp, ro, rl, go, gl, bo, bl, ao, al; };
+/* 4x4 ordered (Bayer) dither, 0..15. A channel that is narrower than the host's 8 bits (RGB_565 and the like) must not be
+ * truncated: a smooth dark gradient (Holo's background) then falls into flat bands whose edges lie in different places for
+ * red / blue (32 levels) and green (64 levels), and shows as faint red, green and blue stripes. The phone's GPU dithers
+ * (GL_DITHER) when it draws into a 16 bit window; the bridge draws in 8 bits and converts afterwards, so the dither is done here. */
+static const uint8_t kBayer4[4][4] = { { 0, 8, 2, 10 }, { 12, 4, 14, 6 }, { 3, 11, 1, 9 }, { 15, 7, 13, 5 } };
+/* one channel of 8 bits down to n (1..7) bits, the dither in 0..15 spread over one step of the narrow channel */
+static inline uint32_t dq(uint32_t c, int n, uint32_t t) {
+    uint32_t step = 1u << (8 - n);
+    uint32_t v = c + ((t * step + step / 2) >> 4);      /* (+ half a cell: the mean of the offsets is half a step, as rounding would be) */
+    if (v > 255) v = 255;
+    return v >> (8 - n);
+}
+/* x, y: the pixel's place in the frame (the pattern is fixed to the screen, so it holds still from frame to frame) */
+static inline uint32_t pack_px_d(const struct lay *l, uint32_t p, int x, int y) {
+    uint32_t r = p & 255, g = p >> 8 & 255, b = p >> 16 & 255, a = p >> 24;
+    uint32_t t = kBayer4[y & 3][x & 3];
+    uint32_t v = (l->rl < 8 ? dq(r, l->rl, t) : r) << l->ro | (l->gl < 8 ? dq(g, l->gl, t) : g) << l->go | (l->bl < 8 ? dq(b, l->bl, t) : b) << l->bo;
+    if (l->al) v |= (a >> (8 - l->al)) << l->ao;        /* (alpha is not dithered: it would show as noise on the edges of a translucent window) */
+    return v;
+}
 static inline uint32_t pack_px(const struct lay *l, uint32_t p) {
     uint32_t r = p & 255, g = p >> 8 & 255, b = p >> 16 & 255, a = p >> 24;
     uint32_t v = (r >> (8 - l->rl)) << l->ro | (g >> (8 - l->gl)) << l->go | (b >> (8 - l->bl)) << l->bo;
     if (l->al) v |= (a >> (8 - l->al)) << l->ao;
     return v;
 }
-static void lay_row(uint8_t *d, const uint8_t *src, int w, const struct lay *l) {
+static void lay_row(uint8_t *d, const uint8_t *src, int w, int y, const struct lay *l) {
     const uint32_t *s = (const uint32_t *)(const void *)src;      /* (a row of the readback buffer: 4-byte aligned) */
     if (l->bpp == 32) {
         uint32_t *o = (uint32_t *)(void *)d;                      /* (the guest's rows are 4-byte aligned at 32 bits) */
         if (l->ro == 0 && l->go == 8 && l->bo == 16 && l->rl == 8 && l->gl == 8 && l->bl == 8) {
             if (l->al == 8 && l->ao == 24) memcpy(d, src, (size_t)w * 4);                         /* RGBA_8888 */
             else if (!l->al) for (int x = 0; x < w; x++) o[x] = s[x] & 0x00ffffffu;                 /* RGBX_8888 */
-            else for (int x = 0; x < w; x++) o[x] = pack_px(l, s[x]);
+            else for (int x = 0; x < w; x++) o[x] = pack_px_d(l, s[x], x, y);
         } else if (l->ro == 16 && l->go == 8 && l->bo == 0 && l->rl == 8 && l->gl == 8 && l->bl == 8 && l->al == 8 && l->ao == 24) {
             for (int x = 0; x < w; x++) { uint32_t p = s[x]; o[x] = (p & 0xff00ff00u) | (p << 16 & 0x00ff0000u) | (p >> 16 & 0xffu); }   /* BGRA_8888 */
-        } else for (int x = 0; x < w; x++) o[x] = pack_px(l, s[x]);
+        } else for (int x = 0; x < w; x++) o[x] = pack_px_d(l, s[x], x, y);
     } else if (l->bpp == 16) {
         uint16_t *o = (uint16_t *)(void *)d;
         if (l->ro == 11 && l->rl == 5 && l->go == 5 && l->gl == 6 && l->bo == 0 && l->bl == 5 && !l->al)
-            for (int x = 0; x < w; x++) { uint32_t p = s[x]; o[x] = (uint16_t)((p >> 3 & 0x1f) << 11 | (p >> 10 & 0x3f) << 5 | (p >> 19 & 0x1f)); }   /* RGB_565 */
-        else for (int x = 0; x < w; x++) o[x] = (uint16_t)pack_px(l, s[x]);
+            for (int x = 0; x < w; x++) {                                                              /* RGB_565, dithered */
+                uint32_t p = s[x], t = kBayer4[y & 3][x & 3];
+                uint32_t r = (p & 255) + ((t * 8 + 4) >> 4), g = (p >> 8 & 255) + ((t * 4 + 2) >> 4), b = (p >> 16 & 255) + ((t * 8 + 4) >> 4);
+                if (r > 255) r = 255;
+                if (g > 255) g = 255;
+                if (b > 255) b = 255;
+                o[x] = (uint16_t)((r >> 3) << 11 | (g >> 2) << 5 | (b >> 3));
+            }
+        else for (int x = 0; x < w; x++) o[x] = (uint16_t)pack_px_d(l, s[x], x, y);
     } else if (l->bpp == 24) {
-        for (int x = 0; x < w; x++) { uint32_t v = pack_px(l, s[x]); d[x * 3] = (uint8_t)v; d[x * 3 + 1] = (uint8_t)(v >> 8); d[x * 3 + 2] = (uint8_t)(v >> 16); }
+        for (int x = 0; x < w; x++) { uint32_t v = pack_px_d(l, s[x], x, y); d[x * 3] = (uint8_t)v; d[x * 3 + 1] = (uint8_t)(v >> 8); d[x * 3 + 2] = (uint8_t)(v >> 16); }
     }
 }
 static void swap_fmt(const uint8_t *p) {
@@ -1060,7 +1087,7 @@ static void swap_fmt(const uint8_t *p) {
     if (packed_rgba) {
         write_reversed_rows(C->px, pitch, h);
     } else {
-        for (y = 0; y < h; y++) lay_row(C->out + (size_t)y * pitch, C->px + (size_t)(h - 1 - y) * (size_t)w * 4, w, &l);
+        for (y = 0; y < h; y++) lay_row(C->out + (size_t)y * pitch, C->px + (size_t)(h - 1 - y) * (size_t)w * 4, w, y, &l);
         wr_all(C->out, total);
     }
     C->frames++;

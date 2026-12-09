@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m_camera_manager">ကင်မရာ မန်နေဂျာ</string>
+    <string name="cm_title">ကင်မရာ မန်နေဂျာ</string>
+    <string name="cm_tab_cameras">ကင်မရာများ</string>
+    <string name="cm_tab_media">မီဒီယာ</string>
+    <string name="cm_tab_log">မှတ်တမ်း</string>
+    <string name="cm_close">ပိတ်ရန်</string>
+    <string name="cm_note">ဧည့်သည်၏ ကင်မရာတစ်ခုချင်းစီ ပြသမည့်အရာကို ရွေးပါ။ ကင်မရာသည် တူညီသော သတ်မှတ်ချက်များကိုပင် ဆက်လက်ပြောပြမည် (ဓာတ်ပုံနှင့် နမူနာကြည့်ပုံ အရွယ်အစား၊ ဖရိန်နှုန်း၊ ဇူးမ်၊ ဦးတည်ချက်)၊ ပုံသာလျှင် အခြားနေရာမှ လာပြီး ဧည့်သည်တောင်းဆိုသော အရွယ်အစားသို့ ချိန်ညှိထားသည်။ ပြောင်းလဲမှုများသည် ကင်မရာအက်ပ် ဖွင့်ထားစဉ်တွင်ပင် ချက်ချင်း သက်ရောက်သည်။</string>
+    <string name="cm_no_cameras">ဤဧည့်သည်တွင် စီမံရန် ကင်မရာ မရှိသေးပါ။ ကင်မရာ ဆက်တင်ကို ဖွင့်ပြီး ဖုန်းကင်မရာဖြင့် စတင်ပါ။</string>
+    <string name="cm_camera_title">ကင်မရာ %1$d · %2$s</string>
+    <string name="cm_rear">နောက်</string>
+    <string name="cm_front">ရှေ့</string>
+    <string name="cm_reports">ပြောပြချက်- ဓာတ်ပုံ %1$s၊ နမူနာကြည့်ရှုမှု %2$s၊ %3$d fps၊ အာရုံခံကိရိယာ %4$d° လှည့်ထားသည်</string>
+    <string name="cm_streaming">ဧည့်သည် ယခု အသုံးပြုနေသည်</string>
+    <string name="cm_source">ပုံ၏ ရင်းမြစ်</string>
+    <string name="cm_source_own">၎င်း၏ ကိုယ်ပိုင် ဖုန်းကင်မရာ</string>
+    <string name="cm_source_lens">ဖုန်းကင်မရာ %1$d · %2$s · %3$s MP</string>
+    <string name="cm_source_image">ပုံ- %1$s</string>
+    <string name="cm_source_video">ဗီဒီယို- %1$s</string>
+    <string name="cm_source_pattern">စမ်းသပ်ပုံစံ</string>
+    <string name="cm_source_missing">(ပျောက်နေသည်)</string>
+    <string name="cm_source_import">ပုံ သို့မဟုတ် ဗီဒီယို ထည့်ရန်…</string>
+    <string name="cm_swap">ရှေ့နှင့် နောက် လဲရန်</string>
+    <string name="cm_reset">အားလုံး ပြန်လည်သတ်မှတ်ရန်</string>
+    <string name="cm_fit">နေရာချထားမှု</string>
+    <string name="cm_fit_fill">ဖြည့်ရန် (ဖြတ်တောက်)</string>
+    <string name="cm_fit_fit">အံဝင်ရန် (အနက်ရောင် အစင်းများ)</string>
+    <string name="cm_rotation">ပုံကို လှည့်ရန်</string>
+    <string name="cm_mirror">ဘယ်မှ ညာသို့ မှန်ပြောင်းရန်</string>
+    <string name="cm_perm_note">ဖုန်းကင်မရာအတွက် ကင်မရာခွင့်ပြုချက် လိုသည်။</string>
+    <string name="cm_grant">ပေးရန်</string>
+    <string name="cm_swapped_note">အခြားဖုန်းကင်မရာမှ သို့မဟုတ် မှန်ပြောင်းထားသော ကင်မရာမှ ရိုက်သော ဓာတ်ပုံများသည် နမူနာကြည့်ပုံ အရွယ်အစားတူသည်။</string>
+    <string name="cm_add_media">ပုံ သို့မဟုတ် ဗီဒီယို ထည့်ရန်</string>
+    <string name="cm_media_note">ပုံများနှင့် ဗီဒီယိုများကို အက်ပ်ထဲသို့ ကူးယူသည်။ ဗီဒီယိုသည် အသံမပါဘဲ ထပ်ခါတလဲလဲ ဖွင့်သည်၊ ပုံသည် ငြိမ်နေသည်။</string>
+    <string name="cm_empty_media">ပုံ သို့မဟုတ် ဗီဒီယို မရှိသေးပါ။ တစ်ခု ထည့်ပြီး ကင်မရာများ တက်ဘ်တွင် ကင်မရာအတွက် ရွေးပါ။</string>
+    <string name="cm_import_busy">ထည့်နေသည်…</string>
+    <string name="cm_import_fail">ဖိုင်ကို မထည့်နိုင်ပါ- %1$s</string>
+    <string name="cm_kind_image">ပုံ</string>
+    <string name="cm_kind_video">ဗီဒီယို</string>
+    <string name="cm_used_by">ကင်မရာ %1$s က အသုံးပြုသည်</string>
+    <string name="cm_delete">ဖျက်ရန်</string>
+    <string name="cm_clear">ရှင်းလင်းရန်</string>
+</resources>
