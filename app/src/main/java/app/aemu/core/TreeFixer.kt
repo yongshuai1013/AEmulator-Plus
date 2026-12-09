@@ -1928,6 +1928,22 @@ class TreeFixer(
                 if (!img.settings.radio) log("telephony: radio is off in the settings, telephony is not declared")
             }
         }
+        // USB host (2026-12-09): the engine assets ship vendor/etc/permissions/android.hardware.usb.host.xml for the
+        // GSI engines, but that file does not reach every guest tree (an imported GSI whose vendor declares only
+        // handheld_core_hardware loses it), and without the feature SystemServer never publishes the "usb" service.
+        // An app that asks for UsbManager while it is starting (ZeroTermux's bundled UsbDocumentProvider is one) then
+        // dies on a null manager before its first activity. Declared here like the other aemu-* features when no
+        // file in the tree declares it; there is no host controller behind it, as there never was.
+        File(root, "system/etc/permissions/aemu-usb.xml").let { f ->
+            val declared = listOf("system/etc/permissions", "vendor/etc/permissions", "system/vendor/etc/permissions", "odm/etc/permissions", "product/etc/permissions", "system_ext/etc/permissions").any { d ->
+                File(root, d).listFiles()?.any { it.isFile && it.name != f.name && it.name.endsWith(".xml") && it.length() < 65536 &&
+                    runCatching { it.readText().contains("name=\"android.hardware.usb.host\"") && !it.readText().contains("unavailable-feature name=\"android.hardware.usb.host\"") }.getOrDefault(false) } == true
+            }
+            if (!declared) {
+                f.writeText("<permissions>\n    <feature name=\"android.hardware.usb.host\" />\n</permissions>\n")
+                log("usb: android.hardware.usb.host declared (no file in the tree declares it; the usb service is not published without the feature)")
+            } else f.delete()
+        }
         // Wi-Fi Display: Samsung overlays (One UI 5 and later, including One UI 8 / api 36) set config_enableWifiDisplay,
         // and WifiDisplayAdapter's constructor then throws "WiFi display was requested, but there is no WiFi Direct
         // feature" on the android.display thread, which ends system_server (zygote follows with 137). No firmware file
